@@ -186,6 +186,27 @@ describe("statistics endpoints", () => {
         ]);
     });
 
+    it("rejects pages taken from a different registro", async () => {
+        const { ctx } = makeContext("/api/stats/items", { auth: tokens() });
+        const upstreamPage = (registroId: number, ids: number[]) =>
+            Response.json({
+                registro: { registroId, date: "2026-11-30T20:45:00+01:00" },
+                baselines: { previous: null, "7d": null, "30d": null },
+                holdings: { totalCount: 101, items: ids.map(itemId => ({ itemId })) },
+            });
+        simulateFetch()
+            .mockResolvedValueOnce(
+                upstreamPage(
+                    77,
+                    Array.from({ length: 100 }, (_, index) => index + 1),
+                ),
+            )
+            .mockResolvedValueOnce(upstreamPage(78, [101]));
+        const response = await items(ctx);
+        expect(response.status).toBe(503);
+        expect(await response.json()).toMatchObject({ code: "api_unavailable" });
+    });
+
     it("fails safely above the aggregation cap", async () => {
         const { ctx } = makeContext("/api/stats/items", { auth: tokens() });
         const fetch = simulateFetch().mockResolvedValueOnce(
@@ -265,14 +286,47 @@ describe("authentication", () => {
         expect(session.regenerate).not.toHaveBeenCalled();
     });
 
-    it("sends the entire refresh token and always clears the session despite a failed API logout", async () => {
+    it.each([
+        ["declared", (body: string) => ({ "content-type": "application/json", "content-length": String(body.length) })],
+        ["streamed", () => ({ "content-type": "application/json" })],
+    ])("rejects a %s JSON body above 16 KiB before calling the API", async (_, headers) => {
+        const body = JSON.stringify({ ...credentials, returnTo: "/" + "x".repeat(16 * 1024) });
+        const { ctx, session } = makeContext("/auth/login", { init: { method: "POST", headers: headers(body), body } });
+        const fetch = simulateFetch();
+        const response = await login(ctx);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toMatchObject({ code: "validation_failed" });
+        expect(fetch).not.toHaveBeenCalled();
+        expect(session.regenerate).not.toHaveBeenCalled();
+    });
+
+    it("sends the entire refresh token on a detached signal and confirms the API logout", async () => {
         const auth = { ...tokens(), refreshToken: "public-id.full-secret" };
-        const { ctx, session } = makeContext("/auth/logout", { auth, init: { method: "POST" } });
-        const fetch = simulateFetch().mockRejectedValueOnce(new TypeError("deadline"));
+        const controller = new AbortController();
+        const { ctx, session } = makeContext("/auth/logout", {
+            auth,
+            init: { method: "POST", signal: controller.signal },
+        });
+        const fetch = simulateFetch().mockResolvedValueOnce(new Response(null, { status: 204 }));
         const response = await logout(ctx);
+        controller.abort();
+        const call = upstreamCall(fetch.mock.calls[0]);
         expect(response.status).toBe(303);
         expect(response.headers.get("Location")).toBe("/login?status=logged_out");
-        expect(upstreamCall(fetch.mock.calls[0]).body).toEqual({ refreshToken: auth.refreshToken });
+        expect(call.body).toEqual({ refreshToken: auth.refreshToken });
+        expect(call.signal?.aborted).toBe(false);
+        expect(session.destroy).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+        ["a network failure", () => Promise.reject(new TypeError("deadline"))],
+        ["a rate limit", () => Promise.resolve(Response.json({ code: "rate_limited" }, { status: 429 }))],
+    ])("clears the local session but reports an unconfirmed logout after %s", async (_, upstream) => {
+        const { ctx, session } = makeContext("/auth/logout", { auth: tokens(), init: { method: "POST" } });
+        simulateFetch().mockImplementationOnce(upstream);
+        const response = await logout(ctx);
+        expect(response.status).toBe(303);
+        expect(response.headers.get("Location")).toBe("/login?status=logged_out_local");
         expect(session.destroy).toHaveBeenCalledOnce();
     });
 

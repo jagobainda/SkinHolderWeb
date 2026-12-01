@@ -8,7 +8,7 @@ import { ApiError, readApiError } from "./errors";
 import { toSearchParams, type Query } from "./queries";
 import type { TokenResponse } from "./types";
 
-type RequestOptions = { method?: string; query?: Query; body?: object };
+type RequestOptions = { method?: string; query?: Query; body?: object; detached?: boolean };
 
 const tokenSchema = z.object({
     accessToken: z.string().min(1),
@@ -35,7 +35,8 @@ async function requestApi<T>(
     });
     if (accessToken) headers.set("Authorization", "Bearer " + accessToken);
     if (options.body) headers.set("Content-Type", "application/json");
-    const signal = AbortSignal.any([AbortSignal.timeout(API_TIMEOUT_MS), context.request.signal]);
+    const timeout = AbortSignal.timeout(API_TIMEOUT_MS);
+    const signal = options.detached ? timeout : AbortSignal.any([timeout, context.request.signal]);
 
     try {
         const response = await fetch(url, {
@@ -70,12 +71,14 @@ export async function login(
 }
 
 export async function logout(context: APIContext, refreshToken: string): Promise<void> {
-    await requestApi(context, "/auth/logout", { method: "POST", body: { refreshToken } });
+    await requestApi(context, "/auth/logout", { method: "POST", body: { refreshToken }, detached: true });
 }
 
 function renewWith(context: APIContext) {
     return async (refreshToken: string) =>
-        parseTokens(await requestApi(context, "/auth/refresh", { method: "POST", body: { refreshToken } }));
+        parseTokens(
+            await requestApi(context, "/auth/refresh", { method: "POST", body: { refreshToken }, detached: true }),
+        );
 }
 
 const prepared = new WeakMap<APIContext["request"], Promise<AuthSession | undefined>>();
@@ -101,13 +104,14 @@ export async function authenticatedApi<T>(context: APIContext, path: string, opt
         return await requestApi<T>(context, path, options, auth.accessToken);
     } catch (error) {
         if (!(error instanceof ApiError) || error.status !== 401) throw error;
-        const expired = !accessTokenIsValid(auth);
-        const renewed = expired ? await refreshIfNeeded(context, auth, renewWith(context)) : undefined;
+        const retryAuth = accessTokenIsValid(auth)
+            ? await refreshSession(context, auth, renewWith(context), true).catch(() => sessionExpired(context))
+            : await refreshIfNeeded(context, auth, renewWith(context), true);
         try {
-            const retryAuth = renewed ?? (await refreshSession(context, auth, renewWith(context), true));
             return await requestApi<T>(context, path, options, retryAuth.accessToken);
-        } catch {
-            return sessionExpired(context);
+        } catch (retryError) {
+            if (retryError instanceof ApiError && retryError.status === 401) sessionExpired(context);
+            throw retryError;
         }
     }
 }

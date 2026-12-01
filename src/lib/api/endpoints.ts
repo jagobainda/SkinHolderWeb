@@ -1,6 +1,7 @@
 import type { APIContext, APIRoute } from "astro";
 import { z } from "astro/zod";
 import { copy } from "../copy";
+import { MAX_REQUEST_BODY_BYTES } from "../request-limits";
 import { ApiError, apiErrorResponse, validationError } from "./errors";
 import type { Query } from "./queries";
 
@@ -44,12 +45,22 @@ export function queryEndpoint<Q extends Query>(
     });
 }
 
+async function readLimitedJson(request: Request): Promise<unknown> {
+    if (Number(request.headers.get("content-length")) > MAX_REQUEST_BODY_BYTES) return undefined;
+    const bytes = await request.arrayBuffer().catch(() => undefined);
+    if (!bytes || bytes.byteLength > MAX_REQUEST_BODY_BYTES) return undefined;
+    try {
+        return JSON.parse(new TextDecoder().decode(bytes));
+    } catch {
+        return undefined;
+    }
+}
+
 export async function readJsonBody<S extends z.ZodType>(request: Request, schema: S): Promise<z.output<S>> {
     const contentType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
     if (contentType !== "application/json") throw new ApiError(400, "validation_failed");
 
-    const body: unknown = await request.json().catch(() => undefined);
-    const result = schema.safeParse(body);
+    const result = schema.safeParse(await readLimitedJson(request));
     if (!result.success) throw validationError(result.error.issues);
     return result.data;
 }

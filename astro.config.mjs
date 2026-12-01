@@ -2,16 +2,16 @@ import { defineConfig, envField, fontProviders } from "astro/config";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
-import icon from "astro-icon";
+import { MAX_REQUEST_BODY_BYTES } from "./src/lib/request-limits.ts";
 import { SITE_URL } from "./src/lib/seo.ts";
 
 export default defineConfig({
     site: SITE_URL,
     output: "server",
-    adapter: node({ mode: "standalone" }),
+    adapter: node({ mode: "standalone", bodySizeLimit: MAX_REQUEST_BODY_BYTES }),
     server: { host: "127.0.0.1" },
     devToolbar: { enabled: false },
-    integrations: [icon(), react()],
+    integrations: [react()],
     vite: {
         plugins: [tailwindcss()],
     },

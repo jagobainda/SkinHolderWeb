@@ -110,6 +110,11 @@ map $upstream_http_x_robots_tag $skinholder_robots_tag {
     default "";
 }
 
+map $upstream_http_cache_control $skinholder_cache_control {
+    "" "private, no-store";
+    default "";
+}
+
 server {
     listen 80;
     listen [::]:80;
@@ -133,6 +138,7 @@ server {
     add_header Referrer-Policy $skinholder_referrer_policy always;
     add_header X-Frame-Options $skinholder_frame_options always;
     add_header X-Robots-Tag $skinholder_robots_tag always;
+    add_header Cache-Control $skinholder_cache_control always;
 
     client_max_body_size 16k;
     client_body_buffer_size 16k;
@@ -188,15 +194,20 @@ server {
 ```
 
 Nginx overwrites both address headers on web requests. With `TRUSTED_IP_HEADER=x-real-ip`, Astro
-validates one IP and forwards it to the API in `X-Forwarded-For`. For native clients nginx supplies
+validates one IP and forwards it to the API in `X-Forwarded-For`. A production build started
+without `TRUSTED_IP_HEADER` refuses every API call with a generic 500 and logs the missing setting.
+`client_max_body_size 16k` matches the adapter's `bodySizeLimit` of 16 KiB in
+[astro.config.mjs](../astro.config.mjs), which the JSON endpoints also enforce. For native clients nginx supplies
 that header directly to the API. The web hostname and forwarded scheme also determine the HTTPS
 origin Astro uses for CSRF checks. [ADR 0004](decisions/0004-client-ip-from-trusted-proxy.md)
 
 The standalone adapter serves static assets before middleware, so nginx adds baseline headers when
-the upstream did not supply them. The same fallback covers proxy errors and early Astro rejections.
-Astro owns the application CSP and cache policy, including Turnstile's login-only exception and
-`private, no-store` on middleware responses. The adapter can keep immutable caching for
-`/_astro/` assets. Keep shared caches off for HTML and application endpoints. [ADR 0013](decisions/0013-csp.md), [nginx response headers](https://nginx.org/en/docs/http/ngx_http_headers_module.html)
+the upstream did not supply them. The same fallback covers proxy errors and early Astro rejections,
+such as the origin check's 403: a response without `Cache-Control` gets `private, no-store`. Astro
+owns the application CSP and cache policy, including Turnstile's login-only exception and
+`private, no-store` on middleware responses. The adapter sends immutable caching for `/_astro/`
+assets, so the fallback does not apply to them. Keep shared caches off for HTML and application
+endpoints. [ADR 0013](decisions/0013-csp.md), [nginx response headers](https://nginx.org/en/docs/http/ngx_http_headers_module.html)
 
 The read timeout allows up to 20 sequential inventory fetches at the example API timeout, with
 headroom for refresh and retry. Review it when changing `API_TIMEOUT_MS`. The send timeout covers
@@ -271,8 +282,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://skinholder.jagoba.dev/api/stat
 The last request should return 401. Check each public HTTP hostname redirects to HTTPS and that
 HTTPS responses carry HSTS. Check `/login` for one CSP with the Turnstile origin and
 `/favicon.ico` for the baseline headers. In a browser, sign in with a real Turnstile challenge and
-a test account with portfolio data. Check authenticated navigation, statistics and Account once
-those pages are integrated. The browser's same-origin JSON endpoints also serve these checks.
+a test account with portfolio data. Check authenticated navigation, statistics and Account. The
+browser's same-origin JSON endpoints also serve these checks.
 
 Record `lastUsedAt` for the current web session in the browser's
 `GET /api/account/sessions` response, which comes from the API's `GET /auth/sessions`. With the

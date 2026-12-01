@@ -80,6 +80,35 @@ it("renders 500.astro under 503 when middleware cannot refresh an expired access
     expect(session.destroy).not.toHaveBeenCalled();
 });
 
+it("keeps Retry-After and the full original URL when rendering the unavailable page", async () => {
+    const { ctx } = makeContext("/evolucion?market=steam&range=90d", { auth: tokens("first", -1) });
+    simulateFetch().mockResolvedValueOnce(new Response(null, { status: 429, headers: { "Retry-After": "120" } }));
+    const response = await runMiddleware(ctx, async () => new Response("Vuelve a intentarlo", { status: 500 }));
+
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Retry-After")).toBe("120");
+    expect(ctx.locals.retryHref).toBe("/evolucion?market=steam&range=90d");
+});
+
+it("keeps Retry-After on a rate-limited page", async () => {
+    const { ctx } = makeContext("/cuenta", { auth: tokens() });
+    const response = await runMiddleware(ctx, async () => {
+        throw new ApiError(429, "rate_limited", { retryAfterSeconds: 30 });
+    });
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("30");
+});
+
+it("rewrites a missing resource from a page loader to the 404 page", async () => {
+    const { ctx } = makeContext("/registros/999");
+    const rewrite = vi.spyOn(ctx, "rewrite");
+    const result = await loadPageData(ctx, () => {
+        throw new ApiError(404, "not_found");
+    });
+    expect(result.ok).toBe(false);
+    expect(rewrite).toHaveBeenCalledExactlyOnceWith("/404");
+});
+
 it("lets an unavailable error from a page loader reach middleware and preserves the user", async () => {
     const auth = tokens();
     const { ctx } = makeContext("/cuenta", { auth });

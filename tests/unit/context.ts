@@ -56,6 +56,7 @@ export function makeContext(path: string, { auth, id, init, params, routePattern
         routePattern,
         session: session as unknown as NonNullable<APIContext["session"]>,
         redirect: (location, status = 302) => new Response(null, { status, headers: { Location: location } }),
+        rewrite: async (path: Parameters<APIContext["rewrite"]>[0]) => new Response(String(path), { status: 404 }),
     } satisfies Pick<
         APIContext,
         | "url"
@@ -67,6 +68,7 @@ export function makeContext(path: string, { auth, id, init, params, routePattern
         | "routePattern"
         | "session"
         | "redirect"
+        | "rewrite"
     >;
     const ctx = context as APIContext;
     return { ctx, session };

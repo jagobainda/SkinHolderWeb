@@ -30,6 +30,7 @@ export function productionServer({ url, api, outDir = "dist", buildSiteKey }: Se
             PORT: new URL(url).port,
             API_BASE_URL: api,
             SESSION_DIR: sessionDir,
+            TRUSTED_IP_HEADER: "x-real-ip",
             ...(buildSiteKey ? { PUBLIC_TURNSTILE_SITE_KEY: buildSiteKey } : {}),
         },
     };

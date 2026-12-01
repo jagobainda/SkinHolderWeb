@@ -18,7 +18,9 @@ Bind Astro to `127.0.0.1` and set `TRUSTED_IP_HEADER=x-real-ip` behind nginx.
 Nginx overwrites `X-Real-IP` and `X-Forwarded-For` with its resolved client
 address. The BFF checks the configured header with Node's `isIP` and sends
 one address in its own `X-Forwarded-For`. A missing or invalid required
-header fails the request. Local development uses the adapter's client address
+header fails the request. A production build without `TRUSTED_IP_HEADER`
+fails closed: it answers a generic 500 without calling the API and logs that
+the setting is missing. Only development uses the adapter's client address,
 with the localhost origin outside the trusted domain list.
 
 ## Consequences

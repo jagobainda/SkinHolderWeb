@@ -3,7 +3,7 @@ import { prepareAuth } from "./lib/api/client";
 import { ApiError, apiErrorResponse, isApiUnavailableError, isSessionExpiredError } from "./lib/api/errors";
 import type { AuthUserDto } from "./lib/api/types";
 import { isCsrfSafe } from "./lib/auth/csrf";
-import { loginHref } from "./lib/auth/return-to";
+import { loginHref, sanitizeReturnTo } from "./lib/auth/return-to";
 import { copy } from "./lib/copy";
 
 declare global {
@@ -11,6 +11,7 @@ declare global {
         interface Locals {
             user?: AuthUserDto;
             error?: unknown;
+            retryHref?: string;
         }
     }
 }
@@ -94,14 +95,18 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
         const status = isApiUnavailableError(error) ? 503 : error instanceof ApiError ? error.status : 500;
         const message = error instanceof ApiError ? error.message : copy.errors.request_failed;
+        let response = plainError(message, status);
         if (status >= 500 && !isErrorPage) {
             ctx.locals.error = error;
+            ctx.locals.retryHref = sanitizeReturnTo(ctx.url.pathname + ctx.url.search);
             const rendered = await next("/500").catch(() => undefined);
             if (rendered && rendered.status !== 404 && rendered.body) {
-                return secureResponse(new Response(rendered.body, { status, headers: rendered.headers }));
+                response = new Response(rendered.body, { status, headers: rendered.headers });
             }
         }
 
-        return secureResponse(plainError(message, status));
+        const retryAfter = error instanceof ApiError ? error.retryAfterSeconds : undefined;
+        if (retryAfter !== undefined) response.headers.set("Retry-After", String(retryAfter));
+        return secureResponse(response);
     }
 });

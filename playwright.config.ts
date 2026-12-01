@@ -14,6 +14,7 @@ export default defineConfig({
         baseURL,
         locale: "es-ES",
         timezoneId: "Europe/Madrid",
+        extraHTTPHeaders: { "x-real-ip": "127.0.0.1" },
         trace: "retain-on-failure",
     },
     projects: [

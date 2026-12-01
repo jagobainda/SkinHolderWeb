@@ -3,11 +3,13 @@ import { logout } from "../../lib/api/client";
 import { destroySession, getAuth } from "../../lib/auth/session";
 
 export const POST: APIRoute = async ctx => {
-    try {
-        const auth = await getAuth(ctx).catch(() => undefined);
-        if (auth) await logout(ctx, auth.refreshToken).catch(() => undefined);
-    } finally {
-        destroySession(ctx);
-    }
-    return ctx.redirect("/login?status=logged_out", 303);
+    const auth = await getAuth(ctx).catch(() => undefined);
+    const confirmed =
+        !auth ||
+        (await logout(ctx, auth.refreshToken).then(
+            () => true,
+            () => false,
+        ));
+    destroySession(ctx);
+    return ctx.redirect(confirmed ? "/login?status=logged_out" : "/login?status=logged_out_local", 303);
 };

@@ -63,12 +63,17 @@ export async function refreshSession(
     return latest;
 }
 
-export async function refreshIfNeeded(context: APIContext, auth: AuthSession, renew: Renew): Promise<AuthSession> {
+export async function refreshIfNeeded(
+    context: APIContext,
+    auth: AuthSession,
+    renew: Renew,
+    reload = false,
+): Promise<AuthSession> {
     if (Date.parse(auth.accessTokenExpiresAt) - Date.now() >= 60_000) return auth;
     if (getRequestRotation(context) === auth && accessTokenIsValid(auth)) return auth;
 
     try {
-        return await refreshSession(context, auth, renew);
+        return await refreshSession(context, auth, renew, reload);
     } catch (error) {
         if (error instanceof ApiError && error.status === 401) sessionExpired(context);
         if (

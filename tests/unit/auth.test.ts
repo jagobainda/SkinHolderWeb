@@ -89,7 +89,18 @@ describe("client IP", () => {
 
     it("uses the adapter address in local development", () => {
         const { ctx } = makeContext("/", { init: { headers: { "X-Forwarded-For": "10.0.0.1" } } });
-        expect(resolveClientIp(ctx, "")).toBe("127.0.0.1");
+        expect(resolveClientIp(ctx, "", false)).toBe("127.0.0.1");
+    });
+
+    it.each([undefined, ""])("fails closed in production when the trusted header is %j", header => {
+        const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const { ctx } = makeContext("/", { init: { headers: { "X-Forwarded-For": "203.0.113.8" } } });
+        expect(() => resolveClientIp(ctx, header, true)).toThrow(
+            expect.objectContaining({ status: 500, code: "request_failed" }),
+        );
+        expect(log).toHaveBeenCalledOnce();
+        expect(String(log.mock.calls[0][0])).not.toContain("203.0.113.8");
+        log.mockRestore();
     });
 });
 

@@ -61,6 +61,7 @@ export function getMarkets(ctx: APIContext, q: MarketsQuery) {
 
 const pageSize = 100;
 const maxPages = 20;
+const snapshotOf = (dto: ItemsDto) => JSON.stringify([dto.registro, dto.baselines, dto.holdings.totalCount]);
 
 export async function getAllItems(ctx: APIContext, q: ItemsQuery): Promise<ItemsDto> {
     const query = itemsQuerySchema.parse(q);
@@ -73,7 +74,7 @@ export async function getAllItems(ctx: APIContext, q: ItemsQuery): Promise<Items
     const items = [...first.holdings.items];
     for (let page = 2; page <= pages; page++) {
         const next = await getPage(page);
-        if (next.holdings.totalCount !== first.holdings.totalCount) throw new ApiError(503, "api_unavailable");
+        if (snapshotOf(next) !== snapshotOf(first)) throw new ApiError(503, "api_unavailable");
         items.push(...next.holdings.items);
     }
 

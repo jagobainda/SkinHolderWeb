@@ -79,6 +79,65 @@ it("shares an actual concurrent rotation and starts another flight once it settl
     beginSessionWrite(id)();
 });
 
+it("keeps the shared refresh running when the leading request is aborted", async () => {
+    const first = tokens("first", 20);
+    const second = tokens("second");
+    const id = crypto.randomUUID();
+    const controller = new AbortController();
+    const leader = makeContext("/", { auth: first, id, init: { signal: controller.signal } });
+    const follower = makeContext("/", { auth: first, id });
+    const response = Promise.withResolvers<Response>();
+    const started = Promise.withResolvers<void>();
+    const fetch = simulateFetch().mockImplementationOnce(async () => {
+        started.resolve();
+        return response.promise;
+    });
+
+    const results = Promise.all([prepareAuth(leader.ctx), prepareAuth(follower.ctx)]);
+    await started.promise;
+    controller.abort();
+    expect(upstreamCall(fetch.mock.calls[0]).signal?.aborted).toBe(false);
+    response.resolve(Response.json(second));
+    expect(await results).toEqual([second, second]);
+    expect(fetch).toHaveBeenCalledOnce();
+    beginSessionWrite(id)();
+});
+
+it("reloads the stored session before refreshing after a 401 with an expired access token", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+        const first = tokens("first", 90);
+        const second = tokens("second", 600);
+        const id = crypto.randomUUID();
+        const slow = makeContext("/", { auth: first, id });
+        const rotating = makeContext("/", { auth: first, id });
+        const fetch = simulateFetch().mockImplementation(async (input, init) => {
+            const call = upstreamCall([input, init]);
+            if (call.url.pathname === refreshPath) return Response.json(second);
+            if (call.headers.get("Authorization") === "Bearer " + second.accessToken) {
+                return Response.json({ ok: true });
+            }
+            return challenge();
+        });
+
+        expect(await prepareAuth(slow.ctx)).toEqual(first);
+        vi.setSystemTime(Date.now() + 40_000);
+        expect(await prepareAuth(rotating.ctx)).toEqual(second);
+        beginSessionWrite(id)();
+        slow.session.load.mockImplementationOnce(async () => {
+            slow.session.set("auth", second, { ttl: 500 });
+        });
+        vi.setSystemTime(Date.now() + 60_000);
+
+        await expect(authenticatedApi(slow.ctx, resourcePath)).resolves.toEqual({ ok: true });
+        const refreshes = fetch.mock.calls.map(upstreamCall).filter(call => call.url.pathname === refreshPath);
+        expect(refreshes.map(call => call.body)).toEqual([{ refreshToken: first.refreshToken }]);
+        expect(slow.session.load).toHaveBeenCalledWith(id);
+    } finally {
+        vi.useRealTimers();
+    }
+});
+
 it("cleans up a rejected flight before the next attempt", async () => {
     const auth = tokens("first", 20);
     const next = tokens("second");
@@ -115,26 +174,37 @@ it("does not stage tokens if another request destroys the session during refresh
 });
 
 describe("resource challenge", () => {
-    it.each([200, 401, 502])("refreshes and retries exactly once if the retry returns %i", async retryStatus => {
+    it.each([
+        [200, undefined],
+        [401, { status: 401, code: "session_expired" }],
+        [400, { status: 400, code: "invalid_current_password" }],
+        [429, { status: 429, code: "locked_out", retryAfterSeconds: 120 }],
+        [502, { status: 503, code: "api_unavailable" }],
+    ])("refreshes and retries exactly once if the retry returns %i", async (retryStatus, expected) => {
         const first = tokens();
         const second = tokens("rotated");
         const { ctx, session } = makeContext("/", { auth: first });
         const id = session.sessionID!;
+        const retryCode = { 400: "invalid_current_password", 429: "locked_out" }[retryStatus as 400 | 429];
         const fetch = simulateFetch()
             .mockResolvedValueOnce(challenge())
             .mockResolvedValueOnce(Response.json(second))
             .mockResolvedValueOnce(
-                retryStatus === 200 ? Response.json({ ok: true }) : new Response(null, { status: retryStatus }),
+                retryStatus === 200
+                    ? Response.json({ ok: true })
+                    : Response.json(retryCode ? { code: retryCode } : {}, {
+                          status: retryStatus,
+                          headers: { "Retry-After": "120" },
+                      }),
             );
 
         const result = authenticatedApi(ctx, resourcePath);
-        if (retryStatus === 200) {
-            await expect(result).resolves.toEqual({ ok: true });
-            expect(session.destroy).not.toHaveBeenCalled();
+        if (expected) {
+            await expect(result).rejects.toMatchObject(expected);
         } else {
-            await expect(result).rejects.toMatchObject({ code: "session_expired" });
-            expect(session.destroy).toHaveBeenCalledOnce();
+            await expect(result).resolves.toEqual({ ok: true });
         }
+        expect(session.destroy).toHaveBeenCalledTimes(retryStatus === 401 ? 1 : 0);
 
         const calls = fetch.mock.calls.map(upstreamCall);
         expect(calls.map(call => call.url.pathname)).toEqual([resourcePath, refreshPath, resourcePath]);

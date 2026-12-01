@@ -42,7 +42,7 @@ export async function loadPageData(
             return { ok: false, response: ctx.redirect(loginHref(ctx.url.pathname + ctx.url.search), 302) };
         }
         if (error instanceof ApiError && error.status === 404) {
-            return { ok: false, response: new Response(null, { status: 404 }) };
+            return { ok: false, response: await ctx.rewrite("/404") };
         }
         if (error instanceof z.ZodError) {
             return { ok: false, response: new Response(null, { status: 400 }) };
