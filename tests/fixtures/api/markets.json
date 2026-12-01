@@ -1,0 +1,1641 @@
+{
+    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+    "history": [
+        {
+            "registro": { "registroId": 1, "date": "2025-01-10T11:00:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3147.88,
+                    "ratio": 1.2927179450937653722299764645
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 988.99,
+                    "ratio": 1.0765895394203917644890442551
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2158.89,
+                    "ratio": 0.8328108567737898498086403787
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 2, "date": "2025-01-10T19:30:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3088.1,
+                    "ratio": 1.2913714204840307590696796717
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 964.88,
+                    "ratio": 1.0758450901293221356860550303
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2123.22,
+                    "ratio": 0.8331027565454985646594957286
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 3, "date": "2025-01-11T10:00:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3230.58,
+                    "ratio": 1.2939779910985250050276680993
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1115.35,
+                    "ratio": 1.0851125040253593825594723002
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2115.23,
+                    "ratio": 0.8385865227152365385114335468
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 4, "date": "2025-02-08T08:28:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3266.3,
+                    "ratio": 1.2925127727502720226394479843
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1296.99,
+                    "ratio": 1.0987380915766699198974394891
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -1969.31,
+                    "ratio": 0.8500790976623938195720656594
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 5, "date": "2025-02-15T15:02:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3348.03,
+                    "ratio": 1.3026112185686653771760154739
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1041.21,
+                    "ratio": 1.0778729782164177876568177093
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2306.82,
+                    "ratio": 0.8274709774116682696838291717
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 6, "date": "2025-02-19T11:07:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3175.57,
+                    "ratio": 1.281179413392363032650802435
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 883.76,
+                    "ratio": 1.065051422245384069556205265
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2291.81,
+                    "ratio": 0.8313054448988484832425015973
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 7, "date": "2025-03-31T11:46:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3732.07,
+                    "ratio": 1.3062990381143101014411870917
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1151.03,
+                    "ratio": 1.0779543311950067183910537038
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2581.04,
+                    "ratio": 0.8251972172857700143036712756
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 8, "date": "2025-04-23T15:13:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3600.04,
+                    "ratio": 1.2913787647134524034029424072
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1135.22,
+                    "ratio": 1.0766004881238271769047389307
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2464.82,
+                    "ratio": 0.8336829732233648965149146323
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 9, "date": "2025-05-04T13:16:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3737.06,
+                    "ratio": 1.3089970696600673382855857703
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1225.47,
+                    "ratio": 1.0839032572788114270064871711
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2511.59,
+                    "ratio": 0.8280410112455710935761600739
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 10, "date": "2025-05-11T19:44:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3752.91,
+                    "ratio": 1.2958802826895240257712939574
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1235.92,
+                    "ratio": 1.0813058726243958405012344688
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2516.99,
+                    "ratio": 0.834418030020650133841023573
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 11, "date": "2025-05-23T11:27:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4011.76,
+                    "ratio": 1.3043967166892524534538043519
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1257.2,
+                    "ratio": 1.0789007615191220752682638443
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2754.56,
+                    "ratio": 0.8271262474943422656292166282
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 12, "date": "2025-06-01T10:15:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4008.41,
+                    "ratio": 1.3104365881180312836649455514
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1425.97,
+                    "ratio": 1.0920300672298302441945941201
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2582.44,
+                    "ratio": 0.8333330106404743326873022296
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 13, "date": "2025-06-11T13:34:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3882.06,
+                    "ratio": 1.2983164056886722205017509104
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1279.86,
+                    "ratio": 1.0819612396200424836203678029
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2602.2,
+                    "ratio": 0.8333571345777862024933030983
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 14, "date": "2025-06-16T11:57:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3930.41,
+                    "ratio": 1.3032880557868346588905444957
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1291.56,
+                    "ratio": 1.0828019679218985804754144394
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2638.85,
+                    "ratio": 0.8308232114259484119301097949
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 15, "date": "2025-06-23T21:42:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4260.25,
+                    "ratio": 1.3136949252882915453870039254
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1392.54,
+                    "ratio": 1.0846601955913519586493180566
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2867.71,
+                    "ratio": 0.8256560748709007099701007625
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 16, "date": "2025-07-06T12:06:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4197.91,
+                    "ratio": 1.3130890122642832211121088541
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1408.02,
+                    "ratio": 1.0869259220159612987585450734
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2789.89,
+                    "ratio": 0.8277625597838736184191436807
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 17, "date": "2025-07-08T13:06:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3966.17,
+                    "ratio": 1.2895549324072255679333482753
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1396.23,
+                    "ratio": 1.0858298893308768882077724727
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2569.94,
+                    "ratio": 0.8420191044548579030097600048
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 18, "date": "2025-07-15T15:36:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4003.38,
+                    "ratio": 1.2801166820484150735070316398
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1208.28,
+                    "ratio": 1.0707136975454338491466869707
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2795.1,
+                    "ratio": 0.8364188300648507367912199558
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 19, "date": "2025-07-22T16:51:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3962.34,
+                    "ratio": 1.2878542748358347093989214745
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1482.5,
+                    "ratio": 1.0912592421143088951445158582
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2479.84,
+                    "ratio": 0.847346833750591723079139153
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 20, "date": "2025-07-31T18:37:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3860.5,
+                    "ratio": 1.273963950729778082458146072
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 835.97,
+                    "ratio": 1.0488420056322228584115261922
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -3024.53,
+                    "ratio": 0.8232901763283048411409341077
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 21, "date": "2025-08-01T16:36:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4163.57,
+                    "ratio": 1.2970219122653327359941559683
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1185.28,
+                    "ratio": 1.0697387210292298015828420906
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2978.29,
+                    "ratio": 0.8247653419832066467364987429
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 22, "date": "2025-08-08T20:02:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4179.47,
+                    "ratio": 1.2913946115837771622234973321
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1493.94,
+                    "ratio": 1.087731640800257450441964422
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2685.53,
+                    "ratio": 0.8422922250436326821121271843
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 23, "date": "2025-08-11T08:42:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4093.89,
+                    "ratio": 1.2858438555185964089115298573
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1286.74,
+                    "ratio": 1.0751193716953495391222159497
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2807.15,
+                    "ratio": 0.8361196945345598498943621065
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 24, "date": "2025-08-14T11:49:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4356.26,
+                    "ratio": 1.3041607347459159642038984153
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 3992.69,
+                    "ratio": 1.2718741913957700635988505904
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -363.57,
+                    "ratio": 0.9752434324313282218197170055
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 25, "date": "2025-08-16T11:23:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4307.83,
+                    "ratio": 1.300507352884754230672910509
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1540.94,
+                    "ratio": 1.090102490457301100217049622
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2766.89,
+                    "ratio": 0.8382132465758551006661178056
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 26, "date": "2025-08-18T16:28:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4108.49,
+                    "ratio": 1.2768108296394813986846989974
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1387.05,
+                    "ratio": 1.0789726748452914453528220469
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2721.44,
+                    "ratio": 0.8450528847330882440856609126
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 27, "date": "2025-08-29T11:16:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4314.24,
+                    "ratio": 1.2955392091717553120799898067
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1592.81,
+                    "ratio": 1.0919673958920948837971995388
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2721.43,
+                    "ratio": 0.8428671152223907562030545132
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 28, "date": "2025-08-31T21:38:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4346.87,
+                    "ratio": 1.2911494484605858126206042453
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1425.36,
+                    "ratio": 1.0798452122337904740991533504
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2921.51,
+                    "ratio": 0.8363440913220932199686973785
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 29, "date": "2025-09-16T21:50:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4594.61,
+                    "ratio": 1.3001920215973661876035979059
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1871.82,
+                    "ratio": 1.1038264157139085307815020335
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2722.79,
+                    "ratio": 0.8489718421420473076863341979
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 30, "date": "2025-10-02T14:06:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4504.69,
+                    "ratio": 1.2881572340119300826789912204
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1900.81,
+                    "ratio": 1.1042303320295471257573356481
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2603.88,
+                    "ratio": 0.8572170406484092729851951813
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4652.87,
+                    "ratio": 1.3017949942013268194472191016
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1443.96,
+                    "ratio": 1.0775229340558985903212834803
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -3208.91,
+                    "ratio": 0.8277209075588565157844609457
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 32, "date": "2025-10-09T13:24:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4610.15,
+                    "ratio": 1.2969615572904588905207286594
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1747.46,
+                    "ratio": 1.0950373332593683938023906991
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2862.69,
+                    "ratio": 0.8443097847457101694721677003
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4813.91,
+                    "ratio": 1.307012894910212674499659754
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1275.45,
+                    "ratio": 1.066366466527458998693432142
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -3538.46,
+                    "ratio": 0.8158806012397565027897903508
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4594.87,
+                    "ratio": 1.2848162898451906835474423145
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1808.24,
+                    "ratio": 1.0955760706746204156795835804
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2786.63,
+                    "ratio": 0.8527102896606548417548566602
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4821.99,
+                    "ratio": 1.3061063972687787332425126931
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1511.4,
+                    "ratio": 1.0792834380286677245485423524
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -3310.59,
+                    "ratio": 0.8263365375788493567466198051
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 36, "date": "2025-11-12T20:44:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4608.65,
+                    "ratio": 1.3057565411923619413332767197
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1190.86,
+                    "ratio": 1.0644030819767526755298465772
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -3417.79,
+                    "ratio": 0.8151619757575823128670420259
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 37, "date": "2025-11-16T12:01:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4411.51,
+                    "ratio": 1.2865459774855850454711678175
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1512.84,
+                    "ratio": 1.0826953330410721684648745445
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2898.67,
+                    "ratio": 0.8415519942451517261811705825
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 38, "date": "2025-12-01T08:52:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 4146.21,
+                    "ratio": 1.300412992602360578769282045
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1481.72,
+                    "ratio": 1.0899856007977558864558225066
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2664.49,
+                    "ratio": 0.8381841822546685055862953118
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 39, "date": "2025-12-21T19:04:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3846.81,
+                    "ratio": 1.3124223879930316701657211775
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1220.04,
+                    "ratio": 1.0816647277507727773531053668
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2626.77,
+                    "ratio": 0.8241742427183556208256970391
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 40, "date": "2025-12-23T14:43:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3411.78,
+                    "ratio": 1.2842242850823445516972499611
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1285.15,
+                    "ratio": 1.0909489146142446884248637341
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2126.63,
+                    "ratio": 0.8495002993533119233202599208
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 41, "date": "2025-12-29T16:59:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3463.34,
+                    "ratio": 1.294567828151898045139385032
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 996.22,
+                    "ratio": 1.0700356005984050032057410886
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2467.12,
+                    "ratio": 0.8265581588922758512086206315
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 42, "date": "2025-12-31T21:53:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3507.85,
+                    "ratio": 1.3081018079358052797627830828
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1179.75,
+                    "ratio": 1.0860286171396569501788753531
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2328.1,
+                    "ratio": 0.8302324869143162994605300194
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 43, "date": "2026-01-09T10:39:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3134.55,
+                    "ratio": 1.2904660634113117328996566726
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1026.92,
+                    "ratio": 1.0796118792968180676451343817
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2107.63,
+                    "ratio": 0.836606176564530183547973964
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 44, "date": "2026-01-10T17:17:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3197.63,
+                    "ratio": 1.305144445070030069462270984
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1397.03,
+                    "ratio": 1.1137677152561917380515925917
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -1800.6,
+                    "ratio": 0.853367395052147166821258226
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 45, "date": "2026-01-16T13:42:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3095.17,
+                    "ratio": 1.303446254237720170273508195
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 753.59,
+                    "ratio": 1.0600870380588184639329465684
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2341.58,
+                    "ratio": 0.813295549864292070255564663
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 2151.68,
+                    "ratio": 1.2852748698040962654193315726
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 765.56,
+                    "ratio": 1.0857424456241740026431915418
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -1386.12,
+                    "ratio": 0.8447550567838182917814662993
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 47, "date": "2026-03-27T09:18:00+01:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 2448.83,
+                    "ratio": 1.2867032573343292738610100991
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 628.5,
+                    "ratio": 1.0606562455665930298880392832
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -1820.33,
+                    "ratio": 0.8243207899884864119393881488
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 48, "date": "2026-04-07T10:22:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 2525.49,
+                    "ratio": 1.2736421585039608112105422264
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 822.28,
+                    "ratio": 1.0752150949747447490848287381
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -1703.21,
+                    "ratio": 0.8442050129980845890830724874
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 49, "date": "2026-04-27T13:47:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3012.87,
+                    "ratio": 1.3074369691304862468826403373
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 963.8,
+                    "ratio": 1.0813399915436115867712378144
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2049.07,
+                    "ratio": 0.827068544851350701281033131
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 50, "date": "2026-04-29T12:05:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3071.11,
+                    "ratio": 1.3136432479245240626528713516
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 966.78,
+                    "ratio": 1.0812689243329303988043099984
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2104.33,
+                    "ratio": 0.8231069782768412398726973469
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 51, "date": "2026-05-02T14:12:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3066.29,
+                    "ratio": 1.299215925447049352296845649
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1018.91,
+                    "ratio": 1.0828710229172038034571411608
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2047.38,
+                    "ratio": 0.8334804105365295039580712038
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 52, "date": "2026-05-05T16:18:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3065.85,
+                    "ratio": 1.2951255692707847008506693594
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 955.19,
+                    "ratio": 1.0764216194160309465995143592
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2110.66,
+                    "ratio": 0.8311330151732745550626252605
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 53, "date": "2026-05-15T15:00:00+02:00" },
+            "comparisons": [
+                {
+                    "market": "steam",
+                    "referenceMarket": "gamerpay",
+                    "spread": 3174.59,
+                    "ratio": 1.2957817473036128233987522454
+                },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 973.04,
+                    "ratio": 1.0752286726202855479522483789
+                },
+                {
+                    "market": "gamerpay",
+                    "referenceMarket": "csfloat",
+                    "spread": -2201.55,
+                    "ratio": 0.829791494484101734672498131
+                }
+            ]
+        },
+        {
+            "registro": { "registroId": 54, "date": "2026-05-16T11:00:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 837.34,
+                    "ratio": 1.0668039967193967264174727228
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 55, "date": "2026-05-17T19:19:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1043.64,
+                    "ratio": 1.0836139452716587951112232758
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 56, "date": "2026-05-29T16:33:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1193.87,
+                    "ratio": 1.0901568098835914107603372564
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 57, "date": "2026-06-14T15:19:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1072.19,
+                    "ratio": 1.0743008331722150267594985305
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 58, "date": "2026-06-29T15:58:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1252.11,
+                    "ratio": 1.08481061529708201251727221
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 59, "date": "2026-07-09T09:54:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1238.99,
+                    "ratio": 1.0791914101873317009161094781
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 60, "date": "2026-07-12T10:38:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1257.52,
+                    "ratio": 1.0804244552968654467499443593
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 61, "date": "2026-08-03T13:53:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1534.93,
+                    "ratio": 1.0924779187603176324573136199
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 62, "date": "2026-09-16T13:52:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1365.24,
+                    "ratio": 1.0713160380118180982389863515
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 63, "date": "2026-09-23T20:06:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1814.74,
+                    "ratio": 1.0925707808839200135075783738
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 64, "date": "2026-10-10T20:30:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1876.07,
+                    "ratio": 1.092110508847385062550325026
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 65, "date": "2026-10-13T14:28:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1724.47,
+                    "ratio": 1.0861897136322561555870098921
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 66, "date": "2026-10-20T12:31:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1883.73,
+                    "ratio": 1.0917653626712809240985829865
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 67, "date": "2026-10-21T09:55:00+02:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1577.21,
+                    "ratio": 1.0781719613643032172623531931
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1597.34,
+                    "ratio": 1.0747372238013358131265279386
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 69, "date": "2026-11-02T09:34:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1722.72,
+                    "ratio": 1.0821289686824667867098211796
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 70, "date": "2026-11-05T15:54:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1664.53,
+                    "ratio": 1.0772603406077580144844862454
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 71, "date": "2026-11-09T13:45:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1741.92,
+                    "ratio": 1.081519038049892691309446815
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1872.63,
+                    "ratio": 1.0867026972968693354890595505
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1760.31,
+                    "ratio": 1.0807686166405438441293391721
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1687.99,
+                    "ratio": 1.0769644985468761256352572444
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 75, "date": "2026-11-28T12:00:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1824.68,
+                    "ratio": 1.0848420429083094222801264159
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 2063.1,
+                    "ratio": 1.0969132079300567640543176194
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 1764.11,
+                    "ratio": 1.0818207032431259125407918489
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        },
+        {
+            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+            "comparisons": [
+                { "market": "steam", "referenceMarket": "gamerpay", "spread": null, "ratio": null },
+                {
+                    "market": "steam",
+                    "referenceMarket": "csfloat",
+                    "spread": 2529.71,
+                    "ratio": 1.123041446860916097514472403
+                },
+                { "market": "gamerpay", "referenceMarket": "csfloat", "spread": null, "ratio": null }
+            ]
+        }
+    ],
+    "winners": { "steam": 22, "gamerpay": 0, "csfloat": 3 },
+    "comparableItems": 26,
+    "tiedItems": 1,
+    "topSpreads": [
+        {
+            "itemId": 14,
+            "name": "★ Karambit | Doppler (Factory New)",
+            "spread": 159.55,
+            "prices": { "steam": 2279.2, "gamerpay": null, "csfloat": 2119.65 }
+        },
+        {
+            "itemId": 5,
+            "name": "M4A1-S | Printstream (Factory New)",
+            "spread": 150.66,
+            "prices": { "steam": 1004.4, "gamerpay": null, "csfloat": 853.74 }
+        },
+        {
+            "itemId": 2,
+            "name": "StatTrak™ AK-47 | Neon Rider (Minimal Wear)",
+            "spread": 45.74,
+            "prices": { "steam": 240.7, "gamerpay": null, "csfloat": 194.96 }
+        },
+        {
+            "itemId": 15,
+            "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+            "spread": 40.75,
+            "prices": { "steam": 679.14, "gamerpay": null, "csfloat": 638.39 }
+        },
+        {
+            "itemId": 16,
+            "name": "★ Sport Gloves | Vice (Battle-Scarred)",
+            "spread": 30.26,
+            "prices": { "steam": 1008.6, "gamerpay": null, "csfloat": 978.34 }
+        },
+        {
+            "itemId": 3,
+            "name": "AWP | Asiimov (Well-Worn)",
+            "spread": 25.75,
+            "prices": { "steam": 214.52, "gamerpay": null, "csfloat": 188.77 }
+        },
+        {
+            "itemId": 18,
+            "name": "Sticker | Crown (Foil)",
+            "spread": 22.45,
+            "prices": { "steam": 748.24, "gamerpay": null, "csfloat": 725.79 }
+        },
+        {
+            "itemId": 1,
+            "name": "AK-47 | Redline (Field-Tested)",
+            "spread": 8.68,
+            "prices": { "steam": 51.03, "gamerpay": null, "csfloat": 42.35 }
+        },
+        {
+            "itemId": 9,
+            "name": "Desert Eagle | Printstream (Well-Worn)",
+            "spread": 5.82,
+            "prices": { "steam": 58.14, "gamerpay": null, "csfloat": 52.32 }
+        },
+        {
+            "itemId": 26,
+            "name": "Operation Broken Fang Case Key",
+            "spread": 4.38,
+            "prices": { "steam": 36.43, "gamerpay": null, "csfloat": 32.05 }
+        }
+    ],
+    "isLiquidationApproximation": true,
+    "liquidation": {
+        "steam": {
+            "saleFee": { "basis": "sellerProceeds", "basePercent": 5, "gamePercent": 10, "minimumFee": 0.01 },
+            "pricedUnits": 224,
+            "holdingUnits": 233,
+            "unavailableReason": null,
+            "grossPricedValue": 23089.53,
+            "netValue": 20077.823715415019762845849802
+        },
+        "gamerpay": {
+            "saleFee": null,
+            "pricedUnits": 0,
+            "holdingUnits": 233,
+            "unavailableReason": "marketClosed",
+            "grossPricedValue": null,
+            "netValue": null
+        },
+        "csfloat": {
+            "saleFee": { "basis": "grossPrice", "basePercent": 2, "gamePercent": null, "minimumFee": null },
+            "pricedUnits": 230,
+            "holdingUnits": 233,
+            "unavailableReason": null,
+            "grossPricedValue": 20559.82,
+            "netValue": 20148.6236
+        }
+    }
+}

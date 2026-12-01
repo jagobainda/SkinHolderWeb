@@ -1,0 +1,58 @@
+import type { APIContext, APIRoute } from "astro";
+import { z } from "astro/zod";
+import { errors as copy } from "../copy/errors";
+import { ApiError, apiErrorResponse, validationError } from "./errors";
+import type { Query } from "./queries";
+
+type EndpointResult = Response | object | undefined | void;
+
+export function apiEndpoint(handler: (ctx: APIContext) => Promise<EndpointResult>): APIRoute {
+    return async ctx => {
+        try {
+            const result = await handler(ctx);
+            if (result instanceof Response) return result;
+            return result === undefined ? new Response(null, { status: 204 }) : Response.json(result);
+        } catch (error) {
+            if (error instanceof ApiError) return apiErrorResponse(error);
+            if (error instanceof z.ZodError) return apiErrorResponse(validationError(error.issues));
+            throw error;
+        }
+    };
+}
+
+export function queryEndpoint<Q extends Query>(
+    schema: z.ZodType<Q>,
+    keys: readonly (keyof Q & string)[],
+    get: (ctx: APIContext, query: Q) => Promise<object>,
+    routeKeys: readonly (keyof Q & string)[] = [],
+): APIRoute {
+    return apiEndpoint(ctx => {
+        const query: Query = Object.fromEntries(
+            keys.map(key => {
+                const values = ctx.url.searchParams.getAll(key);
+                if (values.length > 1) {
+                    throw new ApiError(400, "validation_failed", { errors: { [key]: [copy.repeatedParameter] } });
+                }
+                return [key, values[0]];
+            }),
+        );
+
+        for (const key of routeKeys) query[key] = ctx.params[key];
+        return get(ctx, schema.parse(query));
+    });
+}
+
+export async function readJsonBody<S extends z.ZodType>(request: Request, schema: S): Promise<z.output<S>> {
+    const contentType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+    if (contentType !== "application/json") throw new ApiError(400, "validation_failed");
+
+    const body: unknown = await request.json().catch(() => undefined);
+    const result = schema.safeParse(body);
+    if (!result.success) throw validationError(result.error.issues);
+    return result.data;
+}
+
+export const passwordSchema = z
+    .string({ error: copy.invalidPassword })
+    .min(1, copy.invalidPassword)
+    .max(128, copy.invalidPassword);

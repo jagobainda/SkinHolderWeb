@@ -1,0 +1,1834 @@
+{
+    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+    "baselines": {
+        "previous": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+        "7d": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+        "30d": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" }
+    },
+    "isApproximation": true,
+    "holdings": {
+        "page": 1,
+        "pageSize": 50,
+        "totalCount": 28,
+        "items": [
+            {
+                "itemId": 1,
+                "name": "AK-47 | Redline (Field-Tested)",
+                "quantity": 8,
+                "averagePurchasePrice": 27.4,
+                "invested": 219.2,
+                "markets": {
+                    "steam": {
+                        "price": 51.03,
+                        "maximumPrice": {
+                            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+                            "value": 55.12
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 21.1
+                        },
+                        "value": 408.24,
+                        "profitLoss": { "absolute": 189.04, "percent": 86.24087591240875912408759124 },
+                        "weightPercent": 1.76807410111855893125585493,
+                        "changes": {
+                            "previous": { "absolute": 22.72, "percent": 5.8933388669848516289686657 },
+                            "7d": { "absolute": -22.64, "percent": -5.25436316375789082807278128 },
+                            "30d": { "absolute": -10.08, "percent": -2.40963855421686746987951807 }
+                        },
+                        "breakEven": 31.51
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 36.38
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 15.61
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 42.35,
+                        "maximumPrice": {
+                            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+                            "value": 47.4
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 18.14
+                        },
+                        "value": 338.8,
+                        "profitLoss": { "absolute": 119.6, "percent": 54.56204379562043795620437956 },
+                        "weightPercent": 1.64787434909449596348606165,
+                        "changes": {
+                            "previous": { "absolute": 15.04, "percent": 4.64541635779589819619471213 },
+                            "7d": { "absolute": -10.16, "percent": -2.91150848234754699679046309 },
+                            "30d": { "absolute": -16.72, "percent": -4.7029702970297029702970297 }
+                        },
+                        "breakEven": 27.959183673469387755102040816
+                    }
+                }
+            },
+            {
+                "itemId": 2,
+                "name": "StatTrak™ AK-47 | Neon Rider (Minimal Wear)",
+                "quantity": 15,
+                "averagePurchasePrice": 126.15,
+                "invested": 1892.25,
+                "markets": {
+                    "steam": {
+                        "price": 240.7,
+                        "maximumPrice": {
+                            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+                            "value": 252.3
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 105.85
+                        },
+                        "value": 3610.5,
+                        "profitLoss": { "absolute": 1718.25, "percent": 90.80459770114942528735632184 },
+                        "weightPercent": 15.63695753010130565671973401,
+                        "changes": {
+                            "previous": { "absolute": -65.25, "percent": -1.77514792899408284023668639 },
+                            "7d": { "absolute": 43.5, "percent": 1.21951219512195121951219512 },
+                            "30d": { "absolute": 43.5, "percent": 1.21951219512195121951219512 }
+                        },
+                        "breakEven": 145.0725
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+                            "value": 167.5
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 81.5
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 194.96,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 210.74
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 86.79
+                        },
+                        "value": 2924.4,
+                        "profitLoss": { "absolute": 1032.15, "percent": 54.54617518826793499801823226 },
+                        "weightPercent": 14.22385993651695394220377416,
+                        "changes": {
+                            "previous": { "absolute": -236.7, "percent": -7.48789978172155262408655215 },
+                            "7d": { "absolute": -71.85, "percent": -2.39799749687108886107634543 },
+                            "30d": { "absolute": -0.45, "percent": -0.01538540437971178009128673 }
+                        },
+                        "breakEven": 128.72448979591836734693877551
+                    }
+                }
+            },
+            {
+                "itemId": 3,
+                "name": "AWP | Asiimov (Well-Worn)",
+                "quantity": 2,
+                "averagePurchasePrice": 107.88,
+                "invested": 215.76,
+                "markets": {
+                    "steam": {
+                        "price": 214.52,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 215.76
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 90.52
+                        },
+                        "value": 429.04,
+                        "profitLoss": { "absolute": 213.28, "percent": 98.85057471264367816091954023 },
+                        "weightPercent": 1.8581582214969295607143151,
+                        "changes": {
+                            "previous": { "absolute": -2.48, "percent": -0.57471264367816091954022989 },
+                            "7d": { "absolute": 7.44, "percent": 1.76470588235294117647058824 },
+                            "30d": { "absolute": 37.2, "percent": 9.49367088607594936708860759 }
+                        },
+                        "breakEven": 124.062
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 32, "date": "2025-10-09T13:24:00+02:00" },
+                            "value": 140.43
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 69.7
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 188.77,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 188.77
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 74.22
+                        },
+                        "value": 377.54,
+                        "profitLoss": { "absolute": 161.78, "percent": 74.98146088246199480904708936 },
+                        "weightPercent": 1.83630012325010627524949148,
+                        "changes": {
+                            "previous": { "absolute": 6.44, "percent": 1.73538129884128267313392617 },
+                            "7d": { "absolute": 27.62, "percent": 7.89323273891175125743026978 },
+                            "30d": { "absolute": 40.56, "percent": 12.03632263042317051457059766 }
+                        },
+                        "breakEven": 110.08163265306122448979591837
+                    }
+                }
+            },
+            {
+                "itemId": 4,
+                "name": "Souvenir AWP | Acheron (Battle-Scarred)",
+                "quantity": 9,
+                "averagePurchasePrice": 6.52,
+                "invested": 58.68,
+                "markets": {
+                    "steam": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 13.5
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 5.4
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": 7.498
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 9.05
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 4.15
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 11.85,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 11.85
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 4.64
+                        },
+                        "value": 106.65,
+                        "profitLoss": { "absolute": 47.97, "percent": 81.74846625766871165644171779 },
+                        "weightPercent": 0.51873022234630458826974166,
+                        "changes": {
+                            "previous": { "absolute": 5.85, "percent": 5.80357142857142857142857143 },
+                            "7d": { "absolute": 7.47, "percent": 7.53176043557168784029038113 },
+                            "30d": { "absolute": 15.12, "percent": 16.51917404129793510324483776 }
+                        },
+                        "breakEven": 6.6530612244897959183673469388
+                    }
+                }
+            },
+            {
+                "itemId": 5,
+                "name": "M4A1-S | Printstream (Factory New)",
+                "quantity": 4,
+                "averagePurchasePrice": 469.8,
+                "invested": 1879.2,
+                "markets": {
+                    "steam": {
+                        "price": 1004.4,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 1020.6
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 351.0
+                        },
+                        "value": 4017.6,
+                        "profitLoss": { "absolute": 2138.4, "percent": 113.79310344827586206896551724 },
+                        "weightPercent": 17.40009432846835773616873102,
+                        "changes": {
+                            "previous": { "absolute": -64.8, "percent": -1.58730158730158730158730159 },
+                            "7d": { "absolute": 432.0, "percent": 12.04819277108433734939759036 },
+                            "30d": { "absolute": 453.6, "percent": 12.72727272727272727272727273 }
+                        },
+                        "breakEven": 540.27
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 626.4
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 277.29
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 853.74,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 898.12
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 308.88
+                        },
+                        "value": 3414.96,
+                        "profitLoss": { "absolute": 1535.76, "percent": 81.72413793103448275862068966 },
+                        "weightPercent": 16.6098730436355960314827659,
+                        "changes": {
+                            "previous": { "absolute": -177.52, "percent": -4.94143321605130717498775219 },
+                            "7d": { "absolute": 187.92, "percent": 5.82329317269076305220883534 },
+                            "30d": { "absolute": 243.0, "percent": 7.66087844739530132788559755 }
+                        },
+                        "breakEven": 479.38775510204081632653061224
+                    }
+                }
+            },
+            {
+                "itemId": 6,
+                "name": "M4A4 | The Emperor (Minimal Wear)",
+                "quantity": 3,
+                "averagePurchasePrice": 66.99,
+                "invested": 200.97,
+                "markets": {
+                    "steam": {
+                        "price": 152.46,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 152.46
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 56.98
+                        },
+                        "value": 457.38,
+                        "profitLoss": { "absolute": 256.41, "percent": 127.58620689655172413793103448 },
+                        "weightPercent": 1.98089783551245954335146709,
+                        "changes": {
+                            "previous": { "absolute": 11.55, "percent": 2.59067357512953367875647668 },
+                            "7d": { "absolute": 73.92, "percent": 19.27710843373493975903614458 },
+                            "30d": { "absolute": 80.85, "percent": 21.47239263803680981595092025 }
+                        },
+                        "breakEven": 77.0385
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+                            "value": 92.18
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 46.15
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 129.29
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 50.71
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": 68.357142857142857142857142857
+                    }
+                }
+            },
+            {
+                "itemId": 7,
+                "name": "USP-S | Cortex (Field-Tested)",
+                "quantity": 10,
+                "averagePurchasePrice": 5.65,
+                "invested": 56.5,
+                "markets": {
+                    "steam": {
+                        "price": 9.81,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 11.05
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 4.35
+                        },
+                        "value": 98.1,
+                        "profitLoss": { "absolute": 41.6, "percent": 73.62831858407079646017699115 },
+                        "weightPercent": 0.42486789466914224759014151,
+                        "changes": {
+                            "previous": { "absolute": -1.3, "percent": -1.30784708249496981891348089 },
+                            "7d": { "absolute": -12.4, "percent": -11.22171945701357466063348416 },
+                            "30d": { "absolute": -5.9, "percent": -5.67307692307692307692307692 }
+                        },
+                        "breakEven": 6.4975
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 7.81
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.56
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 8.63,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 10.16
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.78
+                        },
+                        "value": 86.3,
+                        "profitLoss": { "absolute": 29.8, "percent": 52.7433628318584070796460177 },
+                        "weightPercent": 0.41975075657277155150191004,
+                        "changes": {
+                            "previous": { "absolute": -0.1, "percent": -0.11574074074074074074074074 },
+                            "7d": { "absolute": -15.3, "percent": -15.05905511811023622047244094 },
+                            "30d": { "absolute": -6.2, "percent": -6.7027027027027027027027027 }
+                        },
+                        "breakEven": 5.7653061224489795918367346939
+                    }
+                }
+            },
+            {
+                "itemId": 8,
+                "name": "Glock-18 | Bullet Queen (Battle-Scarred)",
+                "quantity": 17,
+                "averagePurchasePrice": 4.78,
+                "invested": 81.26,
+                "markets": {
+                    "steam": {
+                        "price": 8.85,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 9.46
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.68
+                        },
+                        "value": 150.45,
+                        "profitLoss": { "absolute": 69.19, "percent": 85.14644351464435146443514644 },
+                        "weightPercent": 0.65159403417912794240506411,
+                        "changes": {
+                            "previous": { "absolute": 0.85, "percent": 0.56818181818181818181818182 },
+                            "7d": { "absolute": -2.89, "percent": -1.88470066518847006651884701 },
+                            "30d": { "absolute": -5.61, "percent": -3.59477124183006535947712418 }
+                        },
+                        "breakEven": 5.497
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+                            "value": 6.93
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.09
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 7.96,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 8.6
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.34
+                        },
+                        "value": 135.32,
+                        "profitLoss": { "absolute": 54.06, "percent": 66.5271966527196652719665272 },
+                        "weightPercent": 0.65817696847540494031562533,
+                        "changes": {
+                            "previous": { "absolute": -2.21, "percent": -1.60692212608158220024721879 },
+                            "7d": { "absolute": -7.14, "percent": -5.0119331742243436754176611 },
+                            "30d": { "absolute": -0.34, "percent": -0.25062656641604010025062657 }
+                        },
+                        "breakEven": 4.877551020408163265306122449
+                    }
+                }
+            },
+            {
+                "itemId": 9,
+                "name": "Desert Eagle | Printstream (Well-Worn)",
+                "quantity": 4,
+                "averagePurchasePrice": 29.58,
+                "invested": 118.32,
+                "markets": {
+                    "steam": {
+                        "price": 58.14,
+                        "maximumPrice": {
+                            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+                            "value": 59.5
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 23.46
+                        },
+                        "value": 232.56,
+                        "profitLoss": { "absolute": 114.24, "percent": 96.55172413793103448275862069 },
+                        "weightPercent": 1.00720976130739776859901436,
+                        "changes": {
+                            "previous": { "absolute": 6.8, "percent": 3.01204819277108433734939759 },
+                            "7d": { "absolute": -2.72, "percent": -1.15606936416184971098265896 },
+                            "30d": { "absolute": 21.76, "percent": 10.32258064516129032258064516 }
+                        },
+                        "breakEven": 34.017
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+                            "value": 42.48
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 19.0
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 52.32,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 54.11
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 22.05
+                        },
+                        "value": 209.28,
+                        "profitLoss": { "absolute": 90.96, "percent": 76.87626774847870182555780933 },
+                        "weightPercent": 1.01790774432850093045561683,
+                        "changes": {
+                            "previous": { "absolute": 10.64, "percent": 5.35642368103101087394281112 },
+                            "7d": { "absolute": -7.16, "percent": -3.30807614119386435039733875 },
+                            "30d": { "absolute": 11.16, "percent": 5.63294972743791641429436705 }
+                        },
+                        "breakEven": 30.183673469387755102040816327
+                    }
+                }
+            },
+            {
+                "itemId": 10,
+                "name": "P250 | See Ya Later (Factory New)",
+                "quantity": 11,
+                "averagePurchasePrice": 11.74,
+                "invested": 129.14,
+                "markets": {
+                    "steam": {
+                        "price": 22.54,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 24.16
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 10.39
+                        },
+                        "value": 247.94,
+                        "profitLoss": { "absolute": 118.8, "percent": 91.99318568994889267461669506 },
+                        "weightPercent": 1.0738200387794814359582027,
+                        "changes": {
+                            "previous": { "absolute": -17.82, "percent": -6.70529801324503311258278146 },
+                            "7d": { "absolute": -4.51, "percent": -1.78649237472766884531590414 },
+                            "30d": { "absolute": 8.91, "percent": 3.72756557754256787850897377 }
+                        },
+                        "breakEven": 13.501
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+                            "value": 17.09
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 8.93
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 21.41,
+                        "maximumPrice": {
+                            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+                            "value": 21.96
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 9.55
+                        },
+                        "value": 235.51,
+                        "profitLoss": { "absolute": 106.37, "percent": 82.36797274275979557069846678 },
+                        "weightPercent": 1.1454866822764012525401487,
+                        "changes": {
+                            "previous": { "absolute": -0.99, "percent": -0.4186046511627906976744186 },
+                            "7d": { "absolute": 8.36, "percent": 3.68038740920096852300242131 },
+                            "30d": { "absolute": 10.89, "percent": 4.84818805093046033300685602 }
+                        },
+                        "breakEven": 11.979591836734693877551020408
+                    }
+                }
+            },
+            {
+                "itemId": 11,
+                "name": "MP9 | Starlight Protector (Minimal Wear)",
+                "quantity": 18,
+                "averagePurchasePrice": 4.17,
+                "invested": 75.06,
+                "markets": {
+                    "steam": {
+                        "price": 8.35,
+                        "maximumPrice": {
+                            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+                            "value": 8.83
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.69
+                        },
+                        "value": 150.3,
+                        "profitLoss": { "absolute": 75.24, "percent": 100.23980815347721822541966427 },
+                        "weightPercent": 0.65094438908024546190416176,
+                        "changes": {
+                            "previous": { "absolute": -6.84, "percent": -4.35280641466208476517754868 },
+                            "7d": { "absolute": -3.42, "percent": -2.22482435597189695550351288 },
+                            "30d": { "absolute": 9.54, "percent": 6.7774936061381074168797954 }
+                        },
+                        "breakEven": 4.7955
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 5.91
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.06
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 7.84,
+                        "maximumPrice": {
+                            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+                            "value": 8.3
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 3.32
+                        },
+                        "value": 141.12,
+                        "profitLoss": { "absolute": 66.06, "percent": 88.00959232613908872901678657 },
+                        "weightPercent": 0.68638733218481484760080584,
+                        "changes": {
+                            "previous": { "absolute": -8.1, "percent": -5.42822677925211097708082027 },
+                            "7d": { "absolute": -0.18, "percent": -0.12738853503184713375796178 },
+                            "30d": { "absolute": 6.12, "percent": 4.53333333333333333333333333 }
+                        },
+                        "breakEven": 4.255102040816326530612244898
+                    }
+                }
+            },
+            {
+                "itemId": 12,
+                "name": "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
+                "quantity": 5,
+                "averagePurchasePrice": 3.82,
+                "invested": 19.1,
+                "markets": {
+                    "steam": {
+                        "price": 8.27,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 8.53
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.9
+                        },
+                        "value": 41.35,
+                        "profitLoss": { "absolute": 22.25, "percent": 116.49214659685863874345549738 },
+                        "weightPercent": 0.17908549892527045808208309,
+                        "changes": {
+                            "previous": { "absolute": -1.3, "percent": -3.0480656506447831184056272 },
+                            "7d": { "absolute": 3.1, "percent": 8.10457516339869281045751634 },
+                            "30d": { "absolute": 6.4, "percent": 18.31187410586552217453505007 }
+                        },
+                        "breakEven": 4.393
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 36, "date": "2025-11-12T20:44:00+01:00" },
+                            "value": 5.57
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.46
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 8.02,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 8.27
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.69
+                        },
+                        "value": 40.1,
+                        "profitLoss": { "absolute": 21.0, "percent": 109.94764397905759162303664921 },
+                        "weightPercent": 0.19504061805988573829926527,
+                        "changes": {
+                            "previous": { "absolute": -1.25, "percent": -3.02297460701330108827085852 },
+                            "7d": { "absolute": 4.15, "percent": 11.54381084840055632823365786 },
+                            "30d": { "absolute": 6.9, "percent": 20.78313253012048192771084337 }
+                        },
+                        "breakEven": 3.8979591836734693877551020408
+                    }
+                }
+            },
+            {
+                "itemId": 13,
+                "name": "Five-SeveN | Angry Mob (Well-Worn)",
+                "quantity": 12,
+                "averagePurchasePrice": 2.87,
+                "invested": 34.44,
+                "markets": {
+                    "steam": {
+                        "price": 6.53,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 6.53
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.37
+                        },
+                        "value": 78.36,
+                        "profitLoss": { "absolute": 43.92, "percent": 127.52613240418118466898954704 },
+                        "weightPercent": 0.33937459965620781367139132,
+                        "changes": {
+                            "previous": { "absolute": 0.84, "percent": 1.08359133126934984520123839 },
+                            "7d": { "absolute": 13.08, "percent": 20.03676470588235294117647059 },
+                            "30d": { "absolute": 12.72, "percent": 19.37842778793418647166361974 }
+                        },
+                        "breakEven": 3.3005
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+                            "value": 3.71
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 47, "date": "2026-03-27T09:18:00+01:00" },
+                            "value": 1.75
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 6.13,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 6.33
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.25
+                        },
+                        "value": 73.56,
+                        "profitLoss": { "absolute": 39.12, "percent": 113.58885017421602787456445993 },
+                        "weightPercent": 0.35778523352830909998239284,
+                        "changes": {
+                            "previous": { "absolute": -2.4, "percent": -3.15955766192733017377567141 },
+                            "7d": { "absolute": 13.56, "percent": 22.6 },
+                            "30d": { "absolute": 11.88, "percent": 19.26070038910505836575875486 }
+                        },
+                        "breakEven": 2.9285714285714285714285714286
+                    }
+                }
+            },
+            {
+                "itemId": 14,
+                "name": "★ Karambit | Doppler (Factory New)",
+                "quantity": 3,
+                "averagePurchasePrice": 1287.6,
+                "invested": 3862.8,
+                "markets": {
+                    "steam": {
+                        "price": 2279.2,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 2486.4
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 947.2
+                        },
+                        "value": 6837.6,
+                        "profitLoss": { "absolute": 2974.8, "percent": 77.0114942528735632183908046 },
+                        "weightPercent": 29.61342218745899115313304342,
+                        "changes": {
+                            "previous": { "absolute": 355.2, "percent": 5.47945205479452054794520548 },
+                            "7d": { "absolute": -532.8, "percent": -7.22891566265060240963855422 },
+                            "30d": { "absolute": -577.2, "percent": -7.78443113772455089820359281 }
+                        },
+                        "breakEven": 1480.74
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+                            "value": 1732.19
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 719.87
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 2119.65,
+                        "maximumPrice": {
+                            "registro": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" },
+                            "value": 2397.45
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 899.84
+                        },
+                        "value": 6358.95,
+                        "profitLoss": { "absolute": 2496.15, "percent": 64.6202236719478098788443616 },
+                        "weightPercent": 30.92901591550898791915493424,
+                        "changes": {
+                            "previous": { "absolute": 200.67, "percent": 3.25853972213020518716264931 },
+                            "7d": { "absolute": -716.61, "percent": -10.12796160303919407085799569 },
+                            "30d": { "absolute": -833.4, "percent": -11.5873115184883939185384471 }
+                        },
+                        "breakEven": 1313.8775510204081632653061224
+                    }
+                }
+            },
+            {
+                "itemId": 15,
+                "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+                "quantity": 2,
+                "averagePurchasePrice": 383.67,
+                "invested": 767.34,
+                "markets": {
+                    "steam": {
+                        "price": 679.14,
+                        "maximumPrice": {
+                            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+                            "value": 758.52
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 313.11
+                        },
+                        "value": 1358.28,
+                        "profitLoss": { "absolute": 590.94, "percent": 77.0114942528735632183908046 },
+                        "weightPercent": 5.88266629940063743177102349,
+                        "changes": {
+                            "previous": { "absolute": -61.74, "percent": -4.34782608695652173913043478 },
+                            "7d": { "absolute": -158.76, "percent": -10.46511627906976744186046512 },
+                            "30d": { "absolute": -52.92, "percent": -3.75 }
+                        },
+                        "breakEven": 441.2205
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 29, "date": "2025-09-16T21:50:00+02:00" },
+                            "value": 502.21
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 234.83
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 638.39,
+                        "maximumPrice": {
+                            "registro": { "registroId": 70, "date": "2026-11-05T15:54:00+01:00" },
+                            "value": 749.7
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 294.32
+                        },
+                        "value": 1276.78,
+                        "profitLoss": { "absolute": 509.44, "percent": 66.39038757265358250579925457 },
+                        "weightPercent": 6.21007382360351403854703008,
+                        "changes": {
+                            "previous": { "absolute": -129.02, "percent": -9.1776924171290368473467065 },
+                            "7d": { "absolute": -179.56, "percent": -12.32953843195956988065973605 },
+                            "30d": { "absolute": -92.08, "percent": -6.72676533758017620501731368 }
+                        },
+                        "breakEven": 391.5
+                    }
+                }
+            },
+            {
+                "itemId": 16,
+                "name": "★ Sport Gloves | Vice (Battle-Scarred)",
+                "quantity": 1,
+                "averagePurchasePrice": 535.05,
+                "invested": 535.05,
+                "markets": {
+                    "steam": {
+                        "price": 1008.6,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 1082.4
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 461.25
+                        },
+                        "value": 1008.6,
+                        "profitLoss": { "absolute": 473.55, "percent": 88.5057471264367816091954023 },
+                        "weightPercent": 4.36821364488579888806744875,
+                        "changes": {
+                            "previous": { "absolute": -55.35, "percent": -5.20231213872832369942196532 },
+                            "7d": { "absolute": -73.8, "percent": -6.81818181818181818181818182 },
+                            "30d": { "absolute": -12.3, "percent": -1.20481927710843373493975904 }
+                        },
+                        "breakEven": 615.3075
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+                            "value": 723.91
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 364.38
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 978.34,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 1071.57
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 48, "date": "2026-04-07T10:22:00+02:00" },
+                            "value": 455.71
+                        },
+                        "value": 978.34,
+                        "profitLoss": { "absolute": 443.29, "percent": 82.85020091580226147089057097 },
+                        "weightPercent": 4.75850469508001529196267282,
+                        "changes": {
+                            "previous": { "absolute": -74.97, "percent": -7.11756273081998651868870513 },
+                            "7d": { "absolute": -93.23, "percent": -8.70031822466101141316012953 },
+                            "30d": { "absolute": -22.14, "percent": -2.21293778986086678394370702 }
+                        },
+                        "breakEven": 545.96938775510204081632653061
+                    }
+                }
+            },
+            {
+                "itemId": 17,
+                "name": "★ Hand Wraps | Duct Tape (Minimal Wear)",
+                "quantity": 4,
+                "averagePurchasePrice": 113.1,
+                "invested": 452.4,
+                "markets": {
+                    "steam": {
+                        "price": 219.7,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 234.0
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 83.2
+                        },
+                        "value": 878.8,
+                        "profitLoss": { "absolute": 426.4, "percent": 94.25287356321839080459770115 },
+                        "weightPercent": 3.80605408598615909461994246,
+                        "changes": {
+                            "previous": { "absolute": -57.2, "percent": -6.11111111111111111111111111 },
+                            "7d": { "absolute": -15.6, "percent": -1.74418604651162790697674419 },
+                            "30d": { "absolute": 72.8, "percent": 9.03225806451612903225806452 }
+                        },
+                        "breakEven": 130.065
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 157.04
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 64.06
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 221.89,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 226.98
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 82.36
+                        },
+                        "value": 887.56,
+                        "profitLoss": { "absolute": 435.16, "percent": 96.18921308576480990274093722 },
+                        "weightPercent": 4.31696386446963057069565784,
+                        "changes": {
+                            "previous": { "absolute": -20.36, "percent": -2.24248832496255176667547802 },
+                            "7d": { "absolute": -6.84, "percent": -0.76475849731663685152057245 },
+                            "30d": { "absolute": 113.8, "percent": 14.70740281224152191894127378 }
+                        },
+                        "breakEven": 115.40816326530612244897959184
+                    }
+                }
+            },
+            {
+                "itemId": 18,
+                "name": "Sticker | Crown (Foil)",
+                "quantity": 3,
+                "averagePurchasePrice": 346.26,
+                "invested": 1038.78,
+                "markets": {
+                    "steam": {
+                        "price": 748.24,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 748.24
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 310.44
+                        },
+                        "value": 2244.72,
+                        "profitLoss": { "absolute": 1205.94, "percent": 116.09195402298850574712643678 },
+                        "weightPercent": 9.72180897575654419990359267,
+                        "changes": {
+                            "previous": { "absolute": 83.58, "percent": 3.86740331491712707182320442 },
+                            "7d": { "absolute": 167.16, "percent": 8.04597701149425287356321839 },
+                            "30d": { "absolute": 250.74, "percent": 12.57485029940119760479041916 }
+                        },
+                        "breakEven": 398.199
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+                            "value": 474.41
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 251.45
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 725.79,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 725.79
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 316.64
+                        },
+                        "value": 2177.37,
+                        "profitLoss": { "absolute": 1138.59, "percent": 109.6083867613931727603534916 },
+                        "weightPercent": 10.59041372930307755612646414,
+                        "changes": {
+                            "previous": { "absolute": 37.86, "percent": 1.76956405906025211380175835 },
+                            "7d": { "absolute": 120.6, "percent": 5.86356277075219883603903207 },
+                            "30d": { "absolute": 143.52, "percent": 7.05656759348034515819750719 }
+                        },
+                        "breakEven": 353.32653061224489795918367347
+                    }
+                }
+            },
+            {
+                "itemId": 19,
+                "name": "Revolution Case",
+                "quantity": 20,
+                "averagePurchasePrice": 0.39,
+                "invested": 7.8,
+                "markets": {
+                    "steam": {
+                        "price": 0.85,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 0.85
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.3
+                        },
+                        "value": 17.0,
+                        "profitLoss": { "absolute": 9.2, "percent": 117.94871794871794871794871795 },
+                        "weightPercent": 0.0736264445400144567689338,
+                        "changes": {
+                            "previous": { "absolute": 0.0, "percent": 0 },
+                            "7d": { "absolute": 1.6, "percent": 10.38961038961038961038961039 },
+                            "30d": { "absolute": 3.0, "percent": 21.42857142857142857142857143 }
+                        },
+                        "breakEven": 0.4485
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+                            "value": 0.54
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.24
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 0.84,
+                        "maximumPrice": {
+                            "registro": { "registroId": 75, "date": "2026-11-28T12:00:00+01:00" },
+                            "value": 0.86
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.3
+                        },
+                        "value": 16.8,
+                        "profitLoss": { "absolute": 9.0, "percent": 115.38461538461538461538461538 },
+                        "weightPercent": 0.08171277764104938661914355,
+                        "changes": {
+                            "previous": { "absolute": -0.2, "percent": -1.17647058823529411764705882 },
+                            "7d": { "absolute": 1.6, "percent": 10.52631578947368421052631579 },
+                            "30d": { "absolute": 3.2, "percent": 23.52941176470588235294117647 }
+                        },
+                        "breakEven": 0.3979591836734693877551020408
+                    }
+                }
+            },
+            {
+                "itemId": 20,
+                "name": "Paris 2023 Legends Sticker Capsule",
+                "quantity": 1,
+                "averagePurchasePrice": 0.33,
+                "invested": 0.33,
+                "markets": {
+                    "steam": {
+                        "price": 0.72,
+                        "maximumPrice": {
+                            "registro": { "registroId": 75, "date": "2026-11-28T12:00:00+01:00" },
+                            "value": 0.72
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.27
+                        },
+                        "value": 0.72,
+                        "profitLoss": { "absolute": 0.39, "percent": 118.18181818181818181818181818 },
+                        "weightPercent": 0.00311829647463590640433131,
+                        "changes": {
+                            "previous": { "absolute": 0.01, "percent": 1.40845070422535211267605634 },
+                            "7d": { "absolute": 0.07, "percent": 10.76923076923076923076923077 },
+                            "30d": { "absolute": 0.13, "percent": 22.03389830508474576271186441 }
+                        },
+                        "breakEven": 0.3795
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 32, "date": "2025-10-09T13:24:00+02:00" },
+                            "value": 0.45
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.21
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 0.74,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 0.74
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.27
+                        },
+                        "value": 0.74,
+                        "profitLoss": { "absolute": 0.41, "percent": 124.24242424242424242424242424 },
+                        "weightPercent": 0.00359925330085574679155751,
+                        "changes": {
+                            "previous": { "absolute": 0.0, "percent": 0 },
+                            "7d": { "absolute": 0.07, "percent": 10.44776119402985074626865672 },
+                            "30d": { "absolute": 0.14, "percent": 23.33333333333333333333333333 }
+                        },
+                        "breakEven": 0.3367346938775510204081632653
+                    }
+                }
+            },
+            {
+                "itemId": 21,
+                "name": "Katowice 2019 Returning Challengers (Holo/Foil)",
+                "quantity": 8,
+                "averagePurchasePrice": 12.52,
+                "invested": 100.16,
+                "markets": {
+                    "steam": {
+                        "price": 21.6,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 24.48
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 10.36
+                        },
+                        "value": 172.8,
+                        "profitLoss": { "absolute": 72.64, "percent": 72.52396166134185303514376997 },
+                        "weightPercent": 0.74839115391261753703951531,
+                        "changes": {
+                            "previous": { "absolute": 0.0, "percent": 0 },
+                            "7d": { "absolute": -21.84, "percent": -11.22071516646115906288532676 },
+                            "30d": { "absolute": -10.32, "percent": -5.63564875491480996068152031 }
+                        },
+                        "breakEven": 14.398
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+                            "value": 18.01
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 8.7
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 21.6,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 25.05
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 10.67
+                        },
+                        "value": 172.8,
+                        "profitLoss": { "absolute": 72.64, "percent": 72.52396166134185303514376997 },
+                        "weightPercent": 0.8404742843079365480826194,
+                        "changes": {
+                            "previous": { "absolute": -6.88, "percent": -3.82902938557435440783615316 },
+                            "7d": { "absolute": -27.6, "percent": -13.77245508982035928143712575 },
+                            "30d": { "absolute": -10.32, "percent": -5.63564875491480996068152031 }
+                        },
+                        "breakEven": 12.77551020408163265306122449
+                    }
+                }
+            },
+            {
+                "itemId": 22,
+                "name": "Lt. Commander Ricksaw | NSWC SEAL",
+                "quantity": 15,
+                "averagePurchasePrice": 11.13,
+                "invested": 166.95,
+                "markets": {
+                    "steam": {
+                        "price": 20.86,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 22.65
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 8.57
+                        },
+                        "value": 312.9,
+                        "profitLoss": { "absolute": 145.95, "percent": 87.42138364779874213836477987 },
+                        "weightPercent": 1.35515967626885432488231679,
+                        "changes": {
+                            "previous": { "absolute": 15.3, "percent": 5.14112903225806451612903226 },
+                            "7d": { "absolute": -26.85, "percent": -7.90286975717439293598233996 },
+                            "30d": { "absolute": -7.65, "percent": -2.3865231633130556855404773 }
+                        },
+                        "breakEven": 12.7995
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+                            "value": 16.12
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 7.19
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 21.27,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 23.32
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 8.74
+                        },
+                        "value": 319.05,
+                        "profitLoss": { "absolute": 152.1, "percent": 91.10512129380053908355795148 },
+                        "weightPercent": 1.55181319680814326195462801,
+                        "changes": {
+                            "previous": { "absolute": 9.6, "percent": 3.10227823557925351429956374 },
+                            "7d": { "absolute": -30.75, "percent": -8.79073756432246998284734134 },
+                            "30d": { "absolute": -20.7, "percent": -6.0927152317880794701986755 }
+                        },
+                        "breakEven": 11.357142857142857142857142857
+                    }
+                }
+            },
+            {
+                "itemId": 23,
+                "name": "Patch | Metal Master Guardian",
+                "quantity": 2,
+                "averagePurchasePrice": 2.3,
+                "invested": 4.6,
+                "markets": {
+                    "steam": {
+                        "price": 4.29,
+                        "maximumPrice": {
+                            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+                            "value": 4.53
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.85
+                        },
+                        "value": 8.58,
+                        "profitLoss": { "absolute": 3.98, "percent": 86.52173913043478260869565217 },
+                        "weightPercent": 0.03715969965607788465161482,
+                        "changes": {
+                            "previous": { "absolute": -0.2, "percent": -2.27790432801822323462414579 },
+                            "7d": { "absolute": -0.26, "percent": -2.94117647058823529411764706 },
+                            "30d": { "absolute": -0.2, "percent": -2.27790432801822323462414579 }
+                        },
+                        "breakEven": 2.645
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 3.5
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.53
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 3.56,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 3.66
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.51
+                        },
+                        "value": 7.12,
+                        "profitLoss": { "absolute": 2.52, "percent": 54.78260869565217391304347826 },
+                        "weightPercent": 0.03463065338120664480525608,
+                        "changes": {
+                            "previous": { "absolute": -0.06, "percent": -0.83565459610027855153203343 },
+                            "7d": { "absolute": -0.2, "percent": -2.73224043715846994535519126 },
+                            "30d": { "absolute": 0.2, "percent": 2.8901734104046242774566474 }
+                        },
+                        "breakEven": 2.3469387755102040816326530612
+                    }
+                }
+            },
+            {
+                "itemId": 24,
+                "name": "Sealed Graffiti | Tilt (Blood Red)",
+                "quantity": 9,
+                "averagePurchasePrice": 0.07,
+                "invested": 0.63,
+                "markets": {
+                    "steam": {
+                        "price": 0.15,
+                        "maximumPrice": {
+                            "registro": { "registroId": 70, "date": "2026-11-05T15:54:00+01:00" },
+                            "value": 0.15
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.06
+                        },
+                        "value": 1.35,
+                        "profitLoss": { "absolute": 0.72, "percent": 114.28571428571428571428571429 },
+                        "weightPercent": 0.00584680588994232450812121,
+                        "changes": {
+                            "previous": { "absolute": 0.0, "percent": 0 },
+                            "7d": { "absolute": 0.0, "percent": 0 },
+                            "30d": { "absolute": 0.09, "percent": 7.14285714285714285714285714 }
+                        },
+                        "breakEven": 0.087
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 30, "date": "2025-10-02T14:06:00+02:00" },
+                            "value": 0.11
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.05
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 0.12,
+                        "maximumPrice": {
+                            "registro": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" },
+                            "value": 0.12
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 0.04
+                        },
+                        "value": 1.08,
+                        "profitLoss": { "absolute": 0.45, "percent": 71.42857142857142857142857143 },
+                        "weightPercent": 0.00525296427692460342551637,
+                        "changes": {
+                            "previous": { "absolute": 0.0, "percent": 0 },
+                            "7d": { "absolute": 0.0, "percent": 0 },
+                            "30d": { "absolute": 0.0, "percent": 0 }
+                        },
+                        "breakEven": 0.0714285714285714285714285714
+                    }
+                }
+            },
+            {
+                "itemId": 25,
+                "name": "Music Kit | Various Artists, Hotline Miami",
+                "quantity": 16,
+                "averagePurchasePrice": 3.48,
+                "invested": 55.68,
+                "markets": {
+                    "steam": {
+                        "price": 7.36,
+                        "maximumPrice": {
+                            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+                            "value": 7.4
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.8
+                        },
+                        "value": 117.76,
+                        "profitLoss": { "absolute": 62.08, "percent": 111.4942528735632183908045977 },
+                        "weightPercent": 0.51001471229600602524174377,
+                        "changes": {
+                            "previous": { "absolute": 5.12, "percent": 4.54545454545454545454545455 },
+                            "7d": { "absolute": 7.68, "percent": 6.97674418604651162790697674 },
+                            "30d": { "absolute": 15.36, "percent": 15.0 }
+                        },
+                        "breakEven": 4.002
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 5.15
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.35
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 5.96,
+                        "maximumPrice": {
+                            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+                            "value": 6.21
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 2.26
+                        },
+                        "value": 95.36,
+                        "profitLoss": { "absolute": 39.68, "percent": 71.26436781609195402298850575 },
+                        "weightPercent": 0.4638172902291946135715196,
+                        "changes": {
+                            "previous": { "absolute": 1.92, "percent": 2.05479452054794520547945205 },
+                            "7d": { "absolute": 0.8, "percent": 0.84602368866328257191201354 },
+                            "30d": { "absolute": 8.32, "percent": 9.55882352941176470588235294 }
+                        },
+                        "breakEven": 3.5510204081632653061224489796
+                    }
+                }
+            },
+            {
+                "itemId": 26,
+                "name": "Operation Broken Fang Case Key",
+                "quantity": 3,
+                "averagePurchasePrice": 17.22,
+                "invested": 51.66,
+                "markets": {
+                    "steam": {
+                        "price": 36.43,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 37.02
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 13.26
+                        },
+                        "value": 109.29,
+                        "profitLoss": { "absolute": 57.63, "percent": 111.55632984901277584204413473 },
+                        "weightPercent": 0.47333141904577529295745734,
+                        "changes": {
+                            "previous": { "absolute": -1.77, "percent": -1.59373311723392760669908158 },
+                            "7d": { "absolute": 6.54, "percent": 6.36496350364963503649635036 },
+                            "30d": { "absolute": 16.65, "percent": 17.97279792746113989637305699 }
+                        },
+                        "breakEven": 19.803
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+                            "value": 22.27
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 10.07
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 32.05,
+                        "maximumPrice": {
+                            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+                            "value": 32.2
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 11.27
+                        },
+                        "value": 96.15,
+                        "profitLoss": { "absolute": 44.49, "percent": 86.12078977932636469221835075 },
+                        "weightPercent": 0.46765973632064872163277694,
+                        "changes": {
+                            "previous": { "absolute": -0.45, "percent": -0.46583850931677018633540373 },
+                            "7d": { "absolute": 11.91, "percent": 14.13817663817663817663817664 },
+                            "30d": { "absolute": 18.36, "percent": 23.60200539915156189741612032 }
+                        },
+                        "breakEven": 17.571428571428571428571428571
+                    }
+                }
+            },
+            {
+                "itemId": 28,
+                "name": "Paris 2023 Mirage Souvenir Package",
+                "quantity": 17,
+                "averagePurchasePrice": 1.45,
+                "invested": 24.65,
+                "markets": {
+                    "steam": {
+                        "price": 2.6,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 2.6
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 2.6
+                        },
+                        "value": 44.2,
+                        "profitLoss": { "absolute": 19.55, "percent": 79.31034482758620689655172414 },
+                        "weightPercent": 0.19142875580403758759922788,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": 1.6675
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": null,
+                        "minimumPrice": null,
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 2.34,
+                        "maximumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 2.34
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+                            "value": 2.34
+                        },
+                        "value": 39.78,
+                        "profitLoss": { "absolute": 15.13, "percent": 61.37931034482758620689655172 },
+                        "weightPercent": 0.19348418420005622617318634,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": 1.4795918367346938775510204082
+                    }
+                }
+            },
+            {
+                "itemId": 30,
+                "name": "Charm | Hot Hands",
+                "quantity": 11,
+                "averagePurchasePrice": 2.52,
+                "invested": 27.72,
+                "markets": {
+                    "steam": {
+                        "price": 5.01,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 5.04
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.91
+                        },
+                        "value": 55.11,
+                        "profitLoss": { "absolute": 27.39, "percent": 98.80952380952380952380952381 },
+                        "weightPercent": 0.23867960932942333603152598,
+                        "changes": {
+                            "previous": { "absolute": 3.52, "percent": 6.82302771855010660980810235 },
+                            "7d": { "absolute": -0.33, "percent": -0.5952380952380952380952381 },
+                            "30d": { "absolute": 1.54, "percent": 2.87474332648870636550308008 }
+                        },
+                        "breakEven": 2.898
+                    },
+                    "gamerpay": {
+                        "price": null,
+                        "maximumPrice": {
+                            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+                            "value": 3.36
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.45
+                        },
+                        "value": null,
+                        "profitLoss": null,
+                        "weightPercent": null,
+                        "changes": { "previous": null, "7d": null, "30d": null },
+                        "breakEven": null
+                    },
+                    "csfloat": {
+                        "price": 4.4,
+                        "maximumPrice": {
+                            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+                            "value": 4.53
+                        },
+                        "minimumPrice": {
+                            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+                            "value": 1.75
+                        },
+                        "value": 48.4,
+                        "profitLoss": { "absolute": 20.68, "percent": 74.6031746031746031746031746 },
+                        "weightPercent": 0.23541062129921370906943738,
+                        "changes": {
+                            "previous": { "absolute": 2.53, "percent": 5.51558752997601918465227818 },
+                            "7d": { "absolute": -1.43, "percent": -2.86975717439293598233995585 },
+                            "30d": { "absolute": 1.87, "percent": 4.0189125295508274231678487 }
+                        },
+                        "breakEven": 2.5714285714285714285714285714
+                    }
+                }
+            }
+        ]
+    },
+    "positions": {
+        "steam": {
+            "profit": { "count": 27, "profitLoss": 11071.78, "value": 23089.53 },
+            "loss": { "count": 0, "profitLoss": 0, "value": 0 },
+            "breakEven": { "count": 0, "profitLoss": 0, "value": 0 },
+            "unpricedCount": 1
+        },
+        "gamerpay": {
+            "profit": { "count": 0, "profitLoss": 0, "value": 0 },
+            "loss": { "count": 0, "profitLoss": 0, "value": 0 },
+            "breakEven": { "count": 0, "profitLoss": 0, "value": 0 },
+            "unpricedCount": 28
+        },
+        "csfloat": {
+            "profit": { "count": 27, "profitLoss": 8684.36, "value": 20559.82 },
+            "loss": { "count": 0, "profitLoss": 0, "value": 0 },
+            "breakEven": { "count": 0, "profitLoss": 0, "value": 0 },
+            "unpricedCount": 1
+        }
+    }
+}

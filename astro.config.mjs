@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
@@ -9,11 +9,64 @@ export default defineConfig({
     site: SITE_URL,
     output: "server",
     adapter: node({ mode: "standalone" }),
+    server: { host: "127.0.0.1" },
     integrations: [icon(), react()],
     vite: {
         plugins: [tailwindcss()],
     },
+    session: {
+        driver: { entrypoint: new URL("./src/lib/session-driver.ts", import.meta.url) },
+        cookie: {
+            name: "__Host-sh_session",
+            secure: true,
+            sameSite: "lax",
+            path: "/",
+            maxAge: 7 * 24 * 60 * 60,
+        },
+    },
     security: {
         checkOrigin: true,
+        allowedDomains: [{ protocol: "https", hostname: new URL(SITE_URL).hostname }],
+        csp: {
+            algorithm: "SHA-256",
+            directives: [
+                "default-src 'self'",
+                "base-uri 'self'",
+                "object-src 'none'",
+                "frame-ancestors 'none'",
+                "form-action 'self'",
+                "img-src 'self' data:",
+                "connect-src 'self'",
+                "frame-src 'none'",
+            ],
+            scriptDirective: { resources: ["'self'"], strictDynamic: false },
+            styleDirective: { resources: ["'self'"] },
+        },
+    },
+    env: {
+        schema: {
+            API_BASE_URL: envField.string({
+                context: "server",
+                access: "secret",
+                url: true,
+                default: "http://127.0.0.1:5071",
+            }),
+            TRUSTED_IP_HEADER: envField.string({ context: "server", access: "secret", optional: true }),
+            SESSION_DIR: envField.string({ context: "server", access: "secret", default: "./.data/sessions" }),
+            API_TIMEOUT_MS: envField.number({
+                context: "server",
+                access: "secret",
+                int: true,
+                min: 1,
+                max: 2147483647,
+                default: 10000,
+            }),
+            PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+                context: "client",
+                access: "public",
+                default: "1x00000000000000000000AA",
+            }),
+        },
+        validateSecrets: false,
     },
 });

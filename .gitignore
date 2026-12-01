@@ -7,6 +7,7 @@ dist/
 .vercel/
 .netlify/
 .astro/
+.data/
 
 .env
 .env.production

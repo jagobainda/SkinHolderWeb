@@ -1,0 +1,331 @@
+{
+    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+    "baseline": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+    "isApproximation": true,
+    "items": [
+        {
+            "itemId": 1,
+            "name": "AK-47 | Redline (Field-Tested)",
+            "quantity": 8,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 22.72, "sharePercent": -9.65740032304684179205984868 },
+                "gamerpay": null,
+                "csfloat": { "value": 15.04, "sharePercent": -1.50270767140259376935835182 }
+            }
+        },
+        {
+            "itemId": 2,
+            "name": "StatTrak™ AK-47 | Neon Rider (Minimal Wear)",
+            "quantity": 15,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -65.25, "sharePercent": 27.73527161438408569242540168 },
+                "gamerpay": null,
+                "csfloat": { "value": -236.7, "sharePercent": 23.64966129128949103770757149 }
+            }
+        },
+        {
+            "itemId": 3,
+            "name": "AWP | Asiimov (Well-Worn)",
+            "quantity": 2,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -2.48, "sharePercent": 1.05415285216356371673892714 },
+                "gamerpay": null,
+                "csfloat": { "value": 6.44, "sharePercent": -0.64344663589313190656035809 }
+            }
+        },
+        {
+            "itemId": 4,
+            "name": "Souvenir AWP | Acheron (Battle-Scarred)",
+            "quantity": 9,
+            "status": "retained",
+            "markets": {
+                "steam": null,
+                "gamerpay": null,
+                "csfloat": { "value": 5.85, "sharePercent": -0.58449733229422696481026317 }
+            }
+        },
+        {
+            "itemId": 5,
+            "name": "M4A1-S | Printstream (Factory New)",
+            "quantity": 4,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -64.8, "sharePercent": 27.54399387911247130833970926 },
+                "gamerpay": null,
+                "csfloat": { "value": -177.52, "sharePercent": 17.73674639809763603301161002 }
+            }
+        },
+        {
+            "itemId": 6,
+            "name": "M4A4 | The Emperor (Minimal Wear)",
+            "quantity": 3,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 11.55, "sharePercent": -4.90946187197143585819943892 },
+                "gamerpay": null,
+                "csfloat": null
+            }
+        },
+        {
+            "itemId": 7,
+            "name": "USP-S | Cortex (Field-Tested)",
+            "quantity": 10,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -1.3, "sharePercent": 0.55258012411799710958088923 },
+                "gamerpay": null,
+                "csfloat": { "value": -0.1, "sharePercent": 0.00999140738964490538137202 }
+            }
+        },
+        {
+            "itemId": 8,
+            "name": "Glock-18 | Bullet Queen (Battle-Scarred)",
+            "quantity": 17,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.85, "sharePercent": -0.3613023888463827254951968 },
+                "gamerpay": null,
+                "csfloat": { "value": -2.21, "sharePercent": 0.22081010331115240892832164 }
+            }
+        },
+        {
+            "itemId": 9,
+            "name": "Desert Eagle | Printstream (Well-Worn)",
+            "quantity": 4,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 6.8, "sharePercent": -2.89041911077106180396157443 },
+                "gamerpay": null,
+                "csfloat": { "value": 10.64, "sharePercent": -1.06308574625821793257798293 }
+            }
+        },
+        {
+            "itemId": 10,
+            "name": "P250 | See Ya Later (Factory New)",
+            "quantity": 11,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -17.82, "sharePercent": 7.57459831675592960979342005 },
+                "gamerpay": null,
+                "csfloat": { "value": -0.99, "sharePercent": 0.098914933157484563275583 }
+            }
+        },
+        {
+            "itemId": 11,
+            "name": "MP9 | Starlight Protector (Minimal Wear)",
+            "quantity": 18,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -6.84, "sharePercent": 2.90742157612853863810252487 },
+                "gamerpay": null,
+                "csfloat": { "value": -8.1, "sharePercent": 0.80930399856123733589113363 }
+            }
+        },
+        {
+            "itemId": 12,
+            "name": "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
+            "quantity": 5,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -1.3, "sharePercent": 0.55258012411799710958088923 },
+                "gamerpay": null,
+                "csfloat": { "value": -1.25, "sharePercent": 0.12489259237056131726715025 }
+            }
+        },
+        {
+            "itemId": 13,
+            "name": "Five-SeveN | Angry Mob (Well-Worn)",
+            "quantity": 12,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.84, "sharePercent": -0.35705177250701351695995919 },
+                "gamerpay": null,
+                "csfloat": { "value": -2.4, "sharePercent": 0.23979377735147772915292848 }
+            }
+        },
+        {
+            "itemId": 14,
+            "name": "★ Karambit | Doppler (Factory New)",
+            "quantity": 3,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 355.2, "sharePercent": -150.98189237439428717163988778 },
+                "gamerpay": null,
+                "csfloat": { "value": 200.67, "sharePercent": -20.04975720880043162879923266 }
+            }
+        },
+        {
+            "itemId": 15,
+            "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+            "quantity": 2,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -61.74, "sharePercent": 26.24330527926549349655700077 },
+                "gamerpay": null,
+                "csfloat": { "value": -129.02, "sharePercent": 12.89091381411985692304618028 }
+            }
+        },
+        {
+            "itemId": 16,
+            "name": "★ Sport Gloves | Vice (Battle-Scarred)",
+            "quantity": 1,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -55.35, "sharePercent": 23.52716143840856924254016832 },
+                "gamerpay": null,
+                "csfloat": { "value": -74.97, "sharePercent": 7.49055812001678556441460344 }
+            }
+        },
+        {
+            "itemId": 17,
+            "name": "★ Hand Wraps | Duct Tape (Minimal Wear)",
+            "quantity": 4,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -57.2, "sharePercent": 24.31352546119187282155912607 },
+                "gamerpay": null,
+                "csfloat": { "value": -20.36, "sharePercent": 2.03425054453170273564734328 }
+            }
+        },
+        {
+            "itemId": 18,
+            "name": "Sticker | Crown (Foil)",
+            "quantity": 3,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 83.58, "sharePercent": -35.52665136444784493751593981 },
+                "gamerpay": null,
+                "csfloat": { "value": 37.86, "sharePercent": -3.7827468377195611773874468 }
+            }
+        },
+        {
+            "itemId": 19,
+            "name": "Revolution Case",
+            "quantity": 20,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.0, "sharePercent": 0 },
+                "gamerpay": null,
+                "csfloat": { "value": -0.2, "sharePercent": 0.01998281477928981076274404 }
+            }
+        },
+        {
+            "itemId": 20,
+            "name": "Paris 2023 Legends Sticker Capsule",
+            "quantity": 1,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.01, "sharePercent": -0.00425061633936920853523761 },
+                "gamerpay": null,
+                "csfloat": { "value": 0.0, "sharePercent": 0 }
+            }
+        },
+        {
+            "itemId": 21,
+            "name": "Katowice 2019 Returning Challengers (Holo/Foil)",
+            "quantity": 8,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.0, "sharePercent": 0 },
+                "gamerpay": null,
+                "csfloat": { "value": -6.88, "sharePercent": 0.68740882840756949023839498 }
+            }
+        },
+        {
+            "itemId": 22,
+            "name": "Lt. Commander Ricksaw | NSWC SEAL",
+            "quantity": 15,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 15.3, "sharePercent": -6.50344299923488905891354246 },
+                "gamerpay": null,
+                "csfloat": { "value": 9.6, "sharePercent": -0.95917510940591091661171393 }
+            }
+        },
+        {
+            "itemId": 23,
+            "name": "Patch | Metal Master Guardian",
+            "quantity": 2,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -0.2, "sharePercent": 0.08501232678738417070475219 },
+                "gamerpay": null,
+                "csfloat": { "value": -0.06, "sharePercent": 0.00599484443378694322882321 }
+            }
+        },
+        {
+            "itemId": 24,
+            "name": "Sealed Graffiti | Tilt (Blood Red)",
+            "quantity": 9,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 0.0, "sharePercent": 0 },
+                "gamerpay": null,
+                "csfloat": { "value": 0.0, "sharePercent": 0 }
+            }
+        },
+        {
+            "itemId": 25,
+            "name": "Music Kit | Various Artists, Hotline Miami",
+            "quantity": 16,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 5.12, "sharePercent": -2.17631556575703477004165604 },
+                "gamerpay": null,
+                "csfloat": { "value": 1.92, "sharePercent": -0.19183502188118218332234279 }
+            }
+        },
+        {
+            "itemId": 26,
+            "name": "Operation Broken Fang Case Key",
+            "quantity": 3,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": -1.77, "sharePercent": 0.75235909206834991073705687 },
+                "gamerpay": null,
+                "csfloat": { "value": -0.45, "sharePercent": 0.04496133325340207421617409 }
+            }
+        },
+        {
+            "itemId": 27,
+            "name": "Charm | Lil' Whiskers",
+            "quantity": 0,
+            "status": "disappeared",
+            "markets": { "steam": null, "gamerpay": null, "csfloat": null }
+        },
+        {
+            "itemId": 28,
+            "name": "Paris 2023 Mirage Souvenir Package",
+            "quantity": 17,
+            "status": "new",
+            "markets": { "steam": null, "gamerpay": null, "csfloat": null }
+        },
+        {
+            "itemId": 30,
+            "name": "Charm | Hot Hands",
+            "quantity": 11,
+            "status": "retained",
+            "markets": {
+                "steam": { "value": 3.52, "sharePercent": -1.49621695145796140440363853 },
+                "gamerpay": null,
+                "csfloat": { "value": 2.53, "sharePercent": -0.25278260695801610614871211 }
+            }
+        }
+    ],
+    "markets": {
+        "steam": {
+            "totalChange": { "absolute": -235.26, "percent": -1.0086264442252213203205688 },
+            "estimatedContributions": 169.44,
+            "residual": -404.7
+        },
+        "gamerpay": { "totalChange": null, "estimatedContributions": 0, "residual": null },
+        "csfloat": {
+            "totalChange": { "absolute": -1000.86, "percent": -4.64206138210854203114187493 },
+            "estimatedContributions": -370.66,
+            "residual": -630.2
+        }
+    }
+}
