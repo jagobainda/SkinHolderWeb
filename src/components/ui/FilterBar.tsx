@@ -1,4 +1,4 @@
-import { copy } from "../../lib/copy/index.ts";
+import { copy } from "../../lib/copy.ts";
 import { SegmentedControl } from "./SegmentedControl.tsx";
 import type { SegmentedOption } from "./SegmentedControl.tsx";
 

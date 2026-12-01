@@ -13,7 +13,6 @@ import {
     extractItemHoldingContext,
     filterHoldingsByQuery,
     getHoldingSortValue,
-    getVisibleMarkets,
     parseItemsTableParams,
     resolveTableMarket,
     sortHistoryDescending,
@@ -29,9 +28,7 @@ const itemHistoryFixture = JSON.parse(
 ) as ItemHistoryDto;
 
 describe("items mappers", () => {
-    it("resolves visible markets and table market consistently", () => {
-        expect(getVisibleMarkets("all")).toEqual(["steam", "gamerpay", "csfloat"]);
-        expect(getVisibleMarkets("csfloat")).toEqual(["csfloat"]);
+    it("resolves the table market from the filter", () => {
         expect(resolveTableMarket("all", "gamerpay")).toBe("gamerpay");
         expect(resolveTableMarket("steam", "gamerpay")).toBe("steam");
     });

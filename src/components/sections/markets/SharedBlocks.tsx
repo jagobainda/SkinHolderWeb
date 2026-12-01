@@ -1,14 +1,7 @@
-import { useEffect, useState } from "react";
 import { ArrowLink, Button, EmptyState, ErrorState, SegmentedControl } from "../../ui/index.ts";
 import type { Market, RegistroPointDto } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatDateTime } from "../../../lib/format.ts";
-
-export function useHydrated(): boolean {
-    const [hydrated, setHydrated] = useState(false);
-    useEffect(() => setHydrated(true), []);
-    return hydrated;
-}
 
 export function RegistroRef({ registro }: { registro: RegistroPointDto }) {
     return (

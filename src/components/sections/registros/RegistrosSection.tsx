@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useMemo, type MouseEvent } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { Market, MarketFilter, RegistroStatsDto, RegistrosPageDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDateTime, formatInteger } from "../../../lib/format.ts";
 import {
@@ -21,7 +22,8 @@ import {
     type FilterValues,
     type SegmentedOption,
 } from "../../ui/index.ts";
-import { REGISTROS_PAGE_SIZES, computePagination, getVisibleMarkets, type RegistrosPageSize } from "./mappers.ts";
+import { getVisibleMarkets } from "../../../lib/markets.ts";
+import { REGISTROS_PAGE_SIZES, computePagination, getTotalNullReason, type RegistrosPageSize } from "./mappers.ts";
 
 export interface RegistrosSectionProps {
     initialData: RegistrosPageDto;
@@ -47,10 +49,6 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
     return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 }
 
-function getTotalNullReason(market: Market): string {
-    return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
-}
-
 function getChangeNullReason(market: Market, hasPrevious: boolean): string {
     if (!hasPrevious) return copy.registros.nullReasons.noPreviousRegistro;
     if (market === "gamerpay") return copy.registros.nullReasons.gamerpayClosed;
@@ -64,7 +62,7 @@ export function RegistrosSection({
     initialPage,
     initialPageSize,
 }: RegistrosSectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<RegistrosPageDto, RegistrosFilterQuery>(
         "/api/stats/registros",
@@ -76,10 +74,6 @@ export function RegistrosSection({
         },
         initialData,
     );
-
-    useEffect(() => {
-        setHydrated(true);
-    }, []);
 
     const visibleMarkets = useMemo(() => getVisibleMarkets(query.market), [query.market]);
     const pagination = useMemo(

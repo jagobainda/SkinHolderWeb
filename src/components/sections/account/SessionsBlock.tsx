@@ -12,7 +12,7 @@ import {
 } from "../../ui/index.ts";
 import type { AuthSessionDto } from "../../../lib/api/types.ts";
 import { fetchApi } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { abbreviateUserAgent, sessionDeviceLabel, toClientApiError } from "./account-data.ts";
 
 const text = copy.account.sessions;

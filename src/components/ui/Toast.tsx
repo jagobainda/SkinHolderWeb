@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { copy } from "../../lib/copy/index.ts";
+import { copy } from "../../lib/copy.ts";
 import { prefersReducedMotion, subscribeReducedMotion } from "../../lib/motion/reduced-motion.ts";
 import { Spring } from "../../lib/motion/spring.ts";
 

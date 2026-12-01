@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
-import { copy } from "../../lib/copy/index.ts";
+import { copy } from "../../lib/copy.ts";
 import { prefersReducedMotion, subscribeReducedMotion } from "../../lib/motion/reduced-motion.ts";
 import { Spring } from "../../lib/motion/spring.ts";
 import { Button } from "./Button.tsx";

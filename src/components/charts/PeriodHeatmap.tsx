@@ -1,9 +1,10 @@
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { defaultFormatSignedMoney, defaultFormatSignedPercent } from "./formatters";
-import { computeDivergingLevel, computeDivergingMaxAbs, type DivergingLevel } from "./math";
+import { computeDivergingLevel, computeDivergingMaxAbs, estimateLabelWidth, type DivergingLevel } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type ChartTableColumn,
@@ -13,7 +14,6 @@ import {
     type PeriodReturnCell,
 } from "./types";
 
-const VIEWBOX_WIDTH = 760;
 const CELL_GAP = 2;
 const MARGIN_LEFT = 54;
 const MARGIN_RIGHT = 8;
@@ -60,6 +60,7 @@ export function PeriodHeatmap({
 }: PeriodHeatmapProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activePos, setActivePos] = useState<{ row: number; col: number } | null>(null);
 
     const resolvedRows = useMemo(() => {
@@ -103,10 +104,12 @@ export function PeriodHeatmap({
     const hasData = cells.length > 0 && resolvedRows.length > 0 && resolvedCols.length > 0;
     const maxAbs = useMemo(() => computeDivergingMaxAbs(cells.map(c => c.value)), [cells]);
 
-    const gridWidth = VIEWBOX_WIDTH - MARGIN_LEFT - MARGIN_RIGHT;
+    const gridWidth = chartWidth - MARGIN_LEFT - MARGIN_RIGHT;
     const colCount = Math.max(1, resolvedCols.length);
     const cellWidth = (gridWidth - CELL_GAP * (colCount - 1)) / colCount;
     const showCellText = cellWidth >= 46;
+    const widestColumnLabel = Math.max(0, ...resolvedCols.map(col => estimateLabelWidth(col.label)));
+    const columnLabelStride = Math.max(1, Math.ceil((widestColumnLabel + 4) / (cellWidth + CELL_GAP)));
     const cellHeight = showCellText ? ROW_HEIGHT : 22;
     const svgHeight = Math.max(100, HEADER_HEIGHT + resolvedRows.length * (cellHeight + CELL_GAP) + 8);
 
@@ -173,8 +176,8 @@ export function PeriodHeatmap({
             return [
                 {
                     id: "missing",
-                    label: charts.periodAxis,
-                    value: charts.noValue,
+                    label: copy.charts.periodAxis,
+                    value: copy.charts.noValue,
                     colorToken: CHART_TOKENS.muted,
                 },
             ];
@@ -182,7 +185,7 @@ export function PeriodHeatmap({
         const entries: ChartTooltipEntry[] = [
             {
                 id: "return",
-                label: charts.percentAxis,
+                label: copy.charts.percentAxis,
                 value: formatValue(activeCell.value),
                 colorToken:
                     activeCell.value > 0
@@ -195,7 +198,7 @@ export function PeriodHeatmap({
         if (typeof activeCell.secondaryValue === "number") {
             entries.push({
                 id: "abs",
-                label: charts.waterfallDelta,
+                label: copy.charts.waterfallDelta,
                 value: formatSecondary(activeCell.secondaryValue),
                 colorToken: CHART_TOKENS.muted,
             });
@@ -276,13 +279,13 @@ export function PeriodHeatmap({
                         strokeWidth={1}
                     />
                 </svg>
-                <span>{charts.noValue}</span>
+                <span>{copy.charts.noValue}</span>
             </div>
         </div>
     );
 
     const tableColumns = useMemo<ChartTableColumn[]>(() => {
-        const cols: ChartTableColumn[] = [{ key: "row", label: charts.periodAxis, align: "left" }];
+        const cols: ChartTableColumn[] = [{ key: "row", label: copy.charts.periodAxis, align: "left" }];
         for (const col of resolvedCols) {
             cols.push({ key: col.key, label: col.label, align: "right" });
         }
@@ -295,7 +298,8 @@ export function PeriodHeatmap({
                 const rowCells: Record<string, string> = { row: rowKey };
                 for (const col of resolvedCols) {
                     const found = cellMap.get(`${rowKey}::${col.key}`);
-                    rowCells[col.key] = found && found.value !== null ? formatValue(found.value) : charts.noDataDash;
+                    rowCells[col.key] =
+                        found && found.value !== null ? formatValue(found.value) : copy.charts.noDataDash;
                 }
                 return { id: rowKey, cells: rowCells };
             }),
@@ -304,7 +308,7 @@ export function PeriodHeatmap({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         const valid = cells.filter((c): c is PeriodReturnCell & { value: number } => c.value !== null);
         if (valid.length === 0) {
@@ -333,15 +337,16 @@ export function PeriodHeatmap({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActivePos(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
@@ -352,6 +357,9 @@ export function PeriodHeatmap({
 
                     <g aria-hidden="true">
                         {resolvedCols.map((col, colIdx) => {
+                            if (colIdx % columnLabelStride !== 0) {
+                                return null;
+                            }
                             const x = MARGIN_LEFT + colIdx * (cellWidth + CELL_GAP) + cellWidth / 2;
                             return (
                                 <text
@@ -433,7 +441,9 @@ export function PeriodHeatmap({
                                                     fontWeight={val === null ? 500 : 600}
                                                     fill={val === null ? CHART_TOKENS.muted : CHART_TOKENS.ink}
                                                 >
-                                                    {val === null ? charts.noDataDash : formatCompactSignedPercent(val)}
+                                                    {val === null
+                                                        ? copy.charts.noDataDash
+                                                        : formatCompactSignedPercent(val)}
                                                 </text>
                                             ) : null}
                                         </g>

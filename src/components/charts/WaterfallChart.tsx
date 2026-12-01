@@ -1,11 +1,12 @@
 import { scaleBand, scaleLinear } from "d3-scale";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { defaultFormatMoney, defaultFormatSignedMoney, resolveValueFormatter } from "./formatters";
-import { computeWaterfallBars, selectTickIndices, truncateLabel } from "./math";
+import { computeWaterfallBars, estimateLabelWidth, fitTickLabelChars, selectTickIndices, truncateLabel } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type ChartLegendItem,
@@ -16,7 +17,6 @@ import {
     type WaterfallChartProps,
 } from "./types";
 
-const VIEWBOX_WIDTH = 760;
 const MAX_BAR_WIDTH = 24;
 
 function resolveStepColor(bar: WaterfallBarLayout): string {
@@ -47,6 +47,7 @@ export function WaterfallChart({
 }: WaterfallChartProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const valueFmt = useMemo(
@@ -86,7 +87,7 @@ export function WaterfallChart({
     const marginRight = 18;
 
     const plotLeft = marginLeft;
-    const plotRight = VIEWBOX_WIDTH - marginRight;
+    const plotRight = chartWidth - marginRight;
     const plotTop = marginTop;
     const plotBottom = svgHeight - marginBottom;
 
@@ -105,25 +106,20 @@ export function WaterfallChart({
         [yTickValues, yTickLabels, yScale],
     );
 
-    const maxLabelChars = layout.bars.length <= 7 ? 13 : layout.bars.length <= 10 ? 10 : 8;
     const shownTickIndices = useMemo(
         () => selectTickIndices(layout.bars.length, Math.max(3, Math.floor((plotRight - plotLeft) / 68))),
         [layout.bars.length, plotRight, plotLeft],
     );
 
-    const xAxisTicks = useMemo(
-        () =>
-            shownTickIndices.map(i => {
-                const bar = layout.bars[i];
-                const cx = (xScale(bar.id) ?? plotLeft) + xScale.bandwidth() / 2;
-                return {
-                    key: bar.id,
-                    x: cx,
-                    label: truncateLabel(bar.label, maxLabelChars),
-                };
-            }),
-        [shownTickIndices, layout.bars, xScale, plotLeft, maxLabelChars],
-    );
+    const xAxisTicks = useMemo(() => {
+        const positions = shownTickIndices.map(i => (xScale(layout.bars[i].id) ?? plotLeft) + xScale.bandwidth() / 2);
+        const labelChars = fitTickLabelChars(positions, plotRight - plotLeft, 13);
+        return shownTickIndices.map((i, idx) => ({
+            key: layout.bars[i].id,
+            x: positions[idx],
+            label: truncateLabel(layout.bars[i].label, labelChars),
+        }));
+    }, [shownTickIndices, layout.bars, xScale, plotLeft, plotRight]);
 
     const hasZeroInDomain = yScale.domain()[0] <= 0 && yScale.domain()[1] >= 0;
     const zeroY = hasZeroInDomain ? yScale(0) : plotBottom;
@@ -133,7 +129,7 @@ export function WaterfallChart({
         if (layout.bars.some(b => b.kind === "start" || b.kind === "total")) {
             items.push({
                 id: "totals",
-                label: `${charts.waterfallStart} / ${charts.waterfallTotal}`,
+                label: `${copy.charts.waterfallStart} / ${copy.charts.waterfallTotal}`,
                 colorToken: CHART_TOKENS.neutral,
                 variant: "rect",
             });
@@ -141,7 +137,7 @@ export function WaterfallChart({
         if (layout.bars.some(b => b.kind === "delta" && b.value >= 0)) {
             items.push({
                 id: "positive",
-                label: charts.waterfallPositive,
+                label: copy.charts.waterfallPositive,
                 colorToken: CHART_TOKENS.positive,
                 variant: "rect",
             });
@@ -149,7 +145,7 @@ export function WaterfallChart({
         if (layout.bars.some(b => b.kind === "delta" && b.value < 0)) {
             items.push({
                 id: "negative",
-                label: charts.waterfallNegative,
+                label: copy.charts.waterfallNegative,
                 colorToken: CHART_TOKENS.negative,
                 variant: "rect",
             });
@@ -157,7 +153,7 @@ export function WaterfallChart({
         if (layout.bars.some(b => b.kind === "residual")) {
             items.push({
                 id: "residual",
-                label: charts.waterfallResidual,
+                label: copy.charts.waterfallResidual,
                 colorToken: CHART_TOKENS.invested,
                 variant: "rect",
                 isApproximation: layout.bars.some(b => b.kind === "residual" && b.isApproximation),
@@ -201,7 +197,7 @@ export function WaterfallChart({
         const entries: ChartTooltipEntry[] = [
             {
                 id: "value",
-                label: isAnchor ? charts.valueAxis : charts.waterfallDelta,
+                label: isAnchor ? copy.charts.valueAxis : copy.charts.waterfallDelta,
                 value: isAnchor ? valueFmt(activeBar.value) : signedFmt(activeBar.value),
                 colorToken: resolveStepColor(activeBar),
                 isApproximation: activeBar.isApproximation,
@@ -210,7 +206,7 @@ export function WaterfallChart({
         if (!isAnchor) {
             entries.push({
                 id: "balance",
-                label: charts.waterfallBalance,
+                label: copy.charts.waterfallBalance,
                 value: valueFmt(activeBar.to),
                 colorToken: CHART_TOKENS.muted,
             });
@@ -220,9 +216,9 @@ export function WaterfallChart({
 
     const tableColumns = useMemo<ChartTableColumn[]>(
         () => [
-            { key: "label", label: charts.waterfallStep, align: "left" },
-            { key: "delta", label: charts.waterfallDelta, align: "right" },
-            { key: "balance", label: charts.waterfallBalance, align: "right" },
+            { key: "label", label: copy.charts.waterfallStep, align: "left" },
+            { key: "delta", label: copy.charts.waterfallDelta, align: "right" },
+            { key: "balance", label: copy.charts.waterfallBalance, align: "right" },
         ],
         [],
     );
@@ -234,8 +230,8 @@ export function WaterfallChart({
                 return {
                     id: bar.id,
                     cells: {
-                        label: bar.isApproximation ? `${bar.label} ${charts.approximationSymbol}` : bar.label,
-                        delta: isAnchor ? charts.noDataDash : signedFmt(bar.value),
+                        label: bar.isApproximation ? `${bar.label} ${copy.charts.approximationSymbol}` : bar.label,
+                        delta: isAnchor ? copy.charts.noDataDash : signedFmt(bar.value),
                         balance: valueFmt(bar.to),
                     },
                 };
@@ -245,14 +241,22 @@ export function WaterfallChart({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         const first = layout.bars[0];
         const last = layout.bars[layout.bars.length - 1];
         return `${title}. ${layout.bars.length} pasos desde ${first.label} (${valueFmt(first.to)}) hasta ${last.label} (${valueFmt(last.to)}).`;
     }, [hasData, layout.bars, title, valueFmt, emptyMessage]);
 
-    const showInlineValues = layout.bars.length <= 10;
+    const widestInlineValue = Math.max(
+        0,
+        ...layout.bars.map(bar =>
+            estimateLabelWidth(
+                bar.kind === "start" || bar.kind === "total" ? valueFmt(bar.value) : signedFmt(bar.value),
+            ),
+        ),
+    );
+    const showInlineValues = layout.bars.length <= 10 && xScale.step() >= widestInlineValue + 4;
 
     return (
         <ChartFrame
@@ -272,15 +276,16 @@ export function WaterfallChart({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveIndex(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
@@ -395,7 +400,7 @@ export function WaterfallChart({
                                         x={barX + barWidth / 2}
                                         y={labelY}
                                         textAnchor="middle"
-                                        fontSize={10}
+                                        fontSize={11}
                                         fontWeight={600}
                                         fill={CHART_TOKENS.ink}
                                     >

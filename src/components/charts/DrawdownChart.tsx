@@ -2,7 +2,7 @@ import { bisector } from "d3-array";
 import { scaleLinear, scaleTime } from "d3-scale";
 import { area as d3Area, line as d3Line } from "d3-shape";
 import { useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
@@ -14,6 +14,7 @@ import {
     formatMadridDateTime,
 } from "./formatters";
 import { computeNumericDomain, computeTimeDomain } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type ChartTableColumn,
@@ -28,8 +29,6 @@ interface NormalizedDrawdownPoint {
     percent: number;
     absolute?: number;
 }
-
-const VIEWBOX_WIDTH = 760;
 
 export function DrawdownChart({
     title,
@@ -50,6 +49,7 @@ export function DrawdownChart({
 }: DrawdownChartProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const normalized = useMemo<NormalizedDrawdownPoint[]>(
@@ -120,7 +120,7 @@ export function DrawdownChart({
     const marginRight = 20;
 
     const plotLeft = marginLeft;
-    const plotRight = VIEWBOX_WIDTH - marginRight;
+    const plotRight = chartWidth - marginRight;
     const plotTop = marginTop;
     const plotBottom = svgHeight - marginBottom;
     const plotWidth = Math.max(100, plotRight - plotLeft);
@@ -148,14 +148,15 @@ export function DrawdownChart({
         return gen(normalized) ?? "";
     }, [normalized, xScale, yScale]);
 
+    const xTickCount = Math.max(2, Math.min(6, Math.floor(plotWidth / 96)));
     const xAxisTicks = useMemo(
         () =>
-            xScale.ticks(6).map(d => ({
+            xScale.ticks(xTickCount).map(d => ({
                 key: String(d.getTime()),
                 x: xScale(d),
                 label: xAxisFormatter(d),
             })),
-        [xScale, xAxisFormatter],
+        [xScale, xAxisFormatter, xTickCount],
     );
 
     const yAxisTicks = useMemo(
@@ -216,7 +217,7 @@ export function DrawdownChart({
         if (rect.width <= 0) {
             return;
         }
-        const relX = ((event.clientX - rect.left) / rect.width) * VIEWBOX_WIDTH;
+        const relX = ((event.clientX - rect.left) / rect.width) * chartWidth;
         const clampedX = Math.max(plotLeft, Math.min(plotRight, relX));
         const targetTime = xScale.invert(clampedX).getTime();
         const idx = pointBisector(normalized, targetTime);
@@ -256,7 +257,7 @@ export function DrawdownChart({
         const entries: ChartTooltipEntry[] = [
             {
                 id: "percent",
-                label: charts.drawdownPercent,
+                label: copy.charts.drawdownPercent,
                 value: formatPercent(activePoint.percent),
                 colorToken,
             },
@@ -264,7 +265,7 @@ export function DrawdownChart({
         if (typeof activePoint.absolute === "number") {
             entries.push({
                 id: "absolute",
-                label: charts.drawdownAbsolute,
+                label: copy.charts.drawdownAbsolute,
                 value: formatMoney(activePoint.absolute),
                 colorToken: CHART_TOKENS.muted,
             });
@@ -274,11 +275,11 @@ export function DrawdownChart({
 
     const tableColumns = useMemo<ChartTableColumn[]>(() => {
         const cols: ChartTableColumn[] = [
-            { key: "date", label: charts.dateAxis, align: "left" },
-            { key: "percent", label: charts.drawdownPercent, align: "right" },
+            { key: "date", label: copy.charts.dateAxis, align: "left" },
+            { key: "percent", label: copy.charts.drawdownPercent, align: "right" },
         ];
         if (hasAbsolute) {
-            cols.push({ key: "absolute", label: charts.drawdownAbsolute, align: "right" });
+            cols.push({ key: "absolute", label: copy.charts.drawdownAbsolute, align: "right" });
         }
         return cols;
     }, [hasAbsolute]);
@@ -291,7 +292,10 @@ export function DrawdownChart({
                     date: formatMadridDateTime(p.date),
                     percent: formatPercent(p.percent),
                     ...(hasAbsolute
-                        ? { absolute: typeof p.absolute === "number" ? formatMoney(p.absolute) : charts.noDataDash }
+                        ? {
+                              absolute:
+                                  typeof p.absolute === "number" ? formatMoney(p.absolute) : copy.charts.noDataDash,
+                          }
                         : {}),
                 },
             })),
@@ -303,11 +307,11 @@ export function DrawdownChart({
             return null;
         }
         const recoveryText = episodeGeometry.recoveryDate
-            ? `${charts.recovery}: ${formatMadridDate(episodeGeometry.recoveryDate)}`
-            : `${charts.recovery}: ${charts.unrecovered}`;
+            ? `${copy.charts.recovery}: ${formatMadridDate(episodeGeometry.recoveryDate)}`
+            : `${copy.charts.recovery}: ${copy.charts.unrecovered}`;
         return (
             <span>
-                {charts.peak}: {formatMadridDate(episodeGeometry.peakDate)} · {charts.valley}:{" "}
+                {copy.charts.peak}: {formatMadridDate(episodeGeometry.peakDate)} · {copy.charts.valley}:{" "}
                 {formatMadridDate(episodeGeometry.valleyDate)} ({episodeGeometry.dropLabel}) · {recoveryText}
             </span>
         );
@@ -315,13 +319,13 @@ export function DrawdownChart({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         if (episodeGeometry) {
             const recoveryText = episodeGeometry.recoveryDate
-                ? `${charts.recovery} el ${formatMadridDate(episodeGeometry.recoveryDate)}`
-                : charts.unrecovered;
-            return `${title}. Mayor caída ${episodeGeometry.dropLabel}, ${charts.peak} ${formatMadridDate(episodeGeometry.peakDate)}, ${charts.valley} ${formatMadridDate(episodeGeometry.valleyDate)}, ${recoveryText}.`;
+                ? `${copy.charts.recovery} el ${formatMadridDate(episodeGeometry.recoveryDate)}`
+                : copy.charts.unrecovered;
+            return `${title}. Mayor caída ${episodeGeometry.dropLabel}, ${copy.charts.peak} ${formatMadridDate(episodeGeometry.peakDate)}, ${copy.charts.valley} ${formatMadridDate(episodeGeometry.valleyDate)}, ${recoveryText}.`;
         }
         const deepest = normalized.reduce((min, p) => (p.percent < min ? p.percent : min), 0);
         return `${title}. Caída máxima observada: ${formatPercent(deepest)}.`;
@@ -345,15 +349,16 @@ export function DrawdownChart({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveIndex(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}

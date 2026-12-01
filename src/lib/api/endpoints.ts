@@ -1,6 +1,6 @@
 import type { APIContext, APIRoute } from "astro";
 import { z } from "astro/zod";
-import { errors as copy } from "../copy/errors";
+import { copy } from "../copy";
 import { ApiError, apiErrorResponse, validationError } from "./errors";
 import type { Query } from "./queries";
 
@@ -31,7 +31,9 @@ export function queryEndpoint<Q extends Query>(
             keys.map(key => {
                 const values = ctx.url.searchParams.getAll(key);
                 if (values.length > 1) {
-                    throw new ApiError(400, "validation_failed", { errors: { [key]: [copy.repeatedParameter] } });
+                    throw new ApiError(400, "validation_failed", {
+                        errors: { [key]: [copy.errors.repeatedParameter] },
+                    });
                 }
                 return [key, values[0]];
             }),
@@ -53,6 +55,6 @@ export async function readJsonBody<S extends z.ZodType>(request: Request, schema
 }
 
 export const passwordSchema = z
-    .string({ error: copy.invalidPassword })
-    .min(1, copy.invalidPassword)
-    .max(128, copy.invalidPassword);
+    .string({ error: copy.errors.invalidPassword })
+    .min(1, copy.errors.invalidPassword)
+    .max(128, copy.errors.invalidPassword);

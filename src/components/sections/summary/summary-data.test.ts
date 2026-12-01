@@ -2,16 +2,16 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { EvolutionDto, StatsSummaryDto } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import {
     buildMarketSparklines,
     buildSummaryChangeRows,
     buildSummaryLineSeries,
     buildSummaryMarketRows,
     buildSummaryReferenceLines,
-    getOrderedMarkets,
     resolveHeroMetric,
 } from "./summary-data.ts";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
 
 function loadFixture<T>(name: string): T {
     const filePath = resolve(process.cwd(), "tests/fixtures/api", name);
@@ -23,11 +23,6 @@ const summaryEmptyFixture = loadFixture<StatsSummaryDto>("summary-empty.json");
 const evolutionFixture = loadFixture<EvolutionDto>("evolution.json");
 
 describe("summary-data", () => {
-    it("orders markets consistently as steam, gamerpay, csfloat", () => {
-        expect(getOrderedMarkets(summaryFixture.markets)).toEqual(["steam", "gamerpay", "csfloat"]);
-        expect(getOrderedMarkets({ csfloat: summaryFixture.markets.csfloat })).toEqual(["csfloat"]);
-    });
-
     it("selects the API bestMarket for the hero KPI when market=all", () => {
         const hero = resolveHeroMetric(summaryFixture, "all");
         expect(hero.kind).toBe("best");

@@ -1,5 +1,5 @@
 import { extent } from "d3-array";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import type {
     CalendarDayDatum,
     ParetoComputedPoint,
@@ -94,6 +94,20 @@ export function selectTickIndices(count: number, maxTicks: number): number[] {
         }
     }
     return indices;
+}
+
+export const LABEL_CHAR_WIDTH = 6.6;
+
+export function estimateLabelWidth(text: string): number {
+    return text.length * LABEL_CHAR_WIDTH;
+}
+
+export function fitTickLabelChars(positions: readonly number[], fallbackGap: number, maxChars: number): number {
+    let gap = fallbackGap;
+    for (let i = 1; i < positions.length; i++) {
+        gap = Math.min(gap, positions[i] - positions[i - 1]);
+    }
+    return Math.max(3, Math.min(maxChars, Math.floor((gap - 8) / LABEL_CHAR_WIDTH)));
 }
 
 export function truncateLabel(text: string, maxChars: number): string {
@@ -240,7 +254,7 @@ function buildSingleCalendarBlock(
                 if (!prev || weekIndex - prev.weekIndex >= 3) {
                     monthMarkers.push({
                         monthIndex,
-                        label: charts.monthsShort[monthIndex] ?? "",
+                        label: copy.charts.monthsShort[monthIndex] ?? "",
                         weekIndex,
                     });
                 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type SetStateAction } from "react";
 import { toSearchParams, type Query } from "../api/queries";
 import { rangeToDates, type Range } from "../filters";
-import { errors as copy } from "../copy/errors";
+import { copy } from "../copy";
 import { ClientApiError, fetchApi } from "./api";
 
 type Status = "idle" | "loading" | "error";
@@ -35,7 +35,7 @@ export function useFilteredData<T, Q extends Query = Query>(endpoint: string, in
                 const apiError =
                     error instanceof ClientApiError
                         ? error
-                        : new ClientApiError(503, { code: "api_unavailable", message: copy.api_unavailable });
+                        : new ClientApiError(503, { code: "api_unavailable", message: copy.errors.api_unavailable });
                 setState(current => ({ ...current, status: "error", error: apiError }));
             },
         );

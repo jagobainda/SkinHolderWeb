@@ -4,7 +4,7 @@ import { ApiError, apiErrorResponse, isApiUnavailableError, isSessionExpiredErro
 import type { AuthUserDto } from "./lib/api/types";
 import { isCsrfSafe } from "./lib/auth/csrf";
 import { loginHref } from "./lib/auth/return-to";
-import { errors as copy } from "./lib/copy/errors";
+import { copy } from "./lib/copy";
 
 declare global {
     namespace App {
@@ -92,7 +92,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
         }
 
         const status = isApiUnavailableError(error) ? 503 : error instanceof ApiError ? error.status : 500;
-        const message = error instanceof ApiError ? error.message : copy.request_failed;
+        const message = error instanceof ApiError ? error.message : copy.errors.request_failed;
         if (status >= 500 && !isErrorPage) {
             const rendered = await next("/500").catch(() => undefined);
             if (rendered && rendered.status !== 404 && rendered.body) {

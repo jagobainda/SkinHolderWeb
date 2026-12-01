@@ -7,8 +7,8 @@ import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
     computePagination,
-    getVisibleMarkets,
     normalizePageSize,
+    rankItemsByLargestValue,
     summarizeAttributionStatuses,
 } from "./mappers.ts";
 
@@ -25,9 +25,7 @@ const attributionFixture = JSON.parse(
 ) as AttributionDto;
 
 describe("registros mappers", () => {
-    it("resolves visible markets and normalizes page sizes", () => {
-        expect(getVisibleMarkets("all")).toEqual(["steam", "gamerpay", "csfloat"]);
-        expect(getVisibleMarkets("steam")).toEqual(["steam"]);
+    it("normalizes page sizes", () => {
         expect(normalizePageSize(25)).toBe(25);
         expect(normalizePageSize(50)).toBe(50);
         expect(normalizePageSize(100)).toBe(100);
@@ -118,5 +116,19 @@ describe("registros mappers", () => {
         expect(counts.new).toBe(1);
         expect(counts.disappeared).toBe(1);
         expect(counts.retained).toBe(27);
+    });
+
+    it("ranks items by their largest absolute value across the visible markets", () => {
+        const ranked = rankItemsByLargestValue(attributionFixture.items, ["steam", "csfloat"]);
+        const scores = ranked.map(item =>
+            Math.max(0, Math.abs(item.markets.steam?.value ?? 0), Math.abs(item.markets.csfloat?.value ?? 0)),
+        );
+        expect(ranked).toHaveLength(attributionFixture.items.length);
+        expect(scores).toEqual([...scores].sort((left, right) => right - left));
+
+        const detailRanked = rankItemsByLargestValue(registroDetailFixture.items, ["steam"]);
+        expect(detailRanked[0].markets.steam?.value).toBe(
+            Math.max(...registroDetailFixture.items.map(item => item.markets.steam?.value ?? 0)),
+        );
     });
 });

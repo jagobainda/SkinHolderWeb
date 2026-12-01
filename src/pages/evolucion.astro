@@ -1,7 +1,6 @@
 ---
 import { getEntry } from "astro:content";
 import EvolutionPage from "../components/pages/EvolutionPage.astro";
-import { ApiError } from "../lib/api/errors.ts";
 import { loadPageData } from "../lib/api/page.ts";
 import { getEvolution } from "../lib/api/server.ts";
 import { parsePageFilters, rangeToDates } from "../lib/filters.ts";
@@ -16,17 +15,7 @@ const apiQuery = {
     granularity: filters.granularity === "record" ? undefined : filters.granularity,
 };
 
-const result = await loadPageData(Astro, async () => {
-    try {
-        const evolution = await getEvolution(Astro, apiQuery);
-        return { evolution, initialError: null as string | null };
-    } catch (error) {
-        if (error instanceof ApiError && error.status === 400) {
-            return { evolution: null, initialError: error.message };
-        }
-        throw error;
-    }
-});
+const result = await loadPageData(Astro, () => getEvolution(Astro, apiQuery), { badRequestAsInitialError: true });
 
 if (!result.ok) return result.response;
 ---
@@ -36,7 +25,7 @@ if (!result.ok) return result.response;
     heading={page.data.heading}
     description={page.data.description}
     username={Astro.locals.user?.username}
-    initialEvolution={result.data.evolution}
+    initialEvolution={result.data.data}
     initialQuery={filters}
     initialError={result.data.initialError}
 />

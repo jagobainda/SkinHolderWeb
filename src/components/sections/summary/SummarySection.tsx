@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import { LineChart, Sparkline } from "../../charts/index.ts";
 import {
     ApproxIndicator,
@@ -20,16 +21,15 @@ import {
 import type { EvolutionDto, MarketFilter, StatsSummaryDto } from "../../../lib/api/types.ts";
 import { ClientApiError, fetchApi } from "../../../lib/client/api.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, rangeToDates, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatDateTime, formatMoney } from "../../../lib/format.ts";
+import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 import {
     buildSummaryChangeRows,
     buildSummaryLineSeries,
     buildSummaryMarketRows,
     buildSummaryReferenceLines,
-    getOrderedMarkets,
-    MARKET_CHART_TOKEN,
     resolveHeroMetric,
     type SummaryChangeRow,
     type SummaryMarketRow,
@@ -93,7 +93,7 @@ export function SummarySection({
     initialQuery,
     initialError = null,
 }: SummarySectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const {
         data: summary,
         query,
@@ -115,7 +115,6 @@ export function SummarySection({
     const evolutionControllerRef = useRef<AbortController | null>(null);
 
     useEffect(() => {
-        setHydrated(true);
         return () => evolutionControllerRef.current?.abort();
     }, []);
 

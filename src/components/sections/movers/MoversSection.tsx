@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import { BarChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
@@ -17,18 +18,12 @@ import {
 } from "../../ui/index.ts";
 import type { Market, MarketFilter, MarketMoversDto, MoverDto, MoversDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Period } from "../../../lib/filters.ts";
 import { formatDate, formatInteger } from "../../../lib/format.ts";
-import { getOrderedMarkets, resolveDetailMarket } from "../markets/shared.ts";
-import {
-    ItemLink,
-    MarketPicker,
-    NoRegistrosState,
-    RegistroRef,
-    RequestState,
-    useHydrated,
-} from "../markets/SharedBlocks.tsx";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
+import { resolveDetailMarket } from "../markets/shared.ts";
+import { ItemLink, MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../markets/SharedBlocks.tsx";
 import {
     buildMoverBars,
     getLimitOptions,
@@ -133,7 +128,7 @@ function MoverRanking({ dto, market, metric }: { dto: MarketMoversDto; market: M
                     description={section.chartDescription}
                     data={bars}
                     orientation="horizontal"
-                    colorMode="custom"
+                    colorMode="polarity"
                     valuePreset={metric === "percent" ? "signedPercent" : "signedMoney"}
                     valueAxisLabel={section.valueAxis}
                 />

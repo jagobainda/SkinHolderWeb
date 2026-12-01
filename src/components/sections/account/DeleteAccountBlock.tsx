@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { Button, ConfirmDialog, SectionHeader, TextField } from "../../ui/index.ts";
 import { fetchApi } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { splitServerError, toClientApiError, validateDeletePassword } from "./account-data.ts";
 import { useCooldown } from "./use-cooldown.ts";
 

@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { HoldingDto, ItemChangePeriod, ItemsDto, Market, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatDateTime, formatInteger, formatMoney } from "../../../lib/format.ts";
+import { getVisibleMarkets } from "../../../lib/markets.ts";
 import {
     ApproxIndicator,
     Button,
@@ -25,11 +27,9 @@ import {
     type SelectOption,
 } from "../../ui/index.ts";
 import {
-    ITEMS_SORT_KEYS,
     buildPositionSummaryRows,
     filterHoldingsByQuery,
     getHoldingSortValue,
-    getVisibleMarkets,
     resolveTableMarket,
     summarizeHoldingsTotals,
     type ItemsSortKey,
@@ -127,23 +127,17 @@ function buildStaticHref(
 }
 
 export function ItemsSection({ initialData, initialMarket, initialRange, initialTableState }: ItemsSectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const [searchQuery, setSearchQuery] = useState(initialTableState.q);
     const [sortKey, setSortKey] = useState<ItemsSortKey>(initialTableState.sort);
     const [sortDir, setSortDir] = useState<SortDirection>(initialTableState.dir);
     const [selectedTableMarket, setSelectedTableMarket] = useState<Market>(initialTableState.tableMarket);
-    const [externalSortVersion, setExternalSortVersion] = useState(0);
-    const tableWrapperRef = useRef<HTMLDivElement>(null);
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<ItemsDto, ItemsFilterQuery>(
         "/api/stats/items",
         { market: initialMarket, range: initialRange },
         initialData,
     );
-
-    useEffect(() => {
-        setHydrated(true);
-    }, []);
 
     const visibleMarkets = useMemo(() => getVisibleMarkets(query.market), [query.market]);
     const activeTableMarket = resolveTableMarket(query.market, selectedTableMarket);
@@ -184,10 +178,9 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         });
     };
 
-    const handleExternalSort = (nextKey: ItemsSortKey, nextDir: SortDirection) => {
+    const handleSortChange = (nextKey: ItemsSortKey, nextDir: SortDirection) => {
         setSortKey(nextKey);
         setSortDir(nextDir);
-        setExternalSortVersion(prev => prev + 1);
         syncClientParams({
             q: searchQuery,
             sort: nextKey,
@@ -451,35 +444,6 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         ];
     }, [activeTableMarket, data.baselines, hasRegistro]);
 
-    useEffect(() => {
-        const container = tableWrapperRef.current;
-        if (!container) return;
-
-        const observer = new MutationObserver(() => {
-            const headers = Array.from(container.querySelectorAll<HTMLTableCellElement>("thead th"));
-            const activeIndex = headers.findIndex(th => {
-                const state = th.getAttribute("aria-sort");
-                return state === "ascending" || state === "descending";
-            });
-            if (activeIndex < 0) return;
-            const nextKey = ITEMS_SORT_KEYS[activeIndex];
-            const nextDir: SortDirection =
-                headers[activeIndex].getAttribute("aria-sort") === "ascending" ? "asc" : "desc";
-            if (!nextKey) return;
-            setSortKey(prev => (prev === nextKey ? prev : nextKey));
-            setSortDir(prev => (prev === nextDir ? prev : nextDir));
-            syncClientParams({
-                q: searchQuery,
-                sort: nextKey,
-                dir: nextDir,
-                tableMarket: query.market === "all" ? activeTableMarket : undefined,
-            });
-        });
-
-        observer.observe(container, { attributes: true, attributeFilter: ["aria-sort"], subtree: true });
-        return () => observer.disconnect();
-    }, [activeTableMarket, query.market, searchQuery, externalSortVersion]);
-
     const positionColumns = useMemo<DataTableColumn<PositionMarketRow>[]>(
         () => [
             {
@@ -720,7 +684,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                     options={SORT_OPTIONS}
                                     value={sortKey}
                                     onChange={event =>
-                                        handleExternalSort(event.currentTarget.value as ItemsSortKey, sortDir)
+                                        handleSortChange(event.currentTarget.value as ItemsSortKey, sortDir)
                                     }
                                 />
                             </div>
@@ -730,7 +694,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                     variant="secondary"
                                     size="sm"
                                     fullWidth
-                                    onClick={() => handleExternalSort(sortKey, sortDir === "asc" ? "desc" : "asc")}
+                                    onClick={() => handleSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")}
                                     aria-label={`${copy.items.sortDirectionLabel}: ${
                                         sortDir === "asc" ? copy.items.sortAsc : copy.items.sortDesc
                                     }`}
@@ -745,33 +709,27 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             </div>
                         </div>
 
-                        <div ref={tableWrapperRef}>
-                            <DataTable
-                                key={`${activeTableMarket}-${externalSortVersion}`}
-                                columns={holdingsColumns}
-                                rows={filteredHoldings}
-                                rowKey={row => String(row.itemId)}
-                                caption={copy.items.tableCaption(copy.common.markets[activeTableMarket])}
-                                initialSortKey={sortKey}
-                                initialSortDirection={sortDir}
-                                className="[&_th]:whitespace-nowrap"
-                                emptyState={
-                                    <EmptyState
-                                        title={copy.items.emptySearchTitle}
-                                        description={copy.items.emptySearchDescription(searchQuery.trim())}
-                                        action={
-                                            <Button
-                                                variant="secondary"
-                                                size="sm"
-                                                onClick={() => handleSearchChange("")}
-                                            >
-                                                {copy.items.clearSearch}
-                                            </Button>
-                                        }
-                                    />
-                                }
-                            />
-                        </div>
+                        <DataTable
+                            columns={holdingsColumns}
+                            rows={filteredHoldings}
+                            rowKey={row => String(row.itemId)}
+                            caption={copy.items.tableCaption(copy.common.markets[activeTableMarket])}
+                            sortKey={sortKey}
+                            sortDirection={sortDir}
+                            onSortChange={(nextKey, nextDir) => handleSortChange(nextKey as ItemsSortKey, nextDir)}
+                            className="[&_th]:whitespace-nowrap"
+                            emptyState={
+                                <EmptyState
+                                    title={copy.items.emptySearchTitle}
+                                    description={copy.items.emptySearchDescription(searchQuery.trim())}
+                                    action={
+                                        <Button variant="secondary" size="sm" onClick={() => handleSearchChange("")}>
+                                            {copy.items.clearSearch}
+                                        </Button>
+                                    }
+                                />
+                            }
+                        />
                     </section>
                 </div>
             )}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fixture from "../../../../tests/fixtures/api/markets.json";
 import type { LiquidationDto, MarketsDto } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import {
     buildHistoryRows,
     buildLiquidationRows,
@@ -12,16 +12,11 @@ import {
     grossNullReason,
     netNullReason,
 } from "./markets-data.ts";
-import { getOrderedMarkets, missingPriceReason, resolveDetailMarket } from "./shared.ts";
+import { missingPriceReason, resolveDetailMarket } from "./shared.ts";
 
 const markets = fixture as unknown as MarketsDto;
 
 describe("shared market helpers", () => {
-    it("orders markets as steam, gamerpay, csfloat and only keeps present keys", () => {
-        expect(getOrderedMarkets({ csfloat: 1, steam: 2 })).toEqual(["steam", "csfloat"]);
-        expect(getOrderedMarkets(markets.liquidation)).toEqual(["steam", "gamerpay", "csfloat"]);
-    });
-
     it("keeps the preferred detail market only when it is available", () => {
         expect(resolveDetailMarket(["steam", "csfloat"], "csfloat")).toBe("csfloat");
         expect(resolveDetailMarket(["steam", "csfloat"], "gamerpay")).toBe("steam");

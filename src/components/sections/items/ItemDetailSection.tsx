@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { ItemHistoryDto, ItemSnapshotDto, Market, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatDateTime, formatInteger, formatMoney } from "../../../lib/format.ts";
+import { getVisibleMarkets } from "../../../lib/markets.ts";
 import { LineChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
@@ -25,7 +27,6 @@ import {
     buildItemValueReferenceLines,
     buildItemValueSeries,
     computeHistoryMarketStats,
-    getVisibleMarkets,
     sortHistoryDescending,
     type ItemHoldingContext,
     type ItemMarketSummary,
@@ -55,17 +56,13 @@ export function ItemDetailSection({
     initialMarket,
     initialRange,
 }: ItemDetailSectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<ItemHistoryDto, ItemHistoryFilterQuery>(
         `/api/stats/items/${initialData.itemId}/history`,
         { market: initialMarket, range: initialRange },
         initialData,
     );
-
-    useEffect(() => {
-        setHydrated(true);
-    }, []);
 
     const visibleMarkets = useMemo(() => getVisibleMarkets(query.market), [query.market]);
     const marketStats = useMemo(

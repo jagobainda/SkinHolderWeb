@@ -1,7 +1,7 @@
 import type { AuthSessionDto } from "../../../lib/api/types.ts";
 import { deriveDeviceName } from "../../../lib/auth/device-name.ts";
 import { ClientApiError } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 
 export type PasswordField = "currentPassword" | "newPassword" | "confirmPassword";
 export type PasswordForm = Record<PasswordField, string>;

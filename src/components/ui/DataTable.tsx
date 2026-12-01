@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { copy } from "../../lib/copy/index.ts";
+import { copy } from "../../lib/copy.ts";
 
 export interface DataTableColumn<T> {
     readonly key: string;
@@ -21,13 +21,16 @@ export interface DataTableProps<T> {
     caption?: string;
     showCaption?: boolean;
     initialSortKey?: string;
-    initialSortDirection?: "asc" | "desc";
+    initialSortDirection?: SortDirection;
+    sortKey?: string | null;
+    sortDirection?: SortDirection;
+    onSortChange?: (sortKey: string, sortDirection: SortDirection) => void;
     stackedMobile?: boolean;
     emptyState?: ReactNode;
     className?: string;
 }
 
-type SortDirection = "asc" | "desc";
+export type SortDirection = "asc" | "desc";
 
 function compareValues(
     a: string | number | null | undefined,
@@ -57,12 +60,17 @@ export function DataTable<T>({
     showCaption = false,
     initialSortKey,
     initialSortDirection = "asc",
+    sortKey: controlledSortKey,
+    sortDirection: controlledSortDirection,
+    onSortChange,
     stackedMobile = true,
     emptyState,
     className = "",
 }: DataTableProps<T>) {
-    const [sortKey, setSortKey] = useState<string | null>(initialSortKey ?? null);
-    const [sortDirection, setSortDirection] = useState<SortDirection>(initialSortDirection);
+    const [internalSortKey, setInternalSortKey] = useState<string | null>(initialSortKey ?? null);
+    const [internalSortDirection, setInternalSortDirection] = useState<SortDirection>(initialSortDirection);
+    const sortKey = controlledSortKey !== undefined ? controlledSortKey : internalSortKey;
+    const sortDirection = controlledSortDirection ?? internalSortDirection;
 
     const sortedRows = useMemo(() => {
         if (!sortKey) return rows;
@@ -73,12 +81,10 @@ export function DataTable<T>({
     }, [columns, rows, sortDirection, sortKey]);
 
     const handleSort = (columnKey: string) => {
-        if (sortKey === columnKey) {
-            setSortDirection(prev => (prev === "asc" ? "desc" : "asc"));
-        } else {
-            setSortKey(columnKey);
-            setSortDirection("asc");
-        }
+        const nextDirection: SortDirection = sortKey === columnKey && sortDirection === "asc" ? "desc" : "asc";
+        setInternalSortKey(columnKey);
+        setInternalSortDirection(nextDirection);
+        onSortChange?.(columnKey, nextDirection);
     };
 
     if (rows.length === 0 && emptyState) {

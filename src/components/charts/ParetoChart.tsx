@@ -1,12 +1,13 @@
 import { scaleBand, scaleLinear } from "d3-scale";
 import { line as d3Line } from "d3-shape";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { defaultFormatMoney, defaultFormatPercent } from "./formatters";
 import { computeParetoSeries, truncateLabel } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type ChartLegendItem,
@@ -17,7 +18,6 @@ import {
     type ParetoComputedPoint,
 } from "./types";
 
-const VIEWBOX_WIDTH = 760;
 const MAX_BAR_WIDTH = 24;
 
 export function ParetoChart({
@@ -31,7 +31,7 @@ export function ParetoChart({
     className,
     items,
     barColorToken = CHART_TOKENS.neutral,
-    lineColorToken = CHART_TOKENS.accent,
+    lineColorToken = CHART_TOKENS.ink,
     formatValue = defaultFormatMoney,
     formatPercent = value => defaultFormatPercent(value, 1),
     thresholdPercent = 80,
@@ -39,6 +39,7 @@ export function ParetoChart({
 }: ParetoChartProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const computed = useMemo(() => computeParetoSeries(items, thresholdPercent), [items, thresholdPercent]);
@@ -52,7 +53,7 @@ export function ParetoChart({
     const marginRight = 24;
 
     const plotLeft = marginLeft;
-    const plotRight = VIEWBOX_WIDTH - marginRight;
+    const plotRight = chartWidth - marginRight;
     const plotTop = marginTop;
     const plotBottom = svgHeight - marginBottom;
 
@@ -100,11 +101,13 @@ export function ParetoChart({
 
     const thresholdPoint = computed.thresholdIndex >= 0 ? (computed.points[computed.thresholdIndex] ?? null) : null;
     const thresholdY = yScale(thresholdPercent);
+    const thresholdX = thresholdPoint ? (xScale(thresholdPoint.id) ?? plotLeft) + xScale.bandwidth() / 2 : plotLeft;
+    const thresholdLabelAtEnd = thresholdX > plotRight - 96;
 
     const legendItems = useMemo<ChartLegendItem[]>(
         () => [
-            { id: "share", label: charts.individualShare, colorToken: barColorToken, variant: "rect" },
-            { id: "cumulative", label: charts.cumulativeShare, colorToken: lineColorToken, variant: "line" },
+            { id: "share", label: copy.charts.individualShare, colorToken: barColorToken, variant: "rect" },
+            { id: "cumulative", label: copy.charts.cumulativeShare, colorToken: lineColorToken, variant: "line" },
         ],
         [barColorToken, lineColorToken],
     );
@@ -143,13 +146,13 @@ export function ParetoChart({
         const entries: ChartTooltipEntry[] = [
             {
                 id: "cumulative",
-                label: charts.cumulativeShare,
+                label: copy.charts.cumulativeShare,
                 value: formatPercent(activePoint.cumulativePercent),
                 colorToken: lineColorToken,
             },
             {
                 id: "share",
-                label: charts.individualShare,
+                label: copy.charts.individualShare,
                 value: formatPercent(activePoint.sharePercent),
                 colorToken: barColorToken,
             },
@@ -157,7 +160,7 @@ export function ParetoChart({
         if (activePoint.value !== null) {
             entries.push({
                 id: "raw",
-                label: charts.valueAxis,
+                label: copy.charts.valueAxis,
                 value: formatValue(activePoint.value),
                 colorToken: CHART_TOKENS.muted,
             });
@@ -168,14 +171,14 @@ export function ParetoChart({
     const tableColumns = useMemo<ChartTableColumn[]>(() => {
         const cols: ChartTableColumn[] = [
             { key: "rank", label: "#", align: "right" },
-            { key: "label", label: charts.paretoItem, align: "left" },
+            { key: "label", label: copy.charts.paretoItem, align: "left" },
         ];
         if (hasRawValues) {
-            cols.push({ key: "value", label: charts.valueAxis, align: "right" });
+            cols.push({ key: "value", label: copy.charts.valueAxis, align: "right" });
         }
         cols.push(
-            { key: "share", label: charts.individualShare, align: "right" },
-            { key: "cumulative", label: charts.cumulativeShare, align: "right" },
+            { key: "share", label: copy.charts.individualShare, align: "right" },
+            { key: "cumulative", label: copy.charts.cumulativeShare, align: "right" },
         );
         return cols;
     }, [hasRawValues]);
@@ -187,7 +190,9 @@ export function ParetoChart({
                 cells: {
                     rank: String(pt.index),
                     label: pt.label,
-                    ...(hasRawValues ? { value: pt.value !== null ? formatValue(pt.value) : charts.noDataDash } : {}),
+                    ...(hasRawValues
+                        ? { value: pt.value !== null ? formatValue(pt.value) : copy.charts.noDataDash }
+                        : {}),
                     share: formatPercent(pt.sharePercent),
                     cumulative: formatPercent(pt.cumulativePercent),
                 },
@@ -197,14 +202,14 @@ export function ParetoChart({
 
     const summaryStrip = thresholdPoint ? (
         <span>
-            {charts.paretoThreshold}: {thresholdPoint.index} de {computed.points.length} (
+            {copy.charts.paretoThreshold}: {thresholdPoint.index} de {computed.points.length} (
             {formatPercent(thresholdPoint.cumulativePercent)})
         </span>
     ) : null;
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         const thresholdText = thresholdPoint
             ? `El umbral del ${thresholdPercent} % se alcanza en la posición ${thresholdPoint.index} con ${formatPercent(thresholdPoint.cumulativePercent)}.`
@@ -231,15 +236,16 @@ export function ParetoChart({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveIndex(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
@@ -266,7 +272,7 @@ export function ParetoChart({
                             x={plotRight}
                             y={thresholdY - 4}
                             textAnchor="end"
-                            fontSize={10}
+                            fontSize={11}
                             fontWeight={600}
                             fill={CHART_TOKENS.muted}
                         >
@@ -312,17 +318,17 @@ export function ParetoChart({
                     {thresholdPoint ? (
                         <g aria-hidden="true" className="tabular-nums">
                             <circle
-                                cx={(xScale(thresholdPoint.id) ?? plotLeft) + xScale.bandwidth() / 2}
+                                cx={thresholdX}
                                 cy={yScale(thresholdPoint.cumulativePercent)}
                                 r={4.5}
-                                fill={lineColorToken}
+                                fill={CHART_TOKENS.accent}
                                 stroke={CHART_TOKENS.paper}
                                 strokeWidth={2}
                             />
                             <text
-                                x={(xScale(thresholdPoint.id) ?? plotLeft) + xScale.bandwidth() / 2 + 8}
+                                x={thresholdLabelAtEnd ? thresholdX - 8 : thresholdX + 8}
                                 y={Math.max(plotTop + 12, yScale(thresholdPoint.cumulativePercent) - 10)}
-                                textAnchor="start"
+                                textAnchor={thresholdLabelAtEnd ? "end" : "start"}
                                 fontSize={11}
                                 fontWeight={600}
                                 fill={CHART_TOKENS.ink}

@@ -1,3 +1,4 @@
+import { estimateLabelWidth } from "./math";
 import { CHART_TOKENS } from "./types";
 
 export interface HorizontalGridProps {
@@ -97,16 +98,26 @@ export function XAxisBottom({
     baselineStroke = CHART_TOKENS.ink,
     baselineWidth = 2,
 }: XAxisBottomProps) {
+    const anchorAt = (x: number) => (x <= x1 + 12 ? "start" : x >= x2 - 12 ? "end" : "middle");
+    const extent = (tick: XAxisBottomProps["ticks"][number]) => {
+        const width = estimateLabelWidth(tick.label);
+        const anchor = anchorAt(tick.x);
+        const left = anchor === "start" ? tick.x : anchor === "end" ? tick.x - width : tick.x - width / 2;
+        return { left, right: left + width };
+    };
+    const visibleTicks: XAxisBottomProps["ticks"][number][] = [];
+    for (const tick of ticks) {
+        const previous = visibleTicks[visibleTicks.length - 1];
+        if (!previous || extent(tick).left >= extent(previous).right + 8) {
+            visibleTicks.push(tick);
+        }
+    }
+
     return (
         <g aria-hidden="true" className="tabular-nums">
             <line x1={x1} x2={x2} y1={y} y2={y} stroke={baselineStroke} strokeWidth={baselineWidth} />
-            {ticks.map((tick, idx) => {
-                const anchor =
-                    idx === 0 && tick.x <= x1 + 12
-                        ? "start"
-                        : idx === ticks.length - 1 && tick.x >= x2 - 12
-                          ? "end"
-                          : "middle";
+            {visibleTicks.map(tick => {
+                const anchor = anchorAt(tick.x);
                 return (
                     <text
                         key={tick.key}

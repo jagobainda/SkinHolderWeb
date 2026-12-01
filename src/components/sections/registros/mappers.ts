@@ -2,17 +2,16 @@ import type {
     AttributionDto,
     AttributionItemDto,
     Market,
-    MarketFilter,
+    MarketMap,
     RegistroDetailDto,
     RegistroPointDto,
     RegistroStatsDto,
 } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatDateTime } from "../../../lib/format.ts";
 import type { WaterfallStep } from "../../charts/types.ts";
 import type { SelectOption } from "../../ui/index.ts";
 
-export const MARKET_ORDER: readonly Market[] = ["steam", "gamerpay", "csfloat"] as const;
 export const REGISTROS_PAGE_SIZES = [25, 50, 100] as const;
 export type RegistrosPageSize = (typeof REGISTROS_PAGE_SIZES)[number];
 
@@ -34,9 +33,8 @@ export interface AttributionStatusCounts {
     disappeared: number;
 }
 
-export function getVisibleMarkets(filter: MarketFilter): Market[] {
-    if (filter === "all") return [...MARKET_ORDER];
-    return [filter];
+export function getTotalNullReason(market: Market): string {
+    return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
 }
 
 export function normalizePageSize(raw: number): RegistrosPageSize {
@@ -199,6 +197,14 @@ export function buildAttributionWaterfallSteps(
     });
 
     return steps;
+}
+
+export function rankItemsByLargestValue<T extends { markets: MarketMap<{ value: number | null } | null> }>(
+    items: readonly T[],
+    markets: readonly Market[],
+): T[] {
+    const score = (item: T) => Math.max(0, ...markets.map(market => Math.abs(item.markets[market]?.value ?? 0)));
+    return [...items].sort((left, right) => score(right) - score(left));
 }
 
 export function summarizeAttributionStatuses(items: readonly AttributionItemDto[]): AttributionStatusCounts {

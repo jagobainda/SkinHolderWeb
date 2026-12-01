@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import { BarChart, CalendarHeatmap } from "../../charts/index.ts";
+import { useMemo } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
+import { BarChart, CalendarHeatmap, CHART_TOKENS } from "../../charts/index.ts";
 import {
     ArrowLink,
     Button,
@@ -15,7 +16,7 @@ import {
 } from "../../ui/index.ts";
 import type { ActivityDto, RegistroPointDto, SessionActivityGroupDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatInteger, formatRatio } from "../../../lib/format.ts";
 import { calendarBounds, hoursToDays, summarizeRegistros, toCalendarDays, toMonthlyBars } from "./activity-data.ts";
@@ -100,7 +101,7 @@ const byDeviceColumns: DataTableColumn<SessionActivityGroupDto>[] = [
 ];
 
 export function ActivitySection({ initialActivity, initialQuery, initialError = null }: ActivitySectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const {
         data: activity,
         query,
@@ -109,8 +110,6 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
         error,
         retry,
     } = useFilteredData<ActivityDto | null, ActivityFilterQuery>("/api/stats/activity", initialQuery, initialActivity);
-
-    useEffect(() => setHydrated(true), []);
 
     const monthlyBars = useMemo(() => toMonthlyBars(activity?.months ?? []), [activity]);
     const sessionMonthBars = useMemo(() => toMonthlyBars(activity?.sessions.months ?? []), [activity]);
@@ -204,7 +203,8 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                                     data={sessionMonthBars}
                                     valuePreset="integer"
                                     valueAxisLabel={text.sessions.monthsAxis}
-                                    colorToken="var(--color-series-neutral)"
+                                    categoryLabel={text.monthLabel}
+                                    colorToken={CHART_TOKENS.neutral}
                                 />
                             </div>
                         )}
@@ -319,6 +319,7 @@ function RegistrosBlocks({
                     data={monthlyBars}
                     valuePreset="integer"
                     valueAxisLabel={text.months.axis}
+                    categoryLabel={text.monthLabel}
                 />
             </section>
 

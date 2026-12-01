@@ -56,7 +56,6 @@ export default defineConfig({
                 "form-action 'self'",
                 "img-src 'self' data:",
                 "connect-src 'self'",
-                "frame-src 'none'",
             ],
             scriptDirective: { resources: ["'self'"], strictDynamic: false },
             styleDirective: { resources: ["'self'"] },

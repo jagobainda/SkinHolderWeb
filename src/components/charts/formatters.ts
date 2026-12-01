@@ -1,4 +1,4 @@
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import type { ChartValuePreset } from "./types";
 
 const MADRID_TIME_ZONE = "Europe/Madrid";
@@ -39,7 +39,7 @@ function formatFixedComma(value: number, decimals: number): string {
 
 export function defaultFormatMoney(value: number): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     const normalized = Object.is(value, -0) ? 0 : value;
     return `${formatFixedComma(normalized, 2)} €`;
@@ -47,7 +47,7 @@ export function defaultFormatMoney(value: number): string {
 
 export function defaultFormatSignedMoney(value: number): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     if (value === 0) {
         return "0,00 €";
@@ -58,7 +58,7 @@ export function defaultFormatSignedMoney(value: number): string {
 
 export function defaultFormatPercent(value: number, decimals = 2): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     const normalized = Object.is(value, -0) ? 0 : value;
     const sign = normalized < 0 ? "−" : "";
@@ -67,7 +67,7 @@ export function defaultFormatPercent(value: number, decimals = 2): string {
 
 export function defaultFormatSignedPercent(value: number, decimals = 2): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     if (value === 0) {
         return `${formatFixedComma(0, decimals)} %`;
@@ -78,14 +78,14 @@ export function defaultFormatSignedPercent(value: number, decimals = 2): string 
 
 export function defaultFormatInteger(value: number): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     return String(Math.round(value));
 }
 
 export function defaultFormatNumber(value: number): string {
     if (!Number.isFinite(value)) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     const normalized = Object.is(value, -0) ? 0 : value;
     if (Math.abs(normalized) >= 10000) {
@@ -135,7 +135,7 @@ export function formatMadridDateTime(value: Date | string): string {
 
 export function formatMadridAxisDate(date: Date, spanDays: number): string {
     if (Number.isNaN(date.getTime())) {
-        return charts.noDataDash;
+        return copy.charts.noDataDash;
     }
     if (spanDays > 180) {
         return monthYearFormatter.format(date).replace(".", "");

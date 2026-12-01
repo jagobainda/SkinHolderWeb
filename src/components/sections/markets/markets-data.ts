@@ -8,9 +8,9 @@ import type {
     MarketSaleFeeDto,
     RegistroPointDto,
 } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatMoney, formatPoints } from "../../../lib/format.ts";
-import { getOrderedMarkets } from "./shared.ts";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
 
 export type PairMetric = "spread" | "ratio";
 export type MarketPair = { key: string; market: Market; referenceMarket: Market };

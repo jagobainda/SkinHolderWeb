@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type {
     AttributionDto,
     AttributionItemDto,
@@ -9,13 +10,15 @@ import type {
     RegistroStatsItemDto,
 } from "../../../lib/api/types.ts";
 import { ClientApiError, fetchApi } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref } from "../../../lib/filters.ts";
 import { formatDateTime, formatInteger, formatMoney, formatSignedMoney } from "../../../lib/format.ts";
+import { getVisibleMarkets } from "../../../lib/markets.ts";
 import { WaterfallChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
     Badge,
+    Button,
     DataTable,
     Delta,
     EmptyState,
@@ -33,7 +36,8 @@ import {
 import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
-    getVisibleMarkets,
+    getTotalNullReason,
+    rankItemsByLargestValue,
     summarizeAttributionStatuses,
 } from "./mappers.ts";
 
@@ -45,6 +49,30 @@ export interface RegistroDetailSectionProps {
     compareCandidatesTotal: number;
     initialMarket: MarketFilter;
     initialCompareTo?: number;
+}
+
+const INITIAL_VISIBLE_ITEMS = 10;
+
+interface ItemsVisibilityToggleProps {
+    total: number;
+    expanded: boolean;
+    onToggle: () => void;
+}
+
+function ItemsVisibilityToggle({ total, expanded, onToggle }: ItemsVisibilityToggleProps) {
+    if (total <= INITIAL_VISIBLE_ITEMS) return null;
+    return (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="m-0 text-[12px] text-muted">
+                {expanded ? null : copy.registros.detail.topItemsNote(INITIAL_VISIBLE_ITEMS, total)}
+            </p>
+            <Button variant="secondary" size="sm" aria-expanded={expanded} onClick={onToggle}>
+                {expanded
+                    ? copy.registros.detail.showTopItems(INITIAL_VISIBLE_ITEMS)
+                    : copy.registros.detail.showAllItems(total)}
+            </Button>
+        </div>
+    );
 }
 
 const STATUS_BADGE_VARIANT: Record<AttributionItemDto["status"], BadgeVariant> = {
@@ -65,10 +93,6 @@ function syncDetailUrl(market: MarketFilter, compareTo?: number) {
     window.history.replaceState(window.history.state, "", url);
 }
 
-function getTotalNullReason(market: Market): string {
-    return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
-}
-
 function getItemPriceNullReason(market: Market): string {
     return market === "gamerpay"
         ? copy.items.nullReasons.gamerpayNoPrice
@@ -85,7 +109,7 @@ export function RegistroDetailSection({
     initialCompareTo,
 }: RegistroDetailSectionProps) {
     const registroId = initialDetail.registro.registroId;
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const [market, setMarket] = useState<MarketFilter>(initialMarket);
     const [compareTo, setCompareTo] = useState<number | undefined>(initialCompareTo);
     const [detail, setDetail] = useState<RegistroDetailDto>(initialDetail);
@@ -96,12 +120,13 @@ export function RegistroDetailSection({
         initialAttributionError ? "error" : "idle",
     );
     const [attributionError, setAttributionError] = useState<string | null>(initialAttributionError);
+    const [showAllAttributionItems, setShowAllAttributionItems] = useState(false);
+    const [showAllDetailItems, setShowAllDetailItems] = useState(false);
 
     const detailAbortRef = useRef<AbortController | null>(null);
     const attributionAbortRef = useRef<AbortController | null>(null);
 
     useEffect(() => {
-        setHydrated(true);
         return () => {
             detailAbortRef.current?.abort();
             attributionAbortRef.current?.abort();
@@ -115,6 +140,21 @@ export function RegistroDetailSection({
             buildCompareOptions(compareCandidates, registroId, attribution?.baseline ?? null, compareTo !== undefined),
         [compareCandidates, registroId, attribution?.baseline, compareTo],
     );
+
+    const rankedAttributionItems = useMemo(
+        () => rankItemsByLargestValue(attribution?.items ?? [], visibleMarkets),
+        [attribution?.items, visibleMarkets],
+    );
+    const visibleAttributionItems = showAllAttributionItems
+        ? rankedAttributionItems
+        : rankedAttributionItems.slice(0, INITIAL_VISIBLE_ITEMS);
+    const rankedDetailItems = useMemo(
+        () => rankItemsByLargestValue(detail.items, visibleMarkets),
+        [detail.items, visibleMarkets],
+    );
+    const visibleDetailItems = showAllDetailItems
+        ? rankedDetailItems
+        : rankedDetailItems.slice(0, INITIAL_VISIBLE_ITEMS);
 
     const statusCounts = useMemo(() => summarizeAttributionStatuses(attribution?.items ?? []), [attribution?.items]);
 
@@ -617,7 +657,7 @@ export function RegistroDetailSection({
                             <DataTable
                                 key={`attr-${market}-${attribution.baseline.registroId}`}
                                 columns={attributionColumns}
-                                rows={attribution.items}
+                                rows={visibleAttributionItems}
                                 rowKey={row => String(row.itemId)}
                                 caption={copy.registros.detail.attributionTableCaption}
                                 emptyState={
@@ -626,6 +666,11 @@ export function RegistroDetailSection({
                                         description={copy.registros.detail.emptyAttributionItems}
                                     />
                                 }
+                            />
+                            <ItemsVisibilityToggle
+                                total={rankedAttributionItems.length}
+                                expanded={showAllAttributionItems}
+                                onToggle={() => setShowAllAttributionItems(prev => !prev)}
                             />
                         </div>
                     </>
@@ -653,7 +698,7 @@ export function RegistroDetailSection({
                 <DataTable
                     key={`detail-items-${market}`}
                     columns={detailItemColumns}
-                    rows={detail.items}
+                    rows={visibleDetailItems}
                     rowKey={row => String(row.itemId)}
                     caption={copy.registros.detail.itemsTableCaption}
                     emptyState={
@@ -662,6 +707,11 @@ export function RegistroDetailSection({
                             description={copy.registros.detail.emptyItemsDescription}
                         />
                     }
+                />
+                <ItemsVisibilityToggle
+                    total={rankedDetailItems.length}
+                    expanded={showAllDetailItems}
+                    onToggle={() => setShowAllDetailItems(prev => !prev)}
                 />
             </section>
         </div>

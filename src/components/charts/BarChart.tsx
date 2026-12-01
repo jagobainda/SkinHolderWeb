@@ -1,11 +1,19 @@
 import { scaleBand, scaleLinear } from "d3-scale";
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { HorizontalGrid, VerticalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { resolveValueFormatter } from "./formatters";
-import { computeNumericDomain, selectTickIndices, truncateLabel } from "./math";
+import {
+    computeNumericDomain,
+    estimateLabelWidth,
+    fitTickLabelChars,
+    LABEL_CHAR_WIDTH,
+    selectTickIndices,
+    truncateLabel,
+} from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type BarChartProps,
@@ -14,8 +22,6 @@ import {
     type ChartTableRow,
     type ChartTooltipEntry,
 } from "./types";
-
-const VIEWBOX_WIDTH = 760;
 const MAX_BAR_THICKNESS = 24;
 
 export function BarChart({
@@ -30,17 +36,21 @@ export function BarChart({
     data,
     orientation = "vertical",
     colorMode,
-    colorToken = CHART_TOKENS.accent,
+    colorToken = CHART_TOKENS.ink,
     positiveColorToken = CHART_TOKENS.positive,
     negativeColorToken = CHART_TOKENS.negative,
     formatValue,
     valuePreset = "number",
     valueAxisLabel,
+    categoryLabel = copy.charts.categoryAxis,
+    positiveLabel = copy.charts.polarityPositive,
+    negativeLabel = copy.charts.polarityNegative,
     showValues = true,
     height,
 }: BarChartProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const formatter = useMemo(() => resolveValueFormatter(valuePreset, formatValue), [valuePreset, formatValue]);
@@ -86,12 +96,20 @@ export function BarChart({
     const legendItems = useMemo<ChartLegendItem[]>(() => {
         if (resolvedColorMode === "polarity" && hasNegative && hasPositive) {
             return [
-                { id: "positive", label: charts.waterfallPositive, colorToken: positiveColorToken, variant: "rect" },
-                { id: "negative", label: charts.waterfallNegative, colorToken: negativeColorToken, variant: "rect" },
+                { id: "positive", label: positiveLabel, colorToken: positiveColorToken, variant: "rect" },
+                { id: "negative", label: negativeLabel, colorToken: negativeColorToken, variant: "rect" },
             ];
         }
         return [];
-    }, [resolvedColorMode, hasNegative, hasPositive, positiveColorToken, negativeColorToken]);
+    }, [
+        resolvedColorMode,
+        hasNegative,
+        hasPositive,
+        positiveColorToken,
+        negativeColorToken,
+        positiveLabel,
+        negativeLabel,
+    ]);
 
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (data.length === 0) {
@@ -125,7 +143,7 @@ export function BarChart({
         const entries: ChartTooltipEntry[] = [
             {
                 id: "val",
-                label: valueAxisLabel ?? charts.valueAxis,
+                label: valueAxisLabel ?? copy.charts.valueAxis,
                 value: formatter(activeDatum.value),
                 colorToken: resolveBarColor(activeDatum.value, activeDatum.colorToken),
             },
@@ -133,7 +151,7 @@ export function BarChart({
         if (activeDatum.secondaryValue) {
             entries.push({
                 id: "secondary",
-                label: charts.detail,
+                label: copy.charts.detail,
                 value: activeDatum.secondaryValue,
                 colorToken: CHART_TOKENS.muted,
             });
@@ -143,10 +161,10 @@ export function BarChart({
 
     const tableColumns = useMemo<ChartTableColumn[]>(
         () => [
-            { key: "label", label: charts.categoryAxis, align: "left" },
-            { key: "value", label: valueAxisLabel ?? charts.valueAxis, align: "right" },
+            { key: "label", label: categoryLabel, align: "left" },
+            { key: "value", label: valueAxisLabel ?? copy.charts.valueAxis, align: "right" },
         ],
-        [valueAxisLabel],
+        [categoryLabel, valueAxisLabel],
     );
 
     const tableRows = useMemo<ChartTableRow[]>(
@@ -163,7 +181,7 @@ export function BarChart({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         const sorted = [...data].sort((a, b) => b.value - a.value);
         const top = sorted[0];
@@ -178,13 +196,17 @@ export function BarChart({
         const svgHeight = Math.max(height ?? 0, marginTop + marginBottom + data.length * rowStep, 160);
 
         const maxLabelChars = Math.min(30, Math.max(10, ...data.map(d => d.label.length)));
-        const marginLeft = Math.max(120, Math.min(224, Math.ceil(maxLabelChars * 6.4) + 16));
+        const marginLeft = Math.max(
+            96,
+            Math.min(224, Math.round(chartWidth * 0.3), Math.ceil(maxLabelChars * LABEL_CHAR_WIDTH) + 16),
+        );
+        const labelChars = Math.max(4, Math.floor((marginLeft - 16) / LABEL_CHAR_WIDTH));
         const maxValChars = Math.max(5, ...data.map(d => formatter(d.value).length));
         const rightValReserve = showValues ? Math.min(92, Math.ceil(maxValChars * 6.8) + 14) : 16;
         const leftValReserve = showValues && hasNegative ? Math.min(72, Math.ceil(maxValChars * 6.4) + 12) : 0;
 
         const plotLeft = marginLeft + leftValReserve;
-        const plotRight = VIEWBOX_WIDTH - rightValReserve;
+        const plotRight = chartWidth - rightValReserve;
         const plotTop = marginTop;
         const plotBottom = svgHeight - marginBottom;
 
@@ -224,15 +246,16 @@ export function BarChart({
                     verticalAlign={tooltipVerticalAlign}
                 />
                 <div
+                    ref={chartRef}
                     tabIndex={0}
                     role="group"
-                    aria-label={`${title}. ${charts.keyboardHint}`}
+                    aria-label={`${title}. ${copy.charts.keyboardHint}`}
                     onKeyDown={handleKeyDown}
                     onBlur={() => setActiveIndex(null)}
                     className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
                 >
                     <svg
-                        viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                        viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                         role="img"
                         aria-labelledby={titleId}
                         aria-describedby={descId}
@@ -276,7 +299,7 @@ export function BarChart({
                                         <rect
                                             x={0}
                                             y={bandY - 2}
-                                            width={VIEWBOX_WIDTH}
+                                            width={chartWidth}
                                             height={yScale.bandwidth() + 4}
                                             fill={CHART_TOKENS.surface}
                                             fillOpacity={0.65}
@@ -290,7 +313,7 @@ export function BarChart({
                                         fontWeight={isActive ? 600 : 500}
                                         fill={isActive ? CHART_TOKENS.ink : CHART_TOKENS.muted}
                                     >
-                                        {truncateLabel(d.label, 30)}
+                                        {truncateLabel(d.label, labelChars)}
                                     </text>
                                     <rect
                                         x={rectX}
@@ -316,7 +339,7 @@ export function BarChart({
                                     <rect
                                         x={0}
                                         y={bandY - 3}
-                                        width={VIEWBOX_WIDTH}
+                                        width={chartWidth}
                                         height={Math.max(28, yScale.bandwidth() + 6)}
                                         fill="transparent"
                                         onMouseEnter={() => setActiveIndex(idx)}
@@ -346,7 +369,7 @@ export function BarChart({
         const marginRight = 16;
 
         const plotLeft = marginLeft;
-        const plotRight = VIEWBOX_WIDTH - marginRight;
+        const plotRight = chartWidth - marginRight;
         const plotTop = marginTop;
         const plotBottom = svgHeight - marginBottom;
 
@@ -366,17 +389,16 @@ export function BarChart({
 
         const maxXTicks = Math.max(2, Math.floor((plotRight - plotLeft) / 56));
         const shownIndices = selectTickIndices(data.length, maxXTicks);
-        const xAxisTicks = shownIndices.map(i => {
-            const d = data[i];
-            const bx = (xScale(d.id) ?? plotLeft) + xScale.bandwidth() / 2;
-            return {
-                key: d.id,
-                x: bx,
-                label: truncateLabel(d.label, data.length > 10 ? 7 : 12),
-            };
-        });
+        const tickPositions = shownIndices.map(i => (xScale(data[i].id) ?? plotLeft) + xScale.bandwidth() / 2);
+        const tickLabelChars = fitTickLabelChars(tickPositions, plotRight - plotLeft, data.length > 10 ? 7 : 12);
+        const xAxisTicks = shownIndices.map((i, idx) => ({
+            key: data[i].id,
+            x: tickPositions[idx],
+            label: truncateLabel(data[i].label, tickLabelChars),
+        }));
 
-        const showInlineCaps = showValues && data.length <= 12;
+        const widestCap = Math.max(0, ...data.map(d => estimateLabelWidth(formatter(d.value))));
+        const showInlineCaps = showValues && data.length <= 12 && xScale.step() >= widestCap + 4;
         const activeBarX = activeDatum !== null ? (xScale(activeDatum.id) ?? plotLeft) + xScale.bandwidth() / 2 : null;
         const tooltipAlign: "left" | "right" =
             activeBarX !== null && activeBarX > plotLeft + (plotRight - plotLeft) * 0.55 ? "left" : "right";
@@ -385,15 +407,16 @@ export function BarChart({
             <>
                 <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
                 <div
+                    ref={chartRef}
                     tabIndex={0}
                     role="group"
-                    aria-label={`${title}. ${charts.keyboardHint}`}
+                    aria-label={`${title}. ${copy.charts.keyboardHint}`}
                     onKeyDown={handleKeyDown}
                     onBlur={() => setActiveIndex(null)}
                     className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
                 >
                     <svg
-                        viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                        viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                         role="img"
                         aria-labelledby={titleId}
                         aria-describedby={descId}

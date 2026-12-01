@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { Button, SectionHeader, TextField, Toast } from "../../ui/index.ts";
 import { fetchApi } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import {
     splitServerError,
     toClientApiError,

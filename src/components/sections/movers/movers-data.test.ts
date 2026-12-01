@@ -16,13 +16,11 @@ describe("movers bars", () => {
             label: "Five-SeveN | Angry Mob (Well-Worn)",
             value: 20.03676470588235,
             secondaryValue: "+13,08 €",
-            colorToken: "var(--color-positive)",
         });
         expect(bars.at(-1)).toMatchObject({
             id: "7",
             value: -11.221719457013574,
             secondaryValue: "−12,40 €",
-            colorToken: "var(--color-negative)",
         });
         expect(bars.slice(0, 10).every(bar => bar.value > 0)).toBe(true);
         expect(bars.slice(10).every(bar => bar.value < 0)).toBe(true);

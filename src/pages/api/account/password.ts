@@ -1,26 +1,26 @@
 import { z } from "astro/zod";
 import { apiEndpoint, passwordSchema, readJsonBody } from "../../../lib/api/endpoints";
 import { changePassword } from "../../../lib/api/server";
-import { errors as copy } from "../../../lib/copy/errors";
+import { copy } from "../../../lib/copy";
 
 const schema = z
     .object(
         {
             currentPassword: passwordSchema,
             newPassword: z
-                .string({ error: copy.invalidNewPassword })
-                .min(15, copy.invalidNewPassword)
-                .max(128, copy.invalidNewPassword),
-            confirmPassword: z.string({ error: copy.passwordsDoNotMatch }),
+                .string({ error: copy.errors.invalidNewPassword })
+                .min(15, copy.errors.invalidNewPassword)
+                .max(128, copy.errors.invalidNewPassword),
+            confirmPassword: z.string({ error: copy.errors.passwordsDoNotMatch }),
         },
-        { error: copy.validation_failed },
+        { error: copy.errors.validation_failed },
     )
     .superRefine((body, ctx) => {
         if (body.newPassword !== body.confirmPassword) {
-            ctx.addIssue({ code: "custom", path: ["confirmPassword"], message: copy.passwordsDoNotMatch });
+            ctx.addIssue({ code: "custom", path: ["confirmPassword"], message: copy.errors.passwordsDoNotMatch });
         }
         if (body.currentPassword === body.newPassword) {
-            ctx.addIssue({ code: "custom", path: ["newPassword"], message: copy.samePassword });
+            ctx.addIssue({ code: "custom", path: ["newPassword"], message: copy.errors.samePassword });
         }
     });
 

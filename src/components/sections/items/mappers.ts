@@ -9,11 +9,10 @@ import type {
     PriceExtremeDto,
     RegistroPointDto,
 } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatMoney } from "../../../lib/format.ts";
+import { MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 import { CHART_TOKENS, type LineSeries, type PointAnnotation, type ReferenceLine } from "../../charts/types.ts";
-
-export const MARKET_ORDER: readonly Market[] = ["steam", "gamerpay", "csfloat"] as const;
 
 export const ITEMS_SORT_KEYS = [
     "name",
@@ -70,11 +69,6 @@ export interface ItemMarketSummary {
     maximumPrice: PriceExtremeDto | null;
     minimumPrice: PriceExtremeDto | null;
     breakEven: number | null;
-}
-
-export function getVisibleMarkets(filter: MarketFilter): Market[] {
-    if (filter === "all") return [...MARKET_ORDER];
-    return [filter];
 }
 
 export function resolveTableMarket(filter: MarketFilter, selected: Market): Market {
@@ -241,10 +235,6 @@ export function computeHistoryMarketStats(
     });
 }
 
-function getMarketColorToken(market: Market): string {
-    return CHART_TOKENS[market];
-}
-
 export function buildItemPriceSeries(
     history: readonly ItemSnapshotDto[],
     visibleMarkets: readonly Market[],
@@ -252,7 +242,7 @@ export function buildItemPriceSeries(
     return visibleMarkets.map(market => ({
         id: market,
         label: copy.common.markets[market],
-        colorToken: getMarketColorToken(market),
+        colorToken: MARKET_CHART_TOKEN[market],
         note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: history.map(snapshot => ({
             x: snapshot.registro.date,
@@ -268,7 +258,7 @@ export function buildItemValueSeries(
     return visibleMarkets.map(market => ({
         id: `${market}-value`,
         label: copy.common.markets[market],
-        colorToken: getMarketColorToken(market),
+        colorToken: MARKET_CHART_TOKEN[market],
         isApproximation: true,
         note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: history.map(snapshot => ({
@@ -330,7 +320,7 @@ export function buildItemPriceAnnotations(
     if (!entry) return [];
 
     const annotations: PointAnnotation[] = [];
-    const token = getMarketColorToken(marketFilter);
+    const token = MARKET_CHART_TOKEN[marketFilter];
     if (entry.maximumPrice) {
         annotations.push({
             x: entry.maximumPrice.registro.date,

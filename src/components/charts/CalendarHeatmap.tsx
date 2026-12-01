@@ -1,9 +1,10 @@
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { defaultFormatInteger, formatMadridDate } from "./formatters";
-import { buildCalendarWeeks, type CalendarCell } from "./math";
+import { buildCalendarWeeks, estimateLabelWidth, type CalendarCell } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type CalendarHeatmapProps,
@@ -12,10 +13,8 @@ import {
     type ChartTooltipEntry,
 } from "./types";
 
-const VIEWBOX_WIDTH = 760;
-const CELL_SIZE = 11;
-const CELL_GAP = 2;
-const CELL_STEP = CELL_SIZE + CELL_GAP;
+const MAX_CELL_STEP = 13;
+const MIN_CELL_STEP = 5;
 const MARGIN_LEFT = 42;
 const BLOCK_HEADER_HEIGHT = 22;
 const BLOCK_GAP = 18;
@@ -41,10 +40,11 @@ export function CalendarHeatmap({
     toDate,
     colorToken = CHART_TOKENS.accent,
     formatValue = defaultFormatInteger,
-    unitLabel = charts.countAxis,
+    unitLabel = copy.charts.countAxis,
 }: CalendarHeatmapProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [activeDateKey, setActiveDateKey] = useState<string | null>(null);
 
     const layout = useMemo(() => buildCalendarWeeks(days, fromDate, toDate), [days, fromDate, toDate]);
@@ -62,7 +62,11 @@ export function CalendarHeatmap({
         return list;
     }, [layout.blocks]);
 
-    const blockHeight = BLOCK_HEADER_HEIGHT + 7 * CELL_STEP;
+    const maxWeeks = Math.max(1, ...layout.blocks.map(block => block.weeksCount));
+    const cellStep = Math.max(MIN_CELL_STEP, Math.min(MAX_CELL_STEP, (chartWidth - MARGIN_LEFT - 2) / maxWeeks));
+    const cellSize = cellStep - (cellStep >= 9 ? 2 : 1);
+    const weekdayRows = cellStep >= 9 ? [0, 2, 4, 6] : [0, 6];
+    const blockHeight = BLOCK_HEADER_HEIGHT + 7 * cellStep;
     const svgHeight = Math.max(
         130,
         layout.blocks.length * blockHeight + Math.max(0, layout.blocks.length - 1) * BLOCK_GAP + 12,
@@ -122,7 +126,7 @@ export function CalendarHeatmap({
 
     const scaleLegend = (
         <div className="flex items-center gap-1.5 text-[11px] font-medium text-(--color-muted)">
-            <span>{charts.less}</span>
+            <span>{copy.charts.less}</span>
             <svg width={76} height={12} viewBox="0 0 76 12" aria-hidden="true" className="shrink-0">
                 <rect
                     x={1}
@@ -145,7 +149,7 @@ export function CalendarHeatmap({
                     />
                 ))}
             </svg>
-            <span>{charts.more}</span>
+            <span>{copy.charts.more}</span>
         </div>
     );
 
@@ -158,7 +162,7 @@ export function CalendarHeatmap({
 
     const tableColumns = useMemo<ChartTableColumn[]>(
         () => [
-            { key: "date", label: charts.dateAxis, align: "left" },
+            { key: "date", label: copy.charts.dateAxis, align: "left" },
             { key: "value", label: unitLabel, align: "right" },
         ],
         [unitLabel],
@@ -180,7 +184,7 @@ export function CalendarHeatmap({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         return `${title}. ${formatValue(layout.totalCount)} ${unitLabel.toLowerCase()} repartidos en ${formatValue(layout.activeDays)} días activos. Máximo diario: ${formatValue(layout.maxValue)}.`;
     }, [hasData, title, layout, unitLabel, formatValue, emptyMessage]);
@@ -204,15 +208,16 @@ export function CalendarHeatmap({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align="right" />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveDateKey(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
@@ -231,30 +236,42 @@ export function CalendarHeatmap({
                                     {block.label}
                                 </text>
 
-                                {block.monthMarkers.map(marker => (
+                                {block.monthMarkers
+                                    .reduce<typeof block.monthMarkers>((shown, marker) => {
+                                        const previous = shown[shown.length - 1];
+                                        const x = MARGIN_LEFT + marker.weekIndex * cellStep;
+                                        const minX = previous
+                                            ? MARGIN_LEFT +
+                                              previous.weekIndex * cellStep +
+                                              estimateLabelWidth(previous.label) +
+                                              6
+                                            : estimateLabelWidth(block.label) + 8;
+                                        return x >= minX ? [...shown, marker] : shown;
+                                    }, [])
+                                    .map(marker => (
+                                        <text
+                                            key={`${block.label}-${marker.monthIndex}-${marker.weekIndex}`}
+                                            x={MARGIN_LEFT + marker.weekIndex * cellStep}
+                                            y={yOffset + 13}
+                                            fontSize={11}
+                                            fontWeight={500}
+                                            fill={CHART_TOKENS.muted}
+                                        >
+                                            {marker.label}
+                                        </text>
+                                    ))}
+
+                                {weekdayRows.map(row => (
                                     <text
-                                        key={`${block.label}-${marker.monthIndex}-${marker.weekIndex}`}
-                                        x={MARGIN_LEFT + marker.weekIndex * CELL_STEP}
-                                        y={yOffset + 13}
+                                        key={`${block.label}-dow-${row}`}
+                                        x={MARGIN_LEFT - 8}
+                                        y={gridY + row * cellStep + cellSize / 2 + 4}
+                                        textAnchor="end"
                                         fontSize={11}
                                         fontWeight={500}
                                         fill={CHART_TOKENS.muted}
                                     >
-                                        {marker.label}
-                                    </text>
-                                ))}
-
-                                {[0, 2, 4, 6].map(row => (
-                                    <text
-                                        key={`${block.label}-dow-${row}`}
-                                        x={MARGIN_LEFT - 8}
-                                        y={gridY + row * CELL_STEP + CELL_SIZE - 2}
-                                        textAnchor="end"
-                                        fontSize={10}
-                                        fontWeight={500}
-                                        fill={CHART_TOKENS.muted}
-                                    >
-                                        {charts.weekdaysShort[row]}
+                                        {copy.charts.weekdaysShort[row]}
                                     </text>
                                 ))}
 
@@ -262,8 +279,8 @@ export function CalendarHeatmap({
                                     if (!cell.inRange) {
                                         return null;
                                     }
-                                    const cx = MARGIN_LEFT + cell.weekIndex * CELL_STEP;
-                                    const cy = gridY + cell.weekday * CELL_STEP;
+                                    const cx = MARGIN_LEFT + cell.weekIndex * cellStep;
+                                    const cy = gridY + cell.weekday * cellStep;
                                     const isActive = activeDateKey === cell.dateKey;
                                     const fill = cell.level === 0 ? CHART_TOKENS.surface : colorToken;
                                     const fillOpacity = cell.level === 0 ? 1 : LEVEL_OPACITIES[cell.level];
@@ -273,8 +290,8 @@ export function CalendarHeatmap({
                                             key={cell.dateKey}
                                             x={cx}
                                             y={cy}
-                                            width={CELL_SIZE}
-                                            height={CELL_SIZE}
+                                            width={cellSize}
+                                            height={cellSize}
                                             fill={fill}
                                             fillOpacity={fillOpacity}
                                             stroke={

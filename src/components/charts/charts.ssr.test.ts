@@ -128,6 +128,26 @@ describe("SSR chart rendering", () => {
         assertAccessibleSvg(horizontalHtml, "Mayores movimientos");
         expect(horizontalHtml).toContain("var(--color-positive)");
         expect(horizontalHtml).toContain("var(--color-negative)");
+        expect(horizontalHtml).toContain("Subida");
+        expect(horizontalHtml).toContain("Bajada");
+    });
+
+    it("uses ink for a single series, the default SSR width and a custom category header", () => {
+        const html = renderToString(
+            createElement(BarChart, {
+                title: "Registros por mes",
+                categoryLabel: "Mes",
+                data: [
+                    { id: "2026-01", label: "Ene 26", value: 3 },
+                    { id: "2026-02", label: "Feb 26", value: 6 },
+                ],
+            }),
+        );
+        expect(html).toContain('viewBox="0 0 760 ');
+        expect(html).toContain('fill="var(--color-ink)"');
+        expect(html).not.toContain('fill="var(--color-accent)"');
+        expect(html).toContain(">Mes</th>");
+        expect(html).not.toContain(">Categoría</th>");
     });
 
     it("renders CalendarHeatmap with Monday-first grid and Spanish months", () => {

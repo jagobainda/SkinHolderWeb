@@ -120,3 +120,18 @@ it("returns a login response from a loader after reactive expiry", async () => {
     if (!result.ok)
         expect(result.response.headers.get("Location")).toBe("/login?returnTo=%2Fevolucion%3Fmarket%3Dsteam");
 });
+
+it("returns an API bad request as the initial island error when requested", async () => {
+    const { ctx } = makeContext("/evolucion");
+    const failed = await loadPageData(
+        ctx,
+        async () => {
+            throw new ApiError(400, "validation_failed");
+        },
+        { badRequestAsInitialError: true },
+    );
+    expect(failed).toEqual({ ok: true, data: { data: null, initialError: expect.any(String) } });
+
+    const loaded = await loadPageData(ctx, () => 7, { badRequestAsInitialError: true });
+    expect(loaded).toEqual({ ok: true, data: { data: 7, initialError: null } });
+});

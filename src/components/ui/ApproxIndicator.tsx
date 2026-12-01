@@ -1,4 +1,4 @@
-import { copy } from "../../lib/copy/index.ts";
+import { copy } from "../../lib/copy.ts";
 
 export interface ApproxIndicatorProps {
     reason?: string;

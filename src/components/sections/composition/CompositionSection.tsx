@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { BarChart, CHART_TOKENS, ParetoChart } from "../../charts/index.ts";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
+import { BarChart, ParetoChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
     DataTable,
@@ -20,10 +21,11 @@ import type {
     MarketFilter,
 } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
-import { getOrderedMarkets, missingPriceReason, resolveDetailMarket } from "../markets/shared.ts";
-import { MarketPicker, NoRegistrosState, RegistroRef, RequestState, useHydrated } from "../markets/SharedBlocks.tsx";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
+import { missingPriceReason, resolveDetailMarket } from "../markets/shared.ts";
+import { MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../markets/SharedBlocks.tsx";
 import {
     buildConcentrationRows,
     buildGroupBars,
@@ -152,7 +154,6 @@ function GroupDistribution({
                         data={bars}
                         orientation="horizontal"
                         colorMode="single"
-                        colorToken={CHART_TOKENS.accent}
                         valuePreset={metric === "value" ? "money" : "integer"}
                         valueAxisLabel={text.groups.metrics[metric]}
                     />

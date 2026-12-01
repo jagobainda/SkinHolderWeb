@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { ChartLegend } from "./ChartLegend";
 import type { ChartLegendItem, ChartStatus, ChartTableColumn, ChartTableRow } from "./types";
 
@@ -54,7 +54,7 @@ export function ChartFrame({
             aria-busy={effectiveStatus === "loading" ? "true" : undefined}
         >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                <div className="min-w-0 flex-1">
+                <div className="min-w-48 flex-1">
                     <figcaption className="text-sm leading-snug font-semibold tracking-tight text-(--color-ink)">
                         {title}
                     </figcaption>
@@ -63,7 +63,7 @@ export function ChartFrame({
                     ) : null}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
                     {meta ? (
                         <span className="text-xs font-medium text-(--color-muted) tabular-nums">{meta}</span>
                     ) : null}
@@ -75,7 +75,7 @@ export function ChartFrame({
                             aria-controls={tableId}
                             className="cursor-pointer border border-(--color-rule) bg-(--color-surface) px-2.5 py-1 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
                         >
-                            {showTable ? charts.viewChart : charts.viewTable}
+                            {showTable ? copy.charts.viewChart : copy.charts.viewTable}
                         </button>
                     ) : null}
                 </div>
@@ -98,7 +98,7 @@ export function ChartFrame({
                     role="status"
                     className="flex min-h-48 items-center justify-center border border-(--color-rule) bg-(--color-surface) px-4 py-8 text-xs font-medium text-(--color-muted)"
                 >
-                    {charts.loading}
+                    {copy.charts.loading}
                 </div>
             ) : null}
 
@@ -107,7 +107,7 @@ export function ChartFrame({
                     role="status"
                     className="flex min-h-40 items-center justify-center border border-(--color-rule) bg-(--color-surface) px-4 py-8 text-sm text-(--color-muted)"
                 >
-                    {emptyMessage ?? charts.empty}
+                    {emptyMessage ?? copy.charts.empty}
                 </div>
             ) : null}
 
@@ -116,14 +116,14 @@ export function ChartFrame({
                     role="alert"
                     className="flex min-h-40 flex-col items-start justify-center gap-3 border border-(--color-negative) bg-(--color-surface) px-4 py-6 text-sm text-(--color-ink)"
                 >
-                    <p>{errorMessage ?? charts.error}</p>
+                    <p>{errorMessage ?? copy.charts.error}</p>
                     {onRetry ? (
                         <button
                             type="button"
                             onClick={onRetry}
                             className="cursor-pointer border border-(--color-ink) bg-(--color-paper) px-3 py-1.5 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
                         >
-                            {charts.retry}
+                            {copy.charts.retry}
                         </button>
                     ) : null}
                 </div>
@@ -134,7 +134,7 @@ export function ChartFrame({
                     <p className="sr-only">{srSummary}</p>
                     {effectiveStatus === "loading" ? (
                         <p role="status" className="sr-only">
-                            {charts.loading}
+                            {copy.charts.loading}
                         </p>
                     ) : null}
                     <div
@@ -179,7 +179,7 @@ export function ChartFrame({
                                                     col.align === "right" ? "text-right" : "text-left"
                                                 }`}
                                             >
-                                                {row.cells[col.key] ?? charts.noDataDash}
+                                                {row.cells[col.key] ?? copy.charts.noDataDash}
                                             </td>
                                         ))}
                                     </tr>

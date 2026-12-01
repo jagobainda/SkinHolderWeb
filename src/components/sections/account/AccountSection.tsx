@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { AuthSessionDto } from "../../../lib/api/types.ts";
 import { fetchApi } from "../../../lib/client/api.ts";
 import { toClientApiError } from "./account-data.ts";
@@ -11,14 +12,13 @@ export interface AccountSectionProps {
 }
 
 export function AccountSection({ initialSessions }: AccountSectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const [sessions, setSessions] = useState(initialSessions);
     const [loading, setLoading] = useState(false);
     const [loadError, setLoadError] = useState<string | null>(null);
     const request = useRef<AbortController | null>(null);
 
     useEffect(() => {
-        setHydrated(true);
         return () => request.current?.abort();
     }, []);
 

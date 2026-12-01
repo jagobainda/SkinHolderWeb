@@ -5,20 +5,20 @@ import { ApiError } from "../../lib/api/errors";
 import { deriveDeviceName } from "../../lib/auth/device-name";
 import { sanitizeReturnTo } from "../../lib/auth/return-to";
 import { saveTokens } from "../../lib/auth/session";
-import { errors as copy } from "../../lib/copy/errors";
+import { copy } from "../../lib/copy";
 
 const credentialsSchema = z.object(
     {
         username: z
-            .string({ error: copy.invalidUsername })
+            .string({ error: copy.errors.invalidUsername })
             .trim()
-            .min(1, copy.invalidUsername)
-            .max(30, copy.invalidUsername),
+            .min(1, copy.errors.invalidUsername)
+            .max(30, copy.errors.invalidUsername),
         password: passwordSchema,
-        turnstileToken: z.string({ error: copy.turnstile_required }).optional(),
+        turnstileToken: z.string({ error: copy.errors.turnstile_required }).optional(),
         returnTo: z.unknown().optional(),
     },
-    { error: copy.validation_failed },
+    { error: copy.errors.validation_failed },
 );
 
 export const POST = apiEndpoint(async ctx => {

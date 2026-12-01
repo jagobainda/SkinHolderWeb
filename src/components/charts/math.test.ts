@@ -7,6 +7,7 @@ import {
     computeParetoSeries,
     computeSequentialLevel,
     computeWaterfallBars,
+    fitTickLabelChars,
     getMondayWeekdayIndex,
     selectTickIndices,
     toMadridDateKey,
@@ -186,5 +187,11 @@ describe("label helpers", () => {
     it("truncates long labels with ellipsis", () => {
         expect(truncateLabel("AK-47 | Redline (Field-Tested)", 14)).toBe("AK-47 | Redli…");
         expect(truncateLabel("Corto", 10)).toBe("Corto");
+    });
+
+    it("fits tick labels to the narrowest gap between ticks", () => {
+        expect(fitTickLabelChars([0, 100, 140], 400, 12)).toBe(4);
+        expect(fitTickLabelChars([0, 200], 400, 12)).toBe(12);
+        expect(fitTickLabelChars([0, 10], 400, 12)).toBe(3);
     });
 });

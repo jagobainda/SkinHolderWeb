@@ -1,7 +1,7 @@
 import { scaleLinear } from "d3-scale";
 import { area as d3Area, line as d3Line } from "d3-shape";
 import { useId, useMemo } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { resolveValueFormatter } from "./formatters";
 import { computeNumericDomain } from "./math";
 import { CHART_TOKENS, type SparklineProps } from "./types";
@@ -83,7 +83,7 @@ export function Sparkline({
 
     const summary = useMemo(() => {
         if (validPoints.length < 2) {
-            return `${label}: ${charts.sparklineEmpty}`;
+            return `${label}: ${copy.charts.sparklineEmpty}`;
         }
         const first = validPoints[0].value as number;
         const last = validPoints[validPoints.length - 1].value as number;

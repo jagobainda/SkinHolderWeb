@@ -2,12 +2,13 @@ import { bisector } from "d3-array";
 import { scaleLinear, scaleTime } from "d3-scale";
 import { area as d3Area, line as d3Line } from "d3-shape";
 import { useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
 import { ChartTooltip } from "./ChartTooltip";
 import { formatMadridAxisDate, formatMadridDate, formatMadridDateTime, resolveValueFormatter } from "./formatters";
 import { computeNumericDomain, computeTimeDomain } from "./math";
+import { useChartWidth } from "./use-chart-width";
 import {
     CHART_TOKENS,
     type ChartLegendItem,
@@ -35,8 +36,6 @@ interface NormalizedSeries {
     points: NormalizedPoint[];
 }
 
-const VIEWBOX_WIDTH = 760;
-
 function parseXValue(raw: string | number | Date, mode: "time" | "linear"): { xNum: number; xDate: Date | null } {
     if (mode === "linear") {
         const num = typeof raw === "number" ? raw : Number(raw);
@@ -62,7 +61,7 @@ export function LineChart({
     formatY,
     formatTooltipX,
     valuePreset = "money",
-    xAxisLabel = charts.dateAxis,
+    xAxisLabel = copy.charts.dateAxis,
     yAxisLabel,
     xMode = "time",
     includeZero = false,
@@ -70,6 +69,7 @@ export function LineChart({
 }: LineChartProps) {
     const titleId = useId();
     const descId = useId();
+    const { ref: chartRef, width: chartWidth } = useChartWidth();
     const [hiddenIds, setHiddenIds] = useState<string[]>([]);
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -214,9 +214,10 @@ export function LineChart({
         return candidates;
     }, [visibleSeries, previewYScale, yFormatter, maxSlotXNum]);
 
-    const marginRight = endCandidates.length > 0 ? 84 : 20;
+    const showEndLabels = chartWidth >= 480 && endCandidates.length > 0;
+    const marginRight = showEndLabels ? 84 : 20;
     const plotLeft = marginLeft;
-    const plotRight = VIEWBOX_WIDTH - marginRight;
+    const plotRight = chartWidth - marginRight;
     const plotTop = marginTop;
     const plotBottom = svgHeight - marginBottom;
     const plotWidth = Math.max(100, plotRight - plotLeft);
@@ -237,22 +238,23 @@ export function LineChart({
     const getXPixel = (xNum: number, xDate: Date | null): number =>
         xMode === "time" ? xScaleTime(xDate ?? new Date(xNum)) : xScaleLinear(xNum);
 
+    const xTickCount = Math.max(2, Math.min(6, Math.floor(plotWidth / 96)));
     const xAxisTicks = useMemo(() => {
         if (xMode === "time") {
-            const ticks = xScaleTime.ticks(6);
+            const ticks = xScaleTime.ticks(xTickCount);
             return ticks.map(d => ({
                 key: String(d.getTime()),
                 x: xScaleTime(d),
                 label: xAxisFormatter(d),
             }));
         }
-        const ticks = xScaleLinear.ticks(6);
+        const ticks = xScaleLinear.ticks(xTickCount);
         return ticks.map(n => ({
             key: String(n),
             x: xScaleLinear(n),
             label: xAxisFormatter(n),
         }));
-    }, [xMode, xScaleTime, xScaleLinear, xAxisFormatter]);
+    }, [xMode, xScaleTime, xScaleLinear, xAxisFormatter, xTickCount]);
 
     const yAxisTicks = useMemo(
         () => yTickValues.map((value, idx) => ({ value, y: previewYScale(value), label: yTickLabels[idx] })),
@@ -352,7 +354,7 @@ export function LineChart({
         if (rect.width <= 0) {
             return;
         }
-        const relX = ((event.clientX - rect.left) / rect.width) * VIEWBOX_WIDTH;
+        const relX = ((event.clientX - rect.left) / rect.width) * chartWidth;
         const clampedX = Math.max(plotLeft, Math.min(plotRight, relX));
         const targetXNum = xMode === "time" ? xScaleTime.invert(clampedX).getTime() : xScaleLinear.invert(clampedX);
         const idx = slotBisector(xSlots, targetXNum);
@@ -401,7 +403,7 @@ export function LineChart({
             return {
                 id: s.id,
                 label: s.label,
-                value: pt && pt.y !== null ? yFormatter(pt.y) : charts.noValue,
+                value: pt && pt.y !== null ? yFormatter(pt.y) : copy.charts.noValue,
                 colorToken: s.colorToken,
                 dashed: s.dashed,
                 isApproximation: s.isApproximation,
@@ -425,14 +427,14 @@ export function LineChart({
         for (const s of normalizedSeries) {
             cols.push({
                 key: s.id,
-                label: s.isApproximation ? `${s.label} ${charts.approximationSymbol}` : s.label,
+                label: s.isApproximation ? `${s.label} ${copy.charts.approximationSymbol}` : s.label,
                 align: "right",
             });
         }
         for (const ref of referenceLines) {
             cols.push({
                 key: ref.id ?? `ref-${ref.label}`,
-                label: ref.isApproximation ? `${ref.label} ${charts.approximationSymbol}` : ref.label,
+                label: ref.isApproximation ? `${ref.label} ${copy.charts.approximationSymbol}` : ref.label,
                 align: "right",
             });
         }
@@ -463,7 +465,7 @@ export function LineChart({
             };
             for (const s of seriesMaps) {
                 const val = s.map.get(slot.xNum);
-                cells[s.id] = val !== undefined && val !== null ? yFormatter(val) : charts.noDataDash;
+                cells[s.id] = val !== undefined && val !== null ? yFormatter(val) : copy.charts.noDataDash;
             }
             for (const ref of referenceLines) {
                 cells[ref.id ?? `ref-${ref.label}`] = yFormatter(ref.value);
@@ -474,12 +476,12 @@ export function LineChart({
 
     const srSummary = useMemo(() => {
         if (!hasData) {
-            return emptyMessage ?? charts.empty;
+            return emptyMessage ?? copy.charts.empty;
         }
         const parts = normalizedSeries.map(s => {
             const valid = s.points.filter(p => p.y !== null);
             if (valid.length === 0) {
-                return `${s.label}: ${charts.noValue}`;
+                return `${s.label}: ${copy.charts.noValue}`;
             }
             const first = valid[0];
             const last = valid[valid.length - 1];
@@ -511,15 +513,16 @@ export function LineChart({
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
+                ref={chartRef}
                 tabIndex={0}
                 role="group"
-                aria-label={`${title}. ${charts.keyboardHint}`}
+                aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveIndex(null)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
@@ -549,7 +552,7 @@ export function LineChart({
                                     strokeWidth={1.5}
                                     strokeDasharray={ref.dashed === false ? undefined : "6 4"}
                                 />
-                                {endCandidates.length === 0 ? (
+                                {!showEndLabels ? (
                                     <text
                                         x={plotRight}
                                         y={Math.max(plotTop + 11, y - 5)}
@@ -559,7 +562,7 @@ export function LineChart({
                                         fill={CHART_TOKENS.muted}
                                     >
                                         {ref.isApproximation
-                                            ? `${ref.label} ${charts.approximationSymbol} · ${yFormatter(ref.value)}`
+                                            ? `${ref.label} ${copy.charts.approximationSymbol} · ${yFormatter(ref.value)}`
                                             : `${ref.label} · ${yFormatter(ref.value)}`}
                                     </text>
                                 ) : null}
@@ -591,7 +594,7 @@ export function LineChart({
                                     strokeWidth={2}
                                 />
                             ))}
-                            {lastValid && endCandidates.some(c => c.id === s.id) ? (
+                            {showEndLabels && lastValid && endCandidates.some(c => c.id === s.id) ? (
                                 <g aria-hidden="true" className="tabular-nums">
                                     <circle
                                         cx={lastValid.x}

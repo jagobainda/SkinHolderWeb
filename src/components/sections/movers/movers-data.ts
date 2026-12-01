@@ -1,4 +1,4 @@
-import { CHART_TOKENS, type BarDatum } from "../../charts/index.ts";
+import type { BarDatum } from "../../charts/index.ts";
 import type { MarketMoversDto, MoverDto } from "../../../lib/api/types.ts";
 import { formatSignedMoney, formatSignedPoints } from "../../../lib/format.ts";
 
@@ -34,7 +34,6 @@ export function buildMoverBars(dto: MarketMoversDto, metric: MoverMetric, cap = 
                 label: mover.name,
                 value,
                 secondaryValue: metric === "percent" ? formatSignedMoney(absolute) : formatSignedPoints(percent),
-                colorToken: value > 0 ? CHART_TOKENS.positive : CHART_TOKENS.negative,
             },
         ];
     });

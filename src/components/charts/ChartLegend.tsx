@@ -1,4 +1,4 @@
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import type { ChartLegendItem } from "./types";
 
 export interface ChartLegendProps {
@@ -51,9 +51,9 @@ export function ChartLegend({ items, onToggle }: ChartLegendProps) {
                         <LegendSwatch item={item} />
                         <span className={item.hidden ? "line-through" : undefined}>{item.label}</span>
                         {item.isApproximation ? (
-                            <span className="text-(--color-muted)" title={charts.approximation}>
-                                {charts.approximationSymbol}
-                                <span className="sr-only"> ({charts.approximation})</span>
+                            <span className="text-(--color-muted)" title={copy.charts.approximation}>
+                                {copy.charts.approximationSymbol}
+                                <span className="sr-only"> ({copy.charts.approximation})</span>
                             </span>
                         ) : null}
                         {item.note ? <span className="text-(--color-muted)">· {item.note}</span> : null}

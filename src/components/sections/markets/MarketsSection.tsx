@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { BarChart, CHART_TOKENS, LineChart } from "../../charts/index.ts";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
+import { BarChart, LineChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
     DataTable,
@@ -14,7 +15,7 @@ import {
 } from "../../ui/index.ts";
 import type { ItemSpreadDto, MarketFilter, MarketsDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDateTime, formatInteger, formatMoney, formatRatio } from "../../../lib/format.ts";
 import {
@@ -30,8 +31,9 @@ import {
     type HistoryRow,
     type LiquidationRow,
 } from "./markets-data.ts";
-import { getOrderedMarkets, missingPriceReason } from "./shared.ts";
-import { ItemLink, NoRegistrosState, RegistroRef, RequestState, useHydrated } from "./SharedBlocks.tsx";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
+import { missingPriceReason } from "./shared.ts";
+import { ItemLink, NoRegistrosState, RegistroRef, RequestState } from "./SharedBlocks.tsx";
 
 export type MarketsFilterQuery = { market: MarketFilter; range: Range };
 
@@ -407,7 +409,6 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                         data={spreadBars}
                                         orientation="horizontal"
                                         colorMode="single"
-                                        colorToken={CHART_TOKENS.accent}
                                         valuePreset="money"
                                         valueAxisLabel={text.topSpreads.valueAxis}
                                     />

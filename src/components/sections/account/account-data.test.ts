@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ClientApiError } from "../../../lib/client/api.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import {
     abbreviateUserAgent,
     sessionDeviceLabel,

@@ -117,6 +117,19 @@ describe("statistics endpoints", () => {
         },
     );
 
+    it.each([
+        { handler: attribution, path: "attribution?registroId=abc" },
+        { handler: attribution, path: "attribution?registroId=7&compareTo=7a" },
+        { handler: detail, path: "registros/abc", params: { registroId: "abc" } },
+    ])("rejects non-numeric registro IDs in $path", async ({ handler, path, params }) => {
+        const fetch = simulateFetch();
+        const { ctx } = makeContext("/api/stats/" + path, { auth: tokens(), params });
+        const response = await handler(ctx);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toMatchObject({ code: "validation_failed" });
+        expect(fetch).not.toHaveBeenCalled();
+    });
+
     it("rejects ranges over five calendar years and accepts the boundary", async () => {
         const fetch = simulateFetch().mockResolvedValueOnce(Response.json({}));
         const invalid = makeContext("/api/stats/summary?from=2020-02-29&to=2025-03-01", { auth: tokens() });

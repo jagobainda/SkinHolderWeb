@@ -57,6 +57,21 @@ it.each([{ code: "validation_failed" }, {}])("localizes validation fields for %j
     });
 });
 
+it("maps the upstream new password rejection to the same-password message", async () => {
+    const error = await readApiError(
+        Response.json(
+            {
+                code: "validation_failed",
+                errors: { newPassword: ["La nueva contraseña debe ser distinta de la actual."] },
+            },
+            { status: 400 },
+        ),
+    );
+    expect((await apiErrorResponse(error).json()).fieldErrors).toEqual({
+        newPassword: "La nueva contraseña debe ser distinta de la actual.",
+    });
+});
+
 it("maps bare 404, Bearer challenge and upstream 5xx", async () => {
     expect(await readApiError(new Response("Usuario no encontrado.", { status: 404 }))).toMatchObject({
         code: "not_found",

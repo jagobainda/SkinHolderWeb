@@ -1,7 +1,7 @@
 import { toSearchParams, type Query } from "../api/queries";
 import type { ApiErrorBody } from "../api/errors";
 import { loginHref } from "../auth/return-to";
-import { errors as copy } from "../copy/errors";
+import { copy } from "../copy";
 
 export class ClientApiError extends Error {
     readonly code: string;
@@ -30,12 +30,12 @@ type FetchApiOptions = {
 export async function fetchApi<T>(path: string, options: FetchApiOptions = {}): Promise<T> {
     const { method = "GET", query, body, signal } = options;
     if (!path.startsWith("/api/")) {
-        throw new ClientApiError(400, { code: "request_failed", message: copy.request_failed });
+        throw new ClientApiError(400, { code: "request_failed", message: copy.errors.request_failed });
     }
     const origin = "https://api-path.invalid";
     const url = new URL(path, origin);
     if (!url.pathname.startsWith("/api/") || url.origin !== origin) {
-        throw new ClientApiError(400, { code: "request_failed", message: copy.request_failed });
+        throw new ClientApiError(400, { code: "request_failed", message: copy.errors.request_failed });
     }
     if (query) toSearchParams(query).forEach((value, key) => url.searchParams.set(key, value));
 
@@ -54,7 +54,7 @@ export async function fetchApi<T>(path: string, options: FetchApiOptions = {}): 
         });
     } catch (error) {
         if (signal?.aborted) throw error;
-        throw new ClientApiError(503, { code: "api_unavailable", message: copy.api_unavailable });
+        throw new ClientApiError(503, { code: "api_unavailable", message: copy.errors.api_unavailable });
     }
 
     if (response.status === 204) return undefined as T;
@@ -66,8 +66,8 @@ export async function fetchApi<T>(path: string, options: FetchApiOptions = {}): 
     }
     const fallback =
         response.status >= 500
-            ? { code: "api_unavailable", message: copy.api_unavailable }
-            : { code: "request_failed", message: copy.request_failed };
+            ? { code: "api_unavailable", message: copy.errors.api_unavailable }
+            : { code: "request_failed", message: copy.errors.request_failed };
     const error =
         typeof data?.code === "string" && typeof data.message === "string" ? (data as ApiErrorBody) : fallback;
     throw new ClientApiError(response.status, error);

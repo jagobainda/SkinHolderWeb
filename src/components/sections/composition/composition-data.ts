@@ -7,9 +7,9 @@ import type {
     MarketCompositionDto,
     ParetoPointDto,
 } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatHhi, formatRatio } from "../../../lib/format.ts";
-import { getOrderedMarkets } from "../markets/shared.ts";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
 
 export type GroupDimension = keyof MarketCompositionDto["groups"];
 export type GroupMetric = "value" | "units" | "items";

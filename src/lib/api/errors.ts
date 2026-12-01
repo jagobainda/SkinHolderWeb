@@ -1,5 +1,5 @@
 import type { z } from "astro/zod";
-import { errors as copy } from "../copy/errors";
+import { copy } from "../copy";
 
 const apiCodes = [
     "invalid_credentials",
@@ -44,8 +44,9 @@ export class ApiError extends Error {
     ) {
         const retryable = code === "locked_out" || code === "rate_limited";
         const seconds = options.retryAfterSeconds;
-        const wait = seconds && seconds > 0 ? copy.retryAfterMinutes(Math.ceil(seconds / 60)) : copy.tryLater;
-        super(retryable ? copy[code] + " " + wait : copy[code]);
+        const wait =
+            seconds && seconds > 0 ? copy.errors.retryAfterMinutes(Math.ceil(seconds / 60)) : copy.errors.tryLater;
+        super(retryable ? copy.errors[code] + " " + wait : copy.errors[code]);
         this.name = "ApiError";
         this.retryAfterSeconds = options.retryAfterSeconds;
         this.errors = options.errors;
@@ -72,22 +73,22 @@ function retryAfterSeconds(value: string | null): number | undefined {
 }
 
 const fieldMessages = new Map([
-    ["username", copy.invalidUsername],
-    ["password", copy.invalidPassword],
-    ["currentPassword", copy.invalidPassword],
-    ["newPassword", copy.invalidNewPassword],
-    ["turnstileToken", copy.turnstile_required],
-    ["market", copy.invalidOption],
-    ["period", copy.invalidOption],
-    ["granularity", copy.invalidOption],
-    ["from", copy.invalidDates],
-    ["to", copy.invalidDates],
-    ["registroId", copy.invalidNumber],
-    ["compareTo", copy.invalidNumber],
-    ["page", copy.invalidNumber],
-    ["pageSize", copy.invalidNumber],
-    ["itemId", copy.invalidNumber],
-    ["limit", copy.invalidNumber],
+    ["username", copy.errors.invalidUsername],
+    ["password", copy.errors.invalidPassword],
+    ["currentPassword", copy.errors.invalidPassword],
+    ["newPassword", copy.errors.samePassword],
+    ["turnstileToken", copy.errors.turnstile_required],
+    ["market", copy.errors.invalidOption],
+    ["period", copy.errors.invalidOption],
+    ["granularity", copy.errors.invalidOption],
+    ["from", copy.errors.invalidDates],
+    ["to", copy.errors.invalidDates],
+    ["registroId", copy.errors.invalidNumber],
+    ["compareTo", copy.errors.invalidNumber],
+    ["page", copy.errors.invalidNumber],
+    ["pageSize", copy.errors.invalidNumber],
+    ["itemId", copy.errors.invalidNumber],
+    ["limit", copy.errors.invalidNumber],
 ]);
 
 function localizedFields(value: unknown): Record<string, string[]> | undefined {

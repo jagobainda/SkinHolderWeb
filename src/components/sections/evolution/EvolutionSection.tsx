@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import { DrawdownChart, LineChart, PeriodHeatmap } from "../../charts/index.ts";
 import {
     ApproxIndicator,
@@ -21,7 +22,7 @@ import {
 } from "../../ui/index.ts";
 import type { EvolutionDto, Market, MarketFilter, PerformancePeriod } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Granularity, type Range } from "../../../lib/filters.ts";
 import {
     formatDate,
@@ -123,7 +124,7 @@ function SignedStreak({ value }: { value: number }) {
 }
 
 export function EvolutionSection({ initialEvolution, initialQuery, initialError = null }: EvolutionSectionProps) {
-    const [hydrated, setHydrated] = useState(false);
+    const hydrated = useHydrated();
     const {
         data: evolution,
         query,
@@ -143,10 +144,6 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
     );
     const [showAllPoints, setShowAllPoints] = useState(false);
     const [showAllPeriodRows, setShowAllPeriodRows] = useState(false);
-
-    useEffect(() => {
-        setHydrated(true);
-    }, []);
 
     function handleFilterChange(patch: Partial<FilterValues>) {
         const nextQuery: EvolutionFilterQuery = {

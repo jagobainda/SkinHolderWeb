@@ -18,9 +18,9 @@ import type {
     PeriodReturnDto,
     StreaksDto,
 } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { formatDate } from "../../../lib/format.ts";
-import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../summary/summary-data.ts";
+import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 
 const MONTH_COLUMNS = [
     { key: "01", label: "Ene" },

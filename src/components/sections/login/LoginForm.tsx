@@ -1,7 +1,7 @@
 import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { Button } from "../../ui/Button.tsx";
 import { TextField } from "../../ui/TextField.tsx";
 
@@ -89,8 +89,6 @@ function loadTurnstileScript(): Promise<TurnstileApi> {
 }
 
 export function LoginForm({ returnTo }: LoginFormProps) {
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
     const [turnstileState, setTurnstileState] = useState<"loading" | "ready" | "error">("loading");
     const [submitting, setSubmitting] = useState(false);
@@ -162,7 +160,9 @@ export function LoginForm({ returnTo }: LoginFormProps) {
         event.preventDefault();
         if (submittingRef.current) return;
 
-        const trimmedUsername = username.trim();
+        const formData = new FormData(event.currentTarget);
+        const trimmedUsername = String(formData.get("username") ?? "").trim();
+        const password = String(formData.get("password") ?? "");
         const nextFieldErrors: { username?: string; password?: string } = {};
 
         if (trimmedUsername.length === 0) {
@@ -255,7 +255,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
     };
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+        <form method="post" onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
             {formError && (
                 <div
                     ref={errorRef}
@@ -271,8 +271,6 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             <TextField
                 name="username"
                 label={copy.auth.usernameLabel}
-                value={username}
-                onChange={event => setUsername(event.target.value)}
                 error={fieldErrors.username}
                 autoComplete="username"
                 autoCapitalize="none"
@@ -287,8 +285,6 @@ export function LoginForm({ returnTo }: LoginFormProps) {
                 name="password"
                 type="password"
                 label={copy.auth.passwordLabel}
-                value={password}
-                onChange={event => setPassword(event.target.value)}
                 error={fieldErrors.password}
                 autoComplete="current-password"
                 maxLength={128}

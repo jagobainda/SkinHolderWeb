@@ -48,6 +48,7 @@ describe("Madrid calendar filters", () => {
         expect(
             parsePageFilters(new URLSearchParams("market=all&market=steam&compareTo=-2"), ["market", "compareTo"]),
         ).toEqual({ market: "all", compareTo: undefined });
+        expect(parsePageFilters(new URLSearchParams("compareTo=abc"), ["compareTo"])).toEqual({ compareTo: undefined });
     });
 
     it("builds a URL with filter patches and removes absent values", () => {

@@ -1,6 +1,6 @@
 import type { BarDatum, CalendarDayDatum } from "../../charts/index.ts";
 import type { ActivityBucketDto, ActivityDto } from "../../../lib/api/types.ts";
-import { copy } from "../../../lib/copy/index.ts";
+import { copy } from "../../../lib/copy.ts";
 import { rangeToDates, type Range } from "../../../lib/filters.ts";
 
 function monthKey(start: string): string {

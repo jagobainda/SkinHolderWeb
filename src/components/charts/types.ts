@@ -1,7 +1,7 @@
+import { MARKET_CHART_TOKEN } from "../../lib/markets.ts";
+
 export const CHART_TOKENS = {
-    steam: "var(--color-market-steam)",
-    gamerpay: "var(--color-market-gamerpay)",
-    csfloat: "var(--color-market-csfloat)",
+    ...MARKET_CHART_TOKEN,
     invested: "var(--color-invested)",
     neutral: "var(--color-series-neutral)",
     positive: "var(--color-positive)",
@@ -150,6 +150,9 @@ export interface BarChartProps extends ChartBaseProps {
     formatValue?: (value: number) => string;
     valuePreset?: ChartValuePreset;
     valueAxisLabel?: string;
+    categoryLabel?: string;
+    positiveLabel?: string;
+    negativeLabel?: string;
     showValues?: boolean;
     height?: number;
 }

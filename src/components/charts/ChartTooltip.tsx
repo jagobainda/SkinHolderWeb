@@ -1,4 +1,4 @@
-import { charts } from "../../lib/copy/charts";
+import { copy } from "../../lib/copy";
 import type { ChartTooltipEntry } from "./types";
 
 export interface ChartTooltipProps {
@@ -53,7 +53,7 @@ export function ChartTooltip({ heading, entries, align = "right", verticalAlign 
                                     <span>{entry.value}</span>
                                     {entry.isApproximation ? (
                                         <span className="font-normal text-(--color-muted)">
-                                            {charts.approximationSymbol}
+                                            {copy.charts.approximationSymbol}
                                         </span>
                                     ) : null}
                                 </dd>
