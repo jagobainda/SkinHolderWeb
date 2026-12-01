@@ -247,6 +247,46 @@ describe("resource challenge", () => {
         await expect(laterResult).resolves.toEqual({ ok: true });
         expect(fetch.mock.calls.map(upstreamCall).filter(call => call.url.pathname === refreshPath)).toHaveLength(1);
     });
+
+    it("rotates the follower's token when the shared flight only reloaded that same token", async () => {
+        const first = tokens("first");
+        const second = tokens("second");
+        const third = tokens("third");
+        const id = crypto.randomUUID();
+        const stale = makeContext("/", { auth: first, id });
+        const current = makeContext("/", { auth: second, id });
+        const loading = Promise.withResolvers<void>();
+        const loaded = Promise.withResolvers<void>();
+        stale.session.load.mockImplementationOnce(async () => {
+            loading.resolve();
+            await loaded.promise;
+            stale.session.set("auth", second, { ttl: 500 });
+        });
+        const fetch = simulateFetch().mockImplementation(async (input, init) => {
+            const call = upstreamCall([input, init]);
+            const authorization = call.headers.get("Authorization");
+            if (call.url.pathname === refreshPath) return Response.json(third);
+            if (authorization === "Bearer " + third.accessToken) return Response.json({ ok: "current" });
+            if (call.url.pathname === resourcePath && authorization === "Bearer " + second.accessToken) {
+                return Response.json({ ok: "stale" });
+            }
+            return challenge();
+        });
+
+        const staleResult = authenticatedApi(stale.ctx, resourcePath);
+        await loading.promise;
+        const currentResult = authenticatedApi(current.ctx, "/stats/evolution");
+        await new Promise(resolve => setTimeout(resolve));
+        loaded.resolve();
+
+        await expect(staleResult).resolves.toEqual({ ok: "stale" });
+        await expect(currentResult).resolves.toEqual({ ok: "current" });
+        const refreshes = fetch.mock.calls.map(upstreamCall).filter(call => call.url.pathname === refreshPath);
+        expect(refreshes.map(call => call.body)).toEqual([{ refreshToken: second.refreshToken }]);
+        expect(stale.session.destroy).not.toHaveBeenCalled();
+        expect(current.session.destroy).not.toHaveBeenCalled();
+        beginSessionWrite(id)();
+    });
 });
 
 describe("proactive rotation", () => {

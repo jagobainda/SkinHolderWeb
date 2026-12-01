@@ -286,16 +286,41 @@ describe("authentication", () => {
         expect(session.regenerate).not.toHaveBeenCalled();
     });
 
-    it.each([
-        ["declared", (body: string) => ({ "content-type": "application/json", "content-length": String(body.length) })],
-        ["streamed", () => ({ "content-type": "application/json" })],
-    ])("rejects a %s JSON body above 16 KiB before calling the API", async (_, headers) => {
+    it("rejects a declared JSON body above 16 KiB before calling the API", async () => {
         const body = JSON.stringify({ ...credentials, returnTo: "/" + "x".repeat(16 * 1024) });
-        const { ctx, session } = makeContext("/auth/login", { init: { method: "POST", headers: headers(body), body } });
+        const headers = { "content-type": "application/json", "content-length": String(body.length) };
+        const { ctx, session } = makeContext("/auth/login", { init: { method: "POST", headers, body } });
         const fetch = simulateFetch();
         const response = await login(ctx);
         expect(response.status).toBe(400);
         expect(await response.json()).toMatchObject({ code: "validation_failed" });
+        expect(fetch).not.toHaveBeenCalled();
+        expect(session.regenerate).not.toHaveBeenCalled();
+    });
+
+    it("stops reading a chunked JSON body without Content-Length once it exceeds 16 KiB", async () => {
+        const chunk = new TextEncoder().encode("x".repeat(4 * 1024));
+        const cancel = vi.fn();
+        let pulled = 0;
+        const body = new ReadableStream<Uint8Array>(
+            {
+                pull(controller) {
+                    pulled++;
+                    controller.enqueue(chunk);
+                    if (pulled === 10) controller.close();
+                },
+                cancel,
+            },
+            { highWaterMark: 0 },
+        );
+        const init = { method: "POST", headers: { "content-type": "application/json" }, body, duplex: "half" };
+        const { ctx, session } = makeContext("/auth/login", { init });
+        const fetch = simulateFetch();
+        const response = await login(ctx);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toMatchObject({ code: "validation_failed" });
+        expect(pulled).toBe(5);
+        expect(cancel).toHaveBeenCalledOnce();
         expect(fetch).not.toHaveBeenCalled();
         expect(session.regenerate).not.toHaveBeenCalled();
     });
@@ -330,12 +355,14 @@ describe("authentication", () => {
         expect(session.destroy).toHaveBeenCalledOnce();
     });
 
-    it("clears the cookie when reading the local session fails", async () => {
+    it("clears the cookie but reports an unconfirmed logout when reading the local session fails", async () => {
         const { ctx, session } = makeContext("/auth/logout", { init: { method: "POST" } });
         session.get.mockRejectedValueOnce(new Error("storage error"));
         const fetch = simulateFetch();
 
-        expect((await logout(ctx)).status).toBe(303);
+        const response = await logout(ctx);
+        expect(response.status).toBe(303);
+        expect(response.headers.get("Location")).toBe("/login?status=logged_out_local");
         expect(session.destroy).toHaveBeenCalledOnce();
         expect(fetch).not.toHaveBeenCalled();
     });

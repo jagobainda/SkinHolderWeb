@@ -47,10 +47,21 @@ export function queryEndpoint<Q extends Query>(
 
 async function readLimitedJson(request: Request): Promise<unknown> {
     if (Number(request.headers.get("content-length")) > MAX_REQUEST_BODY_BYTES) return undefined;
-    const bytes = await request.arrayBuffer().catch(() => undefined);
-    if (!bytes || bytes.byteLength > MAX_REQUEST_BODY_BYTES) return undefined;
+    const reader = request.body?.getReader();
+    if (!reader) return undefined;
+    const decoder = new TextDecoder();
+    let size = 0;
+    let text = "";
     try {
-        return JSON.parse(new TextDecoder().decode(bytes));
+        for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+            size += chunk.value.byteLength;
+            if (size > MAX_REQUEST_BODY_BYTES) {
+                await reader.cancel();
+                return undefined;
+            }
+            text += decoder.decode(chunk.value, { stream: true });
+        }
+        return JSON.parse(text + decoder.decode());
     } catch {
         return undefined;
     }

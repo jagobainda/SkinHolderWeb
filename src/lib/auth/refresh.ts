@@ -47,18 +47,23 @@ export async function refreshSession(
         return next;
     };
 
-    let flight = inFlight.get(id);
-    if (!flight) {
+    const startRotation = () => {
         const rotation = trackSessionRotation(id);
-        flight = createRotation(rotation.isValid).finally(() => {
+        const flight = createRotation(rotation.isValid).finally(() => {
             rotation.finish();
             inFlight.delete(id);
         });
         inFlight.set(id, flight);
-    }
+        return flight;
+    };
 
-    const latest = await flight;
-    if (context.session?.sessionID !== id) throw new ApiError(401, "session_expired");
+    let latest: AuthSession | undefined;
+    while (!latest) {
+        const shared = inFlight.get(id);
+        const result = await (shared ?? startRotation());
+        if (context.session?.sessionID !== id) throw new ApiError(401, "session_expired");
+        if (!shared || result.refreshToken !== auth.refreshToken) latest = result;
+    }
     rememberRotatedTokens(context, latest);
     return latest;
 }
