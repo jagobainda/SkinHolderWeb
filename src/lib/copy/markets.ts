@@ -1,1 +1,98 @@
-export const markets = {} as const;
+export const markets = {
+    updating: "Actualizando datos…",
+    errorTitle: "No se han podido cargar los mercados",
+    registroPrefix: "Registro",
+    detailMarketLabel: "Mercado en detalle",
+    showDetail: (count: number) => `Ver detalle por registro (${count})`,
+    empty: {
+        noHistoryTitle: "Todavía no tienes registros",
+        noHistoryDescription:
+            "Los registros se crean desde SkinHolder Desktop o la app Android. En cuanto guardes el primero, aquí aparecerán sus estadísticas.",
+        noRangeTitle: "No hay registros en este rango",
+        noRangeDescription: "Ningún registro cae dentro del rango seleccionado. Amplía el rango para ver datos.",
+        resetRange: "Ver todo el histórico",
+    },
+    nullReasons: {
+        missingPrice: "Sin precio en este registro",
+        gamerpayClosed: "Sin precio: GamerPay es un mercado histórico, cerrado en mayo de 2026",
+        missingTotal: "Falta el total de uno de los dos mercados en este registro",
+    },
+    liquidation: {
+        number: "01",
+        title: "Liquidación estimada",
+        approxReason:
+            "Estimación con las cantidades actuales y los precios del último registro del rango. Si alguna unidad no tiene precio, el bruto y el neto solo cubren las unidades valoradas.",
+        netLabel: "Neto estimado",
+        grossLabel: "Bruto",
+        coverageLabel: "Cobertura",
+        coverage: (priced: string, holding: string) => `${priced} de ${holding} unidades`,
+        tableCaption: "Liquidación por mercado: bruto valorado, comisión de venta, neto estimado y cobertura",
+        columns: {
+            market: "Mercado",
+            gross: "Bruto valorado",
+            fee: "Comisión de venta",
+            feeAmount: "Comisión estimada",
+            net: "Neto estimado",
+            coverage: "Cobertura",
+        },
+        reasons: {
+            marketClosed: "Mercado cerrado: sin comisión ni neto estimado",
+            noPrices: "Sin precios en el último registro: no hay neto estimado",
+            noGross: "Ninguna unidad tiene precio en este mercado",
+            noHoldings: "No hay unidades en cartera",
+        },
+        fee: {
+            base: (percent: string) => `${percent} del mercado`,
+            game: (percent: string) => `${percent} del juego`,
+            sellerProceeds: "sobre el neto que recibe el vendedor",
+            grossPrice: "sobre el precio bruto",
+            minimum: (amount: string) => `mínimo ${amount} por unidad`,
+        },
+    },
+    winners: {
+        number: "02",
+        title: "Ganadores del último registro",
+        winnerLabel: "Items con el precio más alto",
+        comparableLabel: "Items comparables",
+        comparableNote: "Con precio en al menos dos mercados, incluidos los vendidos",
+        tiedLabel: "Empates en el precio máximo",
+        tiedNote: "Se cuentan aparte, sin ganador único",
+        singleMarketTitle: "Comparación no disponible con un solo mercado",
+        singleMarketDescription:
+            "Ganadores, spreads y ratios comparan mercados entre sí. Selecciona «Todos» en el filtro de mercado para verlos.",
+    },
+    history: {
+        number: "03",
+        title: "Spreads y ratios históricos",
+        spreadChartTitle: "Spread entre totales",
+        spreadChartDescription:
+            "Total guardado del primer mercado menos el del segundo en cada registro. Por encima de cero, el primero vale más.",
+        ratioChartTitle: "Ratio entre totales",
+        ratioChartDescription:
+            "Total guardado del primer mercado dividido entre el del segundo en cada registro. 1,00 significa paridad.",
+        parity: "Paridad",
+        spreadAxis: "Spread (€)",
+        ratioAxis: "Ratio",
+        emptyMessage: "No hay registros con totales comparables en este rango.",
+        tableCaption: "Spread y ratio entre totales por registro, del más reciente al más antiguo",
+        registroColumn: "Registro",
+        spreadSuffix: "spread",
+        ratioSuffix: "ratio",
+        points: "registros",
+    },
+    topSpreads: {
+        number: "04",
+        title: "Mayores spreads por item",
+        chartTitle: "Top 10 spreads por item",
+        chartDescription:
+            "Precio unitario más alto menos el más bajo entre los mercados con precio en el último registro. Incluye items ya vendidos.",
+        valueAxis: "Spread (€)",
+        emptyMessage: "Ningún item tiene precio en al menos dos mercados en el último registro.",
+        tableCaption: "Diez mayores spreads por item con el precio unitario de cada mercado",
+        columns: {
+            rank: "#",
+            item: "Item",
+            spread: "Spread",
+        },
+    },
+} as const;

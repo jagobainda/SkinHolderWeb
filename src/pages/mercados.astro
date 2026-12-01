@@ -1,0 +1,35 @@
+---
+import { getEntry } from "astro:content";
+import MarketsPage from "../components/pages/MarketsPage.astro";
+import { ApiError } from "../lib/api/errors.ts";
+import { loadPageData } from "../lib/api/page.ts";
+import { getMarkets } from "../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../lib/filters.ts";
+
+const page = await getEntry("pages", "mercados");
+if (!page) throw new Error("Missing pages/mercados entry");
+
+const filters = parsePageFilters(Astro.url.searchParams, ["market", "range"]);
+
+const result = await loadPageData(Astro, async () => {
+    try {
+        const markets = await getMarkets(Astro, { market: filters.market, ...rangeToDates(filters.range) });
+        return { markets, initialError: null };
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 400) return { markets: null, initialError: error.message };
+        throw error;
+    }
+});
+
+if (!result.ok) return result.response;
+---
+
+<MarketsPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialMarkets={result.data.markets}
+    initialQuery={filters}
+    initialError={result.data.initialError}
+/>

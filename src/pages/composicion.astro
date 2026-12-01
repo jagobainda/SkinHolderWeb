@@ -1,0 +1,36 @@
+---
+import { getEntry } from "astro:content";
+import CompositionPage from "../components/pages/CompositionPage.astro";
+import { ApiError } from "../lib/api/errors.ts";
+import { loadPageData } from "../lib/api/page.ts";
+import { getComposition } from "../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../lib/filters.ts";
+
+const page = await getEntry("pages", "composicion");
+if (!page) throw new Error("Missing pages/composicion entry");
+
+const filters = parsePageFilters(Astro.url.searchParams, ["market", "range"]);
+
+const result = await loadPageData(Astro, async () => {
+    try {
+        const composition = await getComposition(Astro, { market: filters.market, ...rangeToDates(filters.range) });
+        return { composition, initialError: null };
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 400)
+            return { composition: null, initialError: error.message };
+        throw error;
+    }
+});
+
+if (!result.ok) return result.response;
+---
+
+<CompositionPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialComposition={result.data.composition}
+    initialQuery={filters}
+    initialError={result.data.initialError}
+/>

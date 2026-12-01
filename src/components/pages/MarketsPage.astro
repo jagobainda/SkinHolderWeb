@@ -1,0 +1,39 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { MarketsDto } from "../../lib/api/types.ts";
+import { MarketsSection, type MarketsFilterQuery } from "../sections/markets/MarketsSection.tsx";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    username?: string;
+    initialMarkets: MarketsDto | null;
+    initialQuery: MarketsFilterQuery;
+    initialError: string | null;
+}
+
+const { title, heading, description, username, initialMarkets, initialQuery, initialError } = Astro.props;
+---
+
+<AppLayout
+    title={title}
+    description={description}
+    activeHref="/mercados"
+    username={username}
+    lastRegistroAt={initialMarkets?.registro?.date}
+>
+    <div class="mb-6">
+        <h1 class="text-ink m-0 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.96] font-semibold tracking-[-0.05em]">
+            {heading}
+        </h1>
+        <p class="text-muted mt-2 mb-0 max-w-2xl text-[15px] leading-snug">{description}</p>
+    </div>
+
+    <MarketsSection
+        client:idle
+        initialMarkets={initialMarkets}
+        initialQuery={initialQuery}
+        initialError={initialError}
+    />
+</AppLayout>
