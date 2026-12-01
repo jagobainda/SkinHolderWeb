@@ -25,10 +25,13 @@ Benchmark measurements (`esbuild`, minified ESM with React externalized, React 1
 
 Use `d3-scale`, `d3-shape`, and `d3-array` as pure math and path-generation primitives inside custom React SVG components under `src/components/charts/`, sharing a responsive `viewBox` (`width: 100%`), CSS custom property tokens, and a common `ChartFrame` wrapper.
 
+The server renders each SVG with a default `viewBox` width. After hydration, a `ResizeObserver` on the chart container replaces it with the measured width so 11 px labels and stroke widths keep their real size instead of scaling with the container.
+
 `visx` was rejected as the closest alternative because its responsive wrapper does not render SVG on the server, its components inject inline `style` attributes that conflict with the strict CSP, and it adds ~9 KB gzip while still leaving waterfall, Pareto, and accessibility table views to custom code.
 
 ## Consequences
 
 - Every chart renders a complete, responsive `<svg viewBox>` on the server with zero inline `style` attributes and full CSS variable resolution.
+- Until an island hydrates, its chart scales with the default `viewBox`. Scales, ticks and label density are then recomputed for the measured width.
 - Client chart bundle stays near 15 KB gzip for the math layer and has zero React peer-dependency friction across React 19 updates.
 - All chart chrome, Swiss Design geometry, keyboard navigation, and accessible table twins live in one owned layer (`src/components/charts/`) that we maintain and test directly.

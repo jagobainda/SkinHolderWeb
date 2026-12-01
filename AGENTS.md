@@ -21,10 +21,11 @@ code critically, so bugs that contradict a comment go unnoticed. Details in
 
 ## Current state
 
-SkinHolderWeb uses Astro SSR with standalone Node and React islands. The worktree includes
-login and logout, a shared app layout, error pages, and the BFF endpoints for portfolio statistics
-and account management. It also includes UI primitives, SVG chart components, unit tests and
-GitHub Actions CI. The home route is a scaffold. The statistics and account pages are pending.
+SkinHolderWeb uses Astro SSR with standalone Node and React islands. It includes login and logout,
+a shared app layout, the 404 and error pages, and the BFF endpoints for portfolio statistics and
+account management. The nine numbered sections are implemented: summary, evolution, markets, items
+with item detail, movers, composition, registros with registro detail and attribution, activity and
+account. UI primitives, SVG chart components, Vitest unit tests and GitHub Actions CI support them.
 
 ## Topics
 

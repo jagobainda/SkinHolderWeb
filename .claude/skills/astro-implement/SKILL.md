@@ -98,7 +98,7 @@ Model structured or repeated content as a collection with a Zod schema and a loa
 Store Spanish (Spain) page copy in `src/content/pages/<route>.json`. The `pages` schema requires
 the string fields `title`, `heading` and `description`. Read the entry with
 `getEntry("pages", "<route>")`, pass `title` and `description` to `BaseLayout`, and render the
-heading in the page body. Store other UI strings in a single shared copy module.
+heading in the page body. Store other UI strings in the single shared copy module `src/lib/copy.ts`.
 
 ## Indexing
 
@@ -110,4 +110,4 @@ metadata policy. The production URL is defined in `src/lib/seo.ts`.
 
 Follow the [development guide](../../../.agents/development.md) for Prettier options and validation.
 Keep source code, tests, configuration and scripts free of comments. Run `npm run format` and
-the pre-PR checks, and update `TODO.md` when a listed task is resolved.
+the pre-PR checks.

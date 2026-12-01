@@ -49,7 +49,7 @@ plugin sorts classes.
 | `src/styles/`        | Tailwind entry point and theme tokens.                                                     |
 
 Write UI copy in Spanish (Spain). Store page-level copy in the `pages` content collection and
-shared strings under `src/lib/copy/`. [UI guide](ui.md)
+shared strings in the single module `src/lib/copy.ts`. [UI guide](ui.md)
 
 ## Continuous integration
 
