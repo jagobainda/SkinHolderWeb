@@ -31,17 +31,20 @@ export function SegmentedControl<T extends string = string>({
     const groupName = name ?? `segmented-${generatedId}`;
     const groupRef = useRef<HTMLDivElement>(null);
     const indicatorRef = useRef<HTMLSpanElement>(null);
-    const springsRef = useRef<{ x: Spring; y: Spring } | null>(null);
+    const selectedLayerRef = useRef<HTMLSpanElement>(null);
+    const syncRef = useRef<((instant: boolean) => void) | null>(null);
     const posRef = useRef({ x: 0, y: 0 });
-    const initializedRef = useRef(false);
 
     useEffect(() => {
         const group = groupRef.current;
         const indicator = indicatorRef.current;
-        if (!group || !indicator) return;
+        const selectedLayer = selectedLayerRef.current;
+        if (!group || !indicator || !selectedLayer) return;
 
         const applyTransform = () => {
-            indicator.style.transform = `translate(${posRef.current.x}px, ${posRef.current.y}px)`;
+            const { x, y } = posRef.current;
+            indicator.style.transform = `translate(${x}px, ${y}px)`;
+            selectedLayer.style.transform = `translate(${-x}px, ${-y}px)`;
         };
 
         const xSpring = new Spring(
@@ -62,8 +65,6 @@ export function SegmentedControl<T extends string = string>({
             { damping: 1, frequency: 28 },
         );
 
-        springsRef.current = { x: xSpring, y: ySpring };
-
         const syncPosition = (instant: boolean) => {
             const checked = group.querySelector<HTMLInputElement>("input[type='radio']:checked");
             const activeLabel = checked?.parentElement;
@@ -71,6 +72,7 @@ export function SegmentedControl<T extends string = string>({
 
             indicator.style.width = `${activeLabel.offsetWidth}px`;
             indicator.style.height = `${activeLabel.offsetHeight}px`;
+            selectedLayer.style.width = `${group.getBoundingClientRect().width - group.clientLeft * 2}px`;
             group.dataset.springReady = "true";
 
             const targetX = activeLabel.offsetLeft;
@@ -86,7 +88,7 @@ export function SegmentedControl<T extends string = string>({
         };
 
         syncPosition(true);
-        initializedRef.current = true;
+        syncRef.current = syncPosition;
 
         const observer = new ResizeObserver(() => syncPosition(!xSpring.isActive && !ySpring.isActive));
         observer.observe(group);
@@ -99,39 +101,17 @@ export function SegmentedControl<T extends string = string>({
         });
 
         return () => {
-            initializedRef.current = false;
+            syncRef.current = null;
             delete group.dataset.springReady;
             observer.disconnect();
             unsubscribeMotion();
             xSpring.dispose();
             ySpring.dispose();
-            springsRef.current = null;
         };
     }, []);
 
     useEffect(() => {
-        const group = groupRef.current;
-        const indicator = indicatorRef.current;
-        const springs = springsRef.current;
-        if (!group || !indicator || !springs || !initializedRef.current) return;
-
-        const checked = group.querySelector<HTMLInputElement>("input[type='radio']:checked");
-        const activeLabel = checked?.parentElement;
-        if (!activeLabel) return;
-
-        indicator.style.width = `${activeLabel.offsetWidth}px`;
-        indicator.style.height = `${activeLabel.offsetHeight}px`;
-
-        const targetX = activeLabel.offsetLeft;
-        const targetY = activeLabel.offsetTop;
-
-        if (prefersReducedMotion()) {
-            springs.x.jump(targetX);
-            springs.y.jump(targetY);
-        } else {
-            springs.x.to(targetX);
-            springs.y.to(targetY);
-        }
+        syncRef.current?.(false);
     }, [value, options.length]);
 
     return (
@@ -150,8 +130,20 @@ export function SegmentedControl<T extends string = string>({
                 <span
                     ref={indicatorRef}
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 z-0 bg-accent"
-                />
+                    className="segmented-indicator pointer-events-none absolute top-0 left-0 z-20 overflow-hidden bg-accent"
+                >
+                    <span ref={selectedLayerRef} className="absolute top-0 left-0 flex flex-wrap text-on-accent">
+                        {options.map(option => (
+                            <span
+                                key={option.value}
+                                data-label={option.label}
+                                className={`segmented-copy inline-flex min-h-11 items-center justify-center px-3.5 py-2 text-[13px] whitespace-nowrap ${
+                                    option.value === value ? "font-bold" : "font-medium"
+                                }`}
+                            />
+                        ))}
+                    </span>
+                </span>
                 {options.map(option => {
                     const checked = option.value === value;
                     return (
@@ -168,7 +160,7 @@ export function SegmentedControl<T extends string = string>({
                                 onChange={() => onChange?.(option.value)}
                                 className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0"
                             />
-                            <span className="relative z-10 flex h-full w-full items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap text-ink transition-colors">
+                            <span className="relative z-10 flex h-full w-full items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap text-ink">
                                 {option.label}
                             </span>
                         </label>

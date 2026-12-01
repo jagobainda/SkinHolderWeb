@@ -54,6 +54,8 @@ export function BarChart({
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
     const formatter = useMemo(() => resolveValueFormatter(valuePreset, formatValue), [valuePreset, formatValue]);
+    const valueTicks = (ticks: number[]) =>
+        valuePreset === "integer" ? ticks.filter(value => Number.isInteger(value)) : ticks;
     const hasData = data.length > 0;
     const hasNegative = useMemo(() => data.some(d => d.value < 0), [data]);
     const hasPositive = useMemo(() => data.some(d => d.value > 0), [data]);
@@ -223,7 +225,7 @@ export function BarChart({
 
         const barHeight = Math.min(MAX_BAR_THICKNESS, Math.max(8, yScale.bandwidth()));
         const zeroX = xScale(0);
-        const rawTicks = xScale.ticks(4);
+        const rawTicks = valueTicks(xScale.ticks(4));
         const xTicks: { key: string; value: number; x: number; label: string }[] = [];
         for (const value of rawTicks) {
             const x = xScale(value);
@@ -367,7 +369,7 @@ export function BarChart({
             .domain(domain)
             .nice(5)
             .range([svgHeight - marginBottom, marginTop]);
-        const yTickVals = yScalePreview.ticks(5);
+        const yTickVals = valueTicks(yScalePreview.ticks(5));
         const yTickLabels = yTickVals.map(v => formatter(v));
         const maxYChars = Math.max(4, ...yTickLabels.map(l => l.length));
         const marginLeft = Math.max(54, Math.min(104, Math.ceil(maxYChars * 6.8) + 14));

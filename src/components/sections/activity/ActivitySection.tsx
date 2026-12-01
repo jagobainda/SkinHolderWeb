@@ -6,7 +6,6 @@ import {
     Button,
     DataTable,
     EmptyState,
-    ErrorState,
     FilterBar,
     Kpi,
     SectionHeader,
@@ -19,6 +18,7 @@ import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatInteger, formatRatio } from "../../../lib/format.ts";
+import { RequestState } from "../markets/SharedBlocks.tsx";
 import { calendarBounds, hoursToDays, summarizeRegistros, toCalendarDays, toMonthlyBars } from "./activity-data.ts";
 
 export type ActivityFilterQuery = { range: Range };
@@ -135,21 +135,13 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                 buildHref={patch => buildPageHref("/actividad", query, patch)}
             />
 
-            {isLoading && (
-                <p role="status" aria-live="polite" className="mb-4 text-[12px] font-semibold text-muted">
-                    {text.updating}
-                </p>
-            )}
-
-            {activeError && (
-                <div className="mb-8">
-                    <ErrorState
-                        title={text.errorTitle}
-                        description={activeError}
-                        onRetry={hydrated ? retry : undefined}
-                    />
-                </div>
-            )}
+            <RequestState
+                loading={isLoading}
+                loadingLabel={text.updating}
+                error={activeError}
+                errorTitle={text.errorTitle}
+                onRetry={hydrated ? retry : undefined}
+            />
 
             {activity && (
                 <div className={`space-y-12 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>
@@ -175,7 +167,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                         ) : (
                             <div className="space-y-10">
                                 <div>
-                                    <h3 className="mt-0 mb-3 text-[15px] font-semibold text-ink">
+                                    <h3 className="mt-0 mb-3 text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
                                         {text.sessions.byClientTitle}
                                     </h3>
                                     <DataTable
@@ -186,7 +178,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                                     />
                                 </div>
                                 <div>
-                                    <h3 className="mt-0 mb-3 text-[15px] font-semibold text-ink">
+                                    <h3 className="mt-0 mb-3 text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
                                         {text.sessions.byDeviceTitle}
                                     </h3>
                                     <DataTable
@@ -313,7 +305,7 @@ function RegistrosBlocks({
             </section>
 
             <section>
-                <SectionHeader number="02" title={text.months.title} />
+                <SectionHeader number="02" title={text.months.section} />
                 <BarChart
                     title={text.months.title}
                     description={text.months.description}
@@ -325,7 +317,7 @@ function RegistrosBlocks({
             </section>
 
             <section>
-                <SectionHeader number="03" title={text.calendar.title} />
+                <SectionHeader number="03" title={text.calendar.section} />
                 <CalendarHeatmap
                     title={text.calendar.title}
                     description={text.calendar.description}

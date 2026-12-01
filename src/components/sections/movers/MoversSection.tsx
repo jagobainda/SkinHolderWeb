@@ -259,12 +259,6 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
 
                     {baseline && detailMarket && detail && (
                         <>
-                            <MarketPicker
-                                label={text.detailMarketLabel}
-                                markets={markets}
-                                value={detailMarket}
-                                onChange={setPreferredMarket}
-                            />
                             {(["percent", "value"] as const).map(metric => (
                                 <section key={metric} aria-label={text[metric].title}>
                                     <SectionHeader
@@ -279,6 +273,16 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
                                             </>
                                         }
                                     />
+                                    {metric === "percent" && (
+                                        <div className="mb-6">
+                                            <MarketPicker
+                                                label={text.detailMarketLabel}
+                                                markets={markets}
+                                                value={detailMarket}
+                                                onChange={setPreferredMarket}
+                                            />
+                                        </div>
+                                    )}
                                     <MoverRanking dto={detail} market={detailMarket} metric={metric} />
                                 </section>
                             ))}

@@ -88,7 +88,7 @@ export function SessionsBlock({ hydrated, sessions, loading, loadError, onReload
                 render: row => (
                     <span className="inline-flex flex-wrap items-center gap-2">
                         {row.deviceName ?? <Value value={null} format="integer" nullReason={text.deviceNull} />}
-                        {row.current && <Badge variant="accent">{text.current}</Badge>}
+                        {row.current && <Badge variant="neutral">{text.current}</Badge>}
                     </span>
                 ),
             },

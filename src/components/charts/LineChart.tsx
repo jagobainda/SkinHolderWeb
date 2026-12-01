@@ -31,6 +31,7 @@ interface NormalizedSeries {
     label: string;
     colorToken: string;
     dashed: boolean;
+    dotted: boolean;
     area: boolean;
     isApproximation: boolean;
     note?: string;
@@ -95,6 +96,7 @@ export function LineChart({
                 label: s.label,
                 colorToken: s.colorToken,
                 dashed: Boolean(s.dashed),
+                dotted: Boolean(s.dotted),
                 area: Boolean(s.area),
                 isApproximation: Boolean(s.isApproximation),
                 note: s.note,
@@ -314,7 +316,7 @@ export function LineChart({
             id: s.id,
             label: s.label,
             colorToken: s.colorToken,
-            variant: s.dashed ? "dashed" : s.area ? "area" : "line",
+            variant: s.dashed ? "dashed" : s.dotted ? "dotted" : s.area ? "area" : "line",
             isApproximation: s.isApproximation,
             note: s.note,
             interactive: canToggle,
@@ -386,6 +388,10 @@ export function LineChart({
         }
     };
 
+    const visibleReferenceLines = referenceLines
+        .map(ref => ({ ref, y: previewYScale(ref.value) }))
+        .filter(({ y }) => y >= plotTop - 4 && y <= plotBottom + 4);
+
     const activeSlot = activeIndex !== null ? (xSlots[activeIndex] ?? null) : null;
     const activeXPixel = activeSlot ? getXPixel(activeSlot.xNum, activeSlot.xDate) : null;
     const tooltipAlign: "left" | "right" =
@@ -410,6 +416,7 @@ export function LineChart({
                 value: pt && pt.y !== null ? yFormatter(pt.y) : copy.charts.noValue,
                 colorToken: s.colorToken,
                 dashed: s.dashed,
+                dotted: s.dotted,
                 isApproximation: s.isApproximation,
             };
         });
@@ -535,40 +542,19 @@ export function LineChart({
                     <YAxisLeft x={plotLeft - 10} ticks={yAxisTicks} axisLabel={yAxisLabel} />
                     <XAxisBottom x1={plotLeft} x2={plotRight} y={plotBottom} ticks={xAxisTicks} />
 
-                    {referenceLines.map(ref => {
-                        const y = previewYScale(ref.value);
-                        if (y < plotTop - 4 || y > plotBottom + 4) {
-                            return null;
-                        }
-                        const stroke = ref.colorToken ?? CHART_TOKENS.invested;
-                        return (
-                            <g key={ref.id ?? ref.label} aria-hidden="true">
-                                <line
-                                    x1={plotLeft}
-                                    x2={plotRight}
-                                    y1={y}
-                                    y2={y}
-                                    stroke={stroke}
-                                    strokeWidth={1.5}
-                                    strokeDasharray={ref.dashed === false ? undefined : "6 4"}
-                                />
-                                {!showEndLabels ? (
-                                    <text
-                                        x={plotRight}
-                                        y={Math.max(plotTop + 11, y - 5)}
-                                        textAnchor="end"
-                                        fontSize={11}
-                                        fontWeight={500}
-                                        fill={CHART_TOKENS.muted}
-                                    >
-                                        {ref.isApproximation
-                                            ? `${ref.label} ${copy.charts.approximationSymbol} · ${yFormatter(ref.value)}`
-                                            : `${ref.label} · ${yFormatter(ref.value)}`}
-                                    </text>
-                                ) : null}
-                            </g>
-                        );
-                    })}
+                    {visibleReferenceLines.map(({ ref, y }) => (
+                        <line
+                            key={ref.id ?? ref.label}
+                            aria-hidden="true"
+                            x1={plotLeft}
+                            x2={plotRight}
+                            y1={y}
+                            y2={y}
+                            stroke={ref.colorToken ?? CHART_TOKENS.invested}
+                            strokeWidth={1.5}
+                            strokeDasharray={ref.dashed === false ? undefined : "6 4"}
+                        />
+                    ))}
 
                     {seriesPaths.map(({ series: s, areaD, lineD, isolatedPoints, lastValid }) => (
                         <g key={s.id}>
@@ -579,7 +565,7 @@ export function LineChart({
                                     fill="none"
                                     stroke={s.colorToken}
                                     strokeWidth={2}
-                                    strokeDasharray={s.dashed ? "6 4" : undefined}
+                                    strokeDasharray={s.dashed ? "6 4" : s.dotted ? "2 3" : undefined}
                                     strokeLinejoin="miter"
                                 />
                             ) : null}
@@ -618,6 +604,28 @@ export function LineChart({
                             ) : null}
                         </g>
                     ))}
+
+                    {!showEndLabels
+                        ? visibleReferenceLines.map(({ ref, y }) => (
+                              <text
+                                  key={ref.id ?? ref.label}
+                                  aria-hidden="true"
+                                  x={plotRight}
+                                  y={Math.max(plotTop + 11, y - 5)}
+                                  textAnchor="end"
+                                  fontSize={11}
+                                  fontWeight={500}
+                                  fill={CHART_TOKENS.muted}
+                                  paintOrder="stroke"
+                                  stroke={CHART_TOKENS.paper}
+                                  strokeWidth={3}
+                              >
+                                  {ref.isApproximation
+                                      ? `${ref.label} ${copy.charts.approximationSymbol} · ${yFormatter(ref.value)}`
+                                      : `${ref.label} · ${yFormatter(ref.value)}`}
+                              </text>
+                          ))
+                        : null}
 
                     {annotations.map((ann, idx) => {
                         const parsed = parseXValue(ann.x, xMode);
@@ -688,8 +696,9 @@ export function LineChart({
                         width={plotWidth}
                         height={plotHeight}
                         fill="transparent"
-                        onMouseMove={handlePointerMove}
-                        onMouseLeave={() => setActiveIndex(null)}
+                        onPointerMove={handlePointerMove}
+                        onPointerDown={handlePointerMove}
+                        onPointerLeave={() => setActiveIndex(null)}
                     />
                 </svg>
             </div>

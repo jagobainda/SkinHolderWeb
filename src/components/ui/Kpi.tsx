@@ -8,7 +8,7 @@ export interface KpiProps {
     note?: ReactNode;
     approx?: boolean;
     approxReason?: string;
-    size?: "default" | "hero";
+    size?: "default" | "hero" | "display";
     className?: string;
 }
 
@@ -22,10 +22,11 @@ export function Kpi({
     size = "default",
     className = "",
 }: KpiProps) {
-    const valueClass =
-        size === "hero"
-            ? "text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.9] tracking-[-0.055em]"
-            : "text-[clamp(1.75rem,3vw,2.75rem)] leading-none tracking-[-0.045em]";
+    const valueClass = {
+        display: "text-[clamp(3rem,9vw,10rem)] leading-[0.85] tracking-[-0.06em]",
+        hero: "text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.9] tracking-[-0.055em]",
+        default: "text-[clamp(1.75rem,3vw,2.75rem)] leading-none tracking-[-0.045em]",
+    }[size];
 
     return (
         <div className={`border-t border-rule-strong py-5 ${className}`.trim()}>

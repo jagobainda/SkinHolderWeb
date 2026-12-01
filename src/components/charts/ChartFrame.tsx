@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { copy } from "../../lib/copy";
+import { EmptyState } from "../ui/EmptyState";
+import { ErrorState } from "../ui/ErrorState";
 import { ChartLegend } from "./ChartLegend";
 import type { ChartLegendItem, ChartStatus, ChartTableColumn, ChartTableRow } from "./types";
 
@@ -50,7 +52,7 @@ export function ChartFrame({
 
     return (
         <figure
-            className={`w-full border-t-2 border-(--color-ink) pt-3 text-(--color-ink) ${className ?? ""}`}
+            className={`w-full border-t border-(--color-rule) pt-3 text-(--color-ink) ${className ?? ""}`}
             aria-busy={effectiveStatus === "loading" ? "true" : undefined}
         >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -96,37 +98,25 @@ export function ChartFrame({
             {effectiveStatus === "loading" && !hasData ? (
                 <div
                     role="status"
-                    className="flex min-h-48 items-center justify-center border border-(--color-rule) bg-(--color-surface) px-4 py-8 text-xs font-medium text-(--color-muted)"
+                    className="flex min-h-48 items-center justify-start border border-(--color-rule) bg-(--color-surface) px-5 py-8 text-xs font-medium text-(--color-muted)"
                 >
                     {copy.charts.loading}
                 </div>
             ) : null}
 
             {effectiveStatus === "empty" ? (
-                <div
-                    role="status"
-                    className="flex min-h-40 items-center justify-center border border-(--color-rule) bg-(--color-surface) px-4 py-8 text-sm text-(--color-muted)"
-                >
-                    {emptyMessage ?? copy.charts.empty}
+                <div role="status">
+                    <EmptyState title={emptyMessage ?? copy.charts.empty} description={null} />
                 </div>
             ) : null}
 
             {effectiveStatus === "error" ? (
-                <div
-                    role="alert"
-                    className="flex min-h-40 flex-col items-start justify-center gap-3 border border-(--color-negative) bg-(--color-surface) px-4 py-6 text-sm text-(--color-ink)"
-                >
-                    <p>{errorMessage ?? copy.charts.error}</p>
-                    {onRetry ? (
-                        <button
-                            type="button"
-                            onClick={onRetry}
-                            className="inline-flex min-h-11 cursor-pointer items-center border border-(--color-ink) bg-(--color-paper) px-3 py-1.5 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
-                        >
-                            {copy.charts.retry}
-                        </button>
-                    ) : null}
-                </div>
+                <ErrorState
+                    title={copy.charts.error}
+                    description={errorMessage ?? null}
+                    onRetry={onRetry}
+                    retryLabel={copy.charts.retry}
+                />
             ) : null}
 
             {effectiveStatus === "ready" || (effectiveStatus === "loading" && hasData) ? (

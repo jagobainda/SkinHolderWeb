@@ -22,10 +22,10 @@ export type LiquidationRow = LiquidationDto & {
     coveragePercent: number | null;
 };
 
-const PAIR_COLOR: Record<string, string> = {
-    "steam-gamerpay": CHART_TOKENS.gamerpay,
-    "steam-csfloat": CHART_TOKENS.csfloat,
-    "gamerpay-csfloat": CHART_TOKENS.accent,
+const PAIR_STROKE: Record<string, Pick<LineSeries, "colorToken" | "dashed" | "dotted">> = {
+    "steam-gamerpay": { colorToken: CHART_TOKENS.ink },
+    "steam-csfloat": { colorToken: CHART_TOKENS.neutral, dashed: true },
+    "gamerpay-csfloat": { colorToken: CHART_TOKENS.ink, dotted: true },
 };
 
 export function getPairs(history: readonly MarketComparisonPointDto[]): MarketPair[] {
@@ -55,7 +55,7 @@ export function buildPairSeries(history: readonly MarketComparisonPointDto[], me
     return getPairs(history).map(pair => ({
         id: pair.key,
         label: pairLabel(pair, metric),
-        colorToken: PAIR_COLOR[pair.key] ?? CHART_TOKENS.neutral,
+        ...(PAIR_STROKE[pair.key] ?? { colorToken: CHART_TOKENS.neutral }),
         points: history.map(point => ({
             x: point.registro.date,
             key: String(point.registro.registroId),

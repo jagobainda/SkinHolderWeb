@@ -70,7 +70,7 @@
         line-height: 1.4;
         letter-spacing: -0.01em;
         -webkit-font-smoothing: antialiased;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
     }
 
     button,
@@ -101,6 +101,7 @@
     }
 
     dialog {
+        opacity: var(--dialog-opacity, 1);
         background-color: var(--color-surface);
         color: var(--color-ink);
         border: 1px solid var(--color-rule-strong);
@@ -109,6 +110,7 @@
     }
 
     dialog::backdrop {
+        opacity: var(--dialog-opacity, 1);
         background-color: rgb(10 10 10 / 0.78);
     }
 }
@@ -160,18 +162,33 @@ table,
     transform: translate(2px, -2px);
 }
 
+.arrow-link-back:hover .arrow-link-icon,
+.arrow-link-back:focus-visible .arrow-link-icon {
+    transform: translateX(-2px);
+}
+
 .segmented-group label:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
     outline-offset: -2px;
 }
 
+.segmented-group label:has(input:checked:focus-visible),
+.segmented-group:has(input:checked:focus-visible) .segmented-indicator {
+    outline: 2px solid var(--color-on-accent);
+    outline-offset: -2px;
+}
+
 .segmented-group input:checked + span {
-    color: var(--color-on-accent);
     font-weight: 700;
 }
 
 .segmented-group:not([data-spring-ready="true"]) input:checked + span {
     background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.segmented-copy::before {
+    content: attr(data-label);
 }
 
 .skeleton-block {
@@ -229,6 +246,10 @@ table,
     padding: 0.875rem 0.75rem 0.875rem 0;
     font-size: var(--text-body);
     vertical-align: middle;
+}
+
+.swiss-table [data-numeric="true"] {
+    white-space: nowrap;
 }
 
 .swiss-table tbody tr:hover {

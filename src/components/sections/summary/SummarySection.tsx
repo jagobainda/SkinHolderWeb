@@ -9,7 +9,6 @@ import {
     DataTable,
     Delta,
     EmptyState,
-    ErrorState,
     FilterBar,
     Kpi,
     MarketLabel,
@@ -33,6 +32,7 @@ import {
     type SummaryChangeRow,
     type SummaryMarketRow,
 } from "./summary-data.ts";
+import { RequestState } from "../markets/SharedBlocks.tsx";
 
 export type SummaryFilterQuery = {
     market: MarketFilter;
@@ -185,7 +185,7 @@ export function SummarySection({
                 render: row => (
                     <div className="inline-flex flex-wrap items-center gap-2">
                         <MarketLabel market={row.market} />
-                        {row.isBest && <Badge variant="accent">{copy.summary.hero.bestMarketBadge}</Badge>}
+                        {row.isBest && <Badge variant="neutral">{copy.summary.hero.bestMarketBadge}</Badge>}
                     </div>
                 ),
             },
@@ -357,21 +357,13 @@ export function SummarySection({
                 buildHref={patch => buildPageHref("/", query, patch)}
             />
 
-            {isLoading && (
-                <p role="status" aria-live="polite" className="mb-4 text-[12px] font-semibold text-muted">
-                    {copy.summary.updating}
-                </p>
-            )}
-
-            {activeError && (
-                <div className="mb-8">
-                    <ErrorState
-                        title={copy.summary.error.title}
-                        description={activeError}
-                        onRetry={hydrated ? handleRetryAll : undefined}
-                    />
-                </div>
-            )}
+            <RequestState
+                loading={isLoading}
+                loadingLabel={copy.summary.updating}
+                error={activeError}
+                errorTitle={copy.summary.error.title}
+                onRetry={hydrated ? handleRetryAll : undefined}
+            />
 
             {summary && isEmpty && (
                 <div className={`space-y-10 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>
@@ -464,9 +456,9 @@ export function SummarySection({
                         />
 
                         <div className="swiss-grid gap-y-8">
-                            <div className="col-span-12 lg:col-span-5">
+                            <div className="col-span-12 lg:col-span-7">
                                 <Kpi
-                                    size="hero"
+                                    size="display"
                                     label={heroLabel}
                                     value={<Value value={hero.value} format="money" nullReason={hero.nullReason} />}
                                     delta={
@@ -526,47 +518,43 @@ export function SummarySection({
                                         <span className="text-muted">{copy.summary.hero.noBestMarket}</span>
                                     )}
                                 </div>
-
-                                <div className="mt-6 grid grid-cols-1 gap-4">
-                                    <Kpi
-                                        label={copy.summary.hero.investedLabel}
-                                        value={
-                                            <Value
-                                                value={summary.invested}
-                                                format="money"
-                                                className="whitespace-nowrap"
-                                            />
-                                        }
-                                        approx
-                                        approxReason={copy.summary.hero.investedApproxReason}
-                                        note={copy.summary.coverage.distinctItemsNote}
-                                    />
-                                    <Kpi
-                                        label={copy.summary.hero.profitLossLabel}
-                                        value={
-                                            <Value
-                                                value={hero.profitLoss?.absolute ?? null}
-                                                format="signedMoney"
-                                                nullReason={hero.nullReason}
-                                                className="whitespace-nowrap"
-                                            />
-                                        }
-                                        approx={summary.profitLossIsApproximation}
-                                        approxReason={copy.summary.hero.profitLossApproxReason}
-                                        delta={
-                                            hero.profitLoss ? (
-                                                <Delta
-                                                    value={hero.profitLoss.percent}
-                                                    kind="points"
-                                                    nullReason={copy.summary.nullReasons.zeroBase}
-                                                />
-                                            ) : undefined
-                                        }
-                                    />
-                                </div>
                             </div>
 
-                            <div className="col-span-12 lg:col-span-7">
+                            <div className="col-span-12 grid grid-cols-1 content-start gap-4 lg:col-span-5">
+                                <Kpi
+                                    label={copy.summary.hero.investedLabel}
+                                    value={
+                                        <Value value={summary.invested} format="money" className="whitespace-nowrap" />
+                                    }
+                                    approx
+                                    approxReason={copy.summary.hero.investedApproxReason}
+                                    note={copy.summary.coverage.distinctItemsNote}
+                                />
+                                <Kpi
+                                    label={copy.summary.hero.profitLossLabel}
+                                    value={
+                                        <Value
+                                            value={hero.profitLoss?.absolute ?? null}
+                                            format="signedMoney"
+                                            nullReason={hero.nullReason}
+                                            className="whitespace-nowrap"
+                                        />
+                                    }
+                                    approx={summary.profitLossIsApproximation}
+                                    approxReason={copy.summary.hero.profitLossApproxReason}
+                                    delta={
+                                        hero.profitLoss ? (
+                                            <Delta
+                                                value={hero.profitLoss.percent}
+                                                kind="points"
+                                                nullReason={copy.summary.nullReasons.zeroBase}
+                                            />
+                                        ) : undefined
+                                    }
+                                />
+                            </div>
+
+                            <div className="col-span-12">
                                 <LineChart
                                     title={copy.summary.miniChart.title}
                                     description={copy.summary.miniChart.description}
@@ -582,9 +570,7 @@ export function SummarySection({
                                     height={260}
                                 />
                                 <div className="mt-4 flex justify-end">
-                                    <ArrowLink href={evolutionHref} accent>
-                                        {copy.summary.hero.viewEvolution}
-                                    </ArrowLink>
+                                    <ArrowLink href={evolutionHref}>{copy.summary.hero.viewEvolution}</ArrowLink>
                                 </div>
                             </div>
                         </div>
@@ -682,10 +668,7 @@ export function SummarySection({
                                             </div>
                                             <div className="mt-1">
                                                 {summary.lastRegistro ? (
-                                                    <ArrowLink
-                                                        href={`/registros/${summary.lastRegistro.registroId}`}
-                                                        accent
-                                                    >
+                                                    <ArrowLink href={`/registros/${summary.lastRegistro.registroId}`}>
                                                         #{summary.lastRegistro.registroId} ·{" "}
                                                         {formatDateTime(summary.lastRegistro.date)}
                                                     </ArrowLink>

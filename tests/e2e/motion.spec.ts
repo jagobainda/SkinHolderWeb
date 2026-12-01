@@ -7,6 +7,7 @@ test.use({ storageState: storageStatePath("web-demo") });
 async function openEvolution(page: Page) {
     await page.goto("/evolucion");
     await waitForHydration(page);
+    await expect(filterGroup(page, "Mercado").getByRole("radio").first()).toBeAttached();
 }
 
 async function intermediateIndicatorFrames(page: Page, group: string, option: string) {

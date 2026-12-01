@@ -1,5 +1,6 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
+import PageHeader from "../ui/PageHeader.astro";
 import type { MarketFilter, RegistrosPageDto } from "../../lib/api/types.ts";
 import type { Range } from "../../lib/filters.ts";
 import { RegistrosSection } from "../sections/registros/RegistrosSection.tsx";
@@ -37,12 +38,7 @@ const latestDate = initialData.items[0]?.registro.date;
     username={username}
     lastRegistroAt={latestDate}
 >
-    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-        <h1 class="text-ink m-0 text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
-            {heading}
-        </h1>
-        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
-    </div>
+    <PageHeader heading={heading} description={description} />
 
     <RegistrosSection
         client:load

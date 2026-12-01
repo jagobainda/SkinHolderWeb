@@ -236,13 +236,6 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
 
             {data && detailMarket && detail && concentration && (
                 <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
-                    <MarketPicker
-                        label={text.detailMarketLabel}
-                        markets={markets}
-                        value={detailMarket}
-                        onChange={setPreferredMarket}
-                    />
-
                     {registro && (
                         <section aria-label={text.concentration.title}>
                             <SectionHeader
@@ -255,6 +248,14 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                                     </>
                                 }
                             />
+                            <div className="mb-6">
+                                <MarketPicker
+                                    label={text.detailMarketLabel}
+                                    markets={markets}
+                                    value={detailMarket}
+                                    onChange={setPreferredMarket}
+                                />
+                            </div>
                             <div className="swiss-grid gap-y-6">
                                 <div className="col-span-12 lg:col-span-6">
                                     <MarketLabel market={detailMarket} />

@@ -1,5 +1,6 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
+import PageHeader from "../ui/PageHeader.astro";
 import type { ItemsDto, MarketFilter } from "../../lib/api/types.ts";
 import type { Range } from "../../lib/filters.ts";
 import { ItemsSection } from "../sections/items/ItemsSection.tsx";
@@ -27,12 +28,7 @@ const { title, heading, description, username, initialData, initialMarket, initi
     username={username}
     lastRegistroAt={initialData.registro?.date}
 >
-    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-        <h1 class="text-ink m-0 text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
-            {heading}
-        </h1>
-        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
-    </div>
+    <PageHeader heading={heading} description={description} />
 
     <ItemsSection
         client:load

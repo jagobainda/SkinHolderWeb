@@ -191,6 +191,7 @@ function isNavActive(href: string, current: string): boolean {
 </BaseLayout>
 
 <script>
+    import { restoreFocus } from "../lib/client/focus.ts";
     import { Spring } from "../lib/motion/spring.ts";
     import { prefersReducedMotion, subscribeReducedMotion } from "../lib/motion/reduced-motion.ts";
 
@@ -217,7 +218,7 @@ function isNavActive(href: string, current: string): boolean {
                         dialog.close();
                         dialog.style.transform = "";
                         trigger.setAttribute("aria-expanded", "false");
-                        trigger.focus();
+                        restoreFocus(trigger);
                     }
                 },
             },
@@ -271,10 +272,20 @@ function isNavActive(href: string, current: string): boolean {
             if (reduced) spring.finish();
         });
 
+        const desktop = window.matchMedia("(min-width: 1024px)");
+        const closeOnDesktop = () => {
+            if (desktop.matches && dialog.open) {
+                dialog.close();
+                restoreFocus(trigger);
+            }
+        };
+        desktop.addEventListener("change", closeOnDesktop);
+
         window.addEventListener("pagehide", event => {
             if (event.persisted) return;
             spring.dispose();
             unsubscribe();
+            desktop.removeEventListener("change", closeOnDesktop);
         });
     }
 </script>

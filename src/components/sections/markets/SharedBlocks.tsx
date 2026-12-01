@@ -49,24 +49,30 @@ export function MarketPicker({
 
 export function RequestState({
     loading,
+    loadingLabel = copy.markets.updating,
     error,
     errorTitle,
     onRetry,
 }: {
     loading: boolean;
+    loadingLabel?: string;
     error: string | null;
     errorTitle: string;
     onRetry?: () => void;
 }) {
     return (
         <>
-            <p
-                role="status"
-                aria-live="polite"
-                className={loading ? "mb-4 text-[12px] font-semibold text-muted" : "sr-only"}
-            >
-                {loading ? copy.markets.updating : ""}
-            </p>
+            <div className="relative h-0">
+                <p
+                    role="status"
+                    aria-live="polite"
+                    className={
+                        loading ? "absolute right-0 bottom-2 m-0 text-[12px] font-semibold text-muted" : "sr-only"
+                    }
+                >
+                    {loading ? loadingLabel : ""}
+                </p>
+            </div>
             {error && (
                 <div className="mb-8">
                     <ErrorState title={errorTitle} description={error} onRetry={onRetry} />

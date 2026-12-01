@@ -7,7 +7,7 @@ export interface ChartLegendProps {
 }
 
 function LegendSwatch({ item }: { item: ChartLegendItem }) {
-    if (item.variant === "line" || item.variant === "dashed") {
+    if (item.variant === "line" || item.variant === "dashed" || item.variant === "dotted") {
         return (
             <svg width={16} height={10} viewBox="0 0 16 10" aria-hidden="true" className="shrink-0">
                 <line
@@ -17,7 +17,7 @@ function LegendSwatch({ item }: { item: ChartLegendItem }) {
                     y2={5}
                     stroke={item.colorToken}
                     strokeWidth={2}
-                    strokeDasharray={item.variant === "dashed" ? "4 3" : undefined}
+                    strokeDasharray={item.variant === "dashed" ? "4 3" : item.variant === "dotted" ? "2 2" : undefined}
                 />
             </svg>
         );

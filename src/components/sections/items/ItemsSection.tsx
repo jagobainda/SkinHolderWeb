@@ -5,7 +5,7 @@ import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatDateTime, formatInteger, formatMoney } from "../../../lib/format.ts";
-import { getVisibleMarkets } from "../../../lib/markets.ts";
+import { MARKET_ORDER, getVisibleMarkets } from "../../../lib/markets.ts";
 import {
     ApproxIndicator,
     Button,
@@ -50,11 +50,10 @@ type ItemsFilterQuery = {
     range: Range;
 };
 
-const TABLE_MARKET_OPTIONS: readonly SegmentedOption<Market>[] = [
-    { value: "steam", label: copy.common.markets.steam },
-    { value: "csfloat", label: copy.common.markets.csfloat },
-    { value: "gamerpay", label: copy.common.markets.gamerpay },
-];
+const TABLE_MARKET_OPTIONS: readonly SegmentedOption<Market>[] = MARKET_ORDER.map(market => ({
+    value: market,
+    label: copy.common.markets[market],
+}));
 
 const SORT_OPTIONS: readonly SelectOption[] = [
     { value: "value", label: copy.items.columns.value },

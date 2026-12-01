@@ -1,0 +1,37 @@
+---
+import { ArrowLink } from "./ArrowLink.tsx";
+
+interface Props {
+    heading: string;
+    description: string;
+    backHref?: string;
+    backLabel?: string;
+    detail?: boolean;
+}
+
+const { heading, description, backHref, backLabel, detail = false } = Astro.props;
+---
+
+<div class="mb-8">
+    {backHref && (
+        <div class="mb-3">
+            <ArrowLink href={backHref} back>
+                {backLabel}
+            </ArrowLink>
+        </div>
+    )}
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1
+            class:list={[
+                "text-ink m-0 font-semibold",
+                detail
+                    ? "text-h2 leading-[1.02] tracking-[-0.045em]"
+                    : "text-display leading-[0.92] tracking-[-0.06em]",
+            ]}
+        >
+            {heading}
+        </h1>
+        <slot />
+    </div>
+    <p class="text-muted text-lead mt-4 mb-0 max-w-2xl leading-snug">{description}</p>
+</div>

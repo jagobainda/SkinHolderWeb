@@ -77,7 +77,7 @@ function ItemsVisibilityToggle({ total, expanded, onToggle }: ItemsVisibilityTog
 }
 
 const STATUS_BADGE_VARIANT: Record<AttributionItemDto["status"], BadgeVariant> = {
-    new: "accent",
+    new: "neutral",
     disappeared: "danger",
     retained: "muted",
 };
@@ -568,7 +568,7 @@ export function RegistroDetailSection({
                             <Badge variant="muted">
                                 {copy.registros.detail.statusLabels.retained}: {formatInteger(statusCounts.retained)}
                             </Badge>
-                            <Badge variant="accent">
+                            <Badge variant="neutral">
                                 {copy.registros.detail.statusLabels.new}: {formatInteger(statusCounts.new)}
                             </Badge>
                             <Badge variant="danger">

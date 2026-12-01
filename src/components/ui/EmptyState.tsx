@@ -3,7 +3,7 @@ import { copy } from "../../lib/copy.ts";
 
 export interface EmptyStateProps {
     title?: string;
-    description?: string;
+    description?: string | null;
     action?: ReactNode;
     className?: string;
 }

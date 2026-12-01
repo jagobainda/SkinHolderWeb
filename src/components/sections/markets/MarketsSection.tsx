@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
-import { BarChart, LineChart } from "../../charts/index.ts";
+import { BarChart, CHART_TOKENS, LineChart, type ReferenceLine } from "../../charts/index.ts";
 import {
     ApproxIndicator,
     DataTable,
@@ -47,6 +47,10 @@ const text = copy.markets;
 
 function formatTooltipDate(value: Date | number): string {
     return formatDateTime(new Date(value).toISOString());
+}
+
+function parityLine(value: number): ReferenceLine[] {
+    return [{ value, label: text.history.parity, colorToken: CHART_TOKENS.muted, dashed: false }];
 }
 
 function hasValues(series: ReturnType<typeof buildPairSeries>): boolean {
@@ -361,7 +365,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                         status={hasValues(spreadSeries) ? "ready" : "empty"}
                                         emptyMessage={text.history.emptyMessage}
                                         series={spreadSeries}
-                                        referenceLines={[{ value: 0, label: text.history.parity }]}
+                                        referenceLines={parityLine(0)}
                                         formatY={formatMoney}
                                         formatTooltipX={formatTooltipDate}
                                         yAxisLabel={text.history.spreadAxis}
@@ -376,7 +380,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                         status={hasValues(ratioSeries) ? "ready" : "empty"}
                                         emptyMessage={text.history.emptyMessage}
                                         series={ratioSeries}
-                                        referenceLines={[{ value: 1, label: text.history.parity }]}
+                                        referenceLines={parityLine(1)}
                                         formatY={value => formatRatio(value)}
                                         formatTooltipX={formatTooltipDate}
                                         yAxisLabel={text.history.ratioAxis}

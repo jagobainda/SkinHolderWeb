@@ -26,6 +26,7 @@ export interface DataTableProps<T> {
     sortDirection?: SortDirection;
     onSortChange?: (sortKey: string, sortDirection: SortDirection) => void;
     stackedMobile?: boolean;
+    maxRows?: number;
     emptyState?: ReactNode;
     className?: string;
 }
@@ -64,6 +65,7 @@ export function DataTable<T>({
     sortDirection: controlledSortDirection,
     onSortChange,
     stackedMobile = true,
+    maxRows,
     emptyState,
     className = "",
 }: DataTableProps<T>) {
@@ -136,7 +138,7 @@ export function DataTable<T>({
                                                       })`
                                                     : ""
                                             }`}
-                                            className={`inline-flex min-h-8 items-center gap-1.5 border-0 bg-transparent p-0 text-[11px] font-bold tracking-[0.03em] uppercase transition-colors hover:text-ink ${
+                                            className={`relative inline-flex min-h-8 items-end gap-1.5 border-0 bg-transparent p-0 text-[11px] font-bold tracking-[0.03em] uppercase transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] hover:text-ink ${
                                                 isSorted ? "text-accent" : "text-muted"
                                             } ${isRight ? "ml-auto" : ""}`.trim()}
                                         >
@@ -154,7 +156,7 @@ export function DataTable<T>({
                     </tr>
                 </thead>
                 <tbody>
-                    {sortedRows.map((row, rowIndex) => (
+                    {sortedRows.slice(0, maxRows).map((row, rowIndex) => (
                         <tr key={rowKey(row, rowIndex)}>
                             {columns.map(column => {
                                 const isRight = column.align === "right" || column.numeric;

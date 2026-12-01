@@ -1,10 +1,10 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
+import PageHeader from "../ui/PageHeader.astro";
 import type { AttributionDto, MarketFilter, RegistroDetailDto, RegistroStatsDto } from "../../lib/api/types.ts";
 import { copy } from "../../lib/copy.ts";
 import { formatDateTime } from "../../lib/format.ts";
 import { RegistroDetailSection } from "../sections/registros/RegistroDetailSection.tsx";
-import { ArrowLink } from "../ui/ArrowLink.tsx";
 import { Badge } from "../ui/Badge.tsx";
 
 interface Props {
@@ -43,22 +43,18 @@ const {
     username={username}
     lastRegistroAt={initialDetail.registro.date}
 >
-    <div class="mb-4">
-        <ArrowLink href="/registros">{copy.registros.detail.backToRegistros}</ArrowLink>
-    </div>
-
-    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
-            <h1 class="text-ink tnum m-0 text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
-                {heading}
-            </h1>
-            <Badge variant="muted">
-                {copy.registros.detail.registroPrefix} #{initialDetail.registro.registroId}
-            </Badge>
-            <span class="tnum text-muted text-[13px]">{formatDateTime(initialDetail.registro.date)}</span>
-        </div>
-        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
-    </div>
+    <PageHeader
+        heading={heading}
+        description={description}
+        backHref="/registros"
+        backLabel={copy.registros.detail.backToRegistros}
+        detail
+    >
+        <Badge variant="muted">
+            {copy.registros.detail.registroPrefix} #{initialDetail.registro.registroId}
+        </Badge>
+        <span class="tnum text-muted text-[13px]">{formatDateTime(initialDetail.registro.date)}</span>
+    </PageHeader>
 
     <RegistroDetailSection
         client:load

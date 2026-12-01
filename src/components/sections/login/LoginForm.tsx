@@ -262,7 +262,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
                     ref={errorRef}
                     role="alert"
                     tabIndex={-1}
-                    className="border-l-4 border-danger bg-surface px-4 py-3.5 focus:outline-2 focus:outline-(--color-accent)"
+                    className="border-l-4 border-danger bg-surface px-4 py-3.5 focus:outline-none"
                 >
                     <p className="m-0 text-[11px] font-bold tracking-[0.03em] text-danger uppercase">
                         {copy.common.errorLabel}

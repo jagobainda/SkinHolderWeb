@@ -1,11 +1,11 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
+import PageHeader from "../ui/PageHeader.astro";
 import type { ItemHistoryDto, MarketFilter } from "../../lib/api/types.ts";
 import { copy } from "../../lib/copy.ts";
 import type { Range } from "../../lib/filters.ts";
 import { ItemDetailSection } from "../sections/items/ItemDetailSection.tsx";
 import type { ItemHoldingContext } from "../sections/items/mappers.ts";
-import { ArrowLink } from "../ui/ArrowLink.tsx";
 import { Badge } from "../ui/Badge.tsx";
 
 interface Props {
@@ -42,21 +42,17 @@ const lastObservationDate =
     username={username}
     lastRegistroAt={lastObservationDate}
 >
-    <div class="mb-4">
-        <ArrowLink href="/items">{copy.items.detail.backToItems}</ArrowLink>
-    </div>
-
-    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
-            <h1 class="text-ink m-0 text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
-                {heading}
-            </h1>
-            <Badge variant="muted">
-                {copy.items.detail.itemIdPrefix} #{initialData.itemId}
-            </Badge>
-        </div>
-        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
-    </div>
+    <PageHeader
+        heading={heading}
+        description={description}
+        backHref="/items"
+        backLabel={copy.items.detail.backToItems}
+        detail
+    >
+        <Badge variant="muted">
+            {copy.items.detail.itemIdPrefix} #{initialData.itemId}
+        </Badge>
+    </PageHeader>
 
     <ItemDetailSection
         client:load

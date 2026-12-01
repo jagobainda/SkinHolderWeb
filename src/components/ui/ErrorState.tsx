@@ -3,7 +3,7 @@ import { Button } from "./Button.tsx";
 
 export interface ErrorStateProps {
     title?: string;
-    description?: string;
+    description?: string | null;
     onRetry?: () => void;
     retryLabel?: string;
     className?: string;

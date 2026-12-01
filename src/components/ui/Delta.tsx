@@ -59,9 +59,9 @@ export function Delta({
                 </svg>
             )}
             {direction === "neutral" && (
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className="shrink-0">
-                    <line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" strokeWidth="1.8" />
-                </svg>
+                <span aria-hidden="true" className="w-2.5 shrink-0 text-center">
+                    =
+                </span>
             )}
             <span className="sr-only">{directionText}: </span>
             <span>{formatted}</span>

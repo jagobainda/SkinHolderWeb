@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { ItemHistoryDto, ItemSnapshotDto, Market, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
@@ -9,6 +9,7 @@ import { getVisibleMarkets } from "../../../lib/markets.ts";
 import { LineChart } from "../../charts/index.ts";
 import {
     ApproxIndicator,
+    Button,
     DataTable,
     EmptyState,
     ErrorState,
@@ -45,6 +46,8 @@ type ItemHistoryFilterQuery = {
     range: Range;
 };
 
+const INITIAL_HISTORY_ROWS = 12;
+
 function getHistoryNullReason(market: Market): string {
     return market === "gamerpay"
         ? copy.items.nullReasons.gamerpayNoPrice
@@ -59,6 +62,7 @@ export function ItemDetailSection({
     initialRange,
 }: ItemDetailSectionProps) {
     const hydrated = useHydrated();
+    const [showAllHistory, setShowAllHistory] = useState(false);
     const missingHoldingReason = holdingUnavailable
         ? copy.items.nullReasons.holdingUnavailable
         : copy.items.nullReasons.notHeld;
@@ -421,7 +425,24 @@ export function ItemDetailSection({
                                     caption={copy.items.detail.historyTableCaption}
                                     initialSortKey="date"
                                     initialSortDirection="desc"
+                                    maxRows={showAllHistory ? undefined : INITIAL_HISTORY_ROWS}
                                 />
+                                {descendingHistory.length > INITIAL_HISTORY_ROWS && (
+                                    <div className="mt-4 flex justify-end">
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            aria-expanded={showAllHistory}
+                                            onClick={() => setShowAllHistory(prev => !prev)}
+                                        >
+                                            {showAllHistory
+                                                ? copy.items.detail.showFewerHistory(INITIAL_HISTORY_ROWS)
+                                                : copy.items.detail.showAllHistory(
+                                                      formatInteger(descendingHistory.length),
+                                                  )}
+                                        </Button>
+                                    </div>
+                                )}
                             </section>
                         </>
                     )}

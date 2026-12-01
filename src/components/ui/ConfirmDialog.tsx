@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
+import { restoreFocus } from "../../lib/client/focus.ts";
 import { copy } from "../../lib/copy.ts";
 import { prefersReducedMotion, subscribeReducedMotion } from "../../lib/motion/reduced-motion.ts";
 import { Spring } from "../../lib/motion/spring.ts";
@@ -18,6 +19,8 @@ export interface ConfirmDialogProps {
     onClose: () => void;
     children?: ReactNode;
 }
+
+const CLOSED_OFFSET = 36;
 
 export function ConfirmDialog({
     open,
@@ -43,27 +46,27 @@ export function ConfirmDialog({
         const dialog = dialogRef.current;
         if (!dialog) return;
 
-        const spring = new Spring(
-            0,
-            value => {
-                dialog.style.transform = value === 0 ? "" : `translateY(${value}px)`;
+        const render = (value: number) => {
+            dialog.style.transform = value === 0 ? "" : `translateY(${value}px)`;
+            if (value === 0) {
+                dialog.style.removeProperty("--dialog-opacity");
+            } else {
+                dialog.style.setProperty("--dialog-opacity", String(Math.max(0, 1 - value / CLOSED_OFFSET)));
+            }
+        };
+
+        const spring = new Spring(0, render, {
+            damping: 1,
+            frequency: 26,
+            onRest: () => {
+                if (closingRef.current && dialog.open) {
+                    dialog.close();
+                    render(0);
+                    restoreFocus(previousFocusRef.current);
+                    previousFocusRef.current = null;
+                }
             },
-            {
-                damping: 1,
-                frequency: 26,
-                onRest: () => {
-                    if (closingRef.current && dialog.open) {
-                        dialog.close();
-                        dialog.style.transform = "";
-                        const previous = previousFocusRef.current;
-                        previousFocusRef.current = null;
-                        if (previous && document.contains(previous)) {
-                            previous.focus();
-                        }
-                    }
-                },
-            },
-        );
+        });
         springRef.current = spring;
 
         const unsubscribe = subscribeReducedMotion(reduced => {
@@ -72,7 +75,7 @@ export function ConfirmDialog({
 
         const handleClose = () => {
             spring.stop();
-            dialog.style.transform = "";
+            render(0);
         };
 
         dialog.addEventListener("close", handleClose);
@@ -97,7 +100,7 @@ export function ConfirmDialog({
                 previousFocusRef.current = active instanceof HTMLElement ? active : null;
                 dialog.showModal();
                 if (!prefersReducedMotion()) {
-                    spring.jump(36);
+                    spring.jump(CLOSED_OFFSET);
                 } else {
                     spring.jump(0);
                 }
@@ -114,7 +117,7 @@ export function ConfirmDialog({
                 spring.target = 0;
                 spring.finish();
             } else {
-                spring.to(36);
+                spring.to(CLOSED_OFFSET);
             }
         }
     }, [open]);

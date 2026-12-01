@@ -3,6 +3,12 @@ import { storageStatePath, submitLogin, waitForTurnstileToken } from "./support/
 import { offlineBaseURL } from "./support/servers.ts";
 import { dataPages, filterGroup, sections, viewports, waitForHydration } from "./support/pages.ts";
 
+async function expectDialogSettled(page: Page) {
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate(element => element.style.cssText)).toBe("");
+}
+
 for (const viewport of viewports) {
     const shot = async (page: Page, name: string) => {
         await page.evaluate(() => document.fonts.ready);
@@ -75,13 +81,13 @@ for (const viewport of viewports) {
                 await page.goto("/cuenta");
                 await waitForHydration(page);
                 await page.getByRole("button", { name: "Cerrar sesión en todos los dispositivos" }).click();
-                await expect(page.getByRole("dialog")).toBeVisible();
+                await expectDialogSettled(page);
                 await shot(page, "cuenta-dialog-logout-all");
                 await page.keyboard.press("Escape");
                 await expect(page.getByRole("dialog")).toBeHidden();
 
                 await page.getByRole("button", { name: "Eliminar cuenta" }).click();
-                await expect(page.getByRole("dialog")).toBeVisible();
+                await expectDialogSettled(page);
                 await shot(page, "cuenta-dialog-delete");
                 await page.keyboard.press("Escape");
 

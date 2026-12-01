@@ -683,6 +683,8 @@ const items = {
         colMinPrice: "Mínimo en rango",
         colBreakEven: "Equilibrio ≈",
         historyTableCaption: "Histórico completo de precios y valores estimados del item por registro",
+        showAllHistory: (total: string) => `Mostrar todos (${total})`,
+        showFewerHistory: (shown: number) => `Mostrar solo ${shown}`,
         colRegistro: "Registro",
         colUnitPrice: (marketName: string) => `${marketName} precio`,
         colEstimatedValue: (marketName: string) => `${marketName} valor ≈`,
@@ -976,11 +978,13 @@ const activity = {
         twoRegistrosNeeded: "Hacen falta al menos dos registros en el rango",
     },
     months: {
+        section: "Ritmo mensual",
         title: "Registros por mes",
         description: "Número de registros creados en cada mes de Madrid. Los meses sin registros cuentan como cero.",
         axis: "Registros",
     },
     calendar: {
+        section: "Calendario",
         title: "Días con registro",
         description: "Cada casilla es un día de Madrid; cuanto más intenso, más registros ese día.",
     },

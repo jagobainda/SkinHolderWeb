@@ -13,16 +13,16 @@ import {
     type ChartTooltipEntry,
 } from "./types";
 
-const MAX_CELL_STEP = 13;
-const MIN_CELL_STEP = 5;
+const MAX_CELL_STEP = 22;
+const MIN_CELL_STEP = 10;
 const MARGIN_LEFT = 42;
 const BLOCK_HEADER_HEIGHT = 22;
 const BLOCK_GAP = 18;
 
 const LEVEL_OPACITIES: Record<1 | 2 | 3 | 4, number> = {
-    1: 0.28,
-    2: 0.52,
-    3: 0.76,
+    1: 0.42,
+    2: 0.6,
+    3: 0.8,
     4: 1,
 };
 
@@ -38,7 +38,7 @@ export function CalendarHeatmap({
     days,
     fromDate,
     toDate,
-    colorToken = CHART_TOKENS.accent,
+    colorToken = CHART_TOKENS.ink,
     formatValue = defaultFormatInteger,
     unitLabel = copy.charts.countAxis,
 }: CalendarHeatmapProps) {
@@ -64,8 +64,9 @@ export function CalendarHeatmap({
 
     const maxWeeks = Math.max(1, ...layout.blocks.map(block => block.weeksCount));
     const cellStep = Math.max(MIN_CELL_STEP, Math.min(MAX_CELL_STEP, (chartWidth - MARGIN_LEFT - 2) / maxWeeks));
-    const cellSize = cellStep - (cellStep >= 9 ? 2 : 1);
-    const weekdayRows = cellStep >= 9 ? [0, 2, 4, 6] : [0, 6];
+    const svgWidth = Math.max(chartWidth, Math.ceil(MARGIN_LEFT + 2 + maxWeeks * cellStep));
+    const cellSize = cellStep - 2;
+    const weekdayRows = [0, 2, 4, 6];
     const blockHeight = BLOCK_HEADER_HEIGHT + 7 * cellStep;
     const svgHeight = Math.max(
         130,
@@ -223,14 +224,15 @@ export function CalendarHeatmap({
                 aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveDateKey(null)}
-                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+                className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
             >
                 <svg
-                    viewBox={`0 0 ${chartWidth} ${svgHeight}`}
+                    viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+                    width={svgWidth > chartWidth ? svgWidth : undefined}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
-                    className="block h-auto w-full select-none"
+                    className={`block h-auto select-none ${svgWidth > chartWidth ? "max-w-none" : "w-full"}`}
                 >
                     <title id={titleId}>{title}</title>
                     <desc id={descId}>{srSummary}</desc>

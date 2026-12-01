@@ -9,7 +9,6 @@ import {
     DataTable,
     Delta,
     EmptyState,
-    ErrorState,
     FilterBar,
     Kpi,
     MarketLabel,
@@ -50,6 +49,7 @@ import {
     type PerformanceSummaryRow,
     type PeriodDetailRow,
 } from "./evolution-data.ts";
+import { RequestState } from "../markets/SharedBlocks.tsx";
 
 export type EvolutionFilterQuery = {
     market: MarketFilter;
@@ -581,21 +581,13 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                 buildHref={patch => buildPageHref("/evolucion", query, patch)}
             />
 
-            {isLoading && (
-                <p role="status" aria-live="polite" className="mb-4 text-[12px] font-semibold text-muted">
-                    {copy.evolution.updating}
-                </p>
-            )}
-
-            {activeError && (
-                <div className="mb-8">
-                    <ErrorState
-                        title={copy.evolution.error.title}
-                        description={activeError}
-                        onRetry={hydrated ? retry : undefined}
-                    />
-                </div>
-            )}
+            <RequestState
+                loading={isLoading}
+                loadingLabel={copy.evolution.updating}
+                error={activeError}
+                errorTitle={copy.evolution.error.title}
+                onRetry={hydrated ? retry : undefined}
+            />
 
             {evolution && isEmpty && (
                 <div className={`space-y-8 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>

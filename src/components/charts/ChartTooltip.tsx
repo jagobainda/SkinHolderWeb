@@ -10,8 +10,8 @@ export interface ChartTooltipProps {
 
 export function ChartTooltip({ heading, entries, align = "right", verticalAlign = "top" }: ChartTooltipProps) {
     const isVisible = Boolean(heading && entries.length > 0);
-    const horizontalClass = align === "left" ? "sm:left-2" : "sm:right-2";
-    const verticalClass = verticalAlign === "bottom" ? "sm:bottom-10" : "sm:top-2";
+    const horizontalClass = align === "left" ? "left-2" : "right-2";
+    const verticalClass = verticalAlign === "bottom" ? "bottom-10" : "top-2";
 
     return (
         <div
@@ -20,7 +20,7 @@ export function ChartTooltip({ heading, entries, align = "right", verticalAlign 
             aria-atomic="true"
             className={
                 isVisible
-                    ? `pointer-events-none mb-2 border border-(--color-rule) bg-(--color-surface) px-3 py-2 text-xs text-(--color-ink) transition-opacity duration-150 motion-reduce:transition-none sm:absolute sm:z-10 sm:mb-0 sm:max-w-xs ${horizontalClass} ${verticalClass}`
+                    ? `pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] border border-(--color-rule) bg-(--color-surface) px-3 py-2 text-xs text-(--color-ink) transition-opacity duration-150 motion-reduce:transition-none sm:max-w-xs ${horizontalClass} ${verticalClass}`
                     : "sr-only"
             }
         >
@@ -47,7 +47,9 @@ export function ChartTooltip({ heading, entries, align = "right", verticalAlign 
                                             y2={3}
                                             stroke={entry.colorToken}
                                             strokeWidth={2}
-                                            strokeDasharray={entry.dashed ? "3 2" : undefined}
+                                            strokeDasharray={
+                                                entry.dashed ? "3 2" : entry.dotted ? "1.5 1.5" : undefined
+                                            }
                                         />
                                     </svg>
                                     <span>{entry.value}</span>

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fixture from "../../../../tests/fixtures/api/markets.json";
 import type { LiquidationDto, MarketsDto } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
+import { CHART_TOKENS } from "../../charts/index.ts";
 import {
     buildHistoryRows,
     buildLiquidationRows,
@@ -53,7 +54,11 @@ describe("markets history", () => {
         const ratio = buildPairSeries(markets.history, "ratio");
         expect(ratio[1].label).toBe("Steam / CSFloat");
         expect(ratio[1].points.at(-1)?.y).toBeCloseTo(1.123041446860916);
-        expect(new Set(ratio.map(series => series.colorToken)).size).toBe(3);
+        expect(ratio.map(series => [series.colorToken, series.dashed ?? false, series.dotted ?? false])).toEqual([
+            [CHART_TOKENS.ink, false, false],
+            [CHART_TOKENS.neutral, true, false],
+            [CHART_TOKENS.ink, false, true],
+        ]);
     });
 
     it("lists history rows from the most recent registro with every pair", () => {

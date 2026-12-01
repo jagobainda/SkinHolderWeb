@@ -44,7 +44,7 @@ export interface ChartLegendItem {
     id: string;
     label: string;
     colorToken: string;
-    variant: "line" | "dashed" | "rect" | "area";
+    variant: "line" | "dashed" | "dotted" | "rect" | "area";
     isApproximation?: boolean;
     note?: string;
     interactive?: boolean;
@@ -57,6 +57,7 @@ export interface ChartTooltipEntry {
     value: string;
     colorToken: string;
     dashed?: boolean;
+    dotted?: boolean;
     isApproximation?: boolean;
 }
 
@@ -73,6 +74,7 @@ export interface LineSeries {
     colorToken: string;
     points: readonly LinePoint[];
     dashed?: boolean;
+    dotted?: boolean;
     area?: boolean;
     isApproximation?: boolean;
     note?: string;
