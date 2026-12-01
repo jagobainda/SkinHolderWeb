@@ -25,7 +25,8 @@ SkinHolderWeb uses Astro SSR with standalone Node and React islands. It includes
 a shared app layout, the 404 and error pages, and the BFF endpoints for portfolio statistics and
 account management. The nine numbered sections are implemented: summary, evolution, markets, items
 with item detail, movers, composition, registros with registro detail and attribution, activity and
-account. UI primitives, SVG chart components, Vitest unit tests and GitHub Actions CI support them.
+account. UI primitives, SVG chart components, Vitest unit tests, Playwright end-to-end and axe
+tests and GitHub Actions CI support them.
 
 ## Topics
 
@@ -35,6 +36,7 @@ account. UI primitives, SVG chart components, Vitest unit tests and GitHub Actio
 | Branching, committing or opening a PR                                 | [.agents/workflow.md](.agents/workflow.md)           |
 | Scaffolding or changing application code, auth, sessions or API calls | [.agents/architecture.md](.agents/architecture.md)   |
 | Running, testing, formatting or building the app, or changing CI      | [.agents/development.md](.agents/development.md)     |
+| Writing or running unit, end-to-end or accessibility tests            | [.agents/testing.md](.agents/testing.md)             |
 | Changing documentation, agent instructions or recording a decision    | [.agents/documentation.md](.agents/documentation.md) |
 | Changing visual styles, UI primitives, motion or copy                 | [.agents/ui.md](.agents/ui.md)                       |
 | Deploying the app or configuring the reverse proxy or web service     | [.agents/deploy.md](.agents/deploy.md)               |
@@ -49,6 +51,7 @@ account. UI primitives, SVG chart components, Vitest unit tests and GitHub Actio
 | Why Astro gets the client IP from the trusted proxy                          | [0004-client-ip-from-trusted-proxy.md](.agents/decisions/0004-client-ip-from-trusted-proxy.md)     |
 | Why refresh rotation requires a single Node process                          | [0005-single-node-process.md](.agents/decisions/0005-single-node-process.md)                       |
 | Why TypeScript API types follow the C# DTOs                                  | [0006-api-types.md](.agents/decisions/0006-api-types.md)                                           |
+| Why tests use Vitest, Playwright with the real API and axe                   | [0007-test-stack.md](.agents/decisions/0007-test-stack.md)                                         |
 | Why the dark palette uses adjusted text and market colors                    | [0008-dark-palette-and-market-colors.md](.agents/decisions/0008-dark-palette-and-market-colors.md) |
 | Why UI motion uses a TypeScript spring solver                                | [0009-motion-engine.md](.agents/decisions/0009-motion-engine.md)                                   |
 | Why charts use D3 primitives in React SVG                                    | [0010-chart-library.md](.agents/decisions/0010-chart-library.md)                                   |

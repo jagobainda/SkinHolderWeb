@@ -14,7 +14,10 @@
         "format:check": "prettier --check .",
         "typecheck": "astro check",
         "test": "vitest run --passWithNoTests",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test --project=default",
+        "test:e2e:short-token": "playwright test --project=short-token",
+        "test:e2e:turnstile-failure": "playwright test --config=playwright.turnstile-failure.config.ts",
+        "test:e2e:screenshots": "playwright test --project=screenshots"
     },
     "dependencies": {
         "@astrojs/node": "^11.1.14",

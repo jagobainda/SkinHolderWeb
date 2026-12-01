@@ -6,23 +6,22 @@ Use Node.js 24 and npm. Run `npm ci` in the repository root to install from `pac
 The project uses TypeScript 6. API types are maintained from the upstream C# DTOs.
 [ADR 0006](decisions/0006-api-types.md)
 
-When an end-to-end suite is available, run `npx playwright install chromium` to install the
-browser for local testing.
+Run `npx playwright install chromium` once to install the browser for the end-to-end suite.
 
 ## Commands
 
-| Command                        | Purpose                                                        |
-| ------------------------------ | -------------------------------------------------------------- |
-| `npm run dev`                  | Start the Astro development server.                            |
-| `npm run build`                | Build the standalone SSR app under `dist/`.                    |
-| `npm run preview`              | Serve the built app locally.                                   |
-| `npm run astro -- <command>`   | Run an Astro CLI command.                                      |
-| `npm run format`               | Format project files with Prettier.                            |
-| `npm run format:check`         | Check formatting with Prettier.                                |
-| `npm run typecheck`            | Check Astro and TypeScript files with `astro check`.           |
-| `npm test`                     | Run Vitest unit tests once. An empty suite exits successfully. |
-| `npm run test:e2e`             | Run Playwright end-to-end tests when a suite is available.     |
-| `npm audit --audit-level=high` | Fail on high or critical npm advisories.                       |
+| Command                        | Purpose                                                            |
+| ------------------------------ | ------------------------------------------------------------------ |
+| `npm run dev`                  | Start the Astro development server.                                |
+| `npm run build`                | Build the standalone SSR app under `dist/`.                        |
+| `npm run preview`              | Serve the built app locally.                                       |
+| `npm run astro -- <command>`   | Run an Astro CLI command.                                          |
+| `npm run format`               | Format project files with Prettier.                                |
+| `npm run format:check`         | Check formatting with Prettier.                                    |
+| `npm run typecheck`            | Check Astro and TypeScript files with `astro check`.               |
+| `npm test`                     | Run Vitest unit tests once. An empty suite exits successfully.     |
+| `npm run test:e2e`             | Run the Playwright end-to-end and axe suite against the local API. |
+| `npm audit --audit-level=high` | Fail on high or critical npm advisories.                           |
 
 Before opening a PR, run `npm run format:check`, `npm run typecheck`, `npm test`,
 `npm run build` and `npm audit --audit-level=high`. Vitest searches for `*.test.ts` under
@@ -30,6 +29,10 @@ Before opening a PR, run `npm run format:check`, `npm run typecheck`, `npm test`
 
 On Windows, run Vitest from a path with an uppercase drive letter such as `C:\...`. A lowercase
 drive letter such as `c:\...` can cause Vitest to fail with `failed to find the current suite`.
+
+The end-to-end suite needs a local SkinHolderAPI with a reseeded database. The [testing guide](testing.md)
+describes the setup and the scenario scripts `test:e2e:short-token`, `test:e2e:turnstile-failure` and
+`test:e2e:screenshots`.
 
 ## Code and copy
 
