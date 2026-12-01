@@ -1,0 +1,300 @@
+import { useId, useMemo, useState, type KeyboardEvent } from "react";
+import { charts } from "../../lib/copy/charts";
+import { ChartFrame } from "./ChartFrame";
+import { ChartTooltip } from "./ChartTooltip";
+import { defaultFormatInteger, formatMadridDate } from "./formatters";
+import { buildCalendarWeeks, type CalendarCell } from "./math";
+import {
+    CHART_TOKENS,
+    type CalendarHeatmapProps,
+    type ChartTableColumn,
+    type ChartTableRow,
+    type ChartTooltipEntry,
+} from "./types";
+
+const VIEWBOX_WIDTH = 760;
+const CELL_SIZE = 11;
+const CELL_GAP = 2;
+const CELL_STEP = CELL_SIZE + CELL_GAP;
+const MARGIN_LEFT = 42;
+const BLOCK_HEADER_HEIGHT = 22;
+const BLOCK_GAP = 18;
+
+const LEVEL_OPACITIES: Record<1 | 2 | 3 | 4, number> = {
+    1: 0.28,
+    2: 0.52,
+    3: 0.76,
+    4: 1,
+};
+
+export function CalendarHeatmap({
+    title,
+    description,
+    meta,
+    status = "ready",
+    errorMessage,
+    emptyMessage,
+    onRetry,
+    className,
+    days,
+    fromDate,
+    toDate,
+    colorToken = CHART_TOKENS.accent,
+    formatValue = defaultFormatInteger,
+    unitLabel = charts.countAxis,
+}: CalendarHeatmapProps) {
+    const titleId = useId();
+    const descId = useId();
+    const [activeDateKey, setActiveDateKey] = useState<string | null>(null);
+
+    const layout = useMemo(() => buildCalendarWeeks(days, fromDate, toDate), [days, fromDate, toDate]);
+    const hasData = layout.blocks.length > 0 && layout.activeDays > 0;
+
+    const navigableCells = useMemo<CalendarCell[]>(() => {
+        const list: CalendarCell[] = [];
+        for (const block of layout.blocks) {
+            for (const cell of block.cells) {
+                if (cell.inRange) {
+                    list.push(cell);
+                }
+            }
+        }
+        return list;
+    }, [layout.blocks]);
+
+    const blockHeight = BLOCK_HEADER_HEIGHT + 7 * CELL_STEP;
+    const svgHeight = Math.max(
+        130,
+        layout.blocks.length * blockHeight + Math.max(0, layout.blocks.length - 1) * BLOCK_GAP + 12,
+    );
+
+    const activeCell = useMemo(
+        () => (activeDateKey ? (navigableCells.find(c => c.dateKey === activeDateKey) ?? null) : null),
+        [activeDateKey, navigableCells],
+    );
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+        if (navigableCells.length === 0) {
+            return;
+        }
+        const currentIdx = activeDateKey ? navigableCells.findIndex(c => c.dateKey === activeDateKey) : -1;
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            const nextIdx = currentIdx < 0 ? 0 : Math.min(navigableCells.length - 1, currentIdx + 1);
+            setActiveDateKey(navigableCells[nextIdx].dateKey);
+        } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            const nextIdx = currentIdx < 0 ? navigableCells.length - 1 : Math.max(0, currentIdx - 1);
+            setActiveDateKey(navigableCells[nextIdx].dateKey);
+        } else if (event.key === "ArrowDown") {
+            event.preventDefault();
+            const nextIdx = currentIdx < 0 ? 0 : Math.min(navigableCells.length - 1, currentIdx + 7);
+            setActiveDateKey(navigableCells[nextIdx].dateKey);
+        } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            const nextIdx = currentIdx < 0 ? navigableCells.length - 1 : Math.max(0, currentIdx - 7);
+            setActiveDateKey(navigableCells[nextIdx].dateKey);
+        } else if (event.key === "Home") {
+            event.preventDefault();
+            setActiveDateKey(navigableCells[0].dateKey);
+        } else if (event.key === "End") {
+            event.preventDefault();
+            setActiveDateKey(navigableCells[navigableCells.length - 1].dateKey);
+        } else if (event.key === "Escape") {
+            setActiveDateKey(null);
+        }
+    };
+
+    const tooltipHeading = activeCell ? formatMadridDate(`${activeCell.dateKey}T12:00:00Z`) : null;
+    const tooltipEntries = useMemo<ChartTooltipEntry[]>(() => {
+        if (!activeCell) {
+            return [];
+        }
+        return [
+            {
+                id: "count",
+                label: unitLabel,
+                value: formatValue(activeCell.value),
+                colorToken: activeCell.value > 0 ? colorToken : CHART_TOKENS.muted,
+            },
+        ];
+    }, [activeCell, unitLabel, formatValue, colorToken]);
+
+    const scaleLegend = (
+        <div className="flex items-center gap-1.5 text-[11px] font-medium text-(--color-muted)">
+            <span>{charts.less}</span>
+            <svg width={76} height={12} viewBox="0 0 76 12" aria-hidden="true" className="shrink-0">
+                <rect
+                    x={1}
+                    y={1}
+                    width={10}
+                    height={10}
+                    fill={CHART_TOKENS.surface}
+                    stroke={CHART_TOKENS.rule}
+                    strokeWidth={0.75}
+                />
+                {([1, 2, 3, 4] as const).map((lvl, idx) => (
+                    <rect
+                        key={lvl}
+                        x={16 + idx * 15}
+                        y={1}
+                        width={10}
+                        height={10}
+                        fill={colorToken}
+                        fillOpacity={LEVEL_OPACITIES[lvl]}
+                    />
+                ))}
+            </svg>
+            <span>{charts.more}</span>
+        </div>
+    );
+
+    const summaryStrip = (
+        <span>
+            {formatValue(layout.totalCount)} {unitLabel.toLowerCase()} · {formatValue(layout.activeDays)} días con
+            actividad
+        </span>
+    );
+
+    const tableColumns = useMemo<ChartTableColumn[]>(
+        () => [
+            { key: "date", label: charts.dateAxis, align: "left" },
+            { key: "value", label: unitLabel, align: "right" },
+        ],
+        [unitLabel],
+    );
+
+    const tableRows = useMemo<ChartTableRow[]>(
+        () =>
+            navigableCells
+                .filter(c => c.value > 0)
+                .map(c => ({
+                    id: c.dateKey,
+                    cells: {
+                        date: formatMadridDate(`${c.dateKey}T12:00:00Z`),
+                        value: formatValue(c.value),
+                    },
+                })),
+        [navigableCells, formatValue],
+    );
+
+    const srSummary = useMemo(() => {
+        if (!hasData) {
+            return emptyMessage ?? charts.empty;
+        }
+        return `${title}. ${formatValue(layout.totalCount)} ${unitLabel.toLowerCase()} repartidos en ${formatValue(layout.activeDays)} días activos. Máximo diario: ${formatValue(layout.maxValue)}.`;
+    }, [hasData, title, layout, unitLabel, formatValue, emptyMessage]);
+
+    return (
+        <ChartFrame
+            title={title}
+            description={description}
+            meta={meta}
+            status={status}
+            errorMessage={errorMessage}
+            emptyMessage={emptyMessage}
+            onRetry={onRetry}
+            scaleLegend={scaleLegend}
+            summaryStrip={summaryStrip}
+            tableColumns={tableColumns}
+            tableRows={tableRows}
+            srSummary={srSummary}
+            hasData={hasData}
+            className={className}
+        >
+            <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align="right" />
+            <div
+                tabIndex={0}
+                role="group"
+                aria-label={`${title}. ${charts.keyboardHint}`}
+                onKeyDown={handleKeyDown}
+                onBlur={() => setActiveDateKey(null)}
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+            >
+                <svg
+                    viewBox={`0 0 ${VIEWBOX_WIDTH} ${svgHeight}`}
+                    role="img"
+                    aria-labelledby={titleId}
+                    aria-describedby={descId}
+                    className="block h-auto w-full select-none"
+                >
+                    <title id={titleId}>{title}</title>
+                    <desc id={descId}>{srSummary}</desc>
+
+                    {layout.blocks.map((block, blockIdx) => {
+                        const yOffset = blockIdx * (blockHeight + BLOCK_GAP);
+                        const gridY = yOffset + BLOCK_HEADER_HEIGHT;
+
+                        return (
+                            <g key={block.label} className="tabular-nums">
+                                <text x={0} y={yOffset + 13} fontSize={11} fontWeight={700} fill={CHART_TOKENS.ink}>
+                                    {block.label}
+                                </text>
+
+                                {block.monthMarkers.map(marker => (
+                                    <text
+                                        key={`${block.label}-${marker.monthIndex}-${marker.weekIndex}`}
+                                        x={MARGIN_LEFT + marker.weekIndex * CELL_STEP}
+                                        y={yOffset + 13}
+                                        fontSize={11}
+                                        fontWeight={500}
+                                        fill={CHART_TOKENS.muted}
+                                    >
+                                        {marker.label}
+                                    </text>
+                                ))}
+
+                                {[0, 2, 4, 6].map(row => (
+                                    <text
+                                        key={`${block.label}-dow-${row}`}
+                                        x={MARGIN_LEFT - 8}
+                                        y={gridY + row * CELL_STEP + CELL_SIZE - 2}
+                                        textAnchor="end"
+                                        fontSize={10}
+                                        fontWeight={500}
+                                        fill={CHART_TOKENS.muted}
+                                    >
+                                        {charts.weekdaysShort[row]}
+                                    </text>
+                                ))}
+
+                                {block.cells.map(cell => {
+                                    if (!cell.inRange) {
+                                        return null;
+                                    }
+                                    const cx = MARGIN_LEFT + cell.weekIndex * CELL_STEP;
+                                    const cy = gridY + cell.weekday * CELL_STEP;
+                                    const isActive = activeDateKey === cell.dateKey;
+                                    const fill = cell.level === 0 ? CHART_TOKENS.surface : colorToken;
+                                    const fillOpacity = cell.level === 0 ? 1 : LEVEL_OPACITIES[cell.level];
+
+                                    return (
+                                        <rect
+                                            key={cell.dateKey}
+                                            x={cx}
+                                            y={cy}
+                                            width={CELL_SIZE}
+                                            height={CELL_SIZE}
+                                            fill={fill}
+                                            fillOpacity={fillOpacity}
+                                            stroke={
+                                                isActive
+                                                    ? CHART_TOKENS.ink
+                                                    : cell.level === 0
+                                                      ? CHART_TOKENS.rule
+                                                      : undefined
+                                            }
+                                            strokeWidth={isActive ? 1.5 : cell.level === 0 ? 0.75 : undefined}
+                                            onMouseEnter={() => setActiveDateKey(cell.dateKey)}
+                                            onMouseLeave={() => setActiveDateKey(null)}
+                                        />
+                                    );
+                                })}
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </ChartFrame>
+    );
+}
