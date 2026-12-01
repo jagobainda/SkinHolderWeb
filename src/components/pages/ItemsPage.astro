@@ -1,0 +1,44 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { ItemsDto, MarketFilter } from "../../lib/api/types.ts";
+import type { Range } from "../../lib/filters.ts";
+import { ItemsSection } from "../sections/items/ItemsSection.tsx";
+import type { ItemsTableUrlState } from "../sections/items/mappers.ts";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    username?: string;
+    initialData: ItemsDto;
+    initialMarket: MarketFilter;
+    initialRange: Range;
+    initialTableState: ItemsTableUrlState;
+}
+
+const { title, heading, description, username, initialData, initialMarket, initialRange, initialTableState } =
+    Astro.props;
+---
+
+<AppLayout
+    title={title}
+    description={description}
+    activeHref="/items"
+    username={username}
+    lastRegistroAt={initialData.registro?.date}
+>
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+        <h1 class="text-ink m-0 text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
+            {heading}
+        </h1>
+        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
+    </div>
+
+    <ItemsSection
+        client:load
+        initialData={initialData}
+        initialMarket={initialMarket}
+        initialRange={initialRange}
+        initialTableState={initialTableState}
+    />
+</AppLayout>

@@ -1,0 +1,56 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { MarketFilter, RegistrosPageDto } from "../../lib/api/types.ts";
+import type { Range } from "../../lib/filters.ts";
+import { RegistrosSection } from "../sections/registros/RegistrosSection.tsx";
+import type { RegistrosPageSize } from "../sections/registros/mappers.ts";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    username?: string;
+    initialData: RegistrosPageDto;
+    initialMarket: MarketFilter;
+    initialRange: Range;
+    initialPage: number;
+    initialPageSize: RegistrosPageSize;
+}
+
+const {
+    title,
+    heading,
+    description,
+    username,
+    initialData,
+    initialMarket,
+    initialRange,
+    initialPage,
+    initialPageSize,
+} = Astro.props;
+const latestDate = initialData.items[0]?.registro.date;
+---
+
+<AppLayout
+    title={title}
+    description={description}
+    activeHref="/registros"
+    username={username}
+    lastRegistroAt={latestDate}
+>
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+        <h1 class="text-ink m-0 text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
+            {heading}
+        </h1>
+        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
+    </div>
+
+    <RegistrosSection
+        client:load
+        initialData={initialData}
+        initialMarket={initialMarket}
+        initialRange={initialRange}
+        initialPage={initialPage}
+        initialPageSize={initialPageSize}
+    />
+</AppLayout>

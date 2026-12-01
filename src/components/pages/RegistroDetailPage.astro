@@ -1,0 +1,73 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { AttributionDto, MarketFilter, RegistroDetailDto, RegistroStatsDto } from "../../lib/api/types.ts";
+import { copy } from "../../lib/copy/index.ts";
+import { formatDateTime } from "../../lib/format.ts";
+import { RegistroDetailSection } from "../sections/registros/RegistroDetailSection.tsx";
+import { ArrowLink } from "../ui/ArrowLink.tsx";
+import { Badge } from "../ui/Badge.tsx";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    username?: string;
+    initialDetail: RegistroDetailDto;
+    initialAttribution: AttributionDto | null;
+    initialAttributionError: string | null;
+    compareCandidates: readonly RegistroStatsDto[];
+    compareCandidatesTotal: number;
+    initialMarket: MarketFilter;
+    initialCompareTo?: number;
+}
+
+const {
+    title,
+    heading,
+    description,
+    username,
+    initialDetail,
+    initialAttribution,
+    initialAttributionError,
+    compareCandidates,
+    compareCandidatesTotal,
+    initialMarket,
+    initialCompareTo,
+} = Astro.props;
+---
+
+<AppLayout
+    title={title}
+    description={description}
+    activeHref="/registros"
+    username={username}
+    lastRegistroAt={initialDetail.registro.date}
+>
+    <div class="mb-4">
+        <ArrowLink href="/registros">{copy.registros.detail.backToRegistros}</ArrowLink>
+    </div>
+
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-ink tnum m-0 text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
+                {heading}
+            </h1>
+            <Badge variant="muted">
+                {copy.registros.detail.registroPrefix} #{initialDetail.registro.registroId}
+            </Badge>
+            <span class="tnum text-muted text-[13px]">{formatDateTime(initialDetail.registro.date)}</span>
+        </div>
+        <p class="text-muted m-0 max-w-prose text-[14px]">{description}</p>
+    </div>
+
+    <RegistroDetailSection
+        client:load
+        initialDetail={initialDetail}
+        initialAttribution={initialAttribution}
+        initialAttributionError={initialAttributionError}
+        compareCandidates={compareCandidates}
+        compareCandidatesTotal={compareCandidatesTotal}
+        initialMarket={initialMarket}
+        initialCompareTo={initialCompareTo}
+    />
+</AppLayout>

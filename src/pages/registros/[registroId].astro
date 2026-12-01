@@ -1,0 +1,78 @@
+---
+import { getEntry } from "astro:content";
+import RegistroDetailPage from "../../components/pages/RegistroDetailPage.astro";
+import { ApiError } from "../../lib/api/errors.ts";
+import { loadPageData } from "../../lib/api/page.ts";
+import { registroIdSchema } from "../../lib/api/queries.ts";
+import { getAttribution, getRegistroDetail, getRegistros } from "../../lib/api/server.ts";
+import type { AttributionDto } from "../../lib/api/types.ts";
+import { copy } from "../../lib/copy/index.ts";
+import { parsePageFilters } from "../../lib/filters.ts";
+import { formatDateTime } from "../../lib/format.ts";
+
+const decimalDigits = /^\d{1,19}$/;
+const rawRegistroId = Astro.params.registroId ?? "";
+if (!decimalDigits.test(rawRegistroId)) {
+    return Astro.rewrite("/404");
+}
+const parsedRegistroId = registroIdSchema.safeParse(rawRegistroId);
+if (!parsedRegistroId.success) {
+    return Astro.rewrite("/404");
+}
+const registroId = parsedRegistroId.data;
+
+const safeSearchParams = new URLSearchParams(Astro.url.searchParams);
+const rawCompareTo = safeSearchParams.get("compareTo");
+if (rawCompareTo !== null && !decimalDigits.test(rawCompareTo)) {
+    safeSearchParams.delete("compareTo");
+}
+const { market, compareTo } = parsePageFilters(safeSearchParams, ["market", "compareTo"]);
+const compareToNumeric = typeof compareTo === "number" ? compareTo : undefined;
+const sameRegistroRequested = compareTo !== undefined && String(compareTo) === String(registroId);
+
+const loadSafeAttribution = async (): Promise<{ data: AttributionDto | null; error: string | null }> => {
+    if (sameRegistroRequested) {
+        return { data: null, error: copy.errors.sameRegistro };
+    }
+    try {
+        const data = await getAttribution(Astro, { registroId, compareTo, market });
+        return { data, error: null };
+    } catch (error) {
+        if (compareTo !== undefined && error instanceof ApiError && (error.status === 400 || error.status === 404)) {
+            return { data: null, error: error.message };
+        }
+        throw error;
+    }
+};
+
+const result = await loadPageData(Astro, {
+    detail: () => getRegistroDetail(Astro, registroId, { market }),
+    attributionResult: loadSafeAttribution,
+    candidates: () => getRegistros(Astro, { market: "all", page: 1, pageSize: 100 }),
+});
+if (!result.ok) {
+    if (result.response.status === 404) return Astro.rewrite("/404");
+    return result.response;
+}
+
+const pageEntry = await getEntry("pages", "registro");
+if (!pageEntry) throw new Error("Missing pages/registro entry");
+
+const formattedDate = formatDateTime(result.data.detail.registro.date);
+const heading = `${copy.registros.detail.registroPrefix} del ${formattedDate}`;
+const title = `${copy.registros.detail.registroPrefix} #${result.data.detail.registro.registroId} — ${pageEntry.data.title}`;
+---
+
+<RegistroDetailPage
+    title={title}
+    heading={heading}
+    description={pageEntry.data.description}
+    username={Astro.locals.user?.username}
+    initialDetail={result.data.detail}
+    initialAttribution={result.data.attributionResult.data}
+    initialAttributionError={result.data.attributionResult.error}
+    compareCandidates={result.data.candidates.items}
+    compareCandidatesTotal={result.data.candidates.totalCount}
+    initialMarket={market}
+    initialCompareTo={compareToNumeric}
+/>
