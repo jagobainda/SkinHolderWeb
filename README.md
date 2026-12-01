@@ -6,7 +6,7 @@ acts as a backend for the frontend (BFF) and connects to SkinHolderAPI.
 ## Stack
 
 Astro SSR with the standalone Node adapter, React islands, strict TypeScript, Tailwind CSS,
-astro-icon, anime.js, and Zod-validated Astro content collections. Prettier, Vitest, GitHub Actions,
+astro-icon, d3-based SVG charts, and Zod-validated Astro content collections. Prettier, Vitest, GitHub Actions,
 and Dependabot support development.
 
 ## Local development

@@ -17,7 +17,7 @@ change the requested scope or behaviour.
 - **Tailwind CSS** via `@tailwindcss/vite`, with the theme defined in CSS.
 - **astro-icon** for icons. Install the Iconify set you need (`npm i @iconify-json/<set>`) and use
   `<Icon name="set:icon" />`, or place local SVGs in `src/icons/`.
-- **animejs** for animations (client-side only — see the anime.js section below).
+- **Motion** through the project spring in `src/lib/motion/` (client-side only — see the motion section below).
 - **Content Collections + Zod** for structured or repeated content (`src/content.config.ts`).
 - **@astrojs/node** adapter in standalone mode.
 
@@ -80,23 +80,15 @@ for server-side API calls.
 - Prefer discriminated unions for variants, such as
   `{ kind: "link"; href: string } | { kind: "button"; onClickId: string }`.
 
-## Animations (anime.js)
+## Motion
 
-- anime.js is a DOM library: it runs **only** in client-side code — never import or call it in the
-  frontmatter, which runs at build/server time with no DOM available.
-- Reusable animations (fade-ins, stagger, scroll-triggered...) live in `src/scripts/animations.ts`,
-  exported as functions (`fadeInOnScroll`, `staggerCards`...). Components import and call them from
-  their own `<script>` — they are not registered in any central file.
-- An animation that exists only for one specific component and is not reused can stay inline in
-  that component's `<script>`, without going through `animations.ts`.
-- Use the current ESM API: `import { animate, stagger } from "animejs";`. The legacy default-export
-  `anime({...})` call is obsolete — never generate that style.
-- Gate non-essential animations behind reduced-motion:
-  ```ts
-  const motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-  ```
-- animejs ships its own TS types: do **not** install `@types/animejs` (it targets the legacy API)
-  or hand-type what the library already types.
+- Motion follows `.agents/ui.md` and ADR 0009: critically damped springs from
+  `src/lib/motion/spring.ts` that keep position and velocity when interrupted, plus CSS
+  transitions for simple fades. Do not add an animation library.
+- Motion runs **only** in client-side code (island effects or component `<script>`), never in the
+  frontmatter or during SSR. Dispose springs and listeners on unmount.
+- Respect reduced motion live with `src/lib/motion/reduced-motion.ts`; never delay a click,
+  navigation or task waiting for an animation.
 
 ## Content
 
