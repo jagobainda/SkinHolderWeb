@@ -1,0 +1,34 @@
+---
+import { getEntry } from "astro:content";
+import ActivityPage from "../components/pages/ActivityPage.astro";
+import { ApiError } from "../lib/api/errors.ts";
+import { loadPageData } from "../lib/api/page.ts";
+import { getActivity } from "../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../lib/filters.ts";
+
+const page = await getEntry("pages", "actividad");
+if (!page) throw new Error("Missing pages/actividad entry");
+
+const filters = parsePageFilters(Astro.url.searchParams, ["range"]);
+
+const result = await loadPageData(Astro, async () => {
+    try {
+        return { activity: await getActivity(Astro, rangeToDates(filters.range)), initialError: null };
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 400) return { activity: null, initialError: error.message };
+        throw error;
+    }
+});
+
+if (!result.ok) return result.response;
+---
+
+<ActivityPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialActivity={result.data.activity}
+    initialQuery={filters}
+    initialError={result.data.initialError}
+/>

@@ -1,0 +1,26 @@
+---
+import { getEntry } from "astro:content";
+import AccountPage from "../components/pages/AccountPage.astro";
+import { loadPageData } from "../lib/api/page.ts";
+import { getMe, getSessions, getUserSettings } from "../lib/api/server.ts";
+
+const page = await getEntry("pages", "cuenta");
+if (!page) throw new Error("Missing pages/cuenta entry");
+
+const result = await loadPageData(Astro, {
+    me: () => getMe(Astro),
+    settings: () => getUserSettings(Astro),
+    sessions: () => getSessions(Astro),
+});
+
+if (!result.ok) return result.response;
+---
+
+<AccountPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    me={result.data.me}
+    settings={result.data.settings}
+    sessions={result.data.sessions}
+/>

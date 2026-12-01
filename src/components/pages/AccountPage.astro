@@ -1,0 +1,73 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { AuthMeDto, AuthSessionDto, UserInfoDto } from "../../lib/api/types.ts";
+import { copy } from "../../lib/copy/index.ts";
+import { AccountSection } from "../sections/account/AccountSection.tsx";
+import { formatDateTime, formatInteger, formatLocalDate } from "../../lib/format.ts";
+import { SectionHeader } from "../ui/index.ts";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    me: AuthMeDto;
+    settings: UserInfoDto;
+    sessions: AuthSessionDto[];
+}
+
+const { title, heading, description, me, settings, sessions } = Astro.props;
+const text = copy.account.info;
+const details = [
+    { label: text.createdAt, value: formatLocalDate(settings.createdAt), wide: false },
+    { label: text.createdAtMadrid, value: formatDateTime(me.createdAt), wide: false },
+    { label: text.client, value: copy.account.clients[me.client], wide: false },
+    { label: text.userId, value: formatInteger(settings.userId), wide: false },
+    { label: text.sessionId, value: me.sessionId, wide: true },
+];
+---
+
+<AppLayout title={title} description={description} activeHref="/cuenta" username={settings.username}>
+    <div class="mb-8">
+        <h1 class="text-ink m-0 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.96] font-semibold tracking-[-0.05em]">
+            {heading}
+        </h1>
+        <p class="text-muted mt-2 mb-0 max-w-2xl text-[15px] leading-snug">{description}</p>
+    </div>
+
+    <div class="space-y-12">
+        <section>
+            <SectionHeader number="01" title={text.title} />
+            <div class="swiss-grid">
+                <div class="border-rule-strong col-span-12 border-t py-5 lg:col-span-5">
+                    <p class="text-ink m-0 text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.9] font-semibold tracking-[-0.055em] break-all">
+                        {settings.username}
+                    </p>
+                    <p class="text-muted mt-3 mb-0 text-[12px] font-semibold tracking-[0.02em] uppercase">
+                        {text.username}
+                    </p>
+                </div>
+                <dl class="col-span-12 m-0 grid gap-x-5 sm:grid-cols-2 lg:col-span-7">
+                    {details.map(detail => (
+                        <div class:list={["border-rule-strong border-t py-4", detail.wide && "sm:col-span-2"]}>
+                            <dt class="text-muted text-[12px] font-semibold tracking-[0.02em] uppercase">
+                                {detail.label}
+                            </dt>
+                            <dd
+                                class:list={[
+                                    "tnum m-0 mt-1",
+                                    detail.wide
+                                        ? "text-ink-soft text-[14px] break-all"
+                                        : "text-ink text-[18px] font-semibold",
+                                ]}
+                            >
+                                {detail.value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
+
+        <AccountSection client:idle initialSessions={sessions} />
+    </div>
+</AppLayout>
