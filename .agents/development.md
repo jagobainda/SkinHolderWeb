@@ -1,0 +1,53 @@
+# Development
+
+## Setup
+
+Use Node.js 24 and npm. Run `npm ci` in the repository root to install from `package-lock.json`.
+Run `npx playwright install chromium` to install the browser for local end-to-end testing.
+
+## Commands
+
+| Command                        | Purpose                                                        |
+| ------------------------------ | -------------------------------------------------------------- |
+| `npm run dev`                  | Start the Astro development server.                            |
+| `npm run build`                | Build the standalone SSR app under `dist/`.                    |
+| `npm run preview`              | Serve the built app locally.                                   |
+| `npm run astro -- <command>`   | Run an Astro CLI command.                                      |
+| `npm run format`               | Format project files with Prettier.                            |
+| `npm run format:check`         | Check formatting with Prettier.                                |
+| `npm run typecheck`            | Check Astro and TypeScript files with `astro check`.           |
+| `npm test`                     | Run Vitest unit tests once. An empty suite exits successfully. |
+| `npm run test:e2e`             | Run Playwright end-to-end tests when a suite is available.     |
+| `npm audit --audit-level=high` | Fail on high or critical npm advisories.                       |
+
+Before opening a PR, run `npm run format:check`, `npm run typecheck`, `npm test`,
+`npm run build` and `npm audit --audit-level=high`. Vitest searches for `*.test.ts` under
+`src/` and `tests/unit/` and uses the Node environment.
+
+## Code and copy
+
+Follow the [no-comments rule](general.md#no-comments-in-code). [Prettier](../.prettierrc.json)
+uses four spaces, double quotes, semicolons, a print width of 120, trailing commas wherever
+supported, spaces inside object braces, no parentheses for single-parameter arrow functions
+when optional, and LF line endings. An override preserves the existing line endings of the
+agent guides and ADR 0001 that predate the scaffold. The Astro plugin formats `.astro` files
+and the Tailwind plugin sorts classes.
+
+| Directory            | Contents                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `src/pages/`         | Thin Astro routes.                                                                         |
+| `src/layouts/`       | Shared HTML document structure.                                                            |
+| `src/components/`    | Reusable cards, sections, UI primitives and per-page composition, including React islands. |
+| `src/content/pages/` | Page titles, headings and descriptions validated by `src/content.config.ts`.               |
+| `src/lib/`           | Shared TypeScript helpers and types.                                                       |
+| `src/styles/`        | Tailwind entry point and theme tokens.                                                     |
+
+Write UI copy in Spanish (Spain). Store page-level copy in the `pages` content collection and
+other UI strings in a single shared copy module when they are introduced.
+
+## Continuous integration
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pushes and pull requests targeting
+`main`. Each job uses Node.js 24 and `npm ci`. Separate jobs run the build, type check,
+format check, unit tests and npm audit. Run end-to-end tests locally with a real SkinHolderAPI
+instance.

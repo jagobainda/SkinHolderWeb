@@ -21,21 +21,24 @@ code critically, so bugs that contradict a comment go unnoticed. Details in
 
 ## Current state
 
-The repository is intentionally empty (only `.gitignore`, an empty `README.md`
-and `.idea`). It will be rebuilt as an Astro SSR app with React islands. Do not
-assume any structure, command or CI exists until the scaffold lands.
+The scaffold includes Astro SSR with standalone Node and React islands, a
+shared layout, the `pages` content collection, initial home and 404 routes,
+favicons, development scripts, and GitHub Actions CI.
 
 ## Topics
 
-| When | Read |
-| --- | --- |
-| Every task | [.agents/general.md](.agents/general.md) |
-| Branching, committing or opening a PR | [.agents/workflow.md](.agents/workflow.md) |
-| Scaffolding or changing application code, auth, sessions or API calls | [.agents/architecture.md](.agents/architecture.md) |
-| Changing documentation, agent instructions or recording a decision | [.agents/documentation.md](.agents/documentation.md) |
+| When                                                                  | Read                                                 |
+| --------------------------------------------------------------------- | ---------------------------------------------------- |
+| Every task                                                            | [.agents/general.md](.agents/general.md)             |
+| Branching, committing or opening a PR                                 | [.agents/workflow.md](.agents/workflow.md)           |
+| Scaffolding or changing application code, auth, sessions or API calls | [.agents/architecture.md](.agents/architecture.md)   |
+| Running, testing, formatting or building the app, or changing CI      | [.agents/development.md](.agents/development.md)     |
+| Changing documentation, agent instructions or recording a decision    | [.agents/documentation.md](.agents/documentation.md) |
 
 ## Decisions
 
-| Topic | Read |
-| --- | --- |
+| Topic                                         | Read                                                                                           |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Why the web is a BFF with server-side session | [0001-bff-with-server-side-session.md](.agents/decisions/0001-bff-with-server-side-session.md) |
+| Why all routes render on the server           | [0002-server-output.md](.agents/decisions/0002-server-output.md)                               |
+| Why the app excludes public indexing          | [0003-private-app-no-indexing.md](.agents/decisions/0003-private-app-no-indexing.md)           |

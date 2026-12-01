@@ -1,0 +1,13 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = await getEntry("pages", "404");
+if (!page) throw new Error("Missing pages/404 entry");
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+    <main>
+        <h1>{page.data.heading}</h1>
+    </main>
+</BaseLayout>

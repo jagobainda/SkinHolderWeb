@@ -1,26 +1,22 @@
-# Dependencias
 node_modules/
 .pnp
 .pnp.js
 
-# Build / Output
 dist/
 .output/
 .vercel/
 .netlify/
-
-# Astro
 .astro/
 
-# Variables de entorno
 .env
+.env.production
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 .env*.local
+.env.*.local
 
-# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -29,7 +25,6 @@ lerna-debug.log*
 logs/
 *.log
 
-# Editores / IDEs
 .idea/
 .vscode/
 *.suo
@@ -37,18 +32,23 @@ logs/
 *.njsproj
 *.sln
 *.sw?
+*.swp
+*.swo
 
-# Sistema operativo
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# TypeScript
 *.tsbuildinfo
 
-# Cache
 .cache/
 .parcel-cache/
 .eslintcache
 .stylelintcache
+
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 

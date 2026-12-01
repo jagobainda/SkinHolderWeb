@@ -1,0 +1,13 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = await getEntry("pages", "index");
+if (!page) throw new Error("Missing pages/index entry");
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+    <main>
+        <h1>{page.data.heading}</h1>
+    </main>
+</BaseLayout>

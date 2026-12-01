@@ -1,8 +1,7 @@
 # Architecture
 
-Planned stack: Astro SSR with `@astrojs/node` and React islands, scaffolded with
-the owner's `/init-astro-project` skill. Until then the repository is empty and
-nothing below exists yet.
+The scaffold uses Astro SSR with `@astrojs/node` in standalone mode and React
+islands, set up with the owner's `/init-astro-project` skill.
 
 The web is a read-only viewer of the logged-in user's portfolio statistics.
 It is deployed on the same VPS as SkinHolderAPI and its Astro server calls the
