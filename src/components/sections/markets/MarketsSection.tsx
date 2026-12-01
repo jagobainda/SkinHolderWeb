@@ -107,11 +107,15 @@ const liquidationColumns: DataTableColumn<LiquidationRow>[] = [
 
 export function MarketsSection({ initialMarkets, initialQuery, initialError = null }: MarketsSectionProps) {
     const hydrated = useHydrated();
-    const { data, query, setQuery, status, error, retry } = useFilteredData<MarketsDto | null, MarketsFilterQuery>(
-        "/api/stats/markets",
-        initialQuery,
-        initialMarkets,
-    );
+    const {
+        data: loaded,
+        query,
+        setQuery,
+        status,
+        error,
+        retry,
+    } = useFilteredData<MarketsDto | null, MarketsFilterQuery>("/api/stats/markets", initialQuery, initialMarkets);
+    const data = error ? null : loaded;
 
     function handleFilterChange(patch: Partial<FilterValues>) {
         setQuery(current => ({
@@ -231,7 +235,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                 />
             )}
 
-            {data && registro && (
+            {data && (registro || liquidationRows.length > 0) && (
                 <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
                     <section aria-label={text.liquidation.title}>
                         <SectionHeader
@@ -239,7 +243,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                             title={text.liquidation.title}
                             meta={
                                 <>
-                                    <RegistroRef registro={registro} />
+                                    {registro && <RegistroRef registro={registro} />}
                                     {data.isLiquidationApproximation && (
                                         <ApproxIndicator reason={text.liquidation.approxReason} showText />
                                     )}
@@ -279,6 +283,9 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                                         formatInteger(row.holdingUnits),
                                                     )}
                                                 </span>
+                                                {text.liquidation.conditions[row.market] && (
+                                                    <span>{text.liquidation.conditions[row.market]}</span>
+                                                )}
                                             </span>
                                         }
                                         className="mt-2"
@@ -295,49 +302,51 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                         />
                     </section>
 
-                    <section aria-label={text.winners.title}>
-                        <SectionHeader
-                            number={text.winners.number}
-                            title={text.winners.title}
-                            meta={<RegistroRef registro={registro} />}
-                        />
-                        {compares ? (
-                            <div className="swiss-grid gap-y-2">
-                                <div className="col-span-12 md:col-span-6">
-                                    <Kpi
-                                        size="hero"
-                                        label={text.winners.comparableLabel}
-                                        value={formatInteger(data.comparableItems)}
-                                        note={text.winners.comparableNote}
-                                    />
-                                </div>
-                                <div className="col-span-12 md:col-span-6">
-                                    <Kpi
-                                        size="hero"
-                                        label={text.winners.tiedLabel}
-                                        value={formatInteger(data.tiedItems)}
-                                        note={text.winners.tiedNote}
-                                    />
-                                </div>
-                                {winnerMarkets.map(market => (
-                                    <div key={market} className="col-span-12 md:col-span-4">
+                    {registro && (
+                        <section aria-label={text.winners.title}>
+                            <SectionHeader
+                                number={text.winners.number}
+                                title={text.winners.title}
+                                meta={<RegistroRef registro={registro} />}
+                            />
+                            {compares ? (
+                                <div className="swiss-grid gap-y-2">
+                                    <div className="col-span-12 md:col-span-6">
                                         <Kpi
-                                            label={text.winners.winnerLabel}
-                                            value={formatInteger(data.winners[market])}
-                                            note={<MarketLabel market={market} />}
+                                            size="hero"
+                                            label={text.winners.comparableLabel}
+                                            value={formatInteger(data.comparableItems)}
+                                            note={text.winners.comparableNote}
                                         />
                                     </div>
-                                ))}
-                            </div>
-                        ) : (
-                            <EmptyState
-                                title={text.winners.singleMarketTitle}
-                                description={text.winners.singleMarketDescription}
-                            />
-                        )}
-                    </section>
+                                    <div className="col-span-12 md:col-span-6">
+                                        <Kpi
+                                            size="hero"
+                                            label={text.winners.tiedLabel}
+                                            value={formatInteger(data.tiedItems)}
+                                            note={text.winners.tiedNote}
+                                        />
+                                    </div>
+                                    {winnerMarkets.map(market => (
+                                        <div key={market} className="col-span-12 md:col-span-4">
+                                            <Kpi
+                                                label={text.winners.winnerLabel}
+                                                value={formatInteger(data.winners[market])}
+                                                note={<MarketLabel market={market} />}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <EmptyState
+                                    title={text.winners.singleMarketTitle}
+                                    description={text.winners.singleMarketDescription}
+                                />
+                            )}
+                        </section>
+                    )}
 
-                    {compares && (
+                    {registro && compares && (
                         <section aria-label={text.history.title}>
                             <SectionHeader
                                 number={text.history.number}
@@ -392,7 +401,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                         </section>
                     )}
 
-                    {compares && (
+                    {registro && compares && (
                         <section aria-label={text.topSpreads.title}>
                             <SectionHeader
                                 number={text.topSpreads.number}

@@ -55,7 +55,7 @@ export function PeriodHeatmap({
     positiveColorToken = CHART_TOKENS.positive,
     negativeColorToken = CHART_TOKENS.negative,
     neutralColorToken = CHART_TOKENS.neutral,
-    formatValue = value => defaultFormatSignedPercent(value, 2),
+    formatValue = defaultFormatSignedPercent,
     formatSecondary = defaultFormatSignedMoney,
 }: PeriodHeatmapProps) {
     const titleId = useId();
@@ -312,11 +312,16 @@ export function PeriodHeatmap({
         }
         const valid = cells.filter((c): c is PeriodReturnCell & { value: number } => c.value !== null);
         if (valid.length === 0) {
-            return `${title}. Todos los periodos sin dato.`;
+            return copy.charts.summaries.periodsWithoutData(title);
         }
         const best = valid.reduce((a, b) => (b.value > a.value ? b : a));
         const worst = valid.reduce((a, b) => (b.value < a.value ? b : a));
-        return `${title}. ${valid.length} periodos con rentabilidad. Mejor: ${best.colLabel} ${best.rowKey} (${formatValue(best.value)}). Peor: ${worst.colLabel} ${worst.rowKey} (${formatValue(worst.value)}).`;
+        return copy.charts.summaries.periodHeatmap(
+            title,
+            valid.length,
+            `${best.colLabel} ${best.rowKey} (${formatValue(best.value)})`,
+            `${worst.colLabel} ${worst.rowKey} (${formatValue(worst.value)})`,
+        );
     }, [hasData, cells, title, formatValue, emptyMessage]);
 
     return (

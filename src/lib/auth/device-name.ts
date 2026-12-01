@@ -1,3 +1,5 @@
+import { copy } from "../copy";
+
 const platforms: [RegExp, string][] = [
     [/iPhone/i, "iPhone"],
     [/iPad/i, "iPad"],
@@ -18,11 +20,12 @@ const browsers: [RegExp, string][] = [
 ];
 
 export function deriveDeviceName(userAgent: string | null | undefined): string {
-    if (!userAgent) return "Navegador web";
+    const text = copy.auth.deviceName;
+    if (!userAgent) return text.fallback;
 
     const platform = platforms.find(([pattern]) => pattern.test(userAgent))?.[1];
-    if (!platform) return "Navegador web";
+    if (!platform) return text.fallback;
 
-    const browser = browsers.find(([pattern]) => pattern.test(userAgent))?.[1] ?? "Navegador";
-    return (browser + " en " + platform).slice(0, 100);
+    const browser = browsers.find(([pattern]) => pattern.test(userAgent))?.[1] ?? text.unknownBrowser;
+    return text.browserOnPlatform(browser, platform).slice(0, 100);
 }

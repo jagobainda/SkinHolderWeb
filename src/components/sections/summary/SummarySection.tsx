@@ -22,14 +22,13 @@ import type { EvolutionDto, MarketFilter, StatsSummaryDto } from "../../../lib/a
 import { ClientApiError, fetchApi } from "../../../lib/client/api.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
+import { buildEvolutionLineSeries, buildEvolutionReferenceLines } from "../evolution/evolution-data.ts";
 import { buildPageHref, rangeToDates, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatDateTime, formatMoney } from "../../../lib/format.ts";
 import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 import {
     buildSummaryChangeRows,
-    buildSummaryLineSeries,
     buildSummaryMarketRows,
-    buildSummaryReferenceLines,
     resolveHeroMetric,
     type SummaryChangeRow,
     type SummaryMarketRow,
@@ -95,13 +94,14 @@ export function SummarySection({
 }: SummarySectionProps) {
     const hydrated = useHydrated();
     const {
-        data: summary,
+        data: loadedSummary,
         query,
         setQuery,
         status: summaryStatus,
         error: summaryError,
         retry: retrySummary,
     } = useFilteredData<StatsSummaryDto | null, SummaryFilterQuery>("/api/stats/summary", initialQuery, initialSummary);
+    const summary = summaryError ? null : loadedSummary;
 
     const [evolutionState, setEvolutionState] = useState<{
         data: EvolutionDto | null;
@@ -137,7 +137,7 @@ export function SummarySection({
             (error: unknown) => {
                 if (controller.signal.aborted) return;
                 const message = error instanceof ClientApiError ? error.message : copy.summary.error.evolutionFallback;
-                setEvolutionState(current => ({ ...current, status: "error", error: message }));
+                setEvolutionState({ data: null, status: "error", error: message });
             },
         );
     }
@@ -169,10 +169,13 @@ export function SummarySection({
     );
     const changeRows = useMemo(() => (summary ? buildSummaryChangeRows(summary, markets) : []), [summary, markets]);
     const lineSeries = useMemo(
-        () => buildSummaryLineSeries(evolutionState.data, markets),
+        () => (evolutionState.data ? buildEvolutionLineSeries(evolutionState.data, markets) : []),
         [evolutionState.data, markets],
     );
-    const referenceLines = useMemo(() => buildSummaryReferenceLines(evolutionState.data), [evolutionState.data]);
+    const referenceLines = useMemo(
+        () => (evolutionState.data ? buildEvolutionReferenceLines(evolutionState.data) : []),
+        [evolutionState.data],
+    );
 
     const marketColumns = useMemo<DataTableColumn<SummaryMarketRow>[]>(
         () => [

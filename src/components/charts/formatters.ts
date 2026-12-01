@@ -1,14 +1,24 @@
 import { copy } from "../../lib/copy";
+import {
+    formatDate,
+    formatDateTime,
+    formatInteger,
+    formatMoney,
+    formatPoints,
+    formatSignedMoney,
+    formatSignedPoints,
+} from "../../lib/format";
 import type { ChartValuePreset } from "./types";
 
-const MADRID_TIME_ZONE = "Europe/Madrid";
+export {
+    formatInteger as defaultFormatInteger,
+    formatMoney as defaultFormatMoney,
+    formatPoints as defaultFormatPercent,
+    formatSignedMoney as defaultFormatSignedMoney,
+    formatSignedPoints as defaultFormatSignedPercent,
+};
 
-const dateFormatter = new Intl.DateTimeFormat("es-ES", {
-    timeZone: MADRID_TIME_ZONE,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-});
+const MADRID_TIME_ZONE = "Europe/Madrid";
 
 const dateShortFormatter = new Intl.DateTimeFormat("es-ES", {
     timeZone: MADRID_TIME_ZONE,
@@ -23,64 +33,8 @@ const monthYearFormatter = new Intl.DateTimeFormat("es-ES", {
     year: "2-digit",
 });
 
-const dateTimeFormatter = new Intl.DateTimeFormat("es-ES", {
-    timeZone: MADRID_TIME_ZONE,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-});
-
 function formatFixedComma(value: number, decimals: number): string {
     return value.toFixed(decimals).replace(".", ",");
-}
-
-export function defaultFormatMoney(value: number): string {
-    if (!Number.isFinite(value)) {
-        return copy.charts.noDataDash;
-    }
-    const normalized = Object.is(value, -0) ? 0 : value;
-    return `${formatFixedComma(normalized, 2)} €`;
-}
-
-export function defaultFormatSignedMoney(value: number): string {
-    if (!Number.isFinite(value)) {
-        return copy.charts.noDataDash;
-    }
-    if (value === 0) {
-        return "0,00 €";
-    }
-    const sign = value > 0 ? "+" : "−";
-    return `${sign}${formatFixedComma(Math.abs(value), 2)} €`;
-}
-
-export function defaultFormatPercent(value: number, decimals = 2): string {
-    if (!Number.isFinite(value)) {
-        return copy.charts.noDataDash;
-    }
-    const normalized = Object.is(value, -0) ? 0 : value;
-    const sign = normalized < 0 ? "−" : "";
-    return `${sign}${formatFixedComma(Math.abs(normalized), decimals)} %`;
-}
-
-export function defaultFormatSignedPercent(value: number, decimals = 2): string {
-    if (!Number.isFinite(value)) {
-        return copy.charts.noDataDash;
-    }
-    if (value === 0) {
-        return `${formatFixedComma(0, decimals)} %`;
-    }
-    const sign = value > 0 ? "+" : "−";
-    return `${sign}${formatFixedComma(Math.abs(value), decimals)} %`;
-}
-
-export function defaultFormatInteger(value: number): string {
-    if (!Number.isFinite(value)) {
-        return copy.charts.noDataDash;
-    }
-    return String(Math.round(value));
 }
 
 export function defaultFormatNumber(value: number): string {
@@ -103,34 +57,31 @@ export function resolveValueFormatter(
     }
     switch (preset) {
         case "money":
-            return defaultFormatMoney;
+            return formatMoney;
         case "signedMoney":
-            return defaultFormatSignedMoney;
+            return formatSignedMoney;
         case "percent":
-            return value => defaultFormatPercent(value, 2);
+            return value => formatPoints(value);
         case "signedPercent":
-            return value => defaultFormatSignedPercent(value, 2);
+            return formatSignedPoints;
         case "integer":
-            return defaultFormatInteger;
+            return formatInteger;
         default:
             return defaultFormatNumber;
     }
 }
 
+function toIso(value: Date | string): string {
+    if (!(value instanceof Date)) return value;
+    return Number.isNaN(value.getTime()) ? "" : value.toISOString();
+}
+
 export function formatMadridDate(value: Date | string): string {
-    const date = value instanceof Date ? value : new Date(value);
-    if (Number.isNaN(date.getTime())) {
-        return String(value);
-    }
-    return dateFormatter.format(date);
+    return formatDate(toIso(value));
 }
 
 export function formatMadridDateTime(value: Date | string): string {
-    const date = value instanceof Date ? value : new Date(value);
-    if (Number.isNaN(date.getTime())) {
-        return String(value);
-    }
-    return dateTimeFormatter.format(date);
+    return formatDateTime(toIso(value));
 }
 
 export function formatMadridAxisDate(date: Date, spanDays: number): string {

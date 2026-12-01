@@ -245,7 +245,12 @@ export function WaterfallChart({
         }
         const first = layout.bars[0];
         const last = layout.bars[layout.bars.length - 1];
-        return `${title}. ${layout.bars.length} pasos desde ${first.label} (${valueFmt(first.to)}) hasta ${last.label} (${valueFmt(last.to)}).`;
+        return copy.charts.summaries.waterfall(
+            title,
+            layout.bars.length,
+            `${first.label} (${valueFmt(first.to)})`,
+            `${last.label} (${valueFmt(last.to)})`,
+        );
     }, [hasData, layout.bars, title, valueFmt, emptyMessage]);
 
     const widestInlineValue = Math.max(

@@ -75,6 +75,28 @@ describe("SSR chart rendering", () => {
         expect(html).toContain("var(--color-invested)");
     });
 
+    it("keeps one LineChart table row per registro when two share the same instant", () => {
+        const html = renderToString(
+            createElement(LineChart, {
+                title: "Registros simultáneos",
+                series: [
+                    {
+                        id: "steam",
+                        label: "Steam",
+                        colorToken: CHART_TOKENS.steam,
+                        points: [
+                            { x: "2026-01-10T10:00:00+01:00", key: "7", y: 1000 },
+                            { x: "2026-01-10T10:00:00+01:00", key: "8", y: 2000 },
+                        ],
+                    },
+                ],
+            }),
+        );
+
+        expect(html).toContain("1000,00 €");
+        expect(html).toContain("2000,00 €");
+    });
+
     it("renders DrawdownChart with worst episode and unrecovered state", () => {
         const html = renderToString(
             createElement(DrawdownChart, {

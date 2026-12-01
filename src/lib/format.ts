@@ -47,11 +47,11 @@ export function formatSignedMoney(value: number | null | undefined): string {
     return `${sign}${formatFixedComma(Math.abs(normalized), 2)} €`;
 }
 
-export function formatPoints(value: number | null | undefined): string {
+export function formatPoints(value: number | null | undefined, decimals = 2): string {
     if (!isValidNumber(value)) return NULL_DISPLAY;
-    const normalized = normalizeZero(value, 2);
+    const normalized = normalizeZero(value, decimals);
     const sign = normalized < 0 ? MINUS_SIGN : "";
-    return `${sign}${formatFixedComma(Math.abs(normalized), 2)} %`;
+    return `${sign}${formatFixedComma(Math.abs(normalized), decimals)} %`;
 }
 
 export function formatSignedPoints(value: number | null | undefined): string {

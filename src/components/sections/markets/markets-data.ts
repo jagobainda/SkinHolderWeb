@@ -56,7 +56,11 @@ export function buildPairSeries(history: readonly MarketComparisonPointDto[], me
         id: pair.key,
         label: pairLabel(pair, metric),
         colorToken: PAIR_COLOR[pair.key] ?? CHART_TOKENS.neutral,
-        points: history.map(point => ({ x: point.registro.date, y: pairValues(point, pair)[metric] })),
+        points: history.map(point => ({
+            x: point.registro.date,
+            key: String(point.registro.registroId),
+            y: pairValues(point, pair)[metric],
+        })),
     }));
 }
 

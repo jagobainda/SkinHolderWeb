@@ -205,9 +205,9 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
                 onRetry={hydrated ? retry : undefined}
             />
 
-            {!registro && <NoRegistrosState fullRange resetHref="/movimientos" />}
+            {!error && !registro && <NoRegistrosState fullRange resetHref="/movimientos" />}
 
-            {registro && (
+            {!error && registro && (
                 <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
                     <section aria-label={text.reference.title}>
                         <SectionHeader

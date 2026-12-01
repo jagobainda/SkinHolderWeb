@@ -28,6 +28,7 @@ import {
     MarketLabel,
     SectionHeader,
     Select,
+    TextField,
     Value,
     type BadgeVariant,
     type DataTableColumn,
@@ -112,7 +113,7 @@ export function RegistroDetailSection({
     const hydrated = useHydrated();
     const [market, setMarket] = useState<MarketFilter>(initialMarket);
     const [compareTo, setCompareTo] = useState<number | undefined>(initialCompareTo);
-    const [detail, setDetail] = useState<RegistroDetailDto>(initialDetail);
+    const [detail, setDetail] = useState<RegistroDetailDto | null>(initialDetail);
     const [attribution, setAttribution] = useState<AttributionDto | null>(initialAttribution);
     const [detailStatus, setDetailStatus] = useState<"idle" | "loading" | "error">("idle");
     const [detailError, setDetailError] = useState<string | null>(null);
@@ -149,8 +150,8 @@ export function RegistroDetailSection({
         ? rankedAttributionItems
         : rankedAttributionItems.slice(0, INITIAL_VISIBLE_ITEMS);
     const rankedDetailItems = useMemo(
-        () => rankItemsByLargestValue(detail.items, visibleMarkets),
-        [detail.items, visibleMarkets],
+        () => rankItemsByLargestValue(detail?.items ?? [], visibleMarkets),
+        [detail?.items, visibleMarkets],
     );
     const visibleDetailItems = showAllDetailItems
         ? rankedDetailItems
@@ -178,6 +179,7 @@ export function RegistroDetailSection({
             (err: unknown) => {
                 if (controller.signal.aborted) return;
                 const message = err instanceof ClientApiError ? err.message : copy.errors.api_unavailable;
+                setAttribution(null);
                 setAttributionStatus("error");
                 setAttributionError(message);
             },
@@ -204,6 +206,7 @@ export function RegistroDetailSection({
             (err: unknown) => {
                 if (controller.signal.aborted) return;
                 const message = err instanceof ClientApiError ? err.message : copy.errors.api_unavailable;
+                setDetail(null);
                 setDetailStatus("error");
                 setDetailError(message);
             },
@@ -395,63 +398,65 @@ export function RegistroDetailSection({
                 />
             )}
 
-            <section
-                aria-busy={detailStatus === "loading" ? "true" : undefined}
-                className={`mb-10 ${
-                    detailStatus === "loading"
-                        ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
-                        : ""
-                }`}
-            >
-                <SectionHeader
-                    number="01"
-                    title={copy.registros.detail.sectionTotals}
-                    meta={
-                        <span>
-                            #{detail.registro.registroId} · {formatDateTime(detail.registro.date)}
-                        </span>
-                    }
-                />
+            {detail && (
+                <section
+                    aria-busy={detailStatus === "loading" ? "true" : undefined}
+                    className={`mb-10 ${
+                        detailStatus === "loading"
+                            ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
+                            : ""
+                    }`}
+                >
+                    <SectionHeader
+                        number="01"
+                        title={copy.registros.detail.sectionTotals}
+                        meta={
+                            <span>
+                                #{detail.registro.registroId} · {formatDateTime(detail.registro.date)}
+                            </span>
+                        }
+                    />
 
-                <div className="swiss-grid gap-y-4">
-                    {visibleMarkets.map(m => {
-                        const marketChange = attribution?.baseline
-                            ? (attribution.markets[m]?.totalChange ?? null)
-                            : null;
-                        return (
-                            <div key={m} className={detailColSpan}>
-                                <div className="mb-2">
-                                    <MarketLabel market={m} />
+                    <div className="swiss-grid gap-y-4">
+                        {visibleMarkets.map(m => {
+                            const marketChange = attribution?.baseline
+                                ? (attribution.markets[m]?.totalChange ?? null)
+                                : null;
+                            return (
+                                <div key={m} className={detailColSpan}>
+                                    <div className="mb-2">
+                                        <MarketLabel market={m} />
+                                    </div>
+                                    <Kpi
+                                        label={copy.common.markets[m]}
+                                        size={visibleMarkets.length === 1 ? "hero" : "default"}
+                                        value={
+                                            <Value
+                                                value={detail.totals[m] ?? null}
+                                                format="money"
+                                                nullReason={getTotalNullReason(m)}
+                                            />
+                                        }
+                                        delta={
+                                            marketChange ? (
+                                                <span className="inline-flex flex-wrap items-center gap-2">
+                                                    <Delta value={marketChange.absolute} kind="money" />
+                                                    <Delta
+                                                        value={marketChange.percent}
+                                                        kind="points"
+                                                        nullReason={copy.registros.nullReasons.zeroBase}
+                                                        className="text-[12px]"
+                                                    />
+                                                </span>
+                                            ) : undefined
+                                        }
+                                    />
                                 </div>
-                                <Kpi
-                                    label={copy.common.markets[m]}
-                                    size={visibleMarkets.length === 1 ? "hero" : "default"}
-                                    value={
-                                        <Value
-                                            value={detail.totals[m] ?? null}
-                                            format="money"
-                                            nullReason={getTotalNullReason(m)}
-                                        />
-                                    }
-                                    delta={
-                                        marketChange ? (
-                                            <span className="inline-flex flex-wrap items-center gap-2">
-                                                <Delta value={marketChange.absolute} kind="money" />
-                                                <Delta
-                                                    value={marketChange.percent}
-                                                    kind="points"
-                                                    nullReason={copy.registros.nullReasons.zeroBase}
-                                                    className="text-[12px]"
-                                                />
-                                            </span>
-                                        ) : undefined
-                                    }
-                                />
-                            </div>
-                        );
-                    })}
-                </div>
-            </section>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
 
             <section
                 aria-busy={attributionStatus === "loading" ? "true" : undefined}
@@ -517,13 +522,36 @@ export function RegistroDetailSection({
                     </noscript>
                 </form>
 
+                <form
+                    method="get"
+                    action={`/registros/${registroId}`}
+                    className="mb-6 grid grid-cols-1 gap-4 border-b border-rule pb-5 md:grid-cols-12 md:items-end"
+                >
+                    {market !== "all" && <input type="hidden" name="market" value={market} />}
+                    <div className="md:col-span-6 lg:col-span-5">
+                        <TextField
+                            name="compareTo"
+                            label={copy.registros.detail.compareToIdLabel}
+                            inputMode="numeric"
+                            pattern="[0-9]{1,19}"
+                            autoComplete="off"
+                            required
+                        />
+                    </div>
+                    <div className="md:col-span-3">
+                        <Button type="submit" variant="secondary">
+                            {copy.registros.detail.compareToIdSubmit}
+                        </Button>
+                    </div>
+                </form>
+
                 {attributionError ? (
                     <ErrorState
                         title={copy.common.errorDefaultTitle}
                         description={attributionError}
                         onRetry={() => loadAttribution(market, compareTo)}
                     />
-                ) : !attribution || attribution.baseline === null ? (
+                ) : attribution === null || !detail ? null : attribution.baseline === null ? (
                     <EmptyState
                         title={copy.registros.detail.firstRegistroTitle}
                         description={copy.registros.detail.firstRegistroDescription}
@@ -677,43 +705,45 @@ export function RegistroDetailSection({
                 )}
             </section>
 
-            <section
-                aria-busy={detailStatus === "loading" ? "true" : undefined}
-                className={
-                    detailStatus === "loading"
-                        ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
-                        : ""
-                }
-            >
-                <SectionHeader
-                    number="03"
-                    title={copy.registros.detail.sectionItems}
-                    meta={
-                        detail.isApproximation ? (
-                            <ApproxIndicator reason={copy.registros.detail.approxItemsExplanation} showText />
-                        ) : undefined
+            {detail && (
+                <section
+                    aria-busy={detailStatus === "loading" ? "true" : undefined}
+                    className={
+                        detailStatus === "loading"
+                            ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
+                            : ""
                     }
-                />
+                >
+                    <SectionHeader
+                        number="03"
+                        title={copy.registros.detail.sectionItems}
+                        meta={
+                            detail.isApproximation ? (
+                                <ApproxIndicator reason={copy.registros.detail.approxItemsExplanation} showText />
+                            ) : undefined
+                        }
+                    />
 
-                <DataTable
-                    key={`detail-items-${market}`}
-                    columns={detailItemColumns}
-                    rows={visibleDetailItems}
-                    rowKey={row => String(row.itemId)}
-                    caption={copy.registros.detail.itemsTableCaption}
-                    emptyState={
-                        <EmptyState
-                            title={copy.registros.detail.emptyItemsTitle}
-                            description={copy.registros.detail.emptyItemsDescription}
-                        />
-                    }
-                />
-                <ItemsVisibilityToggle
-                    total={rankedDetailItems.length}
-                    expanded={showAllDetailItems}
-                    onToggle={() => setShowAllDetailItems(prev => !prev)}
-                />
-            </section>
+                    <DataTable
+                        key={`detail-items-${market}`}
+                        columns={detailItemColumns}
+                        rows={visibleDetailItems}
+                        rowKey={row => String(row.itemId)}
+                        caption={copy.registros.detail.itemsTableCaption}
+                        emptyState={
+                            <EmptyState
+                                title={copy.registros.detail.emptyItemsTitle}
+                                description={copy.registros.detail.emptyItemsDescription}
+                            />
+                        }
+                    />
+                    <ItemsVisibilityToggle
+                        total={rankedDetailItems.length}
+                        expanded={showAllDetailItems}
+                        onToggle={() => setShowAllDetailItems(prev => !prev)}
+                    />
+                </section>
+            )}
         </div>
     );
 }

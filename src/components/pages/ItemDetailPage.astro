@@ -15,11 +15,22 @@ interface Props {
     username?: string;
     initialData: ItemHistoryDto;
     holdingContext: ItemHoldingContext | null;
+    holdingUnavailable: boolean;
     initialMarket: MarketFilter;
     initialRange: Range;
 }
 
-const { title, heading, description, username, initialData, holdingContext, initialMarket, initialRange } = Astro.props;
+const {
+    title,
+    heading,
+    description,
+    username,
+    initialData,
+    holdingContext,
+    holdingUnavailable,
+    initialMarket,
+    initialRange,
+} = Astro.props;
 const lastObservationDate =
     initialData.history.length > 0 ? initialData.history[initialData.history.length - 1].registro.date : undefined;
 ---
@@ -51,6 +62,7 @@ const lastObservationDate =
         client:load
         initialData={initialData}
         holdingContext={holdingContext}
+        holdingUnavailable={holdingUnavailable}
         initialMarket={initialMarket}
         initialRange={initialRange}
     />

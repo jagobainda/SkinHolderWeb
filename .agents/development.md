@@ -42,14 +42,14 @@ supported, spaces inside object braces, no parentheses for single-parameter arro
 when optional, and LF line endings. The Astro plugin formats `.astro` files and the Tailwind
 plugin sorts classes.
 
-| Directory            | Contents                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `src/pages/`         | Thin Astro routes.                                                                         |
-| `src/layouts/`       | Shared HTML document structure.                                                            |
-| `src/components/`    | Reusable cards, sections, UI primitives and per-page composition, including React islands. |
-| `src/content/pages/` | Page titles, headings and descriptions validated by `src/content.config.ts`.               |
-| `src/lib/`           | Shared TypeScript helpers and types.                                                       |
-| `src/styles/`        | Tailwind entry point and theme tokens.                                                     |
+| Directory            | Contents                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `src/pages/`         | Thin Astro routes.                                                                     |
+| `src/layouts/`       | Shared HTML document structure.                                                        |
+| `src/components/`    | SVG charts, sections, UI primitives and per-page composition, including React islands. |
+| `src/content/pages/` | Page titles, headings and descriptions validated by `src/content.config.ts`.           |
+| `src/lib/`           | Shared TypeScript helpers and types.                                                   |
+| `src/styles/`        | Tailwind entry point and theme tokens.                                                 |
 
 Write UI copy in Spanish (Spain). Store page-level copy in the `pages` content collection and
 shared strings in the single module `src/lib/copy.ts`. [UI guide](ui.md)

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { EvolutionDto } from "../../../lib/api/types.ts";
+import { copy } from "../../../lib/copy.ts";
 import {
     buildDrawdownChartData,
     buildDrawdownSummaryRows,
@@ -61,6 +62,32 @@ describe("evolution-data", () => {
         expect(summaryRows[0].maximumDrawdown?.peak.registroId).toBe(34);
         expect(summaryRows[0].maximumDrawdown?.valley.registroId).toBe(46);
         expect(summaryRows[1].maximumDrawdown?.recovery).toBeNull();
+    });
+
+    it("reports the current drawdown only for the last registro of the series", () => {
+        const [steam, gamerpay] = buildDrawdownSummaryRows(evolutionFixture, ["steam", "gamerpay"]);
+        expect(steam.current?.registro.registroId).toBe(78);
+        expect(gamerpay.current).toBeNull();
+        expect(gamerpay.currentNullReason).toBe(copy.evolution.drawdown.noValueInLastRegistro);
+        expect(buildDrawdownChartData(evolutionFixture.performance.gamerpay).points.at(-1)?.date).toBe(
+            "2026-05-15T15:00:00+02:00",
+        );
+    });
+
+    it("omits drawdown points and episodes without a percentage", () => {
+        const steam = evolutionFixture.performance.steam!;
+        const [first, ...rest] = steam.drawdown;
+        const performance = {
+            ...steam,
+            drawdown: [{ ...first, change: { ...first.change, percent: null } }, ...rest],
+            maximumDrawdown: steam.maximumDrawdown && {
+                ...steam.maximumDrawdown,
+                change: { ...steam.maximumDrawdown.change, percent: null },
+            },
+        };
+        const chart = buildDrawdownChartData(performance);
+        expect(chart.points).toHaveLength(rest.length);
+        expect(chart.worstEpisode).toBeNull();
     });
 
     it("computes ISO week numbers accurately", () => {

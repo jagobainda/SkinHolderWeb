@@ -63,6 +63,7 @@ export interface ChartTooltipEntry {
 export interface LinePoint {
     x: string | number | Date;
     y: number | null;
+    key?: string;
     label?: string;
 }
 

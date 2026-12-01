@@ -1,4 +1,5 @@
 import { extent } from "d3-array";
+import { madridDateKey } from "../../lib/calendar";
 import { copy } from "../../lib/copy";
 import type {
     CalendarDayDatum,
@@ -7,15 +8,6 @@ import type {
     WaterfallBarLayout,
     WaterfallStep,
 } from "./types";
-
-const MADRID_TIME_ZONE = "Europe/Madrid";
-
-const madridPartsFormatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone: MADRID_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-});
 
 export interface NumericDomainOptions {
     includeZero?: boolean;
@@ -131,11 +123,7 @@ export function toMadridDateKey(input: string | Date): string {
     if (Number.isNaN(date.getTime())) {
         return "";
     }
-    const parts = madridPartsFormatter.formatToParts(date);
-    const year = parts.find(p => p.type === "year")?.value ?? "0000";
-    const month = parts.find(p => p.type === "month")?.value ?? "01";
-    const day = parts.find(p => p.type === "day")?.value ?? "01";
-    return `${year}-${month}-${day}`;
+    return madridDateKey(date);
 }
 
 function parseDateKeyUtc(key: string): Date {

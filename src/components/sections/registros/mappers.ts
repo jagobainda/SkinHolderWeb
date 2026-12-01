@@ -12,8 +12,7 @@ import { formatDateTime } from "../../../lib/format.ts";
 import type { WaterfallStep } from "../../charts/types.ts";
 import type { SelectOption } from "../../ui/index.ts";
 
-export const REGISTROS_PAGE_SIZES = [25, 50, 100] as const;
-export type RegistrosPageSize = (typeof REGISTROS_PAGE_SIZES)[number];
+const REGISTROS_PAGE_SIZES = [25, 50, 100];
 
 export interface PaginationSummary {
     page: number;
@@ -37,9 +36,8 @@ export function getTotalNullReason(market: Market): string {
     return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
 }
 
-export function normalizePageSize(raw: number): RegistrosPageSize {
-    if (raw === 25 || raw === 50 || raw === 100) return raw;
-    return 50;
+export function pageSizeOptions(current: number): number[] {
+    return [...new Set([...REGISTROS_PAGE_SIZES, current])].sort((a, b) => a - b);
 }
 
 export function computePagination(page: number, pageSize: number, totalCount: number): PaginationSummary {
@@ -203,7 +201,13 @@ export function rankItemsByLargestValue<T extends { markets: MarketMap<{ value: 
     items: readonly T[],
     markets: readonly Market[],
 ): T[] {
-    const score = (item: T) => Math.max(0, ...markets.map(market => Math.abs(item.markets[market]?.value ?? 0)));
+    const score = (item: T) => {
+        const values = markets.flatMap(market => {
+            const value = item.markets[market]?.value;
+            return value === null || value === undefined ? [] : [Math.abs(value)];
+        });
+        return values.length > 0 ? Math.max(...values) : -1;
+    };
     return [...items].sort((left, right) => score(right) - score(left));
 }
 

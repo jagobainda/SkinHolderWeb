@@ -40,16 +40,13 @@ const result = await loadPageData(Astro, {
     attributionResult: loadSafeAttribution,
     candidates: () => getRegistros(Astro, { market: "all", page: 1, pageSize: 100 }),
 });
-if (!result.ok) {
-    if (result.response.status === 404) return Astro.rewrite("/404");
-    return result.response;
-}
+if (!result.ok) return result.response;
 
 const pageEntry = await getEntry("pages", "registro");
 if (!pageEntry) throw new Error("Missing pages/registro entry");
 
 const formattedDate = formatDateTime(result.data.detail.registro.date);
-const heading = `${copy.registros.detail.registroPrefix} del ${formattedDate}`;
+const heading = copy.registros.detail.heading(formattedDate);
 const title = `${copy.registros.detail.registroPrefix} #${result.data.detail.registro.registroId} — ${pageEntry.data.title}`;
 ---
 

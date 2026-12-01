@@ -24,12 +24,6 @@ const LABEL_CLASSES: Record<ToastVariant, string> = {
     error: "text-danger",
 };
 
-const LABEL_TEXT: Record<ToastVariant, string> = {
-    info: "Aviso",
-    success: "Correcto",
-    error: "Error",
-};
-
 export function Toast({ message, variant = "info", onDismiss, className = "" }: ToastProps) {
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -70,7 +64,7 @@ export function Toast({ message, variant = "info", onDismiss, className = "" }: 
         >
             <div>
                 <p className={`m-0 text-[11px] font-bold tracking-[0.03em] uppercase ${LABEL_CLASSES[variant]}`}>
-                    {LABEL_TEXT[variant]}
+                    {copy.common.toastLabels[variant]}
                 </p>
                 <p className="mt-0.5 mb-0 text-[14px] leading-snug font-medium text-ink">{message}</p>
             </div>
@@ -79,7 +73,7 @@ export function Toast({ message, variant = "info", onDismiss, className = "" }: 
                     type="button"
                     onClick={onDismiss}
                     aria-label={copy.common.close}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center border-0 bg-transparent text-muted hover:text-ink"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center border-0 bg-transparent text-muted hover:text-ink"
                 >
                     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                         <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.8" />

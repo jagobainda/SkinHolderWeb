@@ -11,7 +11,7 @@ chart components.
 ## Stack
 
 Astro 7 SSR with the standalone Node adapter, React 19 islands, TypeScript 6 in strict mode,
-Tailwind CSS 4, astro-icon, React SVG charts powered by D3 and Zod-validated Astro content
+Tailwind CSS 4, React SVG charts powered by D3 and Zod-validated Astro content
 collections. UI motion uses a TypeScript spring. Prettier, Vitest, Playwright with axe, GitHub
 Actions and Dependabot support development.
 

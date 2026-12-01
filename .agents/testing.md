@@ -57,8 +57,9 @@ it deletes `web-delete`, so a second run against the same data fails.
 ## Running the suites
 
 Install the browser once with `npx playwright install chromium`. Playwright builds the app and starts
-`node dist/server/entry.mjs` on `127.0.0.1:4310` with the Turnstile test site key, the local API and
-the session directory `.data/e2e-sessions`. A second server on `127.0.0.1:4311` points at a closed
+`node dist/server/entry.mjs` on `127.0.0.1:4310` with the Turnstile test site key, the local API,
+the session directory `.data/e2e-sessions` and `TRUSTED_IP_HEADER=x-real-ip`, as in production. The
+browser contexts send `x-real-ip: 127.0.0.1` through `extraHTTPHeaders` in place of nginx. A second server on `127.0.0.1:4311` points at a closed
 port to render the unavailable-API page. The global setup fails with a clear message when the API
 does not answer at `API_BASE_URL`.
 

@@ -46,7 +46,7 @@ describe("markets history", () => {
             "GamerPay − CSFloat",
         ]);
         expect(spread[0].points).toHaveLength(markets.history.length);
-        expect(spread[0].points[0]).toEqual({ x: "2025-01-10T11:00:00+01:00", y: 3147.88 });
+        expect(spread[0].points[0]).toEqual({ key: "1", x: "2025-01-10T11:00:00+01:00", y: 3147.88 });
         expect(spread[0].points.at(-1)?.y).toBeNull();
         expect(spread[1].points.at(-1)?.y).toBe(2529.71);
 

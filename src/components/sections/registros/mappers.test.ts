@@ -7,7 +7,7 @@ import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
     computePagination,
-    normalizePageSize,
+    pageSizeOptions,
     rankItemsByLargestValue,
     summarizeAttributionStatuses,
 } from "./mappers.ts";
@@ -25,11 +25,10 @@ const attributionFixture = JSON.parse(
 ) as AttributionDto;
 
 describe("registros mappers", () => {
-    it("normalizes page sizes", () => {
-        expect(normalizePageSize(25)).toBe(25);
-        expect(normalizePageSize(50)).toBe(50);
-        expect(normalizePageSize(100)).toBe(100);
-        expect(normalizePageSize(17)).toBe(50);
+    it("keeps a valid page size from the URL among the options", () => {
+        expect(pageSizeOptions(50)).toEqual([25, 50, 100]);
+        expect(pageSizeOptions(80)).toEqual([25, 50, 80, 100]);
+        expect(pageSizeOptions(1)).toEqual([1, 25, 50, 100]);
     });
 
     it("computes pagination ranges and ellipsis cleanly", () => {
@@ -125,6 +124,10 @@ describe("registros mappers", () => {
         );
         expect(ranked).toHaveLength(attributionFixture.items.length);
         expect(scores).toEqual([...scores].sort((left, right) => right - left));
+
+        const missing = Array.from({ length: 10 }, (_, itemId) => ({ itemId, markets: { steam: { value: null } } }));
+        const zero = { itemId: 99, markets: { steam: { value: 0 } } };
+        expect(rankItemsByLargestValue([...missing, zero], ["steam"])[0]).toBe(zero);
 
         const detailRanked = rankItemsByLargestValue(registroDetailFixture.items, ["steam"]);
         expect(detailRanked[0].markets.steam?.value).toBe(

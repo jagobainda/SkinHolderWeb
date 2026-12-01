@@ -45,9 +45,13 @@ CSP and gives Turnstile its required origins on the login page. [ADR 0013](decis
 - On every API call forward the browser `User-Agent` and overwrite
   `X-Forwarded-For` with a single client IP taken from the trusted reverse proxy.
 - Refresh in middleware when less than 60 s remain on the access token, with a
-  single-flight promise per session. On a `401` with a still-valid token, reuse
-  the shared refresh and retry once. If that refresh or retry fails, destroy
-  the session. For an expired session, redirect pages to `/login` and return
+  single-flight promise per session. On a `401`, reuse the shared refresh,
+  reloading the stored session first so a rotated refresh token is never sent
+  again, and retry once. If the refresh of a still-valid token fails or the
+  retry returns `401`, destroy the session; other retry errors reach the caller
+  with their status and `Retry-After`. Upstream refresh and logout calls use
+  only the API timeout, so a closed browser request cannot cancel a rotation
+  shared by other requests. For an expired session, redirect pages to `/login` and return
   401 to islands so their client can redirect. When proactive refresh fails
   because of upstream unavailability or a rate limit, keep the session and use
   the access token while it is valid. Return 503 once it has expired.

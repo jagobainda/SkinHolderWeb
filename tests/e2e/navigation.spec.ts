@@ -40,7 +40,7 @@ test("shows the unavailable page with a retry link when the API is down", async 
     const response = await page.goto(`${offlineBaseURL}/evolucion?market=steam`);
     expect(response?.status()).toBe(503);
     await expect(page.locator("h1")).toHaveText("No se puede conectar con el servidor");
-    await expect(page.getByRole("link", { name: "Reintentar" })).toHaveAttribute("href", /^\/evolucion\/?$/);
+    await expect(page.getByRole("link", { name: "Reintentar" })).toHaveAttribute("href", "/evolucion?market=steam");
 });
 
 test("answers unknown routes with the 404 page", async ({ page }) => {

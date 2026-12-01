@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import ItemDetailPage from "../../components/pages/ItemDetailPage.astro";
 import { extractItemHoldingContext } from "../../components/sections/items/mappers.ts";
+import { isApiUnavailableError } from "../../lib/api/errors.ts";
 import { loadPageData } from "../../lib/api/page.ts";
 import { itemIdSchema } from "../../lib/api/queries.ts";
 import { getAllItems, getItemHistory } from "../../lib/api/server.ts";
@@ -18,12 +19,13 @@ const query = { market, ...rangeToDates(range) };
 
 const result = await loadPageData(Astro, {
     history: () => getItemHistory(Astro, itemId, query),
-    allItems: () => getAllItems(Astro, { market: "all" }),
+    allItems: () =>
+        getAllItems(Astro, { market: "all" }).catch(error => {
+            if (isApiUnavailableError(error)) return null;
+            throw error;
+        }),
 });
-if (!result.ok) {
-    if (result.response.status === 404) return Astro.rewrite("/404");
-    return result.response;
-}
+if (!result.ok) return result.response;
 
 let resolvedName = result.data.history.name;
 if (resolvedName === null && result.data.history.history.length === 0) {
@@ -31,17 +33,15 @@ if (resolvedName === null && result.data.history.history.length === 0) {
         return Astro.rewrite("/404");
     }
     const probe = await loadPageData(Astro, () => getItemHistory(Astro, itemId, { market: "all" }));
-    if (!probe.ok) {
-        if (probe.response.status === 404) return Astro.rewrite("/404");
-        return probe.response;
-    }
+    if (!probe.ok) return probe.response;
     if (probe.data.name === null && probe.data.history.length === 0) {
         return Astro.rewrite("/404");
     }
     resolvedName = probe.data.name;
 }
 
-const holdingContext = extractItemHoldingContext(result.data.allItems, itemId);
+const { allItems } = result.data;
+const holdingContext = allItems ? extractItemHoldingContext(allItems, itemId) : null;
 const page = await getEntry("pages", "item");
 if (!page) throw new Error("Missing pages/item entry");
 
@@ -56,6 +56,7 @@ const title = resolvedName ? `${resolvedName} — ${page.data.title}` : page.dat
     username={Astro.locals.user?.username}
     initialData={result.data.history}
     holdingContext={holdingContext}
+    holdingUnavailable={allItems === null}
     initialMarket={market}
     initialRange={range}
 />

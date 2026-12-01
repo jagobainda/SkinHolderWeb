@@ -144,7 +144,7 @@ export function ConfirmDialog({
                     <div>
                         {variant === "danger" && (
                             <p className="m-0 mb-1 text-[11px] font-bold tracking-[0.03em] text-danger uppercase">
-                                Acción irreversible
+                                {copy.common.irreversibleAction}
                             </p>
                         )}
                         <h2

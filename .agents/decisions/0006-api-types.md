@@ -28,5 +28,10 @@ integer range so those requests retain their precision.
 
 Unit tests and the TypeScript checker compare DTO keys with local API captures
 and check representative nulls. Update the types and fixtures when the API
-contract changes. Precision above the safe integer range in response numbers
-requires a change to the API's response representation or JSON parsing.
+contract changes.
+
+Known limitation: response IDs and counts are parsed as JavaScript numbers. A
+registro ID or count above 2^53 − 1 (9007199254740991) loses precision when the
+response is parsed, and links, compare selectors and follow-up requests built
+from it can point at a different registro. Supporting such values requires the
+API to send them as strings or the BFF to parse JSON with big-integer support.

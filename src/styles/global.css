@@ -151,11 +151,6 @@ table,
     transform: none;
 }
 
-svg[data-icon] {
-    display: inline-block;
-    vertical-align: -0.125em;
-}
-
 .arrow-link-icon {
     transition: transform var(--motion-fast) var(--motion-ease);
 }

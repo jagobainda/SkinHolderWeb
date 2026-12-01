@@ -12,13 +12,13 @@ test.describe("Turnstile failure", { tag: "@turnstile-failure" }, () => {
         await page.goto(`${failingWidgetBaseURL}/login`);
         await fillLogin(page, "web-demo", passwords["web-demo"]);
         await expect(page.getByRole("alert")).toHaveText(
-            "No se ha podido cargar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",
+            "No se ha podido completar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",
         );
 
         await page.getByRole("button", { name: "Iniciar sesión" }).click();
         const formError = page.getByRole("alert").filter({ hasText: "Error" });
         await expect(formError).toBeFocused();
-        await expect(formError).toContainText("No se ha podido cargar la verificación de seguridad.");
+        await expect(formError).toContainText("No se ha podido completar la verificación de seguridad.");
         await expect(page).toHaveURL(/\/login$/);
         expect(loginRequests).toEqual([]);
     });

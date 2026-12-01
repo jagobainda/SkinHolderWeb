@@ -22,30 +22,11 @@ import { copy } from "../../../lib/copy.ts";
 import { formatDate } from "../../../lib/format.ts";
 import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 
-const MONTH_COLUMNS = [
-    { key: "01", label: "Ene" },
-    { key: "02", label: "Feb" },
-    { key: "03", label: "Mar" },
-    { key: "04", label: "Abr" },
-    { key: "05", label: "May" },
-    { key: "06", label: "Jun" },
-    { key: "07", label: "Jul" },
-    { key: "08", label: "Ago" },
-    { key: "09", label: "Sep" },
-    { key: "10", label: "Oct" },
-    { key: "11", label: "Nov" },
-    { key: "12", label: "Dic" },
-] as const;
-
-const WEEKDAY_COLUMNS = [
-    { key: "1", label: "Lun" },
-    { key: "2", label: "Mar" },
-    { key: "3", label: "Mié" },
-    { key: "4", label: "Jue" },
-    { key: "5", label: "Vie" },
-    { key: "6", label: "Sáb" },
-    { key: "7", label: "Dom" },
-] as const;
+const MONTH_COLUMNS = copy.charts.monthsShort.map((label, index) => ({
+    key: String(index + 1).padStart(2, "0"),
+    label,
+}));
+const WEEKDAY_COLUMNS = copy.charts.weekdaysMedium.map((label, index) => ({ key: String(index + 1), label }));
 
 const MAX_DAILY_HEATMAP_ROWS = 16;
 
@@ -75,6 +56,7 @@ export function buildEvolutionLineSeries(evolution: EvolutionDto, markets: reado
         note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: evolution.points.map(point => ({
             x: point.registro.date,
+            key: String(point.registro.registroId),
             y: point.values[market] ?? null,
         })),
     }));
@@ -100,22 +82,21 @@ export function buildDrawdownChartData(performance: MarketPerformanceDto | undef
 } {
     if (!performance) return { points: [], worstEpisode: null };
 
-    const points: DrawdownPoint[] = performance.drawdown.map(entry => ({
-        date: entry.registro.date,
-        percent: entry.change.percent ?? 0,
-        absolute: entry.change.absolute,
-    }));
+    const points: DrawdownPoint[] = performance.drawdown.flatMap(({ registro, change }) =>
+        change.percent === null ? [] : [{ date: registro.date, percent: change.percent, absolute: change.absolute }],
+    );
 
     const episode = performance.maximumDrawdown;
-    const worstEpisode: DrawdownEpisode | null = episode
-        ? {
-              peakDate: episode.peak.date,
-              valleyDate: episode.valley.date,
-              recoveryDate: episode.recovery?.date ?? null,
-              maxDropPercent: episode.change.percent ?? 0,
-              maxDropAbsolute: episode.change.absolute,
-          }
-        : null;
+    const worstEpisode: DrawdownEpisode | null =
+        episode && episode.change.percent !== null
+            ? {
+                  peakDate: episode.peak.date,
+                  valleyDate: episode.valley.date,
+                  recoveryDate: episode.recovery?.date ?? null,
+                  maxDropPercent: episode.change.percent,
+                  maxDropAbsolute: episode.change.absolute,
+              }
+            : null;
 
     return { points, worstEpisode };
 }
@@ -123,17 +104,21 @@ export function buildDrawdownChartData(performance: MarketPerformanceDto | undef
 export interface DrawdownSummaryRow {
     market: Market;
     current: DrawdownPointDto | null;
+    currentNullReason: string;
     maximumDrawdown: DrawdownEpisodeDto | null;
 }
 
 export function buildDrawdownSummaryRows(evolution: EvolutionDto, markets: readonly Market[]): DrawdownSummaryRow[] {
+    const lastRegistroId = evolution.points.at(-1)?.registro.registroId;
     return markets.map(market => {
         const perf = evolution.performance[market];
-        const drawdownSeries = perf?.drawdown ?? [];
-        const current = drawdownSeries.length > 0 ? drawdownSeries[drawdownSeries.length - 1] : null;
+        const last = perf?.drawdown.at(-1) ?? null;
         return {
             market,
-            current,
+            current: last?.registro.registroId === lastRegistroId ? last : null,
+            currentNullReason: last
+                ? copy.evolution.drawdown.noValueInLastRegistro
+                : copy.evolution.drawdown.noCurrentDrawdown,
             maximumDrawdown: perf?.maximumDrawdown ?? null,
         };
     });
@@ -172,7 +157,7 @@ export function formatPeriodLabel(periodStart: string, cadence: PerformancePerio
     if (cadence === "week") {
         const iso = getIsoWeekInfo(periodStart);
         if (!iso) return formatDate(periodStart);
-        const weekTag = `S${String(iso.isoWeek).padStart(2, "0")} ${iso.isoYear}`;
+        const weekTag = `${copy.charts.weekPrefix}${String(iso.isoWeek).padStart(2, "0")} ${iso.isoYear}`;
         return `${weekTag} · ${formatDate(periodStart)}`;
     }
     return formatDate(periodStart);
@@ -238,7 +223,7 @@ export function buildPeriodHeatmapModel(
             const quarter = Math.min(4, Math.floor((iso.isoWeek - 1) / 13) + 1);
             const slot = iso.isoWeek - (quarter - 1) * 13;
             if (slot > maxSlot) maxSlot = slot;
-            const rowKey = `${String(iso.isoYear).slice(-2)} T${quarter}`;
+            const rowKey = `${String(iso.isoYear).slice(-2)} ${copy.charts.quarterPrefix}${quarter}`;
             rowEntries.set(rowKey, iso.isoYear * 10 + quarter);
             const colKey = String(slot);
             cells.push({
@@ -246,7 +231,7 @@ export function buildPeriodHeatmapModel(
                 periodStart: period.periodStart,
                 rowKey,
                 colKey,
-                colLabel: `S${slot}`,
+                colLabel: `${copy.charts.weekPrefix}${slot}`,
                 value: period.change?.percent ?? null,
                 secondaryValue: period.change?.absolute ?? null,
             });
@@ -257,7 +242,7 @@ export function buildPeriodHeatmapModel(
             .map(([key]) => key);
         const columns = Array.from({ length: maxSlot }, (_, idx) => ({
             key: String(idx + 1),
-            label: `S${idx + 1}`,
+            label: `${copy.charts.weekPrefix}${idx + 1}`,
         }));
 
         return { cells, columns, rows, truncated: false, totalRows: rows.length };

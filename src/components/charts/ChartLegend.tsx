@@ -67,7 +67,7 @@ export function ChartLegend({ items, onToggle }: ChartLegendProps) {
                                 type="button"
                                 onClick={() => onToggle?.(item.id)}
                                 aria-pressed={!item.hidden}
-                                className={`inline-flex cursor-pointer items-center gap-1.5 px-1 py-0.5 text-left text-xs font-medium text-(--color-ink) transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
+                                className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-1 py-0.5 text-left text-xs font-medium text-(--color-ink) transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
                                     item.hidden ? "opacity-45" : "opacity-100"
                                 }`}
                             >

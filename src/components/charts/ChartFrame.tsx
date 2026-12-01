@@ -73,7 +73,7 @@ export function ChartFrame({
                             onClick={() => setShowTable(prev => !prev)}
                             aria-pressed={showTable}
                             aria-controls={tableId}
-                            className="cursor-pointer border border-(--color-rule) bg-(--color-surface) px-2.5 py-1 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
+                            className="inline-flex min-h-11 cursor-pointer items-center border border-(--color-rule) bg-(--color-surface) px-2.5 py-1 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
                         >
                             {showTable ? copy.charts.viewChart : copy.charts.viewTable}
                         </button>
@@ -121,7 +121,7 @@ export function ChartFrame({
                         <button
                             type="button"
                             onClick={onRetry}
-                            className="cursor-pointer border border-(--color-ink) bg-(--color-paper) px-3 py-1.5 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
+                            className="inline-flex min-h-11 cursor-pointer items-center border border-(--color-ink) bg-(--color-paper) px-3 py-1.5 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
                         >
                             {copy.charts.retry}
                         </button>

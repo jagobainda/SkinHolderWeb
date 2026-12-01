@@ -246,6 +246,7 @@ export function buildItemPriceSeries(
         note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: history.map(snapshot => ({
             x: snapshot.registro.date,
+            key: String(snapshot.registro.registroId),
             y: snapshot.markets[market]?.price ?? null,
         })),
     }));
@@ -263,6 +264,7 @@ export function buildItemValueSeries(
         note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: history.map(snapshot => ({
             x: snapshot.registro.date,
+            key: String(snapshot.registro.registroId),
             y: snapshot.markets[market]?.value ?? null,
         })),
     }));

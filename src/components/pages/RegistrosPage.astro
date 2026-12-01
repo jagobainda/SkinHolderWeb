@@ -3,7 +3,6 @@ import AppLayout from "../../layouts/AppLayout.astro";
 import type { MarketFilter, RegistrosPageDto } from "../../lib/api/types.ts";
 import type { Range } from "../../lib/filters.ts";
 import { RegistrosSection } from "../sections/registros/RegistrosSection.tsx";
-import type { RegistrosPageSize } from "../sections/registros/mappers.ts";
 
 interface Props {
     title: string;
@@ -14,7 +13,7 @@ interface Props {
     initialMarket: MarketFilter;
     initialRange: Range;
     initialPage: number;
-    initialPageSize: RegistrosPageSize;
+    initialPageSize: number;
 }
 
 const {

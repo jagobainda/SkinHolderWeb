@@ -18,7 +18,9 @@ export function ErrorState({
 }: ErrorStateProps) {
     return (
         <div role="alert" className={`border-l-4 border-danger bg-surface px-5 py-6 ${className}`.trim()}>
-            <p className="m-0 text-[12px] font-bold tracking-[0.03em] text-danger uppercase">Error</p>
+            <p className="m-0 text-[12px] font-bold tracking-[0.03em] text-danger uppercase">
+                {copy.common.errorLabel}
+            </p>
             <p className="mt-1.5 mb-0 text-[17px] leading-snug font-semibold text-ink">{title}</p>
             {description && (
                 <p className="mt-2 mb-0 max-w-prose text-[14px] leading-relaxed text-muted">{description}</p>

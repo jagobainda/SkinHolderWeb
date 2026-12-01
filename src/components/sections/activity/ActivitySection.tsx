@@ -103,13 +103,14 @@ const byDeviceColumns: DataTableColumn<SessionActivityGroupDto>[] = [
 export function ActivitySection({ initialActivity, initialQuery, initialError = null }: ActivitySectionProps) {
     const hydrated = useHydrated();
     const {
-        data: activity,
+        data: loaded,
         query,
         setQuery,
         status,
         error,
         retry,
     } = useFilteredData<ActivityDto | null, ActivityFilterQuery>("/api/stats/activity", initialQuery, initialActivity);
+    const activity = error ? null : loaded;
 
     const monthlyBars = useMemo(() => toMonthlyBars(activity?.months ?? []), [activity]);
     const sessionMonthBars = useMemo(() => toMonthlyBars(activity?.sessions.months ?? []), [activity]);

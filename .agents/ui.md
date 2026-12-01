@@ -57,6 +57,7 @@ All color and scale tokens are defined once in `@theme` inside `src/styles/globa
 ## Layouts and navigation
 
 - `src/layouts/BaseLayout.astro`: Shared `<html lang="es">`, `noindex, nofollow`, `color-scheme: dark`, favicons, `<Font />`, and `global.css`.
+- `src/components/ui/BrandMark.astro`: The brand mark SVG shared by the app layout and the login, error and 404 pages.
 - `src/layouts/AppLayout.astro`: Wraps authenticated views with skip link (`#main`), brand header, corner metadata (`username`, `lastRegistroAt`), numbered primary navigation (`01 Resumen` … `09 Cuenta` from `src/lib/navigation.ts`) with `aria-current="page"`, accessible `<dialog>` mobile menu, zero-JS `<form method="post" action="/auth/logout">`, `<main id="main">`, and corner footer. Each page renders its own single `<h1>`.
 
 ## UI primitives (`src/components/ui/`)
@@ -102,11 +103,11 @@ All primitives work both in unhydrated Astro SSR and inside hydrated React islan
 ## Copy organization
 
 - Route-level metadata (`title`, `heading`, `description`) lives in `src/content/pages/<route>.json` (validated by `src/content.config.ts`).
-- Shared UI strings live in the single module `src/lib/copy.ts`, grouped by area and exported as `copy`. Always import `copy` from it.
+- Shared UI strings live in the single module `src/lib/copy.ts`, grouped by area and exported as `copy`. Always import `copy` from it. This includes visible text, accessible names, chart `<desc>` summaries (as typed functions when they interpolate values), navigation labels and the Spanish device names derived from the `User-Agent`, which the account page shows back from the API.
 
 ## Accessibility and CSP rules
 
 - **Landmarks and headings:** Every page has `<header>`, `<main id="main">`, `<footer>`, a skip link and exactly one `<h1>`.
-- **Keyboard and focus:** All interactive controls meet `min-h-11` (`44px`), expose visible `2px` `--color-accent` `:focus-visible` outlines (`3px` under `prefers-contrast: more`), and restore focus when closing dialogs.
+- **Keyboard and focus:** Buttons, links styled as buttons, form fields, chart legend toggles and chart actions meet `min-h-11` (`44px`). The exception is the sortable `DataTable` header button, kept at `min-h-8` (`32px`) so dense table headers stay compact; it still exceeds the WCAG 2.2 AA `24px` target minimum (2.5.8). All controls expose visible `2px` `--color-accent` `:focus-visible` outlines (`3px` under `prefers-contrast: more`), and dialogs restore focus when they close.
 - **Never color alone:** Deltas pair sign + arrow + screen-reader text; markets pair swatch + name; null cells show `"—"` with an accessible reason; approximate metrics show `"≈"` with explanation.
 - **Strict CSP — zero SSR inline `style`:** Never pass `style={...}` in React SSR output or emit inline `style="..."` / `<style>` / `<script>` tags outside Astro's managed pipeline. Client-side motion may update `element.style.transform` / dimensions exclusively inside browser effects via CSSOM.

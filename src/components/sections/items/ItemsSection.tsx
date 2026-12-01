@@ -530,7 +530,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 />
             )}
 
-            {isTotallyEmpty ? (
+            {error ? null : isTotallyEmpty ? (
                 <EmptyState title={copy.items.emptyTitle} description={copy.items.emptyDescription} />
             ) : (
                 <div

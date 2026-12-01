@@ -5,8 +5,12 @@ const madridDate = new Intl.DateTimeFormat("en-CA", {
     day: "2-digit",
 });
 
+export function madridDateKey(date: Date): string {
+    return madridDate.format(date);
+}
+
 export function todayInMadrid(now = new Date()): string {
-    return madridDate.format(now);
+    return madridDateKey(now);
 }
 
 export function addCalendarYears(iso: string, years: number): string {

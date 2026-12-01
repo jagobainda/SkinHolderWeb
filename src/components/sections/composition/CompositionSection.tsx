@@ -175,10 +175,19 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
     const hydrated = useHydrated();
     const [preferredMarket, setPreferredMarket] = useState<Market | null>(null);
     const [metric, setMetric] = useState<GroupMetric>("value");
-    const { data, query, setQuery, status, error, retry } = useFilteredData<
-        CompositionDto | null,
-        CompositionFilterQuery
-    >("/api/stats/composition", initialQuery, initialComposition);
+    const {
+        data: loaded,
+        query,
+        setQuery,
+        status,
+        error,
+        retry,
+    } = useFilteredData<CompositionDto | null, CompositionFilterQuery>(
+        "/api/stats/composition",
+        initialQuery,
+        initialComposition,
+    );
+    const data = error ? null : loaded;
 
     function handleFilterChange(patch: Partial<FilterValues>) {
         setQuery(current => ({
@@ -225,7 +234,7 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                 />
             )}
 
-            {data && registro && detailMarket && detail && concentration && (
+            {data && detailMarket && detail && concentration && (
                 <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
                     <MarketPicker
                         label={text.detailMarketLabel}
@@ -234,88 +243,97 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                         onChange={setPreferredMarket}
                     />
 
-                    <section aria-label={text.concentration.title}>
-                        <SectionHeader
-                            number={text.concentration.number}
-                            title={text.concentration.title}
-                            meta={
-                                <>
-                                    <RegistroRef registro={registro} />
-                                    {approx && <ApproxIndicator reason={text.approxReason} showText />}
-                                </>
-                            }
-                        />
-                        <div className="swiss-grid gap-y-6">
-                            <div className="col-span-12 lg:col-span-6">
-                                <MarketLabel market={detailMarket} />
-                                <Kpi
-                                    size="hero"
-                                    className="mt-2"
-                                    label={text.concentration.hhiLabel}
-                                    value={
-                                        <Value
-                                            value={concentration.hhi}
-                                            format="hhi"
-                                            nullReason={text.concentration.noValuedHoldings}
-                                        />
-                                    }
-                                    approx={approx && concentration.hhi !== null}
-                                    approxReason={text.approxReason}
-                                />
-                                <p className="mt-0 mb-2 text-[18px] leading-snug font-medium text-ink">
-                                    {sentence ?? text.concentration.noValuedHoldings}
-                                </p>
-                                <p className="m-0 max-w-prose text-[13px] leading-relaxed text-muted">
-                                    {text.concentration.hhiExplanation}
-                                </p>
-                            </div>
-                            <div className="col-span-12 grid gap-0 lg:col-span-5 lg:col-start-8">
-                                {(["top1", "top5", "top10"] as const).map(key => (
+                    {registro && (
+                        <section aria-label={text.concentration.title}>
+                            <SectionHeader
+                                number={text.concentration.number}
+                                title={text.concentration.title}
+                                meta={
+                                    <>
+                                        <RegistroRef registro={registro} />
+                                        {approx && <ApproxIndicator reason={text.approxReason} showText />}
+                                    </>
+                                }
+                            />
+                            <div className="swiss-grid gap-y-6">
+                                <div className="col-span-12 lg:col-span-6">
+                                    <MarketLabel market={detailMarket} />
                                     <Kpi
-                                        key={key}
-                                        label={text.concentration[`${key}Label`]}
+                                        size="hero"
+                                        className="mt-2"
+                                        label={text.concentration.hhiLabel}
                                         value={
                                             <Value
-                                                value={concentration[`${key}Percent`]}
-                                                format="points"
+                                                value={concentration.hhi}
+                                                format="hhi"
                                                 nullReason={text.concentration.noValuedHoldings}
                                             />
                                         }
-                                        approx={approx && concentration[`${key}Percent`] !== null}
+                                        approx={approx && concentration.hhi !== null}
                                         approxReason={text.approxReason}
                                     />
-                                ))}
+                                    <p className="mt-0 mb-2 text-[18px] leading-snug font-medium text-ink">
+                                        {sentence ?? text.concentration.noValuedHoldings}
+                                    </p>
+                                    <p className="m-0 max-w-prose text-[13px] leading-relaxed text-muted">
+                                        {text.concentration.hhiExplanation}
+                                    </p>
+                                </div>
+                                <div className="col-span-12 grid gap-0 lg:col-span-5 lg:col-start-8">
+                                    {(["top1", "top5", "top10"] as const).map(key => (
+                                        <Kpi
+                                            key={key}
+                                            label={text.concentration[`${key}Label`]}
+                                            value={
+                                                <Value
+                                                    value={concentration[`${key}Percent`]}
+                                                    format="points"
+                                                    nullReason={text.concentration.noValuedHoldings}
+                                                />
+                                            }
+                                            approx={approx && concentration[`${key}Percent`] !== null}
+                                            approxReason={text.approxReason}
+                                        />
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                        {concentrationRows.length > 1 && (
-                            <DataTable
-                                className="mt-8"
-                                caption={text.concentration.tableCaption}
-                                columns={concentrationColumns}
-                                rows={concentrationRows}
-                                rowKey={row => row.market}
-                            />
-                        )}
-                    </section>
+                            {concentrationRows.length > 1 && (
+                                <DataTable
+                                    className="mt-8"
+                                    caption={text.concentration.tableCaption}
+                                    columns={concentrationColumns}
+                                    rows={concentrationRows}
+                                    rowKey={row => row.market}
+                                />
+                            )}
+                        </section>
+                    )}
 
-                    <section aria-label={text.pareto.title}>
-                        <SectionHeader
-                            number={text.pareto.number}
-                            title={text.pareto.title}
-                            meta={<MarketLabel market={detailMarket} />}
-                        />
-                        <div className="swiss-grid">
-                            <ParetoChart
-                                className="col-span-12 lg:col-span-9"
-                                title={text.pareto.chartTitle}
-                                description={text.pareto.chartDescription}
-                                status={paretoItems.length > 0 ? "ready" : "empty"}
-                                emptyMessage={text.pareto.emptyMessage}
-                                items={paretoItems}
-                                height={320}
+                    {registro && (
+                        <section aria-label={text.pareto.title}>
+                            <SectionHeader
+                                number={text.pareto.number}
+                                title={text.pareto.title}
+                                meta={
+                                    <>
+                                        <MarketLabel market={detailMarket} />
+                                        {approx && <ApproxIndicator reason={text.approxReason} showText />}
+                                    </>
+                                }
                             />
-                        </div>
-                    </section>
+                            <div className="swiss-grid">
+                                <ParetoChart
+                                    className="col-span-12 lg:col-span-9"
+                                    title={text.pareto.chartTitle}
+                                    description={text.pareto.chartDescription}
+                                    status={paretoItems.length > 0 ? "ready" : "empty"}
+                                    emptyMessage={text.pareto.emptyMessage}
+                                    items={paretoItems}
+                                    height={320}
+                                />
+                            </div>
+                        </section>
+                    )}
 
                     <div>
                         <SegmentedControl

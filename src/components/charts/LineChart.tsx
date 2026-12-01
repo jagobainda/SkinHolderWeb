@@ -19,6 +19,7 @@ import {
 } from "./types";
 
 interface NormalizedPoint {
+    slotKey: string;
     xNum: number;
     xDate: Date | null;
     y: number | null;
@@ -34,6 +35,18 @@ interface NormalizedSeries {
     isApproximation: boolean;
     note?: string;
     points: NormalizedPoint[];
+}
+
+type Slot = Pick<NormalizedPoint, "slotKey" | "xNum" | "xDate">;
+
+function collectSlots(series: readonly NormalizedSeries[]): Slot[] {
+    const slots = new Map<string, Slot>();
+    for (const s of series) {
+        for (const { slotKey, xNum, xDate } of s.points) {
+            if (!slots.has(slotKey)) slots.set(slotKey, { slotKey, xNum, xDate });
+        }
+    }
+    return Array.from(slots.values()).sort((a, b) => a.xNum - b.xNum);
 }
 
 function parseXValue(raw: string | number | Date, mode: "time" | "linear"): { xNum: number; xDate: Date | null } {
@@ -89,6 +102,7 @@ export function LineChart({
                     .map(p => {
                         const parsed = parseXValue(p.x, xMode);
                         return {
+                            slotKey: p.key ?? String(parsed.xNum),
                             xNum: parsed.xNum,
                             xDate: parsed.xDate,
                             y: typeof p.y === "number" && Number.isFinite(p.y) ? p.y : null,
@@ -121,17 +135,7 @@ export function LineChart({
 
     const hasData = useMemo(() => normalizedSeries.some(s => s.points.some(p => p.y !== null)), [normalizedSeries]);
 
-    const xSlots = useMemo(() => {
-        const slotMap = new Map<number, { xNum: number; xDate: Date | null }>();
-        for (const s of visibleSeries) {
-            for (const p of s.points) {
-                if (!slotMap.has(p.xNum)) {
-                    slotMap.set(p.xNum, { xNum: p.xNum, xDate: p.xDate });
-                }
-            }
-        }
-        return Array.from(slotMap.values()).sort((a, b) => a.xNum - b.xNum);
-    }, [visibleSeries]);
+    const xSlots = useMemo(() => collectSlots(visibleSeries), [visibleSeries]);
 
     const spanDays = useMemo(() => {
         if (xMode !== "time" || xSlots.length < 2) {
@@ -399,7 +403,7 @@ export function LineChart({
             return [];
         }
         const entries: ChartTooltipEntry[] = visibleSeries.map(s => {
-            const pt = s.points.find(p => p.xNum === activeSlot.xNum);
+            const pt = s.points.find(p => p.slotKey === activeSlot.slotKey);
             return {
                 id: s.id,
                 label: s.label,
@@ -442,35 +446,24 @@ export function LineChart({
     }, [normalizedSeries, referenceLines, xAxisLabel]);
 
     const tableRows = useMemo<ChartTableRow[]>(() => {
-        const allSlotMap = new Map<number, { xNum: number; xDate: Date | null }>();
-        for (const s of normalizedSeries) {
-            for (const p of s.points) {
-                if (!allSlotMap.has(p.xNum)) {
-                    allSlotMap.set(p.xNum, { xNum: p.xNum, xDate: p.xDate });
-                }
-            }
-        }
-        const sortedSlots = Array.from(allSlotMap.values()).sort((a, b) => a.xNum - b.xNum);
-        const seriesMaps = normalizedSeries.map(s => {
-            const m = new Map<number, number | null>();
-            for (const p of s.points) {
-                m.set(p.xNum, p.y);
-            }
-            return { id: s.id, map: m };
-        });
+        const sortedSlots = collectSlots(normalizedSeries);
+        const seriesMaps = normalizedSeries.map(s => ({
+            id: s.id,
+            map: new Map(s.points.map(p => [p.slotKey, p.y])),
+        }));
 
         return sortedSlots.map(slot => {
             const cells: Record<string, string> = {
                 x: tooltipXFormatter(slot.xDate ?? slot.xNum),
             };
             for (const s of seriesMaps) {
-                const val = s.map.get(slot.xNum);
+                const val = s.map.get(slot.slotKey);
                 cells[s.id] = val !== undefined && val !== null ? yFormatter(val) : copy.charts.noDataDash;
             }
             for (const ref of referenceLines) {
                 cells[ref.id ?? `ref-${ref.label}`] = yFormatter(ref.value);
             }
-            return { id: String(slot.xNum), cells };
+            return { id: slot.slotKey, cells };
         });
     }, [normalizedSeries, referenceLines, tooltipXFormatter, yFormatter]);
 
@@ -485,11 +478,18 @@ export function LineChart({
             }
             const first = valid[0];
             const last = valid[valid.length - 1];
-            return `${s.label}: de ${yFormatter(first.y as number)} a ${yFormatter(last.y as number)}`;
+            return copy.charts.summaries.lineSeries(
+                s.label,
+                yFormatter(first.y as number),
+                yFormatter(last.y as number),
+            );
         });
         const rangeLabel =
             xSlots.length > 0 && xSlots[0].xDate && xSlots[xSlots.length - 1].xDate
-                ? `Periodo ${formatMadridDate(xSlots[0].xDate!)} a ${formatMadridDate(xSlots[xSlots.length - 1].xDate!)}. `
+                ? copy.charts.summaries.linePeriod(
+                      formatMadridDate(xSlots[0].xDate!),
+                      formatMadridDate(xSlots[xSlots.length - 1].xDate!),
+                  )
                 : "";
         return `${title}. ${rangeLabel}${parts.join(". ")}.`;
     }, [hasData, normalizedSeries, xSlots, yFormatter, title, emptyMessage]);
@@ -663,7 +663,7 @@ export function LineChart({
                                 strokeWidth={1}
                             />
                             {visibleSeries.map(s => {
-                                const pt = s.points.find(p => p.xNum === activeSlot.xNum);
+                                const pt = s.points.find(p => p.slotKey === activeSlot.slotKey);
                                 if (!pt || pt.y === null) {
                                     return null;
                                 }

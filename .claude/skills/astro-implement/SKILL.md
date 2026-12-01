@@ -15,8 +15,8 @@ change the requested scope or behaviour.
 - **Astro** (latest stable) with TypeScript in `strict` mode (`astro/tsconfigs/strict`).
 - **React** islands for interactive UI.
 - **Tailwind CSS** via `@tailwindcss/vite`, with the theme defined in CSS.
-- **astro-icon** for icons. Install the Iconify set you need (`npm i @iconify-json/<set>`) and use
-  `<Icon name="set:icon" />`, or place local SVGs in `src/icons/`.
+- **Inline SVG** for icons and marks, with `aria-hidden="true"` when decorative and colours from
+  theme tokens through `currentColor`. There is no icon library.
 - **Motion** through the project spring in `src/lib/motion/` (client-side only — see the motion section below).
 - **Content Collections + Zod** for structured or repeated content (`src/content.config.ts`).
 - **@astrojs/node** adapter in standalone mode.
@@ -26,15 +26,15 @@ change the requested scope or behaviour.
 `astro.config.mjs` uses `output: "server"`. All routes, including the 404 page, render on demand.
 See [ADR 0002](../../../.agents/decisions/0002-server-output.md).
 
-Hydrate React islands where interactivity is needed. Browser-side requests from islands go only to
-the site's own `/api/*` endpoints. Follow the [BFF architecture](../../../.agents/architecture.md)
-for server-side API calls.
+Hydrate React islands where interactivity is needed. Browser-side requests go only to the site's own
+endpoints: `/api/*` for statistics and account data, and `/auth/login` and `/auth/logout` for the
+session. Follow the [BFF architecture](../../../.agents/architecture.md) for server-side API calls.
 
 ## Project structure
 
 | Path | Contents |
 | --- | --- |
-| `src/components/cards/` | Small repeated display units. |
+| `src/components/charts/` | SVG chart components built on D3 primitives ([ADR 0010](../../../.agents/decisions/0010-chart-library.md)). |
 | `src/components/sections/` | Larger page sections and modals. |
 | `src/components/ui/` | Shared UI primitives such as buttons, modals and tabs. |
 | `src/components/pages/` | Per-page composition components. |

@@ -155,8 +155,11 @@ export function CalendarHeatmap({
 
     const summaryStrip = (
         <span>
-            {formatValue(layout.totalCount)} {unitLabel.toLowerCase()} · {formatValue(layout.activeDays)} días con
-            actividad
+            {copy.charts.summaries.calendarStrip(
+                formatValue(layout.totalCount),
+                unitLabel.toLowerCase(),
+                formatValue(layout.activeDays),
+            )}
         </span>
     );
 
@@ -186,7 +189,13 @@ export function CalendarHeatmap({
         if (!hasData) {
             return emptyMessage ?? copy.charts.empty;
         }
-        return `${title}. ${formatValue(layout.totalCount)} ${unitLabel.toLowerCase()} repartidos en ${formatValue(layout.activeDays)} días activos. Máximo diario: ${formatValue(layout.maxValue)}.`;
+        return copy.charts.summaries.calendar(
+            title,
+            formatValue(layout.totalCount),
+            unitLabel.toLowerCase(),
+            formatValue(layout.activeDays),
+            formatValue(layout.maxValue),
+        );
     }, [hasData, title, layout, unitLabel, formatValue, emptyMessage]);
 
     return (

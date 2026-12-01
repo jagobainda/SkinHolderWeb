@@ -186,7 +186,12 @@ export function BarChart({
         const sorted = [...data].sort((a, b) => b.value - a.value);
         const top = sorted[0];
         const bottom = sorted[sorted.length - 1];
-        return `${title}. ${data.length} categorías. Mayor valor: ${top.label} (${formatter(top.value)}). Menor valor: ${bottom.label} (${formatter(bottom.value)}).`;
+        return copy.charts.summaries.bar(
+            title,
+            data.length,
+            `${top.label} (${formatter(top.value)})`,
+            `${bottom.label} (${formatter(bottom.value)})`,
+        );
     }, [hasData, data, title, formatter, emptyMessage]);
 
     const renderHorizontal = () => {

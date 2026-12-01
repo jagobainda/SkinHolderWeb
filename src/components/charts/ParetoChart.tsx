@@ -202,8 +202,12 @@ export function ParetoChart({
 
     const summaryStrip = thresholdPoint ? (
         <span>
-            {copy.charts.paretoThreshold}: {thresholdPoint.index} de {computed.points.length} (
-            {formatPercent(thresholdPoint.cumulativePercent)})
+            {copy.charts.summaries.paretoStrip(
+                copy.charts.paretoThreshold,
+                thresholdPoint.index,
+                computed.points.length,
+                formatPercent(thresholdPoint.cumulativePercent),
+            )}
         </span>
     ) : null;
 
@@ -212,9 +216,13 @@ export function ParetoChart({
             return emptyMessage ?? copy.charts.empty;
         }
         const thresholdText = thresholdPoint
-            ? `El umbral del ${thresholdPercent} % se alcanza en la posición ${thresholdPoint.index} con ${formatPercent(thresholdPoint.cumulativePercent)}.`
+            ? copy.charts.summaries.paretoThreshold(
+                  thresholdPercent,
+                  thresholdPoint.index,
+                  formatPercent(thresholdPoint.cumulativePercent),
+              )
             : "";
-        return `${title}. ${computed.points.length} posiciones ordenadas por peso. ${thresholdText}`;
+        return copy.charts.summaries.pareto(title, computed.points.length, thresholdText);
     }, [hasData, title, computed.points.length, thresholdPoint, thresholdPercent, formatPercent, emptyMessage]);
 
     return (

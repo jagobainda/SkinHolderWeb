@@ -18,6 +18,13 @@ const common = {
     sortBy: "Ordenar por",
     sortAscending: "ascendente",
     sortDescending: "descendente",
+    errorLabel: "Error",
+    irreversibleAction: "Acción irreversible",
+    toastLabels: {
+        info: "Aviso",
+        success: "Correcto",
+        error: "Error",
+    },
     markets: {
         all: "Todos",
         steam: "Steam",
@@ -54,7 +61,7 @@ const common = {
     },
     notFound: {
         code: "404",
-        section: "00 — Ruta no encontrada",
+        section: "Ruta no encontrada",
         description: "La dirección solicitada no corresponde a ninguna vista de SkinHolder.",
         backHome: "Volver al resumen",
         backLogin: "Ir al inicio de sesión",
@@ -62,7 +69,7 @@ const common = {
     errorPage: {
         code: "500",
         unavailableCode: "503",
-        section: "00 — Error del servidor",
+        section: "Incidencia",
         unavailableTitle: "No se puede conectar con el servidor",
         unavailableDescription:
             "El servicio de datos no responde en este momento. Comprueba la conexión o inténtalo de nuevo en unos segundos.",
@@ -83,6 +90,17 @@ const nav = {
     userLabel: "Usuario",
     lastRegistroLabel: "Último registro",
     footerMeta: "Importes en EUR · Hora de Madrid",
+    sections: {
+        summary: "Resumen",
+        evolution: "Evolución",
+        markets: "Mercados",
+        items: "Items",
+        movers: "Movimientos",
+        composition: "Composición",
+        registros: "Registros",
+        activity: "Actividad",
+        account: "Cuenta",
+    },
 } as const;
 
 const errors = {
@@ -120,6 +138,7 @@ const errors = {
 } as const;
 
 const auth = {
+    section: "Acceso",
     sectionMeta: "Acceso privado",
     subtitle: "Introduce tus credenciales para consultar las estadísticas de tu cartera.",
     usernameLabel: "Usuario",
@@ -129,7 +148,7 @@ const auth = {
     verificationLabel: "Verificación de seguridad",
     turnstileLoading: "Cargando verificación de seguridad…",
     turnstileUnavailable:
-        "No se ha podido cargar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",
+        "No se ha podido completar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",
     turnstileRequired: "Completa la verificación de seguridad antes de iniciar sesión.",
     turnstileExpired: "La verificación de seguridad ha caducado. Complétala de nuevo.",
     validationUsernameRequired: "Introduce tu nombre de usuario.",
@@ -139,8 +158,15 @@ const auth = {
     networkError: "No se puede conectar con el servidor. Inténtalo de nuevo.",
     unexpectedError: "No se ha podido iniciar sesión. Inténtalo de nuevo.",
     privateNotice: "El registro de nuevas cuentas es privado.",
+    deviceName: {
+        fallback: "Navegador web",
+        unknownBrowser: "Navegador",
+        browserOnPlatform: (browser: string, platform: string) => `${browser} en ${platform}`,
+    },
     statuses: {
         logged_out: "Has cerrado sesión correctamente.",
+        logged_out_local:
+            "Has cerrado sesión en este navegador, pero no se ha podido confirmar el cierre en el servidor.",
         account_deleted: "Tu cuenta se ha eliminado correctamente.",
         session_expired: "Tu sesión ha caducado. Inicia sesión de nuevo.",
     },
@@ -169,7 +195,6 @@ const charts = {
     countAxis: "Registros",
     less: "Menos",
     more: "Más",
-    neutral: "0 %",
     peak: "Pico",
     valley: "Valle",
     recovery: "Recuperación",
@@ -190,7 +215,37 @@ const charts = {
     paretoThreshold: "Umbral 80 %",
     sparklineEmpty: "Sin tendencia disponible",
     weekdaysShort: ["L", "M", "X", "J", "V", "S", "D"],
+    weekdaysMedium: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
     monthsShort: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+    weekPrefix: "S",
+    quarterPrefix: "T",
+    summaries: {
+        bar: (title: string, count: number, highest: string, lowest: string) =>
+            `${title}. ${count} categorías. Mayor valor: ${highest}. Menor valor: ${lowest}.`,
+        calendarStrip: (total: string, unit: string, activeDays: string) =>
+            `${total} ${unit} · ${activeDays} días con actividad`,
+        calendar: (title: string, total: string, unit: string, activeDays: string, dailyMaximum: string) =>
+            `${title}. ${total} ${unit} repartidos en ${activeDays} días activos. Máximo diario: ${dailyMaximum}.`,
+        recoveredOn: (date: string) => `Recuperación el ${date}`,
+        drawdownEpisode: (title: string, drop: string, peak: string, valley: string, recovery: string) =>
+            `${title}. Mayor caída ${drop}, Pico ${peak}, Valle ${valley}, ${recovery}.`,
+        drawdownDeepest: (title: string, deepest: string) => `${title}. Caída máxima observada: ${deepest}.`,
+        lineSeries: (label: string, first: string, last: string) => `${label}: de ${first} a ${last}`,
+        linePeriod: (from: string, to: string) => `Periodo ${from} a ${to}. `,
+        paretoStrip: (threshold: string, index: number, total: number, cumulative: string) =>
+            `${threshold}: ${index} de ${total} (${cumulative})`,
+        paretoThreshold: (threshold: number, index: number, cumulative: string) =>
+            `El umbral del ${threshold} % se alcanza en la posición ${index} con ${cumulative}.`,
+        pareto: (title: string, count: number, threshold: string) =>
+            `${title}. ${count} posiciones ordenadas por peso. ${threshold}`,
+        periodsWithoutData: (title: string) => `${title}. Todos los periodos sin dato.`,
+        periodHeatmap: (title: string, count: number, best: string, worst: string) =>
+            `${title}. ${count} periodos con rentabilidad. Mejor: ${best}. Peor: ${worst}.`,
+        sparkline: (label: string, first: string, last: string, minimum: string, maximum: string) =>
+            `${label}: inicio ${first}, fin ${last}, mínimo ${minimum}, máximo ${maximum}.`,
+        waterfall: (title: string, steps: number, first: string, last: string) =>
+            `${title}. ${steps} pasos desde ${first} hasta ${last}.`,
+    },
 } as const;
 
 const summary = {
@@ -231,7 +286,6 @@ const summary = {
     miniChart: {
         title: "Tendencia en el rango",
         description: "Totales guardados por mercado frente al coste invertido actual.",
-        investedLineLabel: "Invertido actual",
         emptyMessage: "No hay suficientes registros valorados en este rango para trazar la tendencia.",
         yAxisLabel: "Valor (€)",
     },
@@ -347,6 +401,7 @@ const evolution = {
         unrecovered: "Sin recuperar",
         noEpisode: "Sin caída registrada en el rango",
         noCurrentDrawdown: "Sin observaciones valoradas en el rango",
+        noValueInLastRegistro: "Sin valoración en el último registro del rango",
     },
     performance: {
         cadenceLabel: "Cadencia del análisis",
@@ -455,6 +510,11 @@ const markets = {
         grossLabel: "Bruto",
         coverageLabel: "Cobertura",
         coverage: (priced: string, holding: string) => `${priced} de ${holding} unidades`,
+        conditions: {
+            steam: "Saldo del monedero de Steam, no dinero retirable.",
+            gamerpay: null,
+            csfloat: "No incluye costes de retirada.",
+        },
         tableCaption: "Liquidación por mercado: bruto valorado, comisión de venta, neto estimado y cobertura",
         columns: {
             market: "Mercado",
@@ -543,9 +603,9 @@ const items = {
     kpiLoadedMeta: (visible: number, total: number) => `Mostrando ${visible} de ${total} posiciones`,
     positionsTableCaption: "Resumen de posiciones en beneficio, pérdida, equilibrio y sin precio por mercado",
     positionsMarket: "Mercado",
-    positionsProfit: "En beneficio",
-    positionsLoss: "En pérdida",
-    positionsBreakEven: "En equilibrio",
+    positionsProfit: "En beneficio ≈",
+    positionsLoss: "En pérdida ≈",
+    positionsBreakEven: "En equilibrio ≈",
     positionsUnpriced: "Sin precio",
     tableMarketSelectorLabel: "Mercado mostrado en tabla",
     searchLabel: "Buscar por nombre",
@@ -570,7 +630,7 @@ const items = {
         change30d: "30d ≈",
         maximumPrice: "Máx.",
         minimumPrice: "Mín.",
-        breakEven: "Equil.",
+        breakEven: "Equil. ≈",
     },
     noRegistrosInRangeNotice:
         "No hay registros en el rango seleccionado; se muestran tus posiciones actuales y su coste, sin precios de mercado para este rango.",
@@ -590,6 +650,7 @@ const items = {
         noObservationsInRange: "Sin observaciones de precio en el rango seleccionado",
         noBreakEven: "Precio de equilibrio no disponible",
         notHeld: "Este item ya no tiene unidades en cartera",
+        holdingUnavailable: "No se ha podido cargar el inventario completo para calcular este dato",
     },
     detail: {
         backToItems: "Volver a items",
@@ -617,10 +678,10 @@ const items = {
         marketSummaryCaption: "Resumen por mercado: último precio, valor estimado, máximo, mínimo y equilibrio",
         colMarket: "Mercado",
         colLastPrice: "Último precio",
-        colLastValue: "Valor estimado ≈",
+        colLastValue: "Último valor observado ≈",
         colMaxPrice: "Máximo en rango",
         colMinPrice: "Mínimo en rango",
-        colBreakEven: "Equilibrio",
+        colBreakEven: "Equilibrio ≈",
         historyTableCaption: "Histórico completo de precios y valores estimados del item por registro",
         colRegistro: "Registro",
         colUnitPrice: (marketName: string) => `${marketName} precio`,
@@ -841,10 +902,13 @@ const registros = {
     detail: {
         backToRegistros: "Volver a registros",
         registroPrefix: "Registro",
+        heading: (date: string) => `Registro del ${date}`,
         sectionTotals: "Totales guardados",
         sectionAttribution: "Atribución del cambio",
         sectionItems: "Desglose por item",
         compareToLabel: "Comparar con",
+        compareToIdLabel: "Comparar con el registro nº",
+        compareToIdSubmit: "Comparar",
         compareAutoOption: "Registro anterior (automático)",
         compareAutoOptionWithDate: (id: number, date: string) => `Registro anterior (#${id} · ${date})`,
         compareLimitHint: (total: number) => `Se muestran los 100 registros más recientes de un total de ${total}.`,
@@ -866,8 +930,6 @@ const registros = {
         waterfallStart: (id: number) => `Base #${id}`,
         waterfallEnd: (id: number) => `Reg. #${id}`,
         waterfallOther: (count: number) => `Otros (${count})`,
-        polarityPositive: "Subida",
-        polarityNegative: "Bajada",
         waterfallResidual: "Residuo",
         waterfallAxisLabel: "Valor (€)",
         attributionTableTitle: "Contribuciones por item",

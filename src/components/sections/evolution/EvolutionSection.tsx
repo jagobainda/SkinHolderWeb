@@ -126,7 +126,7 @@ function SignedStreak({ value }: { value: number }) {
 export function EvolutionSection({ initialEvolution, initialQuery, initialError = null }: EvolutionSectionProps) {
     const hydrated = useHydrated();
     const {
-        data: evolution,
+        data: loaded,
         query,
         setQuery,
         status,
@@ -137,6 +137,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
         initialQuery,
         initialEvolution,
     );
+    const evolution = error ? null : loaded;
 
     const [preferredMarket, setPreferredMarket] = useState<Market | null>(null);
     const [cadence, setCadence] = useState<PerformancePeriod>(() =>
@@ -235,7 +236,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                             />
                         </div>
                     ) : (
-                        <Delta value={null} kind="points" nullReason={copy.evolution.drawdown.noCurrentDrawdown} />
+                        <Delta value={null} kind="points" nullReason={row.currentNullReason} />
                     ),
             },
             {

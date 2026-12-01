@@ -15,11 +15,15 @@ totals and caps each page at 100.
 Start at page one and fetch upstream pages of 100 sequentially. Limit a single
 request to 20 pages or 2,000 holdings. Keep the portfolio-wide data from the
 first response and return the combined holdings as a single page. Return
-service unavailable if the cap is exceeded or if changed totals, missing rows
-or duplicate identifiers make the result incomplete.
+service unavailable if the cap is exceeded, if a later page reports a different
+registro, baselines or total, or if missing rows or duplicate identifiers make
+the result incomplete.
 
 ## Consequences
 
 Both the page loader and the JSON endpoint give the island the same shape.
+The item detail page needs the aggregation only for cost and break-even data:
+when it is unavailable, the history still renders and those fields show why
+they are missing.
 Each page is a separate upstream read. The API can change prices or holdings
 between reads, so aggregation has no transactional snapshot guarantee.

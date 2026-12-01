@@ -3,12 +3,11 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { EvolutionDto, StatsSummaryDto } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
+import { buildEvolutionLineSeries, buildEvolutionReferenceLines } from "../evolution/evolution-data.ts";
 import {
     buildMarketSparklines,
     buildSummaryChangeRows,
-    buildSummaryLineSeries,
     buildSummaryMarketRows,
-    buildSummaryReferenceLines,
     resolveHeroMetric,
 } from "./summary-data.ts";
 import { getOrderedMarkets } from "../../../lib/markets.ts";
@@ -63,7 +62,7 @@ describe("summary-data", () => {
 
     it("builds mini line series preserving null gaps and GamerPay historical note", () => {
         const markets = getOrderedMarkets(summaryFixture.markets);
-        const series = buildSummaryLineSeries(evolutionFixture, markets);
+        const series = buildEvolutionLineSeries(evolutionFixture, markets);
         expect(series).toHaveLength(3);
         expect(series.map(s => s.id)).toEqual(["steam", "gamerpay", "csfloat"]);
 
@@ -75,12 +74,11 @@ describe("summary-data", () => {
     });
 
     it("builds invested reference line marked as approximation", () => {
-        const refs = buildSummaryReferenceLines(evolutionFixture);
+        const refs = buildEvolutionReferenceLines(evolutionFixture);
         expect(refs).toHaveLength(1);
         expect(refs[0].value).toBe(evolutionFixture.investedLine);
         expect(refs[0].dashed).toBe(true);
         expect(refs[0].isApproximation).toBe(true);
-        expect(buildSummaryReferenceLines(null)).toEqual([]);
     });
 
     it("builds per-market rows with sparklines, best badge and null reasons", () => {

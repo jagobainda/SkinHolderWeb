@@ -35,6 +35,7 @@ import {
 export interface ItemDetailSectionProps {
     initialData: ItemHistoryDto;
     holdingContext: ItemHoldingContext | null;
+    holdingUnavailable: boolean;
     initialMarket: MarketFilter;
     initialRange: Range;
 }
@@ -53,10 +54,14 @@ function getHistoryNullReason(market: Market): string {
 export function ItemDetailSection({
     initialData,
     holdingContext,
+    holdingUnavailable,
     initialMarket,
     initialRange,
 }: ItemDetailSectionProps) {
     const hydrated = useHydrated();
+    const missingHoldingReason = holdingUnavailable
+        ? copy.items.nullReasons.holdingUnavailable
+        : copy.items.nullReasons.notHeld;
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<ItemHistoryDto, ItemHistoryFilterQuery>(
         `/api/stats/items/${initialData.itemId}/history`,
@@ -127,7 +132,15 @@ export function ItemDetailSection({
                 numeric: true,
                 render: row =>
                     row.lastValue ? (
-                        <Value value={row.lastValue.value} format="money" />
+                        <div className="flex flex-col items-end gap-0.5">
+                            <Value value={row.lastValue.value} format="money" />
+                            <a
+                                href={`/registros/${row.lastValue.registro.registroId}`}
+                                className="tnum text-[11px] text-muted no-underline hover:text-accent"
+                            >
+                                {formatDate(row.lastValue.registro.date)}
+                            </a>
+                        </div>
                     ) : (
                         <Value value={null} format="money" nullReason={copy.items.nullReasons.noObservationsInRange} />
                     ),
@@ -182,14 +195,14 @@ export function ItemDetailSection({
                             row.market === "gamerpay"
                                 ? copy.items.nullReasons.gamerpayClosed
                                 : holdingContext === null
-                                  ? copy.items.nullReasons.notHeld
+                                  ? missingHoldingReason
                                   : copy.items.nullReasons.noBreakEven
                         }
                     />
                 ),
             },
         ],
-        [holdingContext],
+        [holdingContext, missingHoldingReason],
     );
 
     const historyColumns = useMemo<DataTableColumn<ItemSnapshotDto>[]>(() => {
@@ -248,7 +261,7 @@ export function ItemDetailSection({
         return cols;
     }, [visibleMarkets]);
 
-    const chartStatus = status === "loading" ? "loading" : error ? "error" : "ready";
+    const chartStatus = status === "loading" ? "loading" : "ready";
 
     return (
         <div>
@@ -269,150 +282,151 @@ export function ItemDetailSection({
                 />
             )}
 
-            <div
-                aria-busy={status === "loading" ? "true" : undefined}
-                className={
-                    status === "loading"
-                        ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
-                        : ""
-                }
-            >
-                {status === "loading" && (
-                    <p role="status" className="sr-only">
-                        {copy.common.loading}
-                    </p>
-                )}
+            {!error && (
+                <div
+                    aria-busy={status === "loading" ? "true" : undefined}
+                    className={
+                        status === "loading"
+                            ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
+                            : ""
+                    }
+                >
+                    {status === "loading" && (
+                        <p role="status" className="sr-only">
+                            {copy.common.loading}
+                        </p>
+                    )}
 
-                <section className="mb-10">
-                    <SectionHeader
-                        number="01"
-                        title={copy.items.detail.sectionPosition}
-                        meta={
-                            data.isApproximation ? (
-                                <ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />
-                            ) : undefined
-                        }
-                    />
+                    <section className="mb-10">
+                        <SectionHeader
+                            number="01"
+                            title={copy.items.detail.sectionPosition}
+                            meta={
+                                data.isApproximation ? (
+                                    <ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />
+                                ) : undefined
+                            }
+                        />
 
-                    <div className="swiss-grid mb-6 gap-y-4">
-                        <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-                            <Kpi
-                                label={copy.items.detail.kpiQuantity}
-                                value={formatInteger(data.quantity)}
-                                note={data.quantity === 0 ? copy.items.detail.soldNote : undefined}
-                            />
+                        <div className="swiss-grid mb-6 gap-y-4">
+                            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                                <Kpi
+                                    label={copy.items.detail.kpiQuantity}
+                                    value={formatInteger(data.quantity)}
+                                    note={data.quantity === 0 ? copy.items.detail.soldNote : undefined}
+                                />
+                            </div>
+                            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                                <Kpi
+                                    label={copy.items.detail.kpiAveragePurchasePrice}
+                                    value={
+                                        <Value
+                                            value={holdingContext?.averagePurchasePrice ?? null}
+                                            format="money"
+                                            nullReason={missingHoldingReason}
+                                        />
+                                    }
+                                />
+                            </div>
+                            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                                <Kpi
+                                    label={copy.items.detail.kpiInvested}
+                                    value={
+                                        <Value
+                                            value={holdingContext?.invested ?? null}
+                                            format="money"
+                                            nullReason={missingHoldingReason}
+                                        />
+                                    }
+                                />
+                            </div>
+                            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                                <Kpi
+                                    label={copy.items.detail.kpiObservations}
+                                    value={formatInteger(data.history.length)}
+                                />
+                            </div>
                         </div>
-                        <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-                            <Kpi
-                                label={copy.items.detail.kpiAveragePurchasePrice}
-                                value={
-                                    <Value
-                                        value={holdingContext?.averagePurchasePrice ?? null}
-                                        format="money"
-                                        nullReason={copy.items.nullReasons.notHeld}
-                                    />
-                                }
-                            />
-                        </div>
-                        <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-                            <Kpi
-                                label={copy.items.detail.kpiInvested}
-                                value={
-                                    <Value
-                                        value={holdingContext?.invested ?? null}
-                                        format="money"
-                                        nullReason={copy.items.nullReasons.notHeld}
-                                    />
-                                }
-                            />
-                        </div>
-                        <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-                            <Kpi label={copy.items.detail.kpiObservations} value={formatInteger(data.history.length)} />
-                        </div>
-                    </div>
 
-                    <DataTable
-                        columns={marketSummaryColumns}
-                        rows={marketStats}
-                        rowKey={row => row.market}
-                        caption={copy.items.detail.marketSummaryCaption}
-                    />
-                </section>
+                        <DataTable
+                            columns={marketSummaryColumns}
+                            rows={marketStats}
+                            rowKey={row => row.market}
+                            caption={copy.items.detail.marketSummaryCaption}
+                        />
+                    </section>
 
-                {data.history.length === 0 ? (
-                    <EmptyState
-                        title={copy.items.detail.emptyHistoryTitle}
-                        description={
-                            query.range === "all"
-                                ? copy.items.detail.emptyNoPortfolioHistory
-                                : copy.items.detail.emptyHistoryDescription
-                        }
-                    />
-                ) : (
-                    <>
-                        <section className="mb-10">
-                            <SectionHeader number="02" title={copy.items.detail.sectionPriceChart} />
-                            <LineChart
-                                title={copy.items.detail.priceChartTitle}
-                                description={copy.items.detail.priceChartDescription}
-                                series={priceSeries}
-                                referenceLines={priceReferenceLines}
-                                annotations={priceAnnotations}
-                                valuePreset="money"
-                                formatY={formatMoney}
-                                yAxisLabel={copy.items.detail.priceAxisLabel}
-                                status={chartStatus}
-                                errorMessage={error?.message}
-                                onRetry={retry}
-                                height={320}
-                            />
-                        </section>
+                    {data.history.length === 0 ? (
+                        <EmptyState
+                            title={copy.items.detail.emptyHistoryTitle}
+                            description={
+                                query.range === "all"
+                                    ? copy.items.detail.emptyNoPortfolioHistory
+                                    : copy.items.detail.emptyHistoryDescription
+                            }
+                        />
+                    ) : (
+                        <>
+                            <section className="mb-10">
+                                <SectionHeader number="02" title={copy.items.detail.sectionPriceChart} />
+                                <LineChart
+                                    title={copy.items.detail.priceChartTitle}
+                                    description={copy.items.detail.priceChartDescription}
+                                    series={priceSeries}
+                                    referenceLines={priceReferenceLines}
+                                    annotations={priceAnnotations}
+                                    valuePreset="money"
+                                    formatY={formatMoney}
+                                    yAxisLabel={copy.items.detail.priceAxisLabel}
+                                    status={chartStatus}
+                                    height={320}
+                                />
+                            </section>
 
-                        <section className="mb-10">
-                            <SectionHeader
-                                number="03"
-                                title={copy.items.detail.sectionValueChart}
-                                meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />}
-                            />
-                            {data.quantity === 0 && (
-                                <p className="mb-4 border-l-2 border-rule-strong bg-surface px-4 py-2.5 text-[13px] text-muted">
-                                    {copy.items.detail.soldValueNote}
-                                </p>
-                            )}
-                            <LineChart
-                                title={copy.items.detail.valueChartTitle}
-                                description={copy.items.detail.valueChartDescription}
-                                series={valueSeries}
-                                referenceLines={valueReferenceLines}
-                                valuePreset="money"
-                                formatY={formatMoney}
-                                yAxisLabel={copy.items.detail.valueAxisLabel}
-                                status={chartStatus}
-                                errorMessage={error?.message}
-                                onRetry={retry}
-                                height={320}
-                            />
-                        </section>
+                            <section className="mb-10">
+                                <SectionHeader
+                                    number="03"
+                                    title={copy.items.detail.sectionValueChart}
+                                    meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />}
+                                />
+                                {data.quantity === 0 && (
+                                    <p className="mb-4 border-l-2 border-rule-strong bg-surface px-4 py-2.5 text-[13px] text-muted">
+                                        {copy.items.detail.soldValueNote}
+                                    </p>
+                                )}
+                                <LineChart
+                                    title={copy.items.detail.valueChartTitle}
+                                    description={copy.items.detail.valueChartDescription}
+                                    series={valueSeries}
+                                    referenceLines={valueReferenceLines}
+                                    valuePreset="money"
+                                    formatY={formatMoney}
+                                    yAxisLabel={copy.items.detail.valueAxisLabel}
+                                    status={chartStatus}
+                                    height={320}
+                                />
+                            </section>
 
-                        <section>
-                            <SectionHeader
-                                number="04"
-                                title={copy.items.detail.sectionHistoryTable}
-                                meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} />}
-                            />
-                            <DataTable
-                                key={query.market}
-                                columns={historyColumns}
-                                rows={descendingHistory}
-                                rowKey={row => String(row.registro.registroId)}
-                                caption={copy.items.detail.historyTableCaption}
-                                initialSortKey="date"
-                                initialSortDirection="desc"
-                            />
-                        </section>
-                    </>
-                )}
-            </div>
+                            <section>
+                                <SectionHeader
+                                    number="04"
+                                    title={copy.items.detail.sectionHistoryTable}
+                                    meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} />}
+                                />
+                                <DataTable
+                                    key={query.market}
+                                    columns={historyColumns}
+                                    rows={descendingHistory}
+                                    rowKey={row => String(row.registro.registroId)}
+                                    caption={copy.items.detail.historyTableCaption}
+                                    initialSortKey="date"
+                                    initialSortDirection="desc"
+                                />
+                            </section>
+                        </>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

@@ -323,12 +323,18 @@ export function DrawdownChart({
         }
         if (episodeGeometry) {
             const recoveryText = episodeGeometry.recoveryDate
-                ? `${copy.charts.recovery} el ${formatMadridDate(episodeGeometry.recoveryDate)}`
+                ? copy.charts.summaries.recoveredOn(formatMadridDate(episodeGeometry.recoveryDate))
                 : copy.charts.unrecovered;
-            return `${title}. Mayor caída ${episodeGeometry.dropLabel}, ${copy.charts.peak} ${formatMadridDate(episodeGeometry.peakDate)}, ${copy.charts.valley} ${formatMadridDate(episodeGeometry.valleyDate)}, ${recoveryText}.`;
+            return copy.charts.summaries.drawdownEpisode(
+                title,
+                episodeGeometry.dropLabel,
+                formatMadridDate(episodeGeometry.peakDate),
+                formatMadridDate(episodeGeometry.valleyDate),
+                recoveryText,
+            );
         }
         const deepest = normalized.reduce((min, p) => (p.percent < min ? p.percent : min), 0);
-        return `${title}. Caída máxima observada: ${formatPercent(deepest)}.`;
+        return copy.charts.summaries.drawdownDeepest(title, formatPercent(deepest));
     }, [hasData, episodeGeometry, normalized, title, formatPercent, emptyMessage]);
 
     return (

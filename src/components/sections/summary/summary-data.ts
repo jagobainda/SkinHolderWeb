@@ -1,4 +1,3 @@
-import { CHART_TOKENS, type LineSeries, type ReferenceLine } from "../../charts/index.ts";
 import type {
     ChangeDto,
     EvolutionDto,
@@ -11,7 +10,7 @@ import type {
     SummaryPeriod,
 } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
-import { getOrderedMarkets, MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
 
 export const SUMMARY_PERIOD_ORDER: readonly SummaryPeriod[] = ["previous", "7d", "30d", "90d", "1y", "total"];
 
@@ -70,34 +69,6 @@ export function resolveHeroMetric(summary: StatsSummaryDto, marketFilter: Market
         drawdown: null,
         nullReason: hasRegistros ? copy.summary.nullReasons.missingPrice : copy.summary.nullReasons.noRegistros,
     };
-}
-
-export function buildSummaryLineSeries(evolution: EvolutionDto | null, markets: readonly Market[]): LineSeries[] {
-    if (!evolution || evolution.points.length === 0) return [];
-    return markets.map(market => ({
-        id: market,
-        label: copy.common.markets[market],
-        colorToken: MARKET_CHART_TOKEN[market],
-        note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
-        points: evolution.points.map(point => ({
-            x: point.registro.date,
-            y: point.values[market] ?? null,
-        })),
-    }));
-}
-
-export function buildSummaryReferenceLines(evolution: EvolutionDto | null): ReferenceLine[] {
-    if (!evolution || evolution.points.length === 0) return [];
-    return [
-        {
-            id: "invested",
-            value: evolution.investedLine,
-            label: copy.summary.miniChart.investedLineLabel,
-            colorToken: CHART_TOKENS.invested,
-            dashed: true,
-            isApproximation: evolution.isApproximation,
-        },
-    ];
 }
 
 export function buildMarketSparklines(

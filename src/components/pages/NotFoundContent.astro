@@ -1,0 +1,41 @@
+---
+import { copy } from "../../lib/copy.ts";
+import { ArrowLink } from "../ui/ArrowLink.tsx";
+import { SectionHeader } from "../ui/SectionHeader.tsx";
+
+interface Props {
+    heading: string;
+    targetHref: string;
+    targetLabel: string;
+    class: string;
+}
+
+const { heading, targetHref, targetLabel, class: className } = Astro.props;
+---
+
+<div class:list={["swiss-grid gap-y-8", className]}>
+    <div class="col-span-12 lg:col-span-5">
+        <SectionHeader number="00" title={copy.common.notFound.section} meta="HTTP 404" as="div" />
+        <p
+            aria-hidden="true"
+            class="tnum text-ink m-0 text-[clamp(5rem,14vw,10rem)] leading-[0.82] font-semibold tracking-[-0.065em]"
+        >
+            {copy.common.notFound.code}
+        </p>
+    </div>
+    <div class="col-span-12 lg:col-span-5 lg:col-start-7">
+        <div class="border-rule-strong border-t-2 pt-6">
+            <h1 class="text-ink m-0 text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold tracking-[-0.045em]">
+                {heading}
+            </h1>
+            <p class="text-muted mt-4 mb-0 max-w-prose text-[16px] leading-relaxed">
+                {copy.common.notFound.description}
+            </p>
+            <div class="mt-8">
+                <ArrowLink href={targetHref} accent>
+                    {targetLabel}
+                </ArrowLink>
+            </div>
+        </div>
+    </div>
+</div>

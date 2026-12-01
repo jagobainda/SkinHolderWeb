@@ -89,7 +89,13 @@ export function Sparkline({
         const last = validPoints[validPoints.length - 1].value as number;
         const min = Math.min(...validPoints.map(p => p.value as number));
         const max = Math.max(...validPoints.map(p => p.value as number));
-        return `${label}: inicio ${formatter(first)}, fin ${formatter(last)}, mínimo ${formatter(min)}, máximo ${formatter(max)}.`;
+        return copy.charts.summaries.sparkline(
+            label,
+            formatter(first),
+            formatter(last),
+            formatter(min),
+            formatter(max),
+        );
     }, [validPoints, label, formatter]);
 
     return (
