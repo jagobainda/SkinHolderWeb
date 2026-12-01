@@ -1,24 +1,44 @@
 # Architecture
 
-The scaffold uses Astro SSR with `@astrojs/node` in standalone mode and React
-islands, set up with the owner's `/init-astro-project` skill.
+SkinHolderWeb uses Astro SSR with `@astrojs/node` in standalone mode and React islands. Routes
+render on demand. [ADR 0002](decisions/0002-server-output.md)
 
-The web is a read-only viewer of the logged-in user's portfolio statistics.
-It is deployed on the same VPS as SkinHolderAPI and its Astro server calls the
-API over localhost as a BFF: the browser never talks to the API and never sees a
-token. See [0001](decisions/0001-bff-with-server-side-session.md).
+The statistics viewer reads the signed-in user's portfolio. The account section covers account
+information, listing and revoking active sessions, signing out on all devices, changing the
+password and deleting the account.
+
+Astro runs on the same VPS as SkinHolderAPI and calls it over loopback as a backend for the
+frontend (BFF). The browser sends application requests to Astro using the web session cookie.
+Astro keeps the API credentials in its server-side session and makes the upstream requests.
+[ADR 0001](decisions/0001-bff-with-server-side-session.md), [deployment guide](deploy.md)
 
 The contract lives in the SkinHolderAPI repository (sibling repo): its
 `docs/auth.md` (section "Web BFF (Astro 7)" and the HTTP reference) and
 `docs/stats.md` (the `/stats` endpoints). Read them before touching auth or
 API calls; they win over this summary.
 
+## Request flow
+
+SSR loaders and explicit same-origin `/api/*` JSON endpoints share the API client and query schemas.
+TypeScript API DTOs follow the C# records. Use the same bounded portfolio aggregation for the
+Items loader and its JSON endpoint. [ADR 0006](decisions/0006-api-types.md), [ADR 0011](decisions/0011-items-aggregation.md)
+
+One Node process coordinates refreshes and filesystem session writes. The BFF validates the client
+IP supplied by nginx and takes the HTTPS origin from Astro's allowed-domain configuration.
+[ADR 0004](decisions/0004-client-ip-from-trusted-proxy.md), [ADR 0005](decisions/0005-single-node-process.md),
+[ADR 0012](decisions/0012-session-storage-and-cookie.md)
+
+The middleware checks CSRF and authentication, exposes the authenticated user to pages and applies
+private, no-store caching and security headers. An unavailable API produces a 503 with the shared
+error page for HTML requests and a JSON error for API endpoints. Astro generates the production
+CSP and gives Turnstile its required origins on the login page. [ADR 0013](decisions/0013-csp.md)
+
 ## Binding rules
 
 - Tokens (access and refresh) live only in the Astro server session. The
   browser receives only the Astro session cookie: `__Host-` prefix, `HttpOnly`,
   `Secure`, `SameSite=Lax`, `Path=/`, no `Domain`.
-- Login is an Astro server endpoint or action that posts to the API with
+- Login is an Astro server endpoint that posts to the API with
   `client=web`, `deviceName` derived from the `User-Agent`, and the Turnstile
   token from the widget (`action="login"`). Regenerate the session ID after
   login.
@@ -26,17 +46,20 @@ API calls; they win over this summary.
   `X-Forwarded-For` with a single client IP taken from the trusted reverse proxy.
 - Refresh in middleware when less than 60 s remain on the access token, with a
   single-flight promise per session. On a `401` with a still-valid token, reuse
-  the shared refresh and retry once. If refresh or retry fails, destroy the
-  session and redirect to `/login`.
-- React islands call only the site's own `/api/*` endpoints. The server adds the
-  Bearer when forwarding to the API.
+  the shared refresh and retry once. If that refresh or retry fails, destroy
+  the session. For an expired session, redirect pages to `/login` and return
+  401 to islands so their client can redirect. When proactive refresh fails
+  because of upstream unavailability or a rate limit, keep the session and use
+  the access token while it is valid. Return 503 once it has expired.
+- React islands call the site's own `/api/*` endpoints for statistics and account
+  requests. The login island posts to the site's `/auth/login` endpoint. The server
+  adds the Bearer token to authenticated requests to the API.
 - CSRF: enable `security.checkOrigin` and also check explicitly, for every
   method except `GET`, `HEAD` and `OPTIONS` (login, logout and JSON bodies
   included): accept `Sec-Fetch-Site: same-origin`; if absent, require `Origin`
   to equal the site origin; otherwise answer `403`.
 - Logout is a POST to Astro, which calls the API logout with the full refresh
   token and destroys the session.
-- The viewer only reads `/stats/*` with the user's own data; do not add other
-  features without an explicit request.
-
-Build, validation and code-style docs must be added together with the scaffold.
+- Read only the signed-in user's own data from `/stats/*`. Limit other API calls
+  to the login, session and account operations described above. Adding features
+  requires an explicit request.

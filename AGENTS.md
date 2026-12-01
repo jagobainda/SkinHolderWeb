@@ -21,9 +21,10 @@ code critically, so bugs that contradict a comment go unnoticed. Details in
 
 ## Current state
 
-The scaffold includes Astro SSR with standalone Node and React islands, a
-shared layout, the `pages` content collection, initial home and 404 routes,
-favicons, development scripts, and GitHub Actions CI.
+SkinHolderWeb uses Astro SSR with standalone Node and React islands. The worktree includes
+login and logout, a shared app layout, error pages, and the BFF endpoints for portfolio statistics
+and account management. It also includes UI primitives, SVG chart components, unit tests and
+GitHub Actions CI. The home route is a scaffold. The statistics and account pages are pending.
 
 ## Topics
 
@@ -34,11 +35,22 @@ favicons, development scripts, and GitHub Actions CI.
 | Scaffolding or changing application code, auth, sessions or API calls | [.agents/architecture.md](.agents/architecture.md)   |
 | Running, testing, formatting or building the app, or changing CI      | [.agents/development.md](.agents/development.md)     |
 | Changing documentation, agent instructions or recording a decision    | [.agents/documentation.md](.agents/documentation.md) |
+| Changing visual styles, UI primitives, motion or copy                 | [.agents/ui.md](.agents/ui.md)                       |
+| Deploying the app or configuring the reverse proxy or web service     | [.agents/deploy.md](.agents/deploy.md)               |
 
 ## Decisions
 
-| Topic                                         | Read                                                                                           |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Why the web is a BFF with server-side session | [0001-bff-with-server-side-session.md](.agents/decisions/0001-bff-with-server-side-session.md) |
-| Why all routes render on the server           | [0002-server-output.md](.agents/decisions/0002-server-output.md)                               |
-| Why the app excludes public indexing          | [0003-private-app-no-indexing.md](.agents/decisions/0003-private-app-no-indexing.md)           |
+| Topic                                                                        | Read                                                                                               |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Why the web is a BFF with server-side session                                | [0001-bff-with-server-side-session.md](.agents/decisions/0001-bff-with-server-side-session.md)     |
+| Why all routes render on the server                                          | [0002-server-output.md](.agents/decisions/0002-server-output.md)                                   |
+| Why the app excludes public indexing                                         | [0003-private-app-no-indexing.md](.agents/decisions/0003-private-app-no-indexing.md)               |
+| Why Astro gets the client IP from the trusted proxy                          | [0004-client-ip-from-trusted-proxy.md](.agents/decisions/0004-client-ip-from-trusted-proxy.md)     |
+| Why refresh rotation requires a single Node process                          | [0005-single-node-process.md](.agents/decisions/0005-single-node-process.md)                       |
+| Why TypeScript API types follow the C# DTOs                                  | [0006-api-types.md](.agents/decisions/0006-api-types.md)                                           |
+| Why the dark palette uses adjusted text and market colors                    | [0008-dark-palette-and-market-colors.md](.agents/decisions/0008-dark-palette-and-market-colors.md) |
+| Why UI motion uses a TypeScript spring solver                                | [0009-motion-engine.md](.agents/decisions/0009-motion-engine.md)                                   |
+| Why charts use D3 primitives in React SVG                                    | [0010-chart-library.md](.agents/decisions/0010-chart-library.md)                                   |
+| Why the BFF aggregates inventory pages                                       | [0011-items-aggregation.md](.agents/decisions/0011-items-aggregation.md)                           |
+| Why the session directory is resolved at runtime and the cookie is host-only | [0012-session-storage-and-cookie.md](.agents/decisions/0012-session-storage-and-cookie.md)         |
+| Why the content security policy allows Turnstile only on login               | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |

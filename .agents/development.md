@@ -3,7 +3,11 @@
 ## Setup
 
 Use Node.js 24 and npm. Run `npm ci` in the repository root to install from `package-lock.json`.
-Run `npx playwright install chromium` to install the browser for local end-to-end testing.
+The project uses TypeScript 6. API types are maintained from the upstream C# DTOs.
+[ADR 0006](decisions/0006-api-types.md)
+
+When an end-to-end suite is available, run `npx playwright install chromium` to install the
+browser for local testing.
 
 ## Commands
 
@@ -24,14 +28,16 @@ Before opening a PR, run `npm run format:check`, `npm run typecheck`, `npm test`
 `npm run build` and `npm audit --audit-level=high`. Vitest searches for `*.test.ts` under
 `src/` and `tests/unit/` and uses the Node environment.
 
+On Windows, run Vitest from a path with an uppercase drive letter such as `C:\...`. A lowercase
+drive letter such as `c:\...` can cause Vitest to fail with `failed to find the current suite`.
+
 ## Code and copy
 
 Follow the [no-comments rule](general.md#no-comments-in-code). [Prettier](../.prettierrc.json)
 uses four spaces, double quotes, semicolons, a print width of 120, trailing commas wherever
 supported, spaces inside object braces, no parentheses for single-parameter arrow functions
-when optional, and LF line endings. An override preserves the existing line endings of the
-agent guides and ADR 0001 that predate the scaffold. The Astro plugin formats `.astro` files
-and the Tailwind plugin sorts classes.
+when optional, and LF line endings. The Astro plugin formats `.astro` files and the Tailwind
+plugin sorts classes.
 
 | Directory            | Contents                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------ |
@@ -43,7 +49,7 @@ and the Tailwind plugin sorts classes.
 | `src/styles/`        | Tailwind entry point and theme tokens.                                                     |
 
 Write UI copy in Spanish (Spain). Store page-level copy in the `pages` content collection and
-other UI strings in a single shared copy module when they are introduced.
+shared strings under `src/lib/copy/`. [UI guide](ui.md)
 
 ## Continuous integration
 

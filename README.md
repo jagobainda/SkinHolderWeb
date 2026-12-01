@@ -1,33 +1,40 @@
-# skinholderweb
+# SkinHolderWeb
 
-SkinHolderWeb is a private viewer for the signed-in user's portfolio statistics. The Astro server
-acts as a backend for the frontend (BFF) and connects to SkinHolderAPI.
+SkinHolderWeb is a private Spanish-language application for viewing the signed-in user's portfolio
+statistics and managing their account. The Astro server acts as a backend for the frontend (BFF)
+and connects to SkinHolderAPI over loopback.
+
+This checkout includes the login flow, statistics and account API endpoints, shared UI and chart
+components. The home route is a scaffold, and the statistics and account pages are pending.
 
 ## Stack
 
-Astro SSR with the standalone Node adapter, React islands, strict TypeScript, Tailwind CSS,
-astro-icon, d3-based SVG charts, and Zod-validated Astro content collections. Prettier, Vitest, GitHub Actions,
-and Dependabot support development.
+Astro 7 SSR with the standalone Node adapter, React 19 islands, TypeScript 6 in strict mode,
+Tailwind CSS 4, astro-icon, React SVG charts powered by D3 and Zod-validated Astro content
+collections. UI motion uses a TypeScript spring. Prettier, Vitest, GitHub Actions and Dependabot
+support development.
 
 ## Local development
 
-Use Node.js 24 and npm.
+Use Node.js 24 and npm. Run SkinHolderAPI with its development configuration to exercise login
+and authenticated requests. [Example web environment](.env.example)
 
 ```bash
 npm ci
 npm run dev
-npm run format
-npm run build
 ```
 
 The development server starts at [localhost:4321](http://localhost:4321).
 
-## Conventions
+```bash
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
 
-See the [development guide](.agents/development.md) for all commands and checks. Use the
-[project-scoped `/astro-implement` skill](.claude/skills/astro-implement/SKILL.md) when working on
-the application.
+See the [development guide](.agents/development.md) for all commands and checks.
 
-## Setup checklist
+## Deployment
 
-See [TODO.md](TODO.md) for the pages pending implementation.
+See the [deployment guide](.agents/deploy.md) for the VPS setup, nginx, PM2, Turnstile and release checks.
