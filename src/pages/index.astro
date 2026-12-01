@@ -1,13 +1,39 @@
 ---
 import { getEntry } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SummaryPage from "../components/pages/SummaryPage.astro";
+import { ApiError } from "../lib/api/errors.ts";
+import { loadPageData } from "../lib/api/page.ts";
+import { getEvolution, getSummary } from "../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../lib/filters.ts";
 
 const page = await getEntry("pages", "index");
 if (!page) throw new Error("Missing pages/index entry");
+
+const filters = parsePageFilters(Astro.url.searchParams, ["market", "range"]);
+const apiQuery = { market: filters.market, ...rangeToDates(filters.range) };
+
+const result = await loadPageData(Astro, async () => {
+    try {
+        const [summary, evolution] = await Promise.all([getSummary(Astro, apiQuery), getEvolution(Astro, apiQuery)]);
+        return { summary, evolution, initialError: null as string | null };
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 400) {
+            return { summary: null, evolution: null, initialError: error.message };
+        }
+        throw error;
+    }
+});
+
+if (!result.ok) return result.response;
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description}>
-    <main>
-        <h1>{page.data.heading}</h1>
-    </main>
-</BaseLayout>
+<SummaryPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialSummary={result.data.summary}
+    initialEvolution={result.data.evolution}
+    initialQuery={filters}
+    initialError={result.data.initialError}
+/>

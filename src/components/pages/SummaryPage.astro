@@ -1,0 +1,46 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { EvolutionDto, StatsSummaryDto } from "../../lib/api/types.ts";
+import { SummarySection, type SummaryFilterQuery } from "../sections/summary/SummarySection.tsx";
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    username?: string;
+    initialSummary: StatsSummaryDto | null;
+    initialEvolution: EvolutionDto | null;
+    initialQuery: SummaryFilterQuery;
+    initialError?: string | null;
+}
+
+const {
+    title,
+    heading,
+    description,
+    username,
+    initialSummary,
+    initialEvolution,
+    initialQuery,
+    initialError = null,
+} = Astro.props;
+
+const lastRegistroAt = initialSummary?.lastRegistro?.date ?? undefined;
+---
+
+<AppLayout title={title} description={description} activeHref="/" username={username} lastRegistroAt={lastRegistroAt}>
+    <div class="mb-6">
+        <h1 class="text-ink m-0 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.96] font-semibold tracking-[-0.05em]">
+            {heading}
+        </h1>
+        <p class="text-muted mt-2 mb-0 max-w-2xl text-[15px] leading-snug">{description}</p>
+    </div>
+
+    <SummarySection
+        client:idle
+        initialSummary={initialSummary}
+        initialEvolution={initialEvolution}
+        initialQuery={initialQuery}
+        initialError={initialError}
+    />
+</AppLayout>
