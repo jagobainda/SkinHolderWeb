@@ -88,7 +88,7 @@ export function SegmentedControl<T extends string = string>({
         syncPosition(true);
         initializedRef.current = true;
 
-        const observer = new ResizeObserver(() => syncPosition(true));
+        const observer = new ResizeObserver(() => syncPosition(!xSpring.isActive && !ySpring.isActive));
         observer.observe(group);
 
         const unsubscribeMotion = subscribeReducedMotion(reduced => {

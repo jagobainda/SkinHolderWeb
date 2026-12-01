@@ -7,14 +7,14 @@ interface Props {
     error?: unknown;
 }
 
-const { error } = Astro.props;
+const { error = Astro.locals.error } = Astro.props;
 const apiUnavailable = isApiUnavailableError(error);
 Astro.response.status = apiUnavailable ? 503 : 500;
 
 const page = await getEntry("pages", "error");
 if (!page) throw new Error("Missing pages/error entry");
 
-const retryHref = `${Astro.url.pathname}${Astro.url.search}` || "/";
+const retryHref = Astro.originPathname || "/";
 ---
 
 <ErrorPage

@@ -10,6 +10,7 @@ declare global {
     namespace App {
         interface Locals {
             user?: AuthUserDto;
+            error?: unknown;
         }
     }
 }
@@ -94,6 +95,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
         const status = isApiUnavailableError(error) ? 503 : error instanceof ApiError ? error.status : 500;
         const message = error instanceof ApiError ? error.message : copy.errors.request_failed;
         if (status >= 500 && !isErrorPage) {
+            ctx.locals.error = error;
             const rendered = await next("/500").catch(() => undefined);
             if (rendered && rendered.status !== 404 && rendered.body) {
                 return secureResponse(new Response(rendered.body, { status, headers: rendered.headers }));

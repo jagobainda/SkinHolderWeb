@@ -94,6 +94,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
     const [submitting, setSubmitting] = useState(false);
     const [formError, setFormError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string }>({});
+    const [errorFocusRequest, setErrorFocusRequest] = useState(0);
 
     const submittingRef = useRef(false);
     const widgetContainerRef = useRef<HTMLDivElement>(null);
@@ -143,11 +144,11 @@ export function LoginForm({ returnTo }: LoginFormProps) {
         };
     }, []);
 
-    const focusError = () => {
-        requestAnimationFrame(() => {
-            errorRef.current?.focus();
-        });
-    };
+    useEffect(() => {
+        if (errorFocusRequest > 0) errorRef.current?.focus();
+    }, [errorFocusRequest]);
+
+    const focusError = () => setErrorFocusRequest(count => count + 1);
 
     const resetTurnstile = () => {
         setTurnstileToken(null);

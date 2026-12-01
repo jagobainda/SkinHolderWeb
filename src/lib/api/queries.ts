@@ -2,6 +2,8 @@ import { z } from "astro/zod";
 import { addCalendarYears, todayInMadrid } from "../calendar";
 import { copy } from "../copy";
 
+z.config({ jitless: true });
+
 export const marketSchema = z.enum(["all", "steam", "gamerpay", "csfloat"], { error: copy.errors.invalidOption });
 export const granularitySchema = z.enum(["day", "week", "month"], { error: copy.errors.invalidOption });
 export const periodSchema = z.enum(["1d", "7d", "30d", "90d", "1y"], { error: copy.errors.invalidOption });
