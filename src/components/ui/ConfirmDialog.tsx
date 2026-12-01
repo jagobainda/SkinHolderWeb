@@ -1,0 +1,194 @@
+import { useEffect, useId, useRef } from "react";
+import type { ReactNode } from "react";
+import { copy } from "../../lib/copy/index.ts";
+import { prefersReducedMotion, subscribeReducedMotion } from "../../lib/motion/reduced-motion.ts";
+import { Spring } from "../../lib/motion/spring.ts";
+import { Button } from "./Button.tsx";
+
+export interface ConfirmDialogProps {
+    open: boolean;
+    title: string;
+    description?: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    variant?: "default" | "danger";
+    loading?: boolean;
+    confirmDisabled?: boolean;
+    onConfirm: () => void;
+    onClose: () => void;
+    children?: ReactNode;
+}
+
+export function ConfirmDialog({
+    open,
+    title,
+    description,
+    confirmLabel = copy.common.confirm,
+    cancelLabel = copy.common.cancel,
+    variant = "default",
+    loading = false,
+    confirmDisabled = false,
+    onConfirm,
+    onClose,
+    children,
+}: ConfirmDialogProps) {
+    const titleId = useId();
+    const descriptionId = useId();
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const previousFocusRef = useRef<HTMLElement | null>(null);
+    const closingRef = useRef(false);
+    const springRef = useRef<Spring | null>(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const spring = new Spring(
+            0,
+            value => {
+                dialog.style.transform = value === 0 ? "" : `translateY(${value}px)`;
+            },
+            {
+                damping: 1,
+                frequency: 26,
+                onRest: () => {
+                    if (closingRef.current && dialog.open) {
+                        dialog.close();
+                        dialog.style.transform = "";
+                        const previous = previousFocusRef.current;
+                        previousFocusRef.current = null;
+                        if (previous && document.contains(previous)) {
+                            previous.focus();
+                        }
+                    }
+                },
+            },
+        );
+        springRef.current = spring;
+
+        const unsubscribe = subscribeReducedMotion(reduced => {
+            if (reduced) spring.finish();
+        });
+
+        const handleClose = () => {
+            spring.stop();
+            dialog.style.transform = "";
+        };
+
+        dialog.addEventListener("close", handleClose);
+
+        return () => {
+            dialog.removeEventListener("close", handleClose);
+            unsubscribe();
+            spring.dispose();
+            springRef.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        const spring = springRef.current;
+        if (!dialog || !spring) return;
+
+        if (open) {
+            closingRef.current = false;
+            if (!dialog.open) {
+                const active = document.activeElement;
+                previousFocusRef.current = active instanceof HTMLElement ? active : null;
+                dialog.showModal();
+                if (!prefersReducedMotion()) {
+                    spring.jump(36);
+                } else {
+                    spring.jump(0);
+                }
+            }
+            if (prefersReducedMotion()) {
+                spring.target = 0;
+                spring.finish();
+            } else {
+                spring.to(0);
+            }
+        } else if (dialog.open) {
+            closingRef.current = true;
+            if (prefersReducedMotion()) {
+                spring.target = 0;
+                spring.finish();
+            } else {
+                spring.to(36);
+            }
+        }
+    }, [open]);
+
+    const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+        event.preventDefault();
+        if (!loading) onClose();
+    };
+
+    const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+        if (event.target === dialogRef.current && !loading) {
+            onClose();
+        }
+    };
+
+    return (
+        <dialog
+            ref={dialogRef}
+            aria-labelledby={titleId}
+            aria-describedby={description ? descriptionId : undefined}
+            onCancel={handleCancel}
+            onClick={handleBackdropClick}
+            className="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto border-2 border-(--color-rule-strong)"
+        >
+            <div className="p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
+                    <div>
+                        {variant === "danger" && (
+                            <p className="m-0 mb-1 text-[11px] font-bold tracking-[0.03em] text-danger uppercase">
+                                Acción irreversible
+                            </p>
+                        )}
+                        <h2
+                            id={titleId}
+                            className="m-0 text-[22px] leading-tight font-semibold tracking-[-0.03em] text-ink"
+                        >
+                            {title}
+                        </h2>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        disabled={loading}
+                        aria-label={copy.common.close}
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-rule bg-transparent text-muted transition-colors hover:border-rule-strong hover:text-ink"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" strokeWidth="1.8" />
+                        </svg>
+                    </button>
+                </div>
+
+                {description && (
+                    <p id={descriptionId} className="mt-4 mb-0 text-[15px] leading-relaxed text-ink-soft">
+                        {description}
+                    </p>
+                )}
+
+                {children && <div className="mt-5">{children}</div>}
+
+                <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-rule pt-5">
+                    <Button variant="ghost" onClick={onClose} disabled={loading}>
+                        {cancelLabel}
+                    </Button>
+                    <Button
+                        variant={variant === "danger" ? "danger" : "primary"}
+                        onClick={onConfirm}
+                        loading={loading}
+                        disabled={confirmDisabled}
+                    >
+                        {confirmLabel}
+                    </Button>
+                </div>
+            </div>
+        </dialog>
+    );
+}

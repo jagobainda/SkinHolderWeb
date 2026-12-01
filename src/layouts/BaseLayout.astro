@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -19,11 +20,12 @@ const { title, description } = Astro.props;
         <link rel="icon" href="/imgs/favicon/favicon.ico" sizes="any" />
         <link rel="icon" href="/imgs/favicon/favicon.png" type="image/png" sizes="256x256" />
         <link rel="apple-touch-icon" href="/imgs/favicon/favicon.png" />
+        <Font cssVariable="--font-inter-tight" preload />
         <title>{title}</title>
         <meta name="description" content={description} />
         <slot name="head" />
     </head>
-    <body class="bg-(--bg-primary) text-(--text-color)">
+    <body class="bg-paper text-ink flex min-h-dvh flex-col font-sans antialiased">
         <slot />
     </body>
 </html>

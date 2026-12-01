@@ -1,0 +1,286 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { copy } from "../lib/copy/index.ts";
+import { formatDateTime } from "../lib/format.ts";
+import { NAV_ITEMS } from "../lib/navigation.ts";
+
+interface Props {
+    title: string;
+    description: string;
+    activeHref: string;
+    username?: string;
+    lastRegistroAt?: string;
+}
+
+const { title, description, activeHref, username, lastRegistroAt } = Astro.props;
+const formattedLastRegistro = lastRegistroAt ? formatDateTime(lastRegistroAt) : null;
+
+function isNavActive(href: string, current: string): boolean {
+    if (href === "/") return current === "/";
+    return current === href || current.startsWith(`${href}/`);
+}
+---
+
+<BaseLayout title={title} description={description}>
+    <slot name="head" slot="head" />
+    <a href="#main" class="skip-link">
+        {copy.common.skipToContent}
+    </a>
+
+    <header class="border-rule bg-paper border-b">
+        <div class="swiss-container">
+            <div class="flex min-h-14 items-center justify-between gap-4 py-3">
+                <a href="/" class="text-ink inline-flex items-center gap-2.5 no-underline">
+                    <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true" class="text-accent shrink-0">
+                        <g stroke="currentColor" stroke-width="2.2">
+                            <line x1="11" y1="1" x2="11" y2="21"></line>
+                            <line x1="1" y1="11" x2="21" y2="11"></line>
+                            <line x1="4" y1="4" x2="18" y2="18"></line>
+                            <line x1="18" y1="4" x2="4" y2="18"></line>
+                        </g>
+                    </svg>
+                    <span class="text-[15px] font-bold tracking-[-0.03em]">{copy.nav.brand}</span>
+                    <span class="text-muted text-[13px] font-medium">/ {copy.nav.brandScope}</span>
+                </a>
+
+                <div class="hidden items-center gap-6 lg:flex">
+                    {(username || formattedLastRegistro) && (
+                        <div class="text-muted tnum flex items-center gap-4 text-[12px] leading-tight">
+                            {username && (
+                                <span>
+                                    {copy.nav.userLabel}: <strong class="text-ink font-semibold">{username}</strong>
+                                </span>
+                            )}
+                            {formattedLastRegistro && (
+                                <span>
+                                    {copy.nav.lastRegistroLabel}:{" "}
+                                    <span class="text-ink-soft">{formattedLastRegistro}</span>
+                                </span>
+                            )}
+                        </div>
+                    )}
+                    <form method="post" action="/auth/logout">
+                        <button
+                            type="submit"
+                            class="border-rule text-ink hover:border-rule-strong hover:bg-surface inline-flex min-h-11 items-center border px-3.5 text-[13px] font-semibold transition-colors"
+                        >
+                            {copy.nav.logout}
+                        </button>
+                    </form>
+                </div>
+
+                <button
+                    type="button"
+                    id="mobile-nav-trigger"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav-dialog"
+                    class="border-rule text-ink hover:border-rule-strong hover:bg-surface inline-flex min-h-11 items-center gap-2 border px-3.5 text-[13px] font-semibold lg:hidden"
+                >
+                    <span>{copy.nav.openMenu}</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.8"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav aria-label={copy.nav.primaryNavLabel} class="border-rule hidden border-t lg:block">
+                <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
+                    {NAV_ITEMS.map(item => {
+                        const active = isNavActive(item.href, activeHref);
+                        return (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "inline-flex min-h-11 items-center gap-1.5 border-b-2 text-[13px] no-underline transition-colors",
+                                        active
+                                            ? "border-accent text-ink font-bold"
+                                            : "text-muted hover:text-ink border-transparent font-medium",
+                                    ]}
+                                >
+                                    <span class="tnum text-[11px] font-bold">{item.number}</span>
+                                    <span>{item.label}</span>
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <dialog
+        id="mobile-nav-dialog"
+        aria-labelledby="mobile-nav-title"
+        class="fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto border-x-0 border-t-2 border-b-0 border-t-(--color-rule-strong)"
+    >
+        <div class="swiss-container py-5">
+            <div class="border-rule mb-4 flex items-center justify-between border-b pb-3">
+                <span id="mobile-nav-title" class="text-muted text-[12px] font-bold tracking-[0.03em] uppercase">
+                    {copy.nav.menuTitle}
+                </span>
+                <button
+                    type="button"
+                    id="mobile-nav-close"
+                    class="border-rule text-ink hover:border-rule-strong inline-flex min-h-11 items-center gap-2 border px-3 text-[13px] font-semibold"
+                >
+                    <span>{copy.nav.closeMenu}</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.8"></path>
+                    </svg>
+                </button>
+            </div>
+
+            {(username || formattedLastRegistro) && (
+                <div class="border-rule text-muted tnum mb-4 flex flex-wrap gap-x-6 gap-y-1 border-b pb-3 text-[12px]">
+                    {username && (
+                        <span>
+                            {copy.nav.userLabel}: <strong class="text-ink font-semibold">{username}</strong>
+                        </span>
+                    )}
+                    {formattedLastRegistro && (
+                        <span>
+                            {copy.nav.lastRegistroLabel}: <span class="text-ink-soft">{formattedLastRegistro}</span>
+                        </span>
+                    )}
+                </div>
+            )}
+
+            <nav aria-label={copy.nav.primaryNavLabel}>
+                <ul class="m-0 grid list-none gap-0 p-0">
+                    {NAV_ITEMS.map(item => {
+                        const active = isNavActive(item.href, activeHref);
+                        return (
+                            <li class="border-rule border-b">
+                                <a
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "flex min-h-11 items-center justify-between py-2.5 text-[15px] no-underline",
+                                        active ? "text-accent font-bold" : "text-ink font-medium",
+                                    ]}
+                                >
+                                    <span class="inline-flex items-baseline gap-3">
+                                        <span class="tnum text-muted text-[12px] font-bold">{item.number}</span>
+                                        <span>{item.label}</span>
+                                    </span>
+                                    {active && <span aria-hidden="true" class="bg-accent inline-block h-2 w-2" />}
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
+
+            <form method="post" action="/auth/logout" class="mt-5">
+                <button
+                    type="submit"
+                    class="border-rule-strong text-ink hover:bg-paper inline-flex min-h-11 w-full items-center justify-center border px-4 text-[14px] font-semibold"
+                >
+                    {copy.nav.logout}
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <main id="main" tabindex="-1" class="swiss-container flex-1 py-8 lg:py-10">
+        <slot />
+    </main>
+
+    <footer class="border-rule mt-auto border-t py-5">
+        <div class="swiss-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
+            <span>{copy.nav.brand}</span>
+            <span>{copy.nav.footerMeta}</span>
+        </div>
+    </footer>
+</BaseLayout>
+
+<script>
+    import { Spring } from "../lib/motion/spring.ts";
+    import { prefersReducedMotion, subscribeReducedMotion } from "../lib/motion/reduced-motion.ts";
+
+    const trigger = document.getElementById("mobile-nav-trigger");
+    const dialog = document.getElementById("mobile-nav-dialog");
+    const closeButton = document.getElementById("mobile-nav-close");
+
+    if (
+        trigger instanceof HTMLButtonElement &&
+        dialog instanceof HTMLDialogElement &&
+        closeButton instanceof HTMLButtonElement
+    ) {
+        let closing = false;
+        const spring = new Spring(
+            0,
+            value => {
+                dialog.style.transform = value === 0 ? "" : `translateY(${value}px)`;
+            },
+            {
+                damping: 1,
+                frequency: 26,
+                onRest: () => {
+                    if (closing && dialog.open) {
+                        dialog.close();
+                        dialog.style.transform = "";
+                        trigger.setAttribute("aria-expanded", "false");
+                        trigger.focus();
+                    }
+                },
+            },
+        );
+
+        const move = (target: number) => {
+            if (prefersReducedMotion()) {
+                spring.target = target;
+                spring.finish();
+            } else {
+                spring.to(target);
+            }
+        };
+
+        const openMenu = () => {
+            if (!dialog.open) {
+                dialog.showModal();
+                trigger.setAttribute("aria-expanded", "true");
+                if (!prefersReducedMotion()) {
+                    spring.jump(dialog.offsetHeight + 24);
+                } else {
+                    spring.jump(0);
+                }
+            }
+            closing = false;
+            move(0);
+        };
+
+        const closeMenu = () => {
+            if (!dialog.open) return;
+            closing = true;
+            move(dialog.offsetHeight + 24);
+        };
+
+        trigger.addEventListener("click", openMenu);
+        closeButton.addEventListener("click", closeMenu);
+        dialog.addEventListener("cancel", event => {
+            event.preventDefault();
+            closeMenu();
+        });
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) closeMenu();
+        });
+        dialog.addEventListener("close", () => {
+            spring.stop();
+            dialog.style.transform = "";
+            trigger.setAttribute("aria-expanded", "false");
+        });
+
+        const unsubscribe = subscribeReducedMotion(reduced => {
+            if (reduced) spring.finish();
+        });
+
+        window.addEventListener("pagehide", event => {
+            if (event.persisted) return;
+            spring.dispose();
+            unsubscribe();
+        });
+    }
+</script>

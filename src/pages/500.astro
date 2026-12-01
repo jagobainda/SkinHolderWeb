@@ -1,0 +1,26 @@
+---
+import { getEntry } from "astro:content";
+import ErrorPage from "../components/pages/ErrorPage.astro";
+import { isApiUnavailableError } from "../lib/api/errors.ts";
+
+interface Props {
+    error?: unknown;
+}
+
+const { error } = Astro.props;
+const apiUnavailable = isApiUnavailableError(error);
+Astro.response.status = apiUnavailable ? 503 : 500;
+
+const page = await getEntry("pages", "error");
+if (!page) throw new Error("Missing pages/error entry");
+
+const retryHref = `${Astro.url.pathname}${Astro.url.search}` || "/";
+---
+
+<ErrorPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    apiUnavailable={apiUnavailable}
+    retryHref={retryHref}
+/>

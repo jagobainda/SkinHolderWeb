@@ -1,0 +1,34 @@
+---
+import { getEntry } from "astro:content";
+import LoginPage from "../components/pages/LoginPage.astro";
+import type { LoginStatus } from "../components/pages/LoginPage.astro";
+import { sanitizeReturnTo } from "../lib/auth/return-to.ts";
+import { hasSession } from "../lib/auth/session.ts";
+
+if (await hasSession(Astro)) {
+    return Astro.redirect("/", 303);
+}
+
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource("https://challenges.cloudflare.com");
+Astro.csp?.insertDirective("frame-src https://challenges.cloudflare.com");
+Astro.csp?.insertDirective("connect-src 'self' https://challenges.cloudflare.com");
+
+const page = await getEntry("pages", "login");
+if (!page) throw new Error("Missing pages/login entry");
+
+const returnTo = sanitizeReturnTo(Astro.url.searchParams.get("returnTo"));
+const rawStatus = Astro.url.searchParams.get("status");
+const status: LoginStatus | undefined =
+    rawStatus === "logged_out" || rawStatus === "account_deleted" || rawStatus === "session_expired"
+        ? rawStatus
+        : undefined;
+---
+
+<LoginPage
+    title={page.data.title}
+    heading={page.data.heading}
+    description={page.data.description}
+    returnTo={returnTo}
+    status={status}
+/>
