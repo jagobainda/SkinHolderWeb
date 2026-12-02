@@ -98,9 +98,7 @@ function MoverTable({
     const rows = getMoverList(dto, metric, direction).map((mover, index) => ({ ...mover, rank: index + 1 }));
     return (
         <div>
-            <h3 className="mt-0 mb-3 text-[12px] font-bold tracking-[0.03em] text-muted uppercase">
-                {text[direction]}
-            </h3>
+            <h3 className="eyebrow mt-0 mb-3">{text[direction]}</h3>
             <DataTable
                 caption={text.tableCaption(text[direction], text.captionMetric[metric])}
                 columns={moverColumns}
@@ -121,7 +119,7 @@ function MoverRanking({ dto, market, metric }: { dto: MarketMoversDto; market: M
     }
 
     return (
-        <div className="swiss-grid gap-y-10">
+        <div className="layout-grid gap-y-10">
             <div className="col-span-12 lg:col-span-5">
                 <BarChart
                     title={section.chartTitle}
@@ -167,9 +165,9 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
 
     return (
         <div>
-            <div className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-4 border-b border-rule pb-5">
+            <div className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-4">
                 <FilterBar
-                    className="mb-0! border-b-0! pb-0!"
+                    className="mb-0!"
                     values={query}
                     showMarket
                     showRange={false}
@@ -208,14 +206,16 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
             {!error && !registro && <NoRegistrosState fullRange resetHref="/movimientos" />}
 
             {!error && registro && (
-                <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
-                    <section aria-label={text.reference.title}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${loading ? "opacity-60" : "opacity-100"}`}
+                >
+                    <section className="neu-card" aria-label={text.reference.title}>
                         <SectionHeader
                             number={text.reference.number}
                             title={text.reference.title}
                             meta={data.isApproximation && <ApproxIndicator reason={text.approxReason} showText />}
                         />
-                        <div className="swiss-grid gap-y-2">
+                        <div className="layout-grid gap-y-5">
                             <div className="col-span-12 md:col-span-4">
                                 <Kpi
                                     label={text.reference.currentLabel}
@@ -260,7 +260,7 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
                     {baseline && detailMarket && detail && (
                         <>
                             {(["percent", "value"] as const).map(metric => (
-                                <section key={metric} aria-label={text[metric].title}>
+                                <section key={metric} className="neu-card" aria-label={text[metric].title}>
                                     <SectionHeader
                                         number={text[metric].number}
                                         title={text[metric].title}

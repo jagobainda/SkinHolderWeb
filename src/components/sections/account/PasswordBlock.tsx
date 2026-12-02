@@ -74,9 +74,9 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
     );
 
     return (
-        <section>
+        <section className="neu-card">
             <SectionHeader number="03" title={text.title} />
-            <div className="swiss-grid">
+            <div className="layout-grid">
                 <form
                     method="post"
                     noValidate
@@ -84,9 +84,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
                     className="col-span-12 lg:col-span-6"
                 >
                     <fieldset disabled={!hydrated} className="m-0 flex flex-col gap-5 border-0 p-0">
-                        <p className="m-0 border-l-4 border-accent bg-surface px-4 py-3 text-[14px] leading-snug text-ink">
-                            {text.notice}
-                        </p>
+                        <p className="neu-note neu-note-accent">{text.notice}</p>
                         {field("currentPassword", text.current, "current-password")}
                         {field("newPassword", text.next, "new-password", text.nextHint)}
                         {field("confirmPassword", text.confirm, "new-password")}

@@ -39,7 +39,7 @@ export function AccountSection({ initialSessions }: AccountSectionProps) {
     }
 
     return (
-        <div className="space-y-12">
+        <div className="space-y-10 lg:space-y-12">
             <SessionsBlock
                 hydrated={hydrated}
                 sessions={sessions}

@@ -19,10 +19,7 @@ const VARIANT_CLASSES: Record<SkeletonVariant, string> = {
 export function Skeleton({ variant = "text", label = copy.common.loading, className = "" }: SkeletonProps) {
     return (
         <div role="status" aria-live="polite" className="w-full">
-            <div
-                aria-hidden="true"
-                className={`skeleton-block rounded-none ${VARIANT_CLASSES[variant]} ${className}`.trim()}
-            />
+            <div aria-hidden="true" className={`skeleton-block ${VARIANT_CLASSES[variant]} ${className}`.trim()} />
             <span className="sr-only">{label}</span>
         </div>
     );

@@ -52,13 +52,11 @@ export function DeleteAccountBlock({ hydrated }: DeleteAccountBlockProps) {
     }
 
     return (
-        <section>
+        <section className="neu-card">
             <SectionHeader number="04" title={text.title} />
-            <div className="swiss-grid">
+            <div className="layout-grid">
                 <div className="col-span-12 flex flex-col items-start gap-5 lg:col-span-6">
-                    <p className="m-0 border-l-4 border-danger bg-surface px-4 py-3 text-[14px] leading-snug text-ink">
-                        {text.warning}
-                    </p>
+                    <p className="neu-note neu-note-danger">{text.warning}</p>
                     <Button variant="danger" disabled={!hydrated} onClick={show}>
                         {text.open}
                     </Button>

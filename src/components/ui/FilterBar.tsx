@@ -68,8 +68,8 @@ function StaticFilterGroup<T extends string>({
 }) {
     return (
         <div role="group" aria-label={label} className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-[0.03em] text-muted uppercase">{label}</span>
-            <div className="inline-flex flex-wrap border border-rule bg-surface">
+            <span className="eyebrow mb-1">{label}</span>
+            <div className="neu-raised-sm inline-flex flex-wrap rounded-row p-1.5">
                 {options.map(option => {
                     const active = option.value === current;
                     return (
@@ -77,8 +77,8 @@ function StaticFilterGroup<T extends string>({
                             key={option.value}
                             href={getHref(option.value)}
                             aria-current={active ? "true" : undefined}
-                            className={`inline-flex min-h-11 items-center px-3.5 py-2 text-[13px] whitespace-nowrap no-underline transition-colors ${
-                                active ? "bg-accent font-bold text-on-accent" : "font-medium text-ink hover:bg-paper"
+                            className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] whitespace-nowrap no-underline transition-[box-shadow,color] duration-200 ease-out ${
+                                active ? "neu-inset-sm font-bold text-accent" : "font-medium text-ink hover:text-accent"
                             }`}
                         >
                             {option.label}
@@ -109,7 +109,7 @@ export function FilterBar({
     return (
         <section
             aria-label={copy.common.filters.label}
-            className={`mb-8 flex flex-wrap items-end gap-x-6 gap-y-4 border-b border-rule pb-5 ${className}`.trim()}
+            className={`mb-10 flex flex-wrap items-end gap-x-8 gap-y-5 ${className}`.trim()}
         >
             {showMarket &&
                 (useLinks && buildHref ? (

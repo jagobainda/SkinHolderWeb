@@ -622,7 +622,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                     />
 
                     {evolution.investedLine > 0 && (
-                        <div className="swiss-grid">
+                        <div className="layout-grid">
                             <div className="col-span-12 sm:col-span-6 lg:col-span-4">
                                 <Kpi
                                     label={copy.evolution.series.investedLineLabel}
@@ -637,8 +637,10 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
             )}
 
             {evolution && !isEmpty && (
-                <div className={`space-y-12 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>
-                    <section aria-label={copy.evolution.sectionSeries.title}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${isLoading ? "opacity-60" : "opacity-100"}`}
+                >
+                    <section className="neu-card" aria-label={copy.evolution.sectionSeries.title}>
                         <SectionHeader
                             number={copy.evolution.sectionSeries.number}
                             title={copy.evolution.sectionSeries.title}
@@ -678,7 +680,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                         />
                     </section>
 
-                    <section aria-label={copy.evolution.sectionDrawdown.title}>
+                    <section className="neu-card" aria-label={copy.evolution.sectionDrawdown.title}>
                         <SectionHeader
                             number={copy.evolution.sectionDrawdown.number}
                             title={copy.evolution.sectionDrawdown.title}
@@ -726,7 +728,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                         </div>
                     </section>
 
-                    <section aria-label={copy.evolution.sectionPerformance.title}>
+                    <section className="neu-card" aria-label={copy.evolution.sectionPerformance.title}>
                         <SectionHeader
                             number={copy.evolution.sectionPerformance.number}
                             title={copy.evolution.sectionPerformance.title}
@@ -785,9 +787,9 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                         </div>
 
                         {allPeriodDetailRows.length > 0 && (
-                            <div className="mt-8 border-t border-rule pt-6">
+                            <div className="mt-8 pt-6">
                                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                                    <h3 className="m-0 text-[12px] font-bold tracking-[0.03em] text-ink uppercase">
+                                    <h3 className="eyebrow m-0 text-ink">
                                         {copy.evolution.performance.detailTitle} — {detailMarketLabel} (
                                         {formatInteger(allPeriodDetailRows.length)})
                                     </h3>
@@ -813,7 +815,7 @@ export function EvolutionSection({ initialEvolution, initialQuery, initialError 
                         )}
                     </section>
 
-                    <section aria-label={copy.evolution.sectionPoints.title}>
+                    <section className="neu-card" aria-label={copy.evolution.sectionPoints.title}>
                         <SectionHeader
                             number={copy.evolution.sectionPoints.number}
                             title={copy.evolution.sectionPoints.title}

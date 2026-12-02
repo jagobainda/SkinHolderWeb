@@ -1,104 +1,121 @@
 # UI design system
 
-SkinHolderWeb combines **Swiss Design** for visual structure with **Apple Motion** for interactive behavior on a dark theme. All UI copy is in Peninsular Spanish; all code, tokens and documentation are in English.
+SkinHolderWeb combines **Neumorphism** (Soft UI) for visual structure with **Apple Motion** for interactive behavior on SkinHolder's dark brand palette. All UI copy is in Peninsular Spanish; all code, tokens and documentation are in English.
 
-## Visual principles (Swiss Design)
+## Visual principles (Neumorphism)
 
-- **Single grotesk family:** Self-hosted variable `Inter Tight` (weights `100–900`, `latin` subset from `@fontsource-variable/inter-tight`, `display: swap`, fallbacks `"Helvetica Neue", Helvetica, Arial, sans-serif`) delivered via Astro's `fonts` API (`fontProviders.local()`) and `<Font cssVariable="--font-inter-tight" preload />` in `BaseLayout.astro`. Zero CDN requests.
-- **Zero radius, zero shadows:** Every block, input, button, badge, dialog and table uses `border-radius: 0` and `box-shadow: none`. Hierarchy comes from typography scale, alignment and crisp `1px`/`2px` rules.
-- **12-column grid:** `.swiss-container` (`max-width: 1520px`, fluid side margin `clamp(1rem, 2.8vw, 2.5rem)`) and `.swiss-grid` (`repeat(12, minmax(0, 1fr))`, `20px` gutter). Breakpoints follow standard Tailwind mobile-first thresholds (`sm` 640px, `md` 768px, `lg` 1024px).
-- **Left alignment and tabular figures:** Prose and headings are always left-aligned in sentence case. Only table headers and compact metadata labels (`11–12px`, `+0.02em–0.03em`) use uppercase. Numeric columns are right-aligned and use `.tnum` (`font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1`).
-- **Numbered sections and corner metadata:** Major sections open with `<SectionHeader number="01" title="…" meta="…" />` (`2px` top rule in `--color-rule-strong`). Secondary context (username, last registro timestamp, currency/timezone) sits in header and footer corners at `12px` in `--color-muted`.
-- **One accent protagonist per screen:** `--color-accent` marks the active navigation item, the selected segment, focus and the primary call to action. Status badges use neutral variants, and links to data (registros, items, evolution) are ink with an accent hover.
+- **One material, one light:** Page, cards and controls share the single surface `--color-paper`. Depth comes only from a pair of shadows, near-black bottom-right and a lighter grey top-left, from one light source at the top left. There are no decorative borders or divider rules.
+- **Four surface states:** flat (no shadow) → inset (`.neu-inset`, `.neu-inset-sm`) → raised (`.neu-raised-sm`, `.neu-raised`, `.neu-raised-lg`) → convex (hover gradient on `.neu-press`). Shadow offset scales with size: `3–5px` for controls, `10px` for cards and `22px` for dialogs, with blur twice the offset.
+- **Alternate raised and inset:** Every major `<section>` is a raised `.neu-card` (`--radius-card` `36px`, fluid padding `--card-padding`). Inside a card, KPIs, notes, empty and error states, fields and badges are inset; buttons, segmented tracks and mobile table rows are raised. Never nest more than three levels.
+- **Single rounded family:** Self-hosted variable `Manrope` (weights `200–800`, `latin` subset from `@fontsource-variable/manrope`, `display: swap`) delivered via Astro's `fonts` API (`fontProviders.local()`) and `<Font cssVariable="--font-manrope" preload />` in `BaseLayout.astro`. Zero CDN requests. See [ADR 0014](decisions/0014-dark-neumorphic-surface.md) for why Manrope replaces the Poppins of the reference style.
+- **Weight carries hierarchy:** Titles use `600`, body `450`, large figures `300` (`display`), `400` (`hero`) or `500` (`default`). Uppercase appears only in `.eyebrow` labels (`12px`, `700`, `+0.12em`, `--color-muted`) and table headers. Text is always flat; it never gets a shadow.
+- **Grid with breathing room:** `.page-container` (`max-width: 1520px`, fluid side margin `--page-margin` up to `88px`) and `.layout-grid` (`repeat(12, minmax(0, 1fr))`, fluid gutter `--grid-gutter` up to `32px`). Cards stack with `40–48px` gaps and tiles inside a grid keep at least `20px` row gaps so shadows never touch. Breakpoints follow the standard Tailwind thresholds (`sm` 640px, `md` 768px, `lg` 1024px).
+- **Engraved tables:** Table rows are separated by a groove, a `1px` `--shadow-dark` line over a `1px` `--shadow-light` highlight, instead of a rule. Row hover lightens the row by `3%` white.
+- **Scarce accent:** `--color-accent` marks state only: the current navigation item, the selected segment or page, focus, the primary action label and the success toast. Selection is always inset plus accent text and bold weight, never shadow alone.
+
+Component classes (`.eyebrow`, `.neu-*`, `.page-container`, `.layout-grid`, `.data-table`) live in `@layer components` of `src/styles/global.css`, so Tailwind utilities on the same element override them without `!important`.
 
 ## Motion principles (Apple Motion)
 
 - **Engine:** `src/lib/motion/spring.ts` and `src/lib/motion/reduced-motion.ts` (see [ADR 0009](decisions/0009-motion-engine.md)).
-- **Critically damped springs (`ζ = 1`, `ω = 26–28 rad/s`):** No bounce or overshoot. Mid-flight retargeting preserves position and velocity (`SegmentedControl` indicator, `<dialog>` panels, `Toast`). `ConfirmDialog` couples the opacity of the panel and its backdrop to the same spring through `--dialog-opacity`.
-- **Segmented indicator contrast:** Segment labels keep `--color-ink` on the track and mark the selection with weight `700`. The lime indicator clips a second, `aria-hidden` layer of `--color-on-accent` labels that moves in the opposite direction, so every glyph under the indicator stays dark during the whole trip (the iOS pattern). That layer draws its text with `::before { content: attr(data-label) }`, so each label exists once in the DOM for assistive technology and text locators. Keyboard focus on the selected segment draws a `--color-on-accent` outline on the indicator.
-- **Immediate response:** Buttons react immediately on `:active`, state updates never wait for animations, and `requestAnimationFrame` loops stop at rest and clean up on unmount.
-- **Live reduced motion:** Both CSS (`@media (prefers-reduced-motion: reduce)`) and JS (`subscribeReducedMotion`) settle transitions immediately when reduced motion is enabled or toggled mid-animation.
+- **Critically damped springs (`ζ = 1`, `ω = 26–28 rad/s`):** No bounce or overshoot. Mid-flight retargeting preserves position and velocity (`SegmentedControl` indicator, `<dialog>` panels, mobile menu sheet, `Toast`). `ConfirmDialog` couples the opacity of the panel and its backdrop to the same spring through `--dialog-opacity`.
+- **Segmented indicator:** The indicator is an inset pill that slides inside a raised track. It clips a second, `aria-hidden` layer of accent labels that moves in the opposite direction, so the selected label stays accent and bold during the whole trip. That layer draws its text with `::before { content: attr(data-label) }`, so each label exists once in the DOM for assistive technology and text locators. The real label takes the same weight as its copy so both layers wrap identically. Before hydration the checked label is drawn inset in CSS.
+- **Press is a shadow change:** `.neu-press` goes from raised to convex on hover and to inset with `scale(0.98)` on `:active`. Pressing reacts in `60ms`; release and hover ease out in `180ms`. Colour changes fade in `200ms`. State updates never wait for animations, and `requestAnimationFrame` loops stop at rest and clean up on unmount.
+- **Live reduced motion:** Both CSS (`@media (prefers-reduced-motion: reduce)`) and JS (`subscribeReducedMotion`) settle transitions immediately when reduced motion is enabled or toggled mid-animation. Shadow changes remain; scaling and translation are removed.
 
 ## Design tokens (`src/styles/global.css`)
 
-All color and scale tokens are defined once in `@theme` inside `src/styles/global.css`. Never hardcode hex values in components or pages. See [ADR 0008](decisions/0008-dark-palette-and-market-colors.md) for contrast and CVD validation.
+Color, type and radius tokens are defined once in `@theme`; shadow recipes, spacing and motion timings live in `:root`. Never hardcode hex values in components or pages. See [ADR 0014](decisions/0014-dark-neumorphic-surface.md) for contrast and CVD validation.
 
-| Token                     | Value     | Usage                                                                                          |
-| ------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
-| `--color-paper`           | `#1C1C1C` | Main page canvas                                                                               |
-| `--color-surface`         | `#252525` | Elevated surfaces, dialogs, control tracks, table row hover                                    |
-| `--color-rule`            | `#333333` | Hairline borders, table row dividers, chart gridlines                                          |
-| `--color-rule-strong`     | `#E0E0E0` | `2px` section rules, `1px` KPI and table header rules                                          |
-| `--color-ink`             | `#E0E0E0` | Primary text and headings                                                                      |
-| `--color-ink-soft`        | `#DDDDDD` | Table cells and secondary numeric values                                                       |
-| `--color-muted`           | `#9A9A9A` | Metadata, labels, uppercase table headers, null placeholders                                   |
-| `--color-accent`          | `#B8D600` | Single brand accent: primary buttons, active indicators, focus outline                         |
-| `--color-accent-strong`   | `#7A9000` | Hover/pressed state of accent controls                                                         |
-| `--color-on-accent`       | `#111111` | Text placed on `--color-accent`, `--color-accent-strong`, `--color-danger`, `--color-positive` |
-| `--color-danger`          | `#FF6B6B` | Error text, invalid borders, alert rules                                                       |
-| `--color-danger-strong`   | `#CC3333` | Destructive solid button background (always with `--color-on-danger`)                          |
-| `--color-on-danger`       | `#FFFFFF` | Text placed on `--color-danger-strong`                                                         |
-| `--color-positive`        | `#81C784` | Positive deltas (always paired with `+` and upward arrow)                                      |
-| `--color-negative`        | `#FF6B6B` | Negative deltas (always paired with `−` and downward arrow)                                    |
-| `--color-market-steam`    | `#36B368` | Steam data series and swatch                                                                   |
-| `--color-market-gamerpay` | `#019EFF` | GamerPay data series and swatch                                                                |
-| `--color-market-csfloat`  | `#DCDCDC` | CSFloat data series and swatch                                                                 |
-| `--color-invested`        | `#9A9A9A` | Invested baseline series (always dashed + `≈`)                                                 |
-| `--color-series-neutral`  | `#9A9A9A` | Neutral/residual chart marks                                                                   |
+| Token                     | Value                     | Usage                                                                   |
+| ------------------------- | ------------------------- | ----------------------------------------------------------------------- |
+| `--color-paper`           | `#1C1C1C`                 | The single material: page, cards, controls, dialogs                     |
+| `--color-surface`         | `#252525`                 | Non-text fills only: empty heatmap cells and bar tracks                 |
+| `--color-rule`            | `#333333`                 | Chart gridlines                                                         |
+| `--color-rule-strong`     | `#E0E0E0`                 | Link underline decoration                                               |
+| `--color-edge`            | `rgb(224 224 224 / 0.12)` | `1px` field outline; all raised controls under `prefers-contrast: more` |
+| `--color-ink`             | `#E0E0E0`                 | Primary text, headings and single data series                           |
+| `--color-ink-soft`        | `#DDDDDD`                 | Table cells and secondary numeric values                                |
+| `--color-muted`           | `#9A9A9A`                 | Metadata, eyebrow labels, table headers, null placeholders              |
+| `--color-accent`          | `#B8D600`                 | Active state, primary action label, focus outline                       |
+| `--color-on-accent`       | `#111111`                 | Text on an accent fill (skip link)                                      |
+| `--color-danger`          | `#FF6B6B`                 | Error text, destructive action label, invalid field outline             |
+| `--color-positive`        | `#81C784`                 | Positive deltas (always paired with `+` and upward arrow)               |
+| `--color-negative`        | `#FF6B6B`                 | Negative deltas (always paired with `−` and downward arrow)             |
+| `--color-market-steam`    | `#36B368`                 | Steam data series and swatch                                            |
+| `--color-market-gamerpay` | `#019EFF`                 | GamerPay data series and swatch                                         |
+| `--color-market-csfloat`  | `#DCDCDC`                 | CSFloat data series and swatch                                          |
+| `--color-invested`        | `#9A9A9A`                 | Invested baseline series (always dashed + `≈`)                          |
+| `--color-series-neutral`  | `#9A9A9A`                 | Neutral/residual chart marks                                            |
+
+| Shadow / radius                    | Value                                      | Usage                                                      |
+| ---------------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
+| `--shadow-dark` / `--shadow-light` | `#0D0D0D` / `#2B2B2B`                      | The shadow pair (`#000000` dark under higher contrast)     |
+| `--neu-raised-sm`                  | `5px 5px 11px` + `-5px -5px 11px`          | Buttons, segmented tracks, tooltips, toasts, mobile rows   |
+| `--neu-raised`                     | `10px 10px 22px` + `-10px -10px 22px`      | Cards                                                      |
+| `--neu-raised-lg`                  | `22px 22px 44px` + `-22px -22px 44px`      | Dialogs and the mobile menu sheet                          |
+| `--neu-inset-sm` / `--neu-inset`   | `inset 3px 3px 7px` / `inset 6px 6px 12px` | Pressed and selected states, KPIs, notes, fields (focused) |
+| `--radius-card`                    | `2.25rem` (`36px`)                         | Cards, dialogs                                             |
+| `--radius-row`                     | `1.5rem` (`24px`)                          | KPI tiles, notes, segmented tracks, mobile table rows      |
+| `--radius-control`                 | `1.25rem` (`20px`)                         | Buttons and fields                                         |
+| `--radius-chip`                    | `0.75rem` (`12px`)                         | Tooltips and small inset tiles                             |
 
 ### Typography scale
 
-| Token / role     | Size                          | Weight    | Tracking                 |
-| ---------------- | ----------------------------- | --------- | ------------------------ |
-| `--text-display` | `clamp(3rem, 7vw, 6.5rem)`    | `600`     | `-0.055em` to `-0.065em` |
-| `--text-h2`      | `clamp(1.75rem, 3.2vw, 3rem)` | `600`     | `-0.045em` to `-0.05em`  |
-| `--text-lead`    | `1.125rem` (`18px`)           | `500`     | `-0.01em`                |
-| `--text-body`    | `0.9375rem` (`15px`)          | `500`     | `-0.01em`                |
-| `--text-meta`    | `0.75rem` (`12px`)            | `500–700` | `0` to `+0.03em`         |
+| Token / role     | Size                               | Weight | Tracking             |
+| ---------------- | ---------------------------------- | ------ | -------------------- |
+| `--text-display` | `clamp(2.5rem, 5vw, 4rem)`         | `600`  | `-0.03em`            |
+| `--text-h2`      | `clamp(1.75rem, 3vw, 2.5rem)`      | `600`  | `-0.03em`            |
+| Section title    | `clamp(1.125rem, 1.6vw, 1.375rem)` | `600`  | `0`                  |
+| `--text-lead`    | `1.0625rem` (`17px`)               | `450`  | `0`                  |
+| `--text-body`    | `0.9375rem` (`15px`)               | `450`  | `0`                  |
+| `.eyebrow`       | `0.75rem` (`12px`)                 | `700`  | `+0.12em`, uppercase |
 
-- `PageHeader` sets every authenticated page `<h1>` in `text-display`, or in `text-h2` on the item and registro detail pages, with its description below in `text-lead`. The login page uses `text-display`; the error and 404 pages use `text-h2` next to their large status code.
-- `Kpi` has three value sizes: `default` (`clamp(1.75rem, 3vw, 2.75rem)`), `hero` (`clamp(2.5rem, 6vw, 4.75rem)`) and `display` (`clamp(3rem, 9vw, 10rem)`). `display` is reserved for the single protagonist figure of the summary page.
+- `PageHeader` sets every authenticated page `<h1>` in `text-display`, or in `text-h2` on the item and registro detail pages, with its description below in `text-lead`. The login page uses `text-display`; the error and 404 pages use `text-h2` inside a card next to their large light status code.
+- `Kpi` has three value sizes: `default` (`clamp(1.625rem, 2.4vw, 2.25rem)`, `500`), `hero` (`clamp(2.25rem, 4.5vw, 3.75rem)`, `400`) and `display` (`clamp(2.75rem, 7vw, 6.25rem)`, `300`). `display` is reserved for the single protagonist figure of the summary page.
 
 ## Layouts and navigation
 
 - `src/layouts/BaseLayout.astro`: Shared `<html lang="es">`, `noindex, nofollow`, `color-scheme: dark`, favicons, `<Font />`, and `global.css`.
-- `src/components/ui/BrandMark.astro`: The brand mark SVG shared by the app layout and the login, error and 404 pages.
-- `src/layouts/AppLayout.astro`: Wraps authenticated views with skip link (`#main`), brand header, corner metadata (`username`, `lastRegistroAt`), numbered primary navigation (`01 Resumen` … `09 Cuenta` from `src/lib/navigation.ts`) with `aria-current="page"`, accessible `<dialog>` mobile menu, zero-JS `<form method="post" action="/auth/logout">`, `<main id="main">`, and corner footer. Each page renders its own single `<h1>`.
+- `src/components/ui/BrandMark.astro`: The brand mark SVG, shown inside a raised round button in the app layout and on the login, error and 404 pages.
+- `src/layouts/AppLayout.astro`: Wraps authenticated views with skip link (`#main`), brand header, corner metadata (`username`, `lastRegistroAt`), numbered primary navigation (`01 Resumen` … `09 Cuenta` from `src/lib/navigation.ts`) in a raised track with the current page inset and `aria-current="page"`, an accessible `<dialog>` bottom sheet on mobile with raised rows, zero-JS `<form method="post" action="/auth/logout">`, `<main id="main">`, and corner footer. Each page renders its own single `<h1>`.
 
 ## UI primitives (`src/components/ui/`)
 
 All primitives work both in unhydrated Astro SSR and inside hydrated React islands.
 
-| Primitive          | Purpose                                                                                                                                                                                                                                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`           | Rectangular action button (`primary`, `secondary`, `ghost`, `danger`; `sm`/`md`; `loading`; `min-h-11`).                                                                                                                                                                                                    |
-| `ArrowLink`        | Underlined Swiss link with `↗` icon shifting `+2px` on hover; `back` puts a `←` icon first that shifts `−2px`.                                                                                                                                                                                              |
-| `TextField`        | Bottom-ruled input (`1.5px` rule, `3px` accent on focus) with linked label, hint and `role="alert"` error.                                                                                                                                                                                                  |
-| `SegmentedControl` | Native radio group with a spring-driven indicator that clips a dark label layer (`ResizeObserver` + live reduced-motion).                                                                                                                                                                                   |
-| `Select`           | Native `<select>` styled with Swiss bottom rule and linear chevron.                                                                                                                                                                                                                                         |
-| `DataTable`        | Generic typed table with right-aligned tabular numbers, optional client sorting (`aria-sort`, uncontrolled or controlled with `sortKey`, `sortDirection` and `onSortChange`), and stacked card layout below `768px` (`.swiss-table-stacked` using `data-label`, eliminating horizontal overflow on mobile). |
-| `Kpi`              | Frameless `1px` top-ruled KPI with `default` or `hero` scale, optional `Delta` and `ApproxIndicator`.                                                                                                                                                                                                       |
-| `Badge`            | Rectangular `min-w-10 h-6` status/tag label (`neutral`, `accent`, `danger`, `positive`, `muted`).                                                                                                                                                                                                           |
-| `ConfirmDialog`    | Modal `<dialog>` (`showModal()`), spring Y-slide, `Escape`, backdrop close, focus restoration and free `children` slot.                                                                                                                                                                                     |
-| `Toast`            | Live status banner (`role="status"` / `role="alert"`), `info`/`success`/`error`, optional dismiss.                                                                                                                                                                                                          |
-| `Skeleton`         | Rectangular loading placeholder (`text`, `kpi`, `row`, `chart`, `block`) with `role="status"` label.                                                                                                                                                                                                        |
-| `EmptyState`       | Left-aligned empty state with optional action slot. `description={null}` hides the default description.                                                                                                                                                                                                     |
-| `ErrorState`       | Left-aligned alert panel (`role="alert"`, `4px` danger rule) with optional retry `Button`. Sections and `ChartFrame` share it.                                                                                                                                                                              |
-| `SectionHeader`    | `2px` top-ruled `"01 — Título"` section header with right-aligned metadata/legend slot.                                                                                                                                                                                                                     |
-| `Value`            | Formats numeric/date values via `src/lib/format.ts`; renders `"—"` with accessible `nullReason` on nullish inputs.                                                                                                                                                                                          |
-| `Delta`            | Signed change (`+`/`−`), directional arrow SVG, sr-only direction label and semantic color.                                                                                                                                                                                                                 |
-| `ApproxIndicator`  | Visible `"≈"` mark (`<abbr>`) with accessible explanation.                                                                                                                                                                                                                                                  |
-| `MarketLabel`      | Market square swatch + name; GamerPay displays `"histórico · cerrado en mayo de 2026"` by default.                                                                                                                                                                                                          |
-| `FilterBar`        | Configurable market/range/granularity/period bar; renders accessible `<a>` links with `buildHref` in SSR or interactive `SegmentedControl` with `onChange` in islands.                                                                                                                                      |
-| `PageHeader`       | Astro page header: optional back `ArrowLink`, the page `<h1>`, an inline slot for badges and the description below.                                                                                                                                                                                         |
+| Primitive          | Purpose                                                                                                                                                                                                                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`           | Raised `.neu-press` button (`primary` accent label, `secondary` ink, `ghost` muted, `danger` danger label; `sm`/`md`; `loading`; `min-h-11`). Disabled buttons go flat.                                                                                                                                                 |
+| `ArrowLink`        | Underlined link with `↗` icon shifting `+2px` on hover; `back` puts a `←` icon first that shifts `−2px`.                                                                                                                                                                                                                |
+| `TextField`        | Inset `.neu-field` input (`min-h-13`, `1px` edge, deeper inset on focus, danger edge when invalid) with eyebrow label, hint and `role="alert"` error.                                                                                                                                                                   |
+| `SegmentedControl` | Native radio group in a raised track with a spring-driven inset indicator that clips an accent label layer (`ResizeObserver` + live reduced-motion).                                                                                                                                                                    |
+| `Select`           | Native `<select>` styled as an inset `.neu-field` with a rounded chevron.                                                                                                                                                                                                                                               |
+| `DataTable`        | Generic typed table with right-aligned tabular numbers, engraved row grooves, optional client sorting (`aria-sort`, uncontrolled or controlled with `sortKey`, `sortDirection` and `onSortChange`), and raised stacked rows below `768px` (`.data-table-stacked` using `data-label`, no horizontal overflow on mobile). |
+| `Kpi`              | Inset tile with `default`, `hero` or `display` scale, optional `Delta` and `ApproxIndicator`.                                                                                                                                                                                                                           |
+| `Badge`            | Inset pill status/tag label (`neutral`, `accent`, `danger`, `positive`, `muted` set the text colour).                                                                                                                                                                                                                   |
+| `ConfirmDialog`    | Modal raised `<dialog>` (`showModal()`) over a dark veil, spring Y-slide, `Escape`, backdrop close, focus restoration and free `children` slot.                                                                                                                                                                         |
+| `Toast`            | Raised live status banner (`role="status"` / `role="alert"`), `info`/`success`/`error` dot and label, optional dismiss.                                                                                                                                                                                                 |
+| `Skeleton`         | Inset loading placeholder (`text`, `kpi`, `row`, `chart`, `block`) with `role="status"` label.                                                                                                                                                                                                                          |
+| `EmptyState`       | Inset empty state with optional action slot. `description={null}` hides the default description.                                                                                                                                                                                                                        |
+| `ErrorState`       | Inset alert panel (`role="alert"`, danger dot and eyebrow) with optional retry `Button`. Sections and `ChartFrame` share it.                                                                                                                                                                                            |
+| `SectionHeader`    | Eyebrow number above the section title (`"01 — Título"` for assistive technology) with right-aligned metadata/legend slot.                                                                                                                                                                                              |
+| `Value`            | Formats numeric/date values via `src/lib/format.ts`; renders `"—"` with accessible `nullReason` on nullish inputs.                                                                                                                                                                                                      |
+| `Delta`            | Signed change (`+`/`−`), directional arrow SVG, sr-only direction label and semantic color.                                                                                                                                                                                                                             |
+| `ApproxIndicator`  | Visible `"≈"` mark (`<abbr>`) with accessible explanation.                                                                                                                                                                                                                                                              |
+| `MarketLabel`      | Market round swatch + name; GamerPay displays `"histórico · cerrado en mayo de 2026"` by default.                                                                                                                                                                                                                       |
+| `FilterBar`        | Configurable market/range/granularity/period bar; renders accessible `<a>` links in a raised track with the current one inset via `buildHref` in SSR, or interactive `SegmentedControl` with `onChange` in islands.                                                                                                     |
+| `PageHeader`       | Astro page header: optional back `ArrowLink`, the page `<h1>`, an inline slot for badges and the description below.                                                                                                                                                                                                     |
+
+Shared CSS helpers cover the remaining cases: `.neu-note` (inset callout with a leading dot; `.neu-note-accent` and `.neu-note-danger` tint the dot) and `.neu-press` on links and pagination, where `aria-current` draws the pressed state and `aria-disabled="true"` the flat one.
 
 ## Charts (`src/components/charts/`)
 
 - **Real-size marks:** Each chart measures its container on the client and uses that width as the SVG `viewBox` width, so labels stay at `11px` and strokes keep their thickness at any width. SSR renders the full SVG at a default width of `760` units. Tick density, label truncation and inline values adapt to the measured width. Heights are fixed in pixels.
 - **Color:** A single series uses `--color-ink`; `--color-accent` is reserved for highlighted marks such as the Pareto threshold. Market series use the market tokens from `src/lib/markets.ts`. Signed bars use `--color-positive`/`--color-negative` with a `Subida`/`Bajada` legend by default.
 - **Market pairs:** Spread and ratio series compare two markets, so they never use a market or accent color. They use `--color-ink` solid, `--color-series-neutral` dashed and `--color-ink` dotted, named in the legend and the tooltip. The parity reference is a solid `--color-muted` line.
-- **Calendar:** The activity calendar ramps `--color-ink` at opacities `0.42`, `0.6`, `0.8` and `1`, so level 1 keeps at least `3:1` against the empty `--color-surface` cells. Cells measure `10–22px`; when the range does not fit, the calendar scrolls horizontally inside its frame.
-- **Frame:** `ChartFrame` opens with a `1px` `--color-rule` line under the `2px` section rule and reuses `EmptyState` and `ErrorState`. Tooltips float over the plot at every width, and line charts follow pointer and touch input.
+- **Calendar:** The activity calendar draws rounded cells and ramps `--color-ink` at opacities `0.42`, `0.6`, `0.8` and `1`, so level 1 keeps at least `3:1` against the empty `--color-surface` cells. Cells measure `10–22px`; when the range does not fit, the calendar scrolls horizontally inside its frame.
+- **Frame:** `ChartFrame` sits flat inside its card, toggles its accessible table with a raised pill button and reuses `EmptyState` and `ErrorState`. Tooltips are small raised chips that float over the plot at every width, and line charts follow pointer and touch input.
 
 ## Formatting (`src/lib/format.ts`)
 
@@ -117,6 +134,7 @@ All primitives work both in unhydrated Astro SSR and inside hydrated React islan
 ## Accessibility and CSP rules
 
 - **Landmarks and headings:** Every page has `<header>`, `<main id="main">`, `<footer>`, a skip link and exactly one `<h1>`.
-- **Keyboard and focus:** Buttons, links styled as buttons, form fields, chart legend toggles and chart actions meet `min-h-11` (`44px`). The sortable `DataTable` header button stays visually `32px` tall so dense headers stay compact, and a `::before` layer extends its target to `44px`. All controls expose visible `2px` `--color-accent` `:focus-visible` outlines (`3px` under `prefers-contrast: more`), and dialogs restore focus when they close.
-- **Never color alone:** Deltas pair sign + arrow + screen-reader text; markets pair swatch + name; null cells show `"—"` with an accessible reason; approximate metrics show `"≈"` with explanation.
+- **Keyboard and focus:** Buttons, links styled as buttons, form fields, chart legend toggles and chart actions meet `min-h-11` (`44px`). The sortable `DataTable` header button stays visually `32px` tall so dense headers stay compact, and a `::before` layer extends its target to `44px`. All controls expose visible `2px` `--color-accent` `:focus-visible` outlines with a `4px` offset (`3px` under `prefers-contrast: more`); focus is never shown by a shadow change alone, and dialogs restore focus when they close.
+- **Low-contrast material:** Neumorphic shapes sit below `1.5:1` against the page, so controls are identified by their text, icon, accent state or field edge, never by shadow alone. Under `prefers-contrast: more` the dark shadow deepens to `#000000`, text turns white and cards, controls, fields, notes, segmented tracks and stacked rows get a visible `1px` edge.
+- **Never color alone:** Deltas pair sign + arrow + screen-reader text; markets pair swatch + name; null cells show `"—"` with an accessible reason; approximate metrics show `"≈"` with explanation; selection pairs inset shape + accent + bold weight.
 - **Strict CSP — zero SSR inline `style`:** Never pass `style={...}` in React SSR output or emit inline `style="..."` / `<style>` / `<script>` tags outside Astro's managed pipeline. Client-side motion may update `element.style.transform` / dimensions exclusively inside browser effects via CSSOM.

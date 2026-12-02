@@ -20,13 +20,13 @@ export function ChartTooltip({ heading, entries, align = "right", verticalAlign 
             aria-atomic="true"
             className={
                 isVisible
-                    ? `pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] border border-(--color-rule) bg-(--color-surface) px-3 py-2 text-xs text-(--color-ink) transition-opacity duration-150 motion-reduce:transition-none sm:max-w-xs ${horizontalClass} ${verticalClass}`
+                    ? `neu-raised-sm pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] rounded-chip px-3.5 py-2.5 text-xs text-(--color-ink) transition-opacity duration-150 motion-reduce:transition-none sm:max-w-xs ${horizontalClass} ${verticalClass}`
                     : "sr-only"
             }
         >
             {isVisible ? (
                 <>
-                    <div className="mb-1.5 border-b border-(--color-rule) pb-1 text-[11px] font-semibold tracking-wide text-(--color-muted) uppercase">
+                    <div className="mb-1.5 text-[11px] font-bold tracking-[0.1em] text-(--color-muted) uppercase">
                         {heading}
                     </div>
                     <dl className="flex flex-col gap-1">

@@ -116,28 +116,22 @@ export function SegmentedControl<T extends string = string>({
 
     return (
         <fieldset className={`m-0 border-0 p-0 ${className}`.trim()}>
-            <legend
-                className={
-                    hideLabel ? "sr-only" : "mb-1.5 text-[11px] font-bold tracking-[0.03em] text-muted uppercase"
-                }
-            >
-                {label}
-            </legend>
+            <legend className={hideLabel ? "sr-only" : "eyebrow mb-2.5"}>{label}</legend>
             <div
                 ref={groupRef}
-                className="segmented-group relative inline-flex flex-wrap border border-rule bg-surface"
+                className="segmented-group neu-raised-sm relative inline-flex flex-wrap rounded-row p-1.5"
             >
                 <span
                     ref={indicatorRef}
                     aria-hidden="true"
-                    className="segmented-indicator pointer-events-none absolute top-0 left-0 z-20 overflow-hidden bg-accent"
+                    className="segmented-indicator pointer-events-none absolute top-0 left-0 z-20 overflow-hidden bg-paper"
                 >
-                    <span ref={selectedLayerRef} className="absolute top-0 left-0 flex flex-wrap text-on-accent">
+                    <span ref={selectedLayerRef} className="absolute top-0 left-0 flex flex-wrap p-1.5 text-accent">
                         {options.map(option => (
                             <span
                                 key={option.value}
                                 data-label={option.label}
-                                className={`segmented-copy inline-flex min-h-11 items-center justify-center px-3.5 py-2 text-[13px] whitespace-nowrap ${
+                                className={`segmented-copy inline-flex min-h-11 items-center justify-center px-4 py-2 text-[13px] whitespace-nowrap ${
                                     option.value === value ? "font-bold" : "font-medium"
                                 }`}
                             />
@@ -149,7 +143,7 @@ export function SegmentedControl<T extends string = string>({
                     return (
                         <label
                             key={option.value}
-                            className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center"
+                            className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full"
                         >
                             <input
                                 type="radio"
@@ -160,7 +154,11 @@ export function SegmentedControl<T extends string = string>({
                                 onChange={() => onChange?.(option.value)}
                                 className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0"
                             />
-                            <span className="relative z-10 flex h-full w-full items-center justify-center px-3.5 py-2 text-[13px] font-medium whitespace-nowrap text-ink">
+                            <span
+                                className={`relative z-10 flex h-full w-full items-center justify-center px-4 py-2 text-[13px] whitespace-nowrap ${
+                                    checked ? "font-bold text-accent" : "font-medium text-ink"
+                                }`}
+                            >
                                 {option.label}
                             </span>
                         </label>

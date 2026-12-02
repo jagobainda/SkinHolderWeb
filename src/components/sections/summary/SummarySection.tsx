@@ -395,13 +395,13 @@ export function SummarySection({
                         }
                     />
 
-                    <section aria-label={copy.summary.sectionCoverage.title}>
+                    <section className="neu-card" aria-label={copy.summary.sectionCoverage.title}>
                         <SectionHeader
                             number={copy.summary.sectionValuation.number}
                             title={copy.summary.sectionCoverage.title}
                             meta={copy.summary.coverage.holdingsNote}
                         />
-                        <div className="swiss-grid gap-y-6">
+                        <div className="layout-grid gap-y-6">
                             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
                                 <Kpi
                                     label={copy.summary.hero.investedLabel}
@@ -437,8 +437,10 @@ export function SummarySection({
             )}
 
             {summary && !isEmpty && hero && (
-                <div className={`space-y-12 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>
-                    <section aria-label={copy.summary.sectionValuation.title}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${isLoading ? "opacity-60" : "opacity-100"}`}
+                >
+                    <section className="neu-card" aria-label={copy.summary.sectionValuation.title}>
                         <SectionHeader
                             number={copy.summary.sectionValuation.number}
                             title={copy.summary.sectionValuation.title}
@@ -455,7 +457,7 @@ export function SummarySection({
                             }
                         />
 
-                        <div className="swiss-grid gap-y-8">
+                        <div className="layout-grid gap-y-8">
                             <div className="col-span-12 lg:col-span-7">
                                 <Kpi
                                     size="display"
@@ -496,10 +498,10 @@ export function SummarySection({
                                     }
                                 />
 
-                                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-4 text-[13px]">
+                                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 text-[13px]">
                                     {hero.bestMarkets.length > 0 ? (
                                         <>
-                                            <span className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
+                                            <span className="eyebrow">
                                                 {hero.bestMarkets.length > 1
                                                     ? copy.summary.hero.tiedMarketsPrefix
                                                     : copy.summary.hero.bestMarketPrefix}
@@ -576,7 +578,7 @@ export function SummarySection({
                         </div>
                     </section>
 
-                    <section aria-label={copy.summary.sectionMarkets.title}>
+                    <section className="neu-card" aria-label={copy.summary.sectionMarkets.title}>
                         <SectionHeader
                             number={copy.summary.sectionMarkets.number}
                             title={copy.summary.sectionMarkets.title}
@@ -594,7 +596,7 @@ export function SummarySection({
                         />
                     </section>
 
-                    <section aria-label={copy.summary.sectionChanges.title}>
+                    <section className="neu-card" aria-label={copy.summary.sectionChanges.title}>
                         <SectionHeader
                             number={copy.summary.sectionChanges.number}
                             title={copy.summary.sectionChanges.title}
@@ -612,13 +614,13 @@ export function SummarySection({
                         />
                     </section>
 
-                    <section aria-label={copy.summary.sectionCoverage.title}>
+                    <section className="neu-card" aria-label={copy.summary.sectionCoverage.title}>
                         <SectionHeader
                             number={copy.summary.sectionCoverage.number}
                             title={copy.summary.sectionCoverage.title}
                             meta={copy.summary.coverage.holdingsNote}
                         />
-                        <div className="swiss-grid gap-y-6">
+                        <div className="layout-grid gap-y-6">
                             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
                                 <Kpi
                                     label={copy.summary.coverage.distinctItems}
@@ -641,12 +643,10 @@ export function SummarySection({
                                 />
                             </div>
                             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-                                <div className="border-t border-rule-strong py-5">
+                                <div className="neu-inset-sm h-full rounded-row px-5 py-5 sm:px-6">
                                     <div className="space-y-4">
                                         <div>
-                                            <div className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
-                                                {copy.summary.coverage.firstRegistro}
-                                            </div>
+                                            <div className="eyebrow">{copy.summary.coverage.firstRegistro}</div>
                                             <div className="mt-1">
                                                 {summary.firstRegistro ? (
                                                     <ArrowLink href={`/registros/${summary.firstRegistro.registroId}`}>
@@ -662,10 +662,8 @@ export function SummarySection({
                                                 )}
                                             </div>
                                         </div>
-                                        <div className="border-t border-rule pt-3">
-                                            <div className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
-                                                {copy.summary.coverage.lastRegistro}
-                                            </div>
+                                        <div className="pt-3">
+                                            <div className="eyebrow">{copy.summary.coverage.lastRegistro}</div>
                                             <div className="mt-1">
                                                 {summary.lastRegistro ? (
                                                     <ArrowLink href={`/registros/${summary.lastRegistro.registroId}`}>

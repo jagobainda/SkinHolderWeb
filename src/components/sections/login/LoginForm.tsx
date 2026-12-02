@@ -258,15 +258,8 @@ export function LoginForm({ returnTo }: LoginFormProps) {
     return (
         <form method="post" onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
             {formError && (
-                <div
-                    ref={errorRef}
-                    role="alert"
-                    tabIndex={-1}
-                    className="border-l-4 border-danger bg-surface px-4 py-3.5 focus:outline-none"
-                >
-                    <p className="m-0 text-[11px] font-bold tracking-[0.03em] text-danger uppercase">
-                        {copy.common.errorLabel}
-                    </p>
+                <div ref={errorRef} role="alert" tabIndex={-1} className="neu-note neu-note-danger focus:outline-none">
+                    <p className="eyebrow m-0 text-danger">{copy.common.errorLabel}</p>
                     <p className="mt-1 mb-0 text-[14px] leading-snug font-medium text-ink">{formError}</p>
                 </div>
             )}
@@ -296,9 +289,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             />
 
             <div className="flex flex-col gap-2">
-                <span className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
-                    {copy.auth.verificationLabel}
-                </span>
+                <span className="eyebrow">{copy.auth.verificationLabel}</span>
                 <div ref={widgetContainerRef} className="min-h-16" />
                 {turnstileState === "loading" && (
                     <p role="status" className="m-0 text-[12px] text-muted">

@@ -26,20 +26,24 @@ const targetLabel = authenticated ? copy.common.notFound.backHome : copy.common.
         <a href="#main" class="skip-link">
             {copy.common.skipToContent}
         </a>
-        <header class="border-rule border-b py-4">
-            <div class="swiss-container flex items-center justify-between gap-4">
-                <a href="/login" class="text-ink inline-flex items-center gap-2.5 no-underline">
-                    <BrandMark />
-                    <span class="text-[15px] font-bold tracking-[-0.03em]">{copy.nav.brand}</span>
+        <header class="pt-6 lg:pt-8">
+            <div class="page-container flex items-center justify-between gap-4">
+                <a href="/login" class="text-ink inline-flex items-center gap-3 no-underline">
+                    <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
+                        <BrandMark />
+                    </span>
+                    <span class="text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
                 </a>
-                <span class="text-muted tnum text-[12px] font-medium">HTTP 404</span>
+                <span class="neu-inset-sm text-muted tnum rounded-full px-3 py-1.5 text-[12px] font-bold">
+                    HTTP 404
+                </span>
             </div>
         </header>
-        <main id="main" tabindex="-1" class="swiss-container flex flex-1 items-start py-12 lg:py-20">
+        <main id="main" tabindex="-1" class="page-container flex flex-1 items-start py-12 lg:py-20">
             <NotFoundContent heading={heading} targetHref={targetHref} targetLabel={targetLabel} class="w-full" />
         </main>
-        <footer class="border-rule mt-auto border-t py-5">
-            <div class="swiss-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
+        <footer class="mt-auto py-8">
+            <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
                 <span>{copy.nav.brand}</span>
                 <span>{copy.nav.footerMeta}</span>
             </div>

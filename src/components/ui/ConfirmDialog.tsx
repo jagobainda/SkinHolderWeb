@@ -140,19 +140,17 @@ export function ConfirmDialog({
             aria-describedby={description ? descriptionId : undefined}
             onCancel={handleCancel}
             onClick={handleBackdropClick}
-            className="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto border-2 border-(--color-rule-strong)"
+            className="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto"
         >
-            <div className="p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
+            <div className="p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
                     <div>
                         {variant === "danger" && (
-                            <p className="m-0 mb-1 text-[11px] font-bold tracking-[0.03em] text-danger uppercase">
-                                {copy.common.irreversibleAction}
-                            </p>
+                            <p className="eyebrow m-0 mb-1.5 text-danger">{copy.common.irreversibleAction}</p>
                         )}
                         <h2
                             id={titleId}
-                            className="m-0 text-[22px] leading-tight font-semibold tracking-[-0.03em] text-ink"
+                            className="m-0 text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink"
                         >
                             {title}
                         </h2>
@@ -162,10 +160,15 @@ export function ConfirmDialog({
                         onClick={onClose}
                         disabled={loading}
                         aria-label={copy.common.close}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-rule bg-transparent text-muted transition-colors hover:border-rule-strong hover:text-ink"
+                        className="neu-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 text-ink"
                     >
                         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" strokeWidth="1.8" />
+                            <path
+                                d="M2 2L12 12M12 2L2 12"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                            />
                         </svg>
                     </button>
                 </div>
@@ -178,7 +181,7 @@ export function ConfirmDialog({
 
                 {children && <div className="mt-5">{children}</div>}
 
-                <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-rule pt-5">
+                <div className="mt-8 flex flex-wrap justify-end gap-4">
                     <Button variant="ghost" onClick={onClose} disabled={loading}>
                         {cancelLabel}
                     </Button>

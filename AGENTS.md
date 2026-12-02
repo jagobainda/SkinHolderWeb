@@ -58,3 +58,4 @@ tests and GitHub Actions CI support them.
 | Why the BFF aggregates inventory pages                                       | [0011-items-aggregation.md](.agents/decisions/0011-items-aggregation.md)                           |
 | Why the session directory is resolved at runtime and the cookie is host-only | [0012-session-storage-and-cookie.md](.agents/decisions/0012-session-storage-and-cookie.md)         |
 | Why the content security policy allows Turnstile only on login               | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |
+| Why the neumorphic surface keeps the dark palette and uses Manrope           | [0014-dark-neumorphic-surface.md](.agents/decisions/0014-dark-neumorphic-surface.md)               |

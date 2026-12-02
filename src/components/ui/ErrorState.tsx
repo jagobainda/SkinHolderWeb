@@ -17,8 +17,9 @@ export function ErrorState({
     className = "",
 }: ErrorStateProps) {
     return (
-        <div role="alert" className={`border-l-4 border-danger bg-surface px-5 py-6 ${className}`.trim()}>
-            <p className="m-0 text-[12px] font-bold tracking-[0.03em] text-danger uppercase">
+        <div role="alert" className={`neu-inset-sm rounded-row px-6 py-6 ${className}`.trim()}>
+            <p className="eyebrow m-0 inline-flex items-center gap-2 text-danger">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-danger" />
                 {copy.common.errorLabel}
             </p>
             <p className="mt-1.5 mb-0 text-[17px] leading-snug font-semibold text-ink">{title}</p>

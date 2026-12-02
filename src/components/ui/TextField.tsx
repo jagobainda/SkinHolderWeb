@@ -18,8 +18,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
     return (
-        <div className="flex flex-col gap-1.5">
-            <label htmlFor={inputId} className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
+        <div className="flex flex-col gap-2">
+            <label htmlFor={inputId} className="eyebrow">
                 {label}
                 {required && (
                     <span aria-hidden="true" className="ml-1 text-accent">
@@ -33,9 +33,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
                 required={required}
                 aria-invalid={error ? "true" : undefined}
                 aria-describedby={describedBy}
-                className={`min-h-11 w-full rounded-none border-0 border-b-[1.5px] bg-transparent py-2 text-[16px] font-medium text-ink transition-colors placeholder:text-muted focus:border-b-[3px] focus:outline-none ${
-                    error ? "border-danger focus:border-danger" : "border-rule-strong focus:border-accent"
-                } ${className}`.trim()}
+                className={`neu-field min-h-13 w-full px-5 py-2.5 text-[16px] font-medium text-ink caret-accent placeholder:text-muted ${className}`.trim()}
                 {...rest}
             />
             {hint && (

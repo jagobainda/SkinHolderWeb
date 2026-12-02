@@ -301,7 +301,7 @@ export function ItemDetailSection({
                         </p>
                     )}
 
-                    <section className="mb-10">
+                    <section className="neu-card mb-10">
                         <SectionHeader
                             number="01"
                             title={copy.items.detail.sectionPosition}
@@ -312,7 +312,7 @@ export function ItemDetailSection({
                             }
                         />
 
-                        <div className="swiss-grid mb-6 gap-y-4">
+                        <div className="layout-grid mb-6 gap-y-5">
                             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
                                 <Kpi
                                     label={copy.items.detail.kpiQuantity}
@@ -371,7 +371,7 @@ export function ItemDetailSection({
                         />
                     ) : (
                         <>
-                            <section className="mb-10">
+                            <section className="neu-card mb-10">
                                 <SectionHeader number="02" title={copy.items.detail.sectionPriceChart} />
                                 <LineChart
                                     title={copy.items.detail.priceChartTitle}
@@ -387,14 +387,14 @@ export function ItemDetailSection({
                                 />
                             </section>
 
-                            <section className="mb-10">
+                            <section className="neu-card mb-10">
                                 <SectionHeader
                                     number="03"
                                     title={copy.items.detail.sectionValueChart}
                                     meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />}
                                 />
                                 {data.quantity === 0 && (
-                                    <p className="mb-4 border-l-2 border-rule-strong bg-surface px-4 py-2.5 text-[13px] text-muted">
+                                    <p className="neu-note mb-4 text-[13px] text-muted">
                                         {copy.items.detail.soldValueNote}
                                     </p>
                                 )}
@@ -411,7 +411,7 @@ export function ItemDetailSection({
                                 />
                             </section>
 
-                            <section>
+                            <section className="neu-card">
                                 <SectionHeader
                                     number="04"
                                     title={copy.items.detail.sectionHistoryTable}

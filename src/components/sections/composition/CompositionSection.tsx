@@ -142,9 +142,9 @@ function GroupDistribution({
     const rows = useMemo(() => orderGroups(groups, dimension, metric), [groups, dimension, metric]);
 
     return (
-        <section aria-label={info.title}>
+        <section className="neu-card" aria-label={info.title}>
             <SectionHeader number={info.number} title={info.title} meta={<MarketLabel market={market} />} />
-            <div className="swiss-grid gap-y-8">
+            <div className="layout-grid gap-y-8">
                 <div className="col-span-12 lg:col-span-7">
                     <BarChart
                         title={`${info.title} · ${text.groups.metrics[metric]}`}
@@ -235,9 +235,11 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
             )}
 
             {data && detailMarket && detail && concentration && (
-                <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${loading ? "opacity-60" : "opacity-100"}`}
+                >
                     {registro && (
-                        <section aria-label={text.concentration.title}>
+                        <section className="neu-card" aria-label={text.concentration.title}>
                             <SectionHeader
                                 number={text.concentration.number}
                                 title={text.concentration.title}
@@ -256,7 +258,7 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                                     onChange={setPreferredMarket}
                                 />
                             </div>
-                            <div className="swiss-grid gap-y-6">
+                            <div className="layout-grid gap-y-6">
                                 <div className="col-span-12 lg:col-span-6">
                                     <MarketLabel market={detailMarket} />
                                     <Kpi
@@ -311,7 +313,7 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                     )}
 
                     {registro && (
-                        <section aria-label={text.pareto.title}>
+                        <section className="neu-card" aria-label={text.pareto.title}>
                             <SectionHeader
                                 number={text.pareto.number}
                                 title={text.pareto.title}
@@ -322,7 +324,7 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                                     </>
                                 }
                             />
-                            <div className="swiss-grid">
+                            <div className="layout-grid">
                                 <ParetoChart
                                     className="col-span-12 lg:col-span-9"
                                     title={text.pareto.chartTitle}

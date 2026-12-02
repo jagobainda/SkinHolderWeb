@@ -18,16 +18,16 @@ export default defineConfig({
     fonts: [
         {
             provider: fontProviders.local(),
-            name: "Inter Tight",
-            cssVariable: "--font-inter-tight",
-            fallbacks: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+            name: "Manrope",
+            cssVariable: "--font-manrope",
+            fallbacks: ["ui-rounded", "system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
             options: {
                 variants: [
                     {
-                        weight: "100 900",
+                        weight: "200 800",
                         style: "normal",
                         display: "swap",
-                        src: ["@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2"],
+                        src: ["@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"],
                     },
                 ],
             },

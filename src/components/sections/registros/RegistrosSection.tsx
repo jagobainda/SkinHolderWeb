@@ -244,7 +244,7 @@ export function RegistrosSection({
                         />
                     ) : (
                         <>
-                            <section className="mb-8">
+                            <section className="neu-card mb-10">
                                 <SectionHeader
                                     number="01"
                                     title={copy.registros.sectionOverview}
@@ -259,7 +259,7 @@ export function RegistrosSection({
                                     }
                                 />
 
-                                <div className="swiss-grid items-end gap-y-5">
+                                <div className="layout-grid items-end gap-y-5">
                                     <div className="col-span-12 sm:col-span-4">
                                         <Kpi
                                             label={copy.registros.totalCountLabel}
@@ -290,10 +290,8 @@ export function RegistrosSection({
                                                 aria-label={copy.registros.pageSizeLabel}
                                                 className="flex flex-col gap-1.5"
                                             >
-                                                <span className="text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
-                                                    {copy.registros.pageSizeLabel}
-                                                </span>
-                                                <div className="inline-flex border border-rule bg-surface">
+                                                <span className="eyebrow">{copy.registros.pageSizeLabel}</span>
+                                                <div className="neu-raised-sm inline-flex rounded-row p-1.5">
                                                     {pageSizeOptions(query.pageSize).map(size => {
                                                         const active = size === query.pageSize;
                                                         return (
@@ -304,10 +302,10 @@ export function RegistrosSection({
                                                                     pageSize: size,
                                                                 })}
                                                                 aria-current={active ? "true" : undefined}
-                                                                className={`tnum inline-flex min-h-11 items-center px-3.5 py-2 text-[13px] no-underline transition-colors ${
+                                                                className={`tnum inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] no-underline transition-[box-shadow,color] duration-200 ease-out ${
                                                                     active
-                                                                        ? "bg-accent font-bold text-on-accent"
-                                                                        : "font-medium text-ink hover:bg-paper"
+                                                                        ? "neu-inset-sm font-bold text-accent"
+                                                                        : "font-medium text-ink hover:text-accent"
                                                                 }`}
                                                             >
                                                                 {size}
@@ -321,7 +319,7 @@ export function RegistrosSection({
                                 </div>
                             </section>
 
-                            <section>
+                            <section className="neu-card">
                                 <SectionHeader
                                     number="02"
                                     title={copy.registros.sectionTable}
@@ -336,7 +334,7 @@ export function RegistrosSection({
                                             <a
                                                 href={buildPageHref("/registros", query, { page: 1 })}
                                                 onClick={event => handlePageNavigate(event, 1)}
-                                                className="inline-flex min-h-11 items-center border border-rule-strong bg-surface px-4 text-[13px] font-semibold text-ink no-underline hover:bg-paper"
+                                                className="neu-press inline-flex min-h-11 items-center rounded-control px-5 text-[13px] font-semibold text-ink no-underline"
                                             >
                                                 {copy.registros.goToFirstPage}
                                             </a>
@@ -355,7 +353,7 @@ export function RegistrosSection({
                                         {pagination.totalPages > 1 && (
                                             <nav
                                                 aria-label={copy.registros.paginationLabel}
-                                                className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5"
+                                                className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-5"
                                             >
                                                 <span className="tnum text-[12px] text-muted">
                                                     {copy.registros.pageIndicator(
@@ -374,14 +372,14 @@ export function RegistrosSection({
                                                                 onClick={event =>
                                                                     handlePageNavigate(event, pagination.page - 1)
                                                                 }
-                                                                className="inline-flex min-h-11 items-center border border-rule bg-surface px-3.5 text-[13px] font-semibold text-ink no-underline transition-colors hover:border-rule-strong hover:bg-paper"
+                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold text-ink no-underline"
                                                             >
                                                                 {copy.registros.previousPage}
                                                             </a>
                                                         ) : (
                                                             <span
                                                                 aria-disabled="true"
-                                                                className="inline-flex min-h-11 items-center border border-rule bg-paper px-3.5 text-[13px] font-semibold text-muted opacity-50"
+                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold"
                                                             >
                                                                 {copy.registros.previousPage}
                                                             </span>
@@ -405,10 +403,10 @@ export function RegistrosSection({
                                                                         entry === pagination.page ? "page" : undefined
                                                                     }
                                                                     onClick={event => handlePageNavigate(event, entry)}
-                                                                    className={`tnum inline-flex min-h-11 min-w-11 items-center justify-center border px-3 text-[13px] no-underline transition-colors ${
+                                                                    className={`tnum neu-press inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[13px] no-underline ${
                                                                         entry === pagination.page
-                                                                            ? "border-accent bg-accent font-bold text-on-accent"
-                                                                            : "border-rule bg-surface font-semibold text-ink hover:border-rule-strong hover:bg-paper"
+                                                                            ? "font-bold"
+                                                                            : "font-semibold text-ink"
                                                                     }`}
                                                                 >
                                                                     {entry}
@@ -426,14 +424,14 @@ export function RegistrosSection({
                                                                 onClick={event =>
                                                                     handlePageNavigate(event, pagination.page + 1)
                                                                 }
-                                                                className="inline-flex min-h-11 items-center border border-rule bg-surface px-3.5 text-[13px] font-semibold text-ink no-underline transition-colors hover:border-rule-strong hover:bg-paper"
+                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold text-ink no-underline"
                                                             >
                                                                 {copy.registros.nextPage}
                                                             </a>
                                                         ) : (
                                                             <span
                                                                 aria-disabled="true"
-                                                                className="inline-flex min-h-11 items-center border border-rule bg-paper px-3.5 text-[13px] font-semibold text-muted opacity-50"
+                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold"
                                                             >
                                                                 {copy.registros.nextPage}
                                                             </span>

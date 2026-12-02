@@ -134,6 +134,7 @@ export function CalendarHeatmap({
                     y={1}
                     width={10}
                     height={10}
+                    rx={2.5}
                     fill={CHART_TOKENS.surface}
                     stroke={CHART_TOKENS.rule}
                     strokeWidth={0.75}
@@ -145,6 +146,7 @@ export function CalendarHeatmap({
                         y={1}
                         width={10}
                         height={10}
+                        rx={2.5}
                         fill={colorToken}
                         fillOpacity={LEVEL_OPACITIES[lvl]}
                     />
@@ -303,6 +305,7 @@ export function CalendarHeatmap({
                                             y={cy}
                                             width={cellSize}
                                             height={cellSize}
+                                            rx={cellSize / 4}
                                             fill={fill}
                                             fillOpacity={fillOpacity}
                                             stroke={

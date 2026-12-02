@@ -26,27 +26,31 @@ const statusVariant = status === "session_expired" ? "error" : status === "logge
         {copy.common.skipToContent}
     </a>
 
-    <header class="border-rule border-b py-4">
-        <div class="swiss-container flex items-center justify-between gap-4">
-            <div class="inline-flex items-center gap-2.5">
-                <BrandMark />
-                <span class="text-ink text-[15px] font-bold tracking-[-0.03em]">{copy.nav.brand}</span>
+    <header class="pt-6 lg:pt-8">
+        <div class="page-container flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-3">
+                <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
+                    <BrandMark />
+                </span>
+                <span class="text-ink text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
                 <span class="text-muted text-[13px] font-medium">/ {copy.nav.brandScope}</span>
             </div>
             <span class="text-muted text-[12px] font-medium">{copy.auth.sectionMeta}</span>
         </div>
     </header>
 
-    <main id="main" tabindex="-1" class="swiss-container flex flex-1 items-start py-12 lg:py-20">
-        <div class="swiss-grid w-full gap-y-10">
+    <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-12 lg:py-20">
+        <div class="layout-grid w-full items-center gap-y-12">
             <div class="col-span-12 lg:col-span-5">
                 <SectionHeader number="00" title={copy.auth.section} meta={copy.nav.brand} as="div" />
-                <h1 class="text-ink text-display m-0 leading-[0.92] font-semibold tracking-[-0.06em]">{heading}</h1>
-                <p class="text-muted mt-5 mb-0 max-w-sm text-[17px] leading-snug font-medium">{copy.auth.subtitle}</p>
+                <h1 class="text-ink text-display m-0 leading-[1.05] font-semibold tracking-[-0.03em]">{heading}</h1>
+                <p class="text-muted mt-5 mb-0 max-w-sm text-[17px] leading-relaxed font-normal">
+                    {copy.auth.subtitle}
+                </p>
             </div>
 
             <div class="col-span-12 lg:col-span-5 lg:col-start-8">
-                <div class="border-rule-strong border-t-2 pt-6">
+                <div class="neu-card">
                     {statusMessage && (
                         <div class="mb-6">
                             <Toast message={statusMessage} variant={statusVariant} />
@@ -58,8 +62,8 @@ const statusVariant = status === "session_expired" ? "error" : status === "logge
         </div>
     </main>
 
-    <footer class="border-rule mt-auto border-t py-5">
-        <div class="swiss-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
+    <footer class="mt-auto py-8">
+        <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
             <span>{copy.auth.privateNotice}</span>
             <span>{copy.nav.footerMeta}</span>
         </div>

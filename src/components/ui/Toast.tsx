@@ -12,10 +12,10 @@ export interface ToastProps {
     className?: string;
 }
 
-const VARIANT_CLASSES: Record<ToastVariant, string> = {
-    info: "border-l-(--color-rule-strong) text-ink",
-    success: "border-l-(--color-accent) text-ink",
-    error: "border-l-(--color-danger) text-ink",
+const DOT_CLASSES: Record<ToastVariant, string> = {
+    info: "bg-muted",
+    success: "bg-accent",
+    error: "bg-danger",
 };
 
 const LABEL_CLASSES: Record<ToastVariant, string> = {
@@ -60,23 +60,24 @@ export function Toast({ message, variant = "info", onDismiss, className = "" }: 
             ref={containerRef}
             role={role}
             aria-live={live}
-            className={`flex items-start justify-between gap-4 border border-l-4 border-rule bg-surface px-4 py-3.5 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+            className={`neu-raised-sm flex items-start justify-between gap-4 rounded-row py-3.5 pr-3 pl-5 text-ink ${className}`.trim()}
         >
-            <div>
-                <p className={`m-0 text-[11px] font-bold tracking-[0.03em] uppercase ${LABEL_CLASSES[variant]}`}>
-                    {copy.common.toastLabels[variant]}
-                </p>
-                <p className="mt-0.5 mb-0 text-[14px] leading-snug font-medium text-ink">{message}</p>
+            <div className="flex items-start gap-3">
+                <span aria-hidden="true" className={`mt-1 h-2 w-2 shrink-0 rounded-full ${DOT_CLASSES[variant]}`} />
+                <div>
+                    <p className={`eyebrow m-0 ${LABEL_CLASSES[variant]}`}>{copy.common.toastLabels[variant]}</p>
+                    <p className="mt-1 mb-0 text-[14px] leading-snug font-medium text-ink">{message}</p>
+                </div>
             </div>
             {onDismiss && (
                 <button
                     type="button"
                     onClick={onDismiss}
                     aria-label={copy.common.close}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center border-0 bg-transparent text-muted hover:text-ink"
+                    className="neu-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 text-ink"
                 >
                     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.8" />
+                        <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                     </svg>
                 </button>
             )}

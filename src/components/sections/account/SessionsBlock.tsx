@@ -154,7 +154,7 @@ export function SessionsBlock({ hydrated, sessions, loading, loadError, onReload
             : text.logoutAllDescription;
 
     return (
-        <section>
+        <section className="neu-card">
             <SectionHeader number="02" title={text.title} meta={text.count(sessions.length)} />
 
             {notice && (
@@ -183,7 +183,7 @@ export function SessionsBlock({ hydrated, sessions, loading, loadError, onReload
                 </div>
             )}
 
-            <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-rule pt-5">
+            <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-4 pt-5">
                 <Button variant="secondary" disabled={!hydrated} onClick={() => open({ kind: "logoutAll" })}>
                     {text.logoutAll}
                 </Button>

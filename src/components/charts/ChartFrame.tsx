@@ -52,7 +52,7 @@ export function ChartFrame({
 
     return (
         <figure
-            className={`w-full border-t border-(--color-rule) pt-3 text-(--color-ink) ${className ?? ""}`}
+            className={`m-0 w-full text-(--color-ink) ${className ?? ""}`}
             aria-busy={effectiveStatus === "loading" ? "true" : undefined}
         >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -75,7 +75,7 @@ export function ChartFrame({
                             onClick={() => setShowTable(prev => !prev)}
                             aria-pressed={showTable}
                             aria-controls={tableId}
-                            className="inline-flex min-h-11 cursor-pointer items-center border border-(--color-rule) bg-(--color-surface) px-2.5 py-1 text-xs font-semibold text-(--color-ink) transition-colors duration-150 hover:border-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none"
+                            className="neu-press inline-flex min-h-11 cursor-pointer items-center rounded-full border-0 px-4 py-1 text-xs font-semibold text-(--color-ink)"
                         >
                             {showTable ? copy.charts.viewChart : copy.charts.viewTable}
                         </button>
@@ -98,7 +98,7 @@ export function ChartFrame({
             {effectiveStatus === "loading" && !hasData ? (
                 <div
                     role="status"
-                    className="flex min-h-48 items-center justify-start border border-(--color-rule) bg-(--color-surface) px-5 py-8 text-xs font-medium text-(--color-muted)"
+                    className="neu-inset-sm flex min-h-48 items-center justify-start rounded-row px-6 py-8 text-xs font-medium text-(--color-muted)"
                 >
                     {copy.charts.loading}
                 </div>
@@ -138,11 +138,8 @@ export function ChartFrame({
                     >
                         {children}
                     </div>
-                    <div
-                        id={tableId}
-                        className={showTable ? "block overflow-x-auto border-t border-(--color-rule) pt-1" : "sr-only"}
-                    >
-                        <table className="w-full border-collapse text-left text-xs tabular-nums">
+                    <div id={tableId} className={showTable ? "block overflow-x-auto pt-1" : "sr-only"}>
+                        <table className="data-table text-left text-xs tabular-nums">
                             <caption className="sr-only">{title}</caption>
                             <thead>
                                 <tr>
@@ -150,7 +147,7 @@ export function ChartFrame({
                                         <th
                                             key={col.key}
                                             scope="col"
-                                            className={`border-b border-(--color-ink) px-2 py-2 text-[11px] font-semibold tracking-wider text-(--color-muted) uppercase ${
+                                            className={`px-2 py-2 ${
                                                 col.align === "right" ? "text-right" : "text-left"
                                             }`}
                                         >
@@ -161,11 +158,11 @@ export function ChartFrame({
                             </thead>
                             <tbody>
                                 {tableRows.map(row => (
-                                    <tr key={row.id} className="border-b border-(--color-rule)">
+                                    <tr key={row.id}>
                                         {tableColumns.map(col => (
                                             <td
                                                 key={col.key}
-                                                className={`px-2 py-2 text-(--color-ink) ${
+                                                className={`px-2 py-2 text-xs text-(--color-ink) ${
                                                     col.align === "right" ? "text-right" : "text-left"
                                                 }`}
                                             >

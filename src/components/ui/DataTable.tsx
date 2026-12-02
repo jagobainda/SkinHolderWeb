@@ -93,7 +93,7 @@ export function DataTable<T>({
         return <>{emptyState}</>;
     }
 
-    const tableClass = stackedMobile ? "swiss-table swiss-table-stacked" : "swiss-table";
+    const tableClass = stackedMobile ? "data-table data-table-stacked" : "data-table";
 
     return (
         <div className={`w-full overflow-x-auto ${className}`.trim()}>

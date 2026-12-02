@@ -401,7 +401,7 @@ export function RegistroDetailSection({
             {detail && (
                 <section
                     aria-busy={detailStatus === "loading" ? "true" : undefined}
-                    className={`mb-10 ${
+                    className={`neu-card mb-10 ${
                         detailStatus === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
@@ -417,7 +417,7 @@ export function RegistroDetailSection({
                         }
                     />
 
-                    <div className="swiss-grid gap-y-4">
+                    <div className="layout-grid gap-y-5">
                         {visibleMarkets.map(m => {
                             const marketChange = attribution?.baseline
                                 ? (attribution.markets[m]?.totalChange ?? null)
@@ -460,7 +460,7 @@ export function RegistroDetailSection({
 
             <section
                 aria-busy={attributionStatus === "loading" ? "true" : undefined}
-                className={`mb-10 ${
+                className={`neu-card mb-10 ${
                     attributionStatus === "loading"
                         ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                         : ""
@@ -493,7 +493,7 @@ export function RegistroDetailSection({
                 <form
                     method="get"
                     action={`/registros/${registroId}`}
-                    className="mb-6 grid grid-cols-1 gap-4 border-b border-rule pb-5 md:grid-cols-12 md:items-end"
+                    className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
                 >
                     {market !== "all" && <input type="hidden" name="market" value={market} />}
                     <div className="md:col-span-6 lg:col-span-5">
@@ -514,7 +514,7 @@ export function RegistroDetailSection({
                         <div className="md:col-span-3">
                             <button
                                 type="submit"
-                                className="inline-flex min-h-11 items-center border border-rule-strong bg-surface px-4 text-[13px] font-semibold text-ink hover:bg-paper"
+                                className="neu-press inline-flex min-h-11 items-center rounded-control border-0 px-5 text-[13px] font-semibold text-ink"
                             >
                                 {copy.common.confirm}
                             </button>
@@ -525,7 +525,7 @@ export function RegistroDetailSection({
                 <form
                     method="get"
                     action={`/registros/${registroId}`}
-                    className="mb-6 grid grid-cols-1 gap-4 border-b border-rule pb-5 md:grid-cols-12 md:items-end"
+                    className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
                 >
                     {market !== "all" && <input type="hidden" name="market" value={market} />}
                     <div className="md:col-span-6 lg:col-span-5">
@@ -587,13 +587,13 @@ export function RegistroDetailSection({
                                         : copy.registros.detail.noComparableTotals;
 
                                 return (
-                                    <div key={m} className="border-t border-rule pt-5">
+                                    <div key={m} className="pt-5">
                                         <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
                                             <MarketLabel market={m} />
                                             {marketAttr && (
                                                 <dl className="tnum m-0 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
                                                     <div>
-                                                        <dt className="text-[11px] font-bold tracking-[0.02em] text-muted uppercase">
+                                                        <dt className="eyebrow">
                                                             {copy.registros.detail.metricTotalChange}
                                                         </dt>
                                                         <dd className="m-0 mt-0.5 flex items-center gap-2">
@@ -620,7 +620,7 @@ export function RegistroDetailSection({
                                                         </dd>
                                                     </div>
                                                     <div>
-                                                        <dt className="text-[11px] font-bold tracking-[0.02em] text-muted uppercase">
+                                                        <dt className="eyebrow">
                                                             {copy.registros.detail.metricEstimatedContributions}{" "}
                                                             <ApproxIndicator
                                                                 reason={
@@ -636,7 +636,7 @@ export function RegistroDetailSection({
                                                         </dd>
                                                     </div>
                                                     <div>
-                                                        <dt className="text-[11px] font-bold tracking-[0.02em] text-muted uppercase">
+                                                        <dt className="eyebrow">
                                                             {copy.registros.detail.metricResidual}{" "}
                                                             <ApproxIndicator
                                                                 reason={
@@ -669,9 +669,7 @@ export function RegistroDetailSection({
                                                 height={320}
                                             />
                                         ) : (
-                                            <p className="m-0 border border-rule bg-surface px-4 py-4 text-[13px] text-muted">
-                                                {missingMessage}
-                                            </p>
+                                            <p className="neu-note text-[13px] text-muted">{missingMessage}</p>
                                         )}
                                     </div>
                                 );
@@ -679,9 +677,7 @@ export function RegistroDetailSection({
                         </div>
 
                         <div>
-                            <h3 className="mb-3 text-[13px] font-bold tracking-[0.02em] text-muted uppercase">
-                                {copy.registros.detail.attributionTableTitle}
-                            </h3>
+                            <h3 className="eyebrow mb-3">{copy.registros.detail.attributionTableTitle}</h3>
                             <DataTable
                                 key={`attr-${market}-${attribution.baseline.registroId}`}
                                 columns={attributionColumns}
@@ -708,11 +704,11 @@ export function RegistroDetailSection({
             {detail && (
                 <section
                     aria-busy={detailStatus === "loading" ? "true" : undefined}
-                    className={
+                    className={`neu-card ${
                         detailStatus === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
-                    }
+                    }`}
                 >
                     <SectionHeader
                         number="03"

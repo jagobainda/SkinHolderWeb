@@ -6,7 +6,7 @@ Accepted.
 
 ## Context
 
-SkinHolderWeb applies Apple Motion behavior over a Swiss Design visual language: immediate visual feedback on press, critically damped springs (`ζ = 1`, zero bounce) for reversible transitions (`SegmentedControl` indicator, `<dialog>` panels, `Toast`), velocity-preserving mid-flight retargeting, reactive `prefers-reduced-motion`, and clean teardown on React unmount.
+SkinHolderWeb applies Apple Motion behavior over its visual language: immediate visual feedback on press, critically damped springs (`ζ = 1`, zero bounce) for reversible transitions (`SegmentedControl` indicator, `<dialog>` panels, `Toast`), velocity-preserving mid-flight retargeting, reactive `prefers-reduced-motion`, and clean teardown on React unmount.
 
 The project scaffold pre-installed `animejs@5.0.0`. Inspection of its installed modules revealed two structural mismatches with Apple Motion's requirements:
 
@@ -20,7 +20,7 @@ Implement a self-contained, zero-dependency second-order analytical spring solve
 
 - Each `Spring` instance holds only its own state (`value`, `target`, `velocity`, `frame`), runs no global loop, stops `requestAnimationFrame` immediately at rest, and exposes `dispose()` for React `useEffect` cleanup and Astro `pagehide` handlers.
 - Retargeting via `spring.to(nextTarget)` preserves both current position and instantaneous velocity.
-- All UI springs default to critically damped (`damping = 1`, `frequency = 26–28 rad/s`) so motion matches Swiss restraint with zero overshoot.
+- All UI springs default to critically damped (`damping = 1`, `frequency = 26–28 rad/s`) so motion stays restrained with zero overshoot.
 - Reactive `matchMedia("(prefers-reduced-motion: reduce)")` listeners call `spring.finish()` on active springs immediately if the user changes OS preference mid-transition.
 - Remove `animejs` from `package.json` and update `.claude/skills/astro-implement/SKILL.md` to reference `src/lib/motion/` instead.
 

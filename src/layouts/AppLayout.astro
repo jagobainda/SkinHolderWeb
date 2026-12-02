@@ -28,12 +28,14 @@ function isNavActive(href: string, current: string): boolean {
         {copy.common.skipToContent}
     </a>
 
-    <header class="border-rule bg-paper border-b">
-        <div class="swiss-container">
-            <div class="flex min-h-14 items-center justify-between gap-4 py-3">
-                <a href="/" class="text-ink inline-flex items-center gap-2.5 no-underline">
-                    <BrandMark />
-                    <span class="text-[15px] font-bold tracking-[-0.03em]">{copy.nav.brand}</span>
+    <header>
+        <div class="page-container pt-6 lg:pt-8">
+            <div class="flex min-h-14 items-center justify-between gap-4">
+                <a href="/" class="text-ink inline-flex items-center gap-3 no-underline">
+                    <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
+                        <BrandMark />
+                    </span>
+                    <span class="text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
                     <span class="text-muted text-[13px] font-medium">/ {copy.nav.brandScope}</span>
                 </a>
 
@@ -56,7 +58,7 @@ function isNavActive(href: string, current: string): boolean {
                     <form method="post" action="/auth/logout">
                         <button
                             type="submit"
-                            class="border-rule text-ink hover:border-rule-strong hover:bg-surface inline-flex min-h-11 items-center border px-3.5 text-[13px] font-semibold transition-colors"
+                            class="neu-press text-ink rounded-control inline-flex min-h-11 items-center border-0 px-5 text-[13px] font-semibold"
                         >
                             {copy.nav.logout}
                         </button>
@@ -68,17 +70,22 @@ function isNavActive(href: string, current: string): boolean {
                     id="mobile-nav-trigger"
                     aria-expanded="false"
                     aria-controls="mobile-nav-dialog"
-                    class="border-rule text-ink hover:border-rule-strong hover:bg-surface inline-flex min-h-11 items-center gap-2 border px-3.5 text-[13px] font-semibold lg:hidden"
+                    class="neu-press text-ink rounded-control inline-flex min-h-11 items-center gap-2 border-0 px-4 text-[13px] font-semibold lg:hidden"
                 >
                     <span>{copy.nav.openMenu}</span>
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.8"></path>
+                        <path
+                            d="M2 4H14M2 8H14M2 12H14"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        ></path>
                     </svg>
                 </button>
             </div>
 
-            <nav aria-label={copy.nav.primaryNavLabel} class="border-rule hidden border-t lg:block">
-                <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
+            <nav aria-label={copy.nav.primaryNavLabel} class="mt-6 hidden lg:block">
+                <ul class="neu-raised-sm rounded-row m-0 flex list-none flex-wrap gap-1 p-1.5">
                     {NAV_ITEMS.map(item => {
                         const active = isNavActive(item.href, activeHref);
                         return (
@@ -87,13 +94,15 @@ function isNavActive(href: string, current: string): boolean {
                                     href={item.href}
                                     aria-current={active ? "page" : undefined}
                                     class:list={[
-                                        "inline-flex min-h-11 items-center gap-1.5 border-b-2 text-[13px] no-underline transition-colors",
+                                        "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] no-underline transition-[box-shadow,color] duration-200 ease-out xl:px-4",
                                         active
-                                            ? "border-accent text-ink font-bold"
-                                            : "text-muted hover:text-ink border-transparent font-medium",
+                                            ? "neu-inset-sm text-accent font-bold"
+                                            : "text-ink hover:text-accent font-medium",
                                     ]}
                                 >
-                                    <span class="tnum text-[11px] font-bold">{item.number}</span>
+                                    <span class:list={["tnum text-[11px] font-bold", active ? "" : "text-muted"]}>
+                                        {item.number}
+                                    </span>
                                     <span>{item.label}</span>
                                 </a>
                             </li>
@@ -107,27 +116,32 @@ function isNavActive(href: string, current: string): boolean {
     <dialog
         id="mobile-nav-dialog"
         aria-labelledby="mobile-nav-title"
-        class="fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto border-x-0 border-t-2 border-b-0 border-t-(--color-rule-strong)"
+        class="rounded-t-card fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-b-none"
     >
-        <div class="swiss-container py-5">
-            <div class="border-rule mb-4 flex items-center justify-between border-b pb-3">
-                <span id="mobile-nav-title" class="text-muted text-[12px] font-bold tracking-[0.03em] uppercase">
+        <div class="page-container py-6">
+            <div class="mb-5 flex items-center justify-between">
+                <span id="mobile-nav-title" class="eyebrow">
                     {copy.nav.menuTitle}
                 </span>
                 <button
                     type="button"
                     id="mobile-nav-close"
-                    class="border-rule text-ink hover:border-rule-strong inline-flex min-h-11 items-center gap-2 border px-3 text-[13px] font-semibold"
+                    class="neu-press text-ink rounded-control inline-flex min-h-11 items-center gap-2 border-0 px-4 text-[13px] font-semibold"
                 >
                     <span>{copy.nav.closeMenu}</span>
                     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                        <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.8"></path>
+                        <path
+                            d="M2 2L12 12M12 2L2 12"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        ></path>
                     </svg>
                 </button>
             </div>
 
             {(username || formattedLastRegistro) && (
-                <div class="border-rule text-muted tnum mb-4 flex flex-wrap gap-x-6 gap-y-1 border-b pb-3 text-[12px]">
+                <div class="text-muted tnum mb-5 flex flex-wrap gap-x-6 gap-y-1 text-[12px]">
                     {username && (
                         <span>
                             {copy.nav.userLabel}: <strong class="text-ink font-semibold">{username}</strong>
@@ -142,24 +156,28 @@ function isNavActive(href: string, current: string): boolean {
             )}
 
             <nav aria-label={copy.nav.primaryNavLabel}>
-                <ul class="m-0 grid list-none gap-0 p-0">
+                <ul class="m-0 grid list-none gap-3 p-0">
                     {NAV_ITEMS.map(item => {
                         const active = isNavActive(item.href, activeHref);
                         return (
-                            <li class="border-rule border-b">
+                            <li>
                                 <a
                                     href={item.href}
                                     aria-current={active ? "page" : undefined}
                                     class:list={[
-                                        "flex min-h-11 items-center justify-between py-2.5 text-[15px] no-underline",
-                                        active ? "text-accent font-bold" : "text-ink font-medium",
+                                        "rounded-row flex min-h-12 items-center justify-between px-5 py-2.5 text-[15px] no-underline",
+                                        active
+                                            ? "neu-inset-sm text-accent font-bold"
+                                            : "neu-press text-ink font-medium",
                                     ]}
                                 >
                                     <span class="inline-flex items-baseline gap-3">
                                         <span class="tnum text-muted text-[12px] font-bold">{item.number}</span>
                                         <span>{item.label}</span>
                                     </span>
-                                    {active && <span aria-hidden="true" class="bg-accent inline-block h-2 w-2" />}
+                                    {active && (
+                                        <span aria-hidden="true" class="bg-accent inline-block h-2 w-2 rounded-full" />
+                                    )}
                                 </a>
                             </li>
                         );
@@ -167,10 +185,10 @@ function isNavActive(href: string, current: string): boolean {
                 </ul>
             </nav>
 
-            <form method="post" action="/auth/logout" class="mt-5">
+            <form method="post" action="/auth/logout" class="mt-6">
                 <button
                     type="submit"
-                    class="border-rule-strong text-ink hover:bg-paper inline-flex min-h-11 w-full items-center justify-center border px-4 text-[14px] font-semibold"
+                    class="neu-press text-ink rounded-control inline-flex min-h-12 w-full items-center justify-center border-0 px-4 text-[14px] font-semibold"
                 >
                     {copy.nav.logout}
                 </button>
@@ -178,12 +196,12 @@ function isNavActive(href: string, current: string): boolean {
         </div>
     </dialog>
 
-    <main id="main" tabindex="-1" class="swiss-container flex-1 py-8 lg:py-10">
+    <main id="main" tabindex="-1" class="page-container flex-1 py-10 lg:py-14">
         <slot />
     </main>
 
-    <footer class="border-rule mt-auto border-t py-5">
-        <div class="swiss-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
+    <footer class="mt-auto py-8">
+        <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
             <span>{copy.nav.brand}</span>
             <span>{copy.nav.footerMeta}</span>
         </div>

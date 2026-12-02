@@ -240,8 +240,10 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
             )}
 
             {data && (registro || liquidationRows.length > 0) && (
-                <div className={`space-y-14 transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}>
-                    <section aria-label={text.liquidation.title}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${loading ? "opacity-60" : "opacity-100"}`}
+                >
+                    <section className="neu-card" aria-label={text.liquidation.title}>
                         <SectionHeader
                             number={text.liquidation.number}
                             title={text.liquidation.title}
@@ -254,7 +256,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                 </>
                             }
                         />
-                        <div className="swiss-grid gap-y-6">
+                        <div className="layout-grid gap-y-6">
                             {liquidationRows.map(row => (
                                 <div key={row.market} className="col-span-12 md:col-span-6 lg:col-span-4">
                                     <MarketLabel market={row.market} />
@@ -307,14 +309,14 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                     </section>
 
                     {registro && (
-                        <section aria-label={text.winners.title}>
+                        <section className="neu-card" aria-label={text.winners.title}>
                             <SectionHeader
                                 number={text.winners.number}
                                 title={text.winners.title}
                                 meta={<RegistroRef registro={registro} />}
                             />
                             {compares ? (
-                                <div className="swiss-grid gap-y-2">
+                                <div className="layout-grid gap-y-5">
                                     <div className="col-span-12 md:col-span-6">
                                         <Kpi
                                             size="hero"
@@ -351,13 +353,13 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                     )}
 
                     {registro && compares && (
-                        <section aria-label={text.history.title}>
+                        <section className="neu-card" aria-label={text.history.title}>
                             <SectionHeader
                                 number={text.history.number}
                                 title={text.history.title}
                                 meta={`${formatInteger(data.history.length)} ${text.history.points}`}
                             />
-                            <div className="swiss-grid gap-y-10">
+                            <div className="layout-grid gap-y-10">
                                 <div className="col-span-12 lg:col-span-6">
                                     <LineChart
                                         title={text.history.spreadChartTitle}
@@ -389,7 +391,7 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                                 </div>
                             </div>
                             {historyRows.length > 0 && (
-                                <details className="mt-8 border-t border-rule pt-4">
+                                <details className="mt-8 pt-4">
                                     <summary className="min-h-11 cursor-pointer py-2 text-[14px] font-semibold text-ink">
                                         {text.showDetail(historyRows.length)}
                                     </summary>
@@ -406,13 +408,13 @@ export function MarketsSection({ initialMarkets, initialQuery, initialError = nu
                     )}
 
                     {registro && compares && (
-                        <section aria-label={text.topSpreads.title}>
+                        <section className="neu-card" aria-label={text.topSpreads.title}>
                             <SectionHeader
                                 number={text.topSpreads.number}
                                 title={text.topSpreads.title}
                                 meta={<RegistroRef registro={registro} />}
                             />
-                            <div className="swiss-grid gap-y-10">
+                            <div className="layout-grid gap-y-10">
                                 <div className="col-span-12 lg:col-span-6">
                                     <BarChart
                                         title={text.topSpreads.chartTitle}

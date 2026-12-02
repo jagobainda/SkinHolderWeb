@@ -144,7 +144,9 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
             />
 
             {activity && (
-                <div className={`space-y-12 transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}>
+                <div
+                    className={`space-y-10 transition-opacity lg:space-y-12 ${isLoading ? "opacity-60" : "opacity-100"}`}
+                >
                     <RegistrosBlocks
                         activity={activity}
                         fullHistory={fullHistory}
@@ -156,7 +158,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                         bounds={bounds}
                     />
 
-                    <section>
+                    <section className="neu-card">
                         <SectionHeader
                             number={activity.months.length === 0 ? "02" : "04"}
                             title={text.sessions.title}
@@ -167,9 +169,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                         ) : (
                             <div className="space-y-10">
                                 <div>
-                                    <h3 className="mt-0 mb-3 text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
-                                        {text.sessions.byClientTitle}
-                                    </h3>
+                                    <h3 className="eyebrow mt-0 mb-3">{text.sessions.byClientTitle}</h3>
                                     <DataTable
                                         columns={byClientColumns}
                                         rows={activity.sessions.byClient}
@@ -178,9 +178,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
                                     />
                                 </div>
                                 <div>
-                                    <h3 className="mt-0 mb-3 text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
-                                        {text.sessions.byDeviceTitle}
-                                    </h3>
+                                    <h3 className="eyebrow mt-0 mb-3">{text.sessions.byDeviceTitle}</h3>
                                     <DataTable
                                         columns={byDeviceColumns}
                                         rows={activity.sessions.byClientAndDevice}
@@ -231,7 +229,7 @@ function RegistrosBlocks({
 }: RegistrosBlocksProps) {
     if (activity.months.length === 0) {
         return (
-            <section>
+            <section className="neu-card">
                 <SectionHeader number="01" title={text.summary.title} />
                 <EmptyState
                     title={fullHistory ? text.empty.noHistoryTitle : text.empty.noRangeTitle}
@@ -258,16 +256,16 @@ function RegistrosBlocks({
 
     return (
         <>
-            <section>
+            <section className="neu-card">
                 <SectionHeader number="01" title={text.summary.title} />
-                <div className="swiss-grid">
+                <div className="layout-grid gap-y-5">
                     <Kpi
                         className="col-span-12 lg:col-span-4"
                         size="hero"
                         label={text.summary.registros}
                         value={formatInteger(summary.registroCount)}
                     />
-                    <div className="col-span-12 grid gap-x-5 sm:grid-cols-2 lg:col-span-8">
+                    <div className="col-span-12 grid gap-5 sm:grid-cols-2 lg:col-span-8">
                         <Kpi label={text.summary.activeDays} value={formatInteger(summary.activeDays)} />
                         <Kpi label={text.summary.activeMonths} value={formatInteger(summary.activeMonths)} />
                         <Kpi
@@ -304,7 +302,7 @@ function RegistrosBlocks({
                 </div>
             </section>
 
-            <section>
+            <section className="neu-card">
                 <SectionHeader number="02" title={text.months.section} />
                 <BarChart
                     title={text.months.title}
@@ -316,7 +314,7 @@ function RegistrosBlocks({
                 />
             </section>
 
-            <section>
+            <section className="neu-card">
                 <SectionHeader number="03" title={text.calendar.section} />
                 <CalendarHeatmap
                     title={text.calendar.title}

@@ -12,16 +12,15 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-    primary:
-        "bg-accent text-on-accent border border-accent hover:bg-accent-strong hover:border-accent-strong hover:text-on-accent disabled:opacity-50",
-    secondary: "bg-surface text-ink border border-rule-strong hover:bg-paper disabled:opacity-50",
-    ghost: "bg-transparent text-ink border border-rule hover:border-rule-strong hover:bg-surface disabled:opacity-50",
-    danger: "bg-danger-strong text-on-danger border border-danger-strong hover:bg-danger hover:border-danger hover:text-on-accent disabled:opacity-50",
+    primary: "neu-press text-accent font-bold",
+    secondary: "neu-press text-ink font-semibold",
+    ghost: "neu-press text-muted font-semibold hover:text-ink",
+    danger: "neu-press text-danger font-bold",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-    sm: "min-h-11 px-3.5 text-[13px]",
-    md: "min-h-11 px-5 py-2.5 text-[14px]",
+    sm: "min-h-11 px-4 text-[13px]",
+    md: "min-h-12 px-6 py-2.5 text-[15px]",
 };
 
 export function Button({
@@ -43,7 +42,7 @@ export function Button({
             type={type}
             disabled={isDisabled}
             aria-busy={loading || undefined}
-            className={`inline-flex items-center justify-center gap-2 rounded-none font-semibold tracking-[-0.01em] transition-colors ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${widthClass} ${className}`.trim()}
+            className={`inline-flex items-center justify-center gap-2 rounded-control border-0 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${widthClass} ${className}`.trim()}
             {...rest}
         >
             {children}

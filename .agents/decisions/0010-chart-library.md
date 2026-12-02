@@ -12,7 +12,7 @@ The stack enforces four constraints that rule out most off-the-shelf React chart
 
 - Complete SVG output during SSR (`renderToString`) without relying on client-side `ResizeObserver` containers that render an empty `0x0` box on the server.
 - Strict Content Security Policy without inline `style` attributes in SSR HTML, styling marks through SVG presentation attributes and CSS custom properties (`var(--color-*)`).
-- Exact Swiss Design geometry (zero border radius, no shadows, 1 px solid gridlines, 2 px baseline rule, 11 px tabular labels) and native accessibility (`role="img"`, `<title>`, `<desc>`, keyboard navigation, `aria-live="polite"` readouts, and an accessible HTML table twin).
+- Exact control over chart geometry (gridlines, baseline rule, corner radii, 11 px tabular labels) and native accessibility (`role="img"`, `<title>`, `<desc>`, keyboard navigation, `aria-live="polite"` readouts, and an accessible HTML table twin).
 - Small client JavaScript footprint for React 19 islands.
 
 Benchmark measurements (`esbuild`, minified ESM with React externalized, React 19.3.1 SSR) on a comparable line and bar workload:
@@ -34,4 +34,4 @@ The server renders each SVG with a default `viewBox` width. After hydration, a `
 - Every chart renders a complete, responsive `<svg viewBox>` on the server with zero inline `style` attributes and full CSS variable resolution.
 - Until an island hydrates, its chart scales with the default `viewBox`. Scales, ticks and label density are then recomputed for the measured width.
 - Client chart bundle stays near 15 KB gzip for the math layer and has zero React peer-dependency friction across React 19 updates.
-- All chart chrome, Swiss Design geometry, keyboard navigation, and accessible table twins live in one owned layer (`src/components/charts/`) that we maintain and test directly.
+- All chart chrome and geometry, keyboard navigation, and accessible table twins live in one owned layer (`src/components/charts/`) that we maintain and test directly.

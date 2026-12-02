@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted.
+Accepted. The neumorphic surface built on this palette is described in [0014](0014-dark-neumorphic-surface.md).
 
 ## Context
 

@@ -15,7 +15,8 @@ export function ArrowLink({ href, children, accent = false, back = false, classN
                 d={back ? "M12 7H2M6 3L2 7L6 11" : "M3 11L11 3M5 3H11V9"}
                 stroke="currentColor"
                 strokeWidth="1.8"
-                strokeLinecap="square"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 fill="none"
             />
         </svg>
@@ -28,7 +29,7 @@ export function ArrowLink({ href, children, accent = false, back = false, classN
             {...rest}
         >
             {back && icon}
-            <span className="border-b-[1.5px] border-current pb-0.5">{children}</span>
+            <span className="underline decoration-[1.5px] underline-offset-4">{children}</span>
             {!back && icon}
         </a>
     );

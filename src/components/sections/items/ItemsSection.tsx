@@ -546,7 +546,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         </p>
                     )}
 
-                    <section className="mb-10">
+                    <section className="neu-card mb-10">
                         <SectionHeader
                             number="01"
                             title={copy.items.sectionSummary}
@@ -568,7 +568,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         />
 
                         {!hasRegistro && (
-                            <p className="mb-5 border-l-2 border-accent bg-surface px-4 py-3 text-[13px] text-ink">
+                            <p className="neu-note neu-note-accent mb-5 text-[13px]">
                                 {copy.items.noRegistrosInRangeNotice}
                             </p>
                         )}
@@ -579,7 +579,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             </div>
                         )}
 
-                        <div className="swiss-grid mb-6 gap-y-4">
+                        <div className="layout-grid mb-6 gap-y-5">
                             <div className="col-span-12 sm:col-span-4">
                                 <Kpi label={copy.items.kpiPositions} value={formatInteger(data.holdings.totalCount)} />
                             </div>
@@ -591,10 +591,8 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             </div>
                         </div>
 
-                        <div className="mb-6 border-t border-rule pt-4">
-                            <p className="m-0 mb-3 text-[11px] font-bold tracking-[0.03em] text-muted uppercase">
-                                {copy.items.baselinesTitle}
-                            </p>
+                        <div className="mb-6 pt-4">
+                            <p className="eyebrow m-0 mb-3">{copy.items.baselinesTitle}</p>
                             <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 {(
                                     [
@@ -605,10 +603,8 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                 ).map(([periodKey, label]) => {
                                     const baseline = data.baselines[periodKey];
                                     return (
-                                        <div key={periodKey} className="border-l border-rule pl-3">
-                                            <dt className="text-[11px] font-semibold tracking-[0.02em] text-muted uppercase">
-                                                {label}
-                                            </dt>
+                                        <div key={periodKey} className="neu-inset-sm rounded-chip px-4 py-3">
+                                            <dt className="eyebrow">{label}</dt>
                                             <dd className="tnum m-0 mt-1 text-[14px] text-ink">
                                                 {baseline ? (
                                                     <a
@@ -641,7 +637,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         )}
                     </section>
 
-                    <section>
+                    <section className="neu-card">
                         <SectionHeader
                             number="02"
                             title={copy.items.sectionTable}
@@ -655,7 +651,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             }
                         />
 
-                        <div className="mb-6 grid grid-cols-1 gap-4 border-b border-rule pb-5 md:grid-cols-12 md:items-end">
+                        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
                             <div className="md:col-span-4">
                                 <TextField
                                     label={copy.items.searchLabel}

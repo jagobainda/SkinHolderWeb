@@ -22,8 +22,8 @@ export function Select({ label, options, error, hint, id, className = "", ...res
     const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
     return (
-        <div className="flex flex-col gap-1.5">
-            <label htmlFor={selectId} className="text-[12px] font-semibold tracking-[0.02em] text-muted uppercase">
+        <div className="flex flex-col gap-2">
+            <label htmlFor={selectId} className="eyebrow">
                 {label}
             </label>
             <div className="relative">
@@ -31,9 +31,7 @@ export function Select({ label, options, error, hint, id, className = "", ...res
                     id={selectId}
                     aria-invalid={error ? "true" : undefined}
                     aria-describedby={describedBy}
-                    className={`min-h-11 w-full appearance-none rounded-none border-0 border-b-[1.5px] bg-paper py-2 pr-8 text-[15px] font-medium text-ink transition-colors focus:border-b-[3px] focus:outline-none ${
-                        error ? "border-danger focus:border-danger" : "border-rule-strong focus:border-accent"
-                    } ${className}`.trim()}
+                    className={`neu-field min-h-12 w-full appearance-none py-2 pr-11 pl-5 text-[15px] font-medium text-ink ${className}`.trim()}
                     {...rest}
                 >
                     {options.map(option => (
@@ -41,7 +39,7 @@ export function Select({ label, options, error, hint, id, className = "", ...res
                             key={option.value}
                             value={option.value}
                             disabled={option.disabled}
-                            className="bg-surface text-ink"
+                            className="bg-paper text-ink"
                         >
                             {option.label}
                         </option>
@@ -52,9 +50,16 @@ export function Select({ label, options, error, hint, id, className = "", ...res
                     height="12"
                     viewBox="0 0 12 12"
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-ink"
+                    className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-ink"
                 >
-                    <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.8" fill="none" />
+                    <path
+                        d="M2 4L6 8L10 4"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        fill="none"
+                    />
                 </svg>
             </div>
             {hint && (
