@@ -6,7 +6,6 @@ const pages = defineCollection({
     loader: glob({ pattern: "**/*.json", base: "./src/content/pages" }),
     schema: z.object({
         title: z.string(),
-        heading: z.string(),
         description: z.string(),
     }),
 });

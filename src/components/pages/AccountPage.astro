@@ -1,6 +1,5 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
-import PageHeader from "../ui/PageHeader.astro";
 import type { AuthMeDto, AuthSessionDto, UserInfoDto } from "../../lib/api/types.ts";
 import { copy } from "../../lib/copy.ts";
 import { AccountSection } from "../sections/account/AccountSection.tsx";
@@ -9,14 +8,13 @@ import { SectionHeader } from "../ui/index.ts";
 
 interface Props {
     title: string;
-    heading: string;
     description: string;
     me: AuthMeDto;
     settings: UserInfoDto;
     sessions: AuthSessionDto[];
 }
 
-const { title, heading, description, me, settings, sessions } = Astro.props;
+const { title, description, me, settings, sessions } = Astro.props;
 const text = copy.account.info;
 const details = [
     { label: text.createdAt, value: formatLocalDate(settings.createdAt), wide: false },
@@ -28,8 +26,6 @@ const details = [
 ---
 
 <AppLayout title={title} description={description} activeHref="/cuenta" username={settings.username}>
-    <PageHeader heading={heading} description={description} />
-
     <div class="space-y-10 lg:space-y-12">
         <section class="neu-card">
             <SectionHeader number="01" title={text.title} />

@@ -1,52 +1,47 @@
 ---
-import BrandMark from "../ui/BrandMark.astro";
 import AppLayout from "../../layouts/AppLayout.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { copy } from "../../lib/copy.ts";
+import Breadcrumb from "../ui/Breadcrumb.astro";
 import NotFoundContent from "./NotFoundContent.astro";
 
 interface Props {
     title: string;
-    heading: string;
     description: string;
-    authenticated: boolean;
+    username?: string;
 }
 
-const { title, heading, description, authenticated } = Astro.props;
+const { title, description, username } = Astro.props;
+const authenticated = username !== undefined;
 const targetHref = authenticated ? "/" : "/login";
 const targetLabel = authenticated ? copy.common.notFound.backHome : copy.common.notFound.backLogin;
 ---
 
 {authenticated ? (
-    <AppLayout title={title} description={description} activeHref="">
-        <NotFoundContent heading={heading} targetHref={targetHref} targetLabel={targetLabel} class="py-4 lg:py-10" />
+    <AppLayout
+        title={title}
+        description={description}
+        activeHref=""
+        username={username}
+        detail={copy.common.notFound.section}
+        fit
+    >
+        <div class="flex flex-1 items-center">
+            <NotFoundContent targetHref={targetHref} targetLabel={targetLabel} />
+        </div>
     </AppLayout>
 ) : (
     <BaseLayout title={title} description={description}>
         <a href="#main" class="skip-link">
             {copy.common.skipToContent}
         </a>
-        <header class="pt-6 lg:pt-8">
-            <div class="page-container flex items-center justify-between gap-4">
-                <a href="/login" class="text-ink inline-flex items-center gap-3 no-underline">
-                    <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
-                        <BrandMark />
-                    </span>
-                    <span class="text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
-                </a>
-                <span class="neu-inset-sm text-muted tnum rounded-full px-3 py-1.5 text-[12px] font-bold">
-                    HTTP 404
-                </span>
+        <header>
+            <div class="page-container py-2">
+                <Breadcrumb number="00" label={copy.common.notFound.section} />
             </div>
         </header>
-        <main id="main" tabindex="-1" class="page-container flex flex-1 items-start py-12 lg:py-20">
-            <NotFoundContent heading={heading} targetHref={targetHref} targetLabel={targetLabel} class="w-full" />
+        <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-6">
+            <NotFoundContent targetHref={targetHref} targetLabel={targetLabel} />
         </main>
-        <footer class="mt-auto py-8">
-            <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                <span>{copy.nav.brand}</span>
-                <span>{copy.nav.footerMeta}</span>
-            </div>
-        </footer>
     </BaseLayout>
 )}

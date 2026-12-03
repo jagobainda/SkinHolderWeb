@@ -15,7 +15,7 @@ export interface ConfirmDialogProps {
     variant?: "default" | "danger";
     loading?: boolean;
     confirmDisabled?: boolean;
-    onConfirm: () => void;
+    onConfirm?: () => void;
     onClose: () => void;
     children?: ReactNode;
 }
@@ -185,14 +185,16 @@ export function ConfirmDialog({
                     <Button variant="ghost" onClick={onClose} disabled={loading}>
                         {cancelLabel}
                     </Button>
-                    <Button
-                        variant={variant === "danger" ? "danger" : "primary"}
-                        onClick={onConfirm}
-                        loading={loading}
-                        disabled={confirmDisabled}
-                    >
-                        {confirmLabel}
-                    </Button>
+                    {onConfirm && (
+                        <Button
+                            variant={variant === "danger" ? "danger" : "primary"}
+                            onClick={onConfirm}
+                            loading={loading}
+                            disabled={confirmDisabled}
+                        >
+                            {confirmLabel}
+                        </Button>
+                    )}
                 </div>
             </div>
         </dialog>

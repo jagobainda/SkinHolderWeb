@@ -17,14 +17,7 @@ export type { EmptyStateProps } from "./EmptyState.tsx";
 export { ErrorState } from "./ErrorState.tsx";
 export type { ErrorStateProps } from "./ErrorState.tsx";
 export { FilterBar } from "./FilterBar.tsx";
-export type {
-    FilterBarProps,
-    FilterGranularity,
-    FilterMarket,
-    FilterPeriod,
-    FilterRange,
-    FilterValues,
-} from "./FilterBar.tsx";
+export type { FilterBarProps, FilterMarket, FilterPeriod, FilterRange, FilterValues } from "./FilterBar.tsx";
 export { Kpi } from "./Kpi.tsx";
 export type { KpiProps } from "./Kpi.tsx";
 export { MarketLabel } from "./MarketLabel.tsx";

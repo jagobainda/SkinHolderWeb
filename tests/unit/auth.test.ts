@@ -63,10 +63,13 @@ describe("returnTo", () => {
         "/items/%E0%A4%A",
     ])("rejects unsafe input %j", value => expect(sanitizeReturnTo(value)).toBe("/"));
 
-    it.each(["/items", "/cuenta?tab=sesiones", "/evolucion?market=steam&range=30d", "/items?q=arma%20rara", "/#main"])(
-        "preserves local input %s",
-        value => expect(sanitizeReturnTo(value)).toBe(value),
-    );
+    it.each([
+        "/items",
+        "/cuenta?tab=sesiones",
+        "/movimientos?market=steam&range=30d",
+        "/items?q=arma%20rara",
+        "/#main",
+    ])("preserves local input %s", value => expect(sanitizeReturnTo(value)).toBe(value));
 });
 
 describe("client IP", () => {

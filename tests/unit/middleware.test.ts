@@ -81,13 +81,13 @@ it("renders 500.astro under 503 when middleware cannot refresh an expired access
 });
 
 it("keeps Retry-After and the full original URL when rendering the unavailable page", async () => {
-    const { ctx } = makeContext("/evolucion?market=steam&range=90d", { auth: tokens("first", -1) });
+    const { ctx } = makeContext("/movimientos?market=steam&range=90d", { auth: tokens("first", -1) });
     simulateFetch().mockResolvedValueOnce(new Response(null, { status: 429, headers: { "Retry-After": "120" } }));
     const response = await runMiddleware(ctx, async () => new Response("Vuelve a intentarlo", { status: 500 }));
 
     expect(response.status).toBe(503);
     expect(response.headers.get("Retry-After")).toBe("120");
-    expect(ctx.locals.retryHref).toBe("/evolucion?market=steam&range=90d");
+    expect(ctx.locals.retryHref).toBe("/movimientos?market=steam&range=90d");
 });
 
 it("keeps Retry-After on a rate-limited page", async () => {
@@ -141,17 +141,17 @@ it("starts all named page loaders before any of them resolves", async () => {
 });
 
 it("returns a login response from a loader after reactive expiry", async () => {
-    const { ctx } = makeContext("/evolucion?market=steam");
+    const { ctx } = makeContext("/movimientos?market=steam");
     const result = await loadPageData(ctx, async () => {
         throw new ApiError(401, "session_expired");
     });
     expect(result.ok).toBe(false);
     if (!result.ok)
-        expect(result.response.headers.get("Location")).toBe("/login?returnTo=%2Fevolucion%3Fmarket%3Dsteam");
+        expect(result.response.headers.get("Location")).toBe("/login?returnTo=%2Fmovimientos%3Fmarket%3Dsteam");
 });
 
 it("returns an API bad request as the initial island error when requested", async () => {
-    const { ctx } = makeContext("/evolucion");
+    const { ctx } = makeContext("/movimientos");
     const failed = await loadPageData(
         ctx,
         async () => {

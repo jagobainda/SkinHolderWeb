@@ -1,19 +1,14 @@
 ---
 import { getEntry } from "astro:content";
 import NotFoundPage from "../components/pages/NotFoundPage.astro";
-import { hasSession } from "../lib/auth/session.ts";
+import { getAuth } from "../lib/auth/session.ts";
 
 Astro.response.status = 404;
 
 const page = await getEntry("pages", "404");
 if (!page) throw new Error("Missing pages/404 entry");
 
-const authenticated = await hasSession(Astro);
+const auth = await getAuth(Astro);
 ---
 
-<NotFoundPage
-    title={page.data.title}
-    heading={page.data.heading}
-    description={page.data.description}
-    authenticated={authenticated}
-/>
+<NotFoundPage title={page.data.title} description={page.data.description} username={auth?.user.username} />

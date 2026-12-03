@@ -8,12 +8,10 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
     { number: "01", href: "/", label: copy.nav.sections.summary },
-    { number: "02", href: "/evolucion", label: copy.nav.sections.evolution },
-    { number: "03", href: "/mercados", label: copy.nav.sections.markets },
-    { number: "04", href: "/items", label: copy.nav.sections.items },
-    { number: "05", href: "/movimientos", label: copy.nav.sections.movers },
-    { number: "06", href: "/composicion", label: copy.nav.sections.composition },
-    { number: "07", href: "/registros", label: copy.nav.sections.registros },
-    { number: "08", href: "/actividad", label: copy.nav.sections.activity },
-    { number: "09", href: "/cuenta", label: copy.nav.sections.account },
+    { number: "02", href: "/items", label: copy.nav.sections.items },
+    { number: "03", href: "/movimientos", label: copy.nav.sections.movers },
+    { number: "04", href: "/composicion", label: copy.nav.sections.composition },
+    { number: "05", href: "/registros", label: copy.nav.sections.registros },
+    { number: "06", href: "/actividad", label: copy.nav.sections.activity },
+    { number: "07", href: "/cuenta", label: copy.nav.sections.account },
 ] as const;

@@ -1,8 +1,7 @@
 ---
-import BrandMark from "../components/ui/BrandMark.astro";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
 import BaseLayout from "./BaseLayout.astro";
 import { copy } from "../lib/copy.ts";
-import { formatDateTime } from "../lib/format.ts";
 import { NAV_ITEMS } from "../lib/navigation.ts";
 
 interface Props {
@@ -10,82 +9,36 @@ interface Props {
     description: string;
     activeHref: string;
     username?: string;
-    lastRegistroAt?: string;
+    detail?: string;
+    fit?: boolean;
 }
 
-const { title, description, activeHref, username, lastRegistroAt } = Astro.props;
-const formattedLastRegistro = lastRegistroAt ? formatDateTime(lastRegistroAt) : null;
+const { title, description, activeHref, username, detail, fit = false } = Astro.props;
 
 function isNavActive(href: string, current: string): boolean {
     if (href === "/") return current === "/";
     return current === href || current.startsWith(`${href}/`);
 }
+
+const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} fit={fit}>
     <slot name="head" slot="head" />
     <a href="#main" class="skip-link">
         {copy.common.skipToContent}
     </a>
 
     <header>
-        <div class="page-container pt-6 lg:pt-8">
-            <div class="flex min-h-14 items-center justify-between gap-4">
-                <a href="/" class="text-ink inline-flex items-center gap-3 no-underline">
-                    <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
-                        <BrandMark />
-                    </span>
-                    <span class="text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
-                    <span class="text-muted text-[13px] font-medium">/ {copy.nav.brandScope}</span>
-                </a>
+        <div class="page-container flex items-center justify-between gap-2.5 py-2">
+            {section ? (
+                <Breadcrumb number={section.number} label={section.label} href={section.href} detail={detail} />
+            ) : (
+                <Breadcrumb number="00" label={detail ?? title} />
+            )}
 
-                <div class="hidden items-center gap-6 lg:flex">
-                    {(username || formattedLastRegistro) && (
-                        <div class="text-muted tnum flex items-center gap-4 text-[12px] leading-tight">
-                            {username && (
-                                <span>
-                                    {copy.nav.userLabel}: <strong class="text-ink font-semibold">{username}</strong>
-                                </span>
-                            )}
-                            {formattedLastRegistro && (
-                                <span>
-                                    {copy.nav.lastRegistroLabel}:{" "}
-                                    <span class="text-ink-soft">{formattedLastRegistro}</span>
-                                </span>
-                            )}
-                        </div>
-                    )}
-                    <form method="post" action="/auth/logout">
-                        <button
-                            type="submit"
-                            class="neu-press text-ink rounded-control inline-flex min-h-11 items-center border-0 px-5 text-[13px] font-semibold"
-                        >
-                            {copy.nav.logout}
-                        </button>
-                    </form>
-                </div>
-
-                <button
-                    type="button"
-                    id="mobile-nav-trigger"
-                    aria-expanded="false"
-                    aria-controls="mobile-nav-dialog"
-                    class="neu-press text-ink rounded-control inline-flex min-h-11 items-center gap-2 border-0 px-4 text-[13px] font-semibold lg:hidden"
-                >
-                    <span>{copy.nav.openMenu}</span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                        <path
-                            d="M2 4H14M2 8H14M2 12H14"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                        ></path>
-                    </svg>
-                </button>
-            </div>
-
-            <nav aria-label={copy.nav.primaryNavLabel} class="mt-6 hidden lg:block">
-                <ul class="neu-raised-sm rounded-row m-0 flex list-none flex-wrap gap-1 p-1.5">
+            <nav aria-label={copy.nav.primaryNavLabel} class="hidden shrink-0 xl:block">
+                <ul class="neu-raised-sm m-0 flex list-none rounded-full p-1">
                     {NAV_ITEMS.map(item => {
                         const active = isNavActive(item.href, activeHref);
                         return (
@@ -94,7 +47,7 @@ function isNavActive(href: string, current: string): boolean {
                                     href={item.href}
                                     aria-current={active ? "page" : undefined}
                                     class:list={[
-                                        "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] no-underline transition-[box-shadow,color] duration-200 ease-out xl:px-4",
+                                        "inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[13px] whitespace-nowrap no-underline transition-[box-shadow,color] duration-200 ease-out",
                                         active
                                             ? "neu-inset-sm text-accent font-bold"
                                             : "text-ink hover:text-accent font-medium",
@@ -110,6 +63,40 @@ function isNavActive(href: string, current: string): boolean {
                     })}
                 </ul>
             </nav>
+
+            <div class="hidden shrink-0 items-center gap-3 xl:flex">
+                {username && (
+                    <p class="text-muted m-0 max-w-44 truncate text-[12px]" title={username}>
+                        {copy.nav.userLabel} <strong class="text-ink font-semibold">{username}</strong>
+                    </p>
+                )}
+                <form method="post" action="/auth/logout" class="shrink-0">
+                    <button
+                        type="submit"
+                        class="neu-press text-ink rounded-control inline-flex min-h-11 items-center border-0 px-3.5 text-[13px] font-semibold whitespace-nowrap"
+                    >
+                        {copy.nav.logout}
+                    </button>
+                </form>
+            </div>
+
+            <button
+                type="button"
+                id="mobile-nav-trigger"
+                aria-expanded="false"
+                aria-controls="mobile-nav-dialog"
+                class="neu-press text-ink rounded-control inline-flex min-h-11 shrink-0 items-center gap-2 border-0 px-4 text-[13px] font-semibold xl:hidden"
+            >
+                <span>{copy.nav.openMenu}</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                        d="M2 4H14M2 8H14M2 12H14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    ></path>
+                </svg>
+            </button>
         </div>
     </header>
 
@@ -140,19 +127,10 @@ function isNavActive(href: string, current: string): boolean {
                 </button>
             </div>
 
-            {(username || formattedLastRegistro) && (
-                <div class="text-muted tnum mb-5 flex flex-wrap gap-x-6 gap-y-1 text-[12px]">
-                    {username && (
-                        <span>
-                            {copy.nav.userLabel}: <strong class="text-ink font-semibold">{username}</strong>
-                        </span>
-                    )}
-                    {formattedLastRegistro && (
-                        <span>
-                            {copy.nav.lastRegistroLabel}: <span class="text-ink-soft">{formattedLastRegistro}</span>
-                        </span>
-                    )}
-                </div>
+            {username && (
+                <p class="text-muted mb-5 text-[12px] break-all">
+                    {copy.nav.userLabel} <strong class="text-ink font-semibold">{username}</strong>
+                </p>
             )}
 
             <nav aria-label={copy.nav.primaryNavLabel}>
@@ -196,16 +174,9 @@ function isNavActive(href: string, current: string): boolean {
         </div>
     </dialog>
 
-    <main id="main" tabindex="-1" class="page-container flex-1 py-10 lg:py-14">
+    <main id="main" tabindex="-1" class:list={["page-container py-6", fit ? "flex min-h-0 flex-1 flex-col" : "flex-1"]}>
         <slot />
     </main>
-
-    <footer class="mt-auto py-8">
-        <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span>{copy.nav.brand}</span>
-            <span>{copy.nav.footerMeta}</span>
-        </div>
-    </footer>
 </BaseLayout>
 
 <script>
@@ -290,7 +261,7 @@ function isNavActive(href: string, current: string): boolean {
             if (reduced) spring.finish();
         });
 
-        const desktop = window.matchMedia("(min-width: 1024px)");
+        const desktop = window.matchMedia("(min-width: 1280px)");
         const closeOnDesktop = () => {
             if (desktop.matches && dialog.open) {
                 dialog.close();

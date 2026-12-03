@@ -21,7 +21,6 @@ if (!result.ok) return result.response;
 
 <CompositionPage
     title={page.data.title}
-    heading={page.data.heading}
     description={page.data.description}
     username={Astro.locals.user?.username}
     initialComposition={result.data.data}

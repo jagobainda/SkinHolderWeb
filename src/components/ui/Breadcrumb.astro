@@ -1,0 +1,51 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { copy } from "../../lib/copy.ts";
+
+interface Props {
+    number?: string;
+    label: string;
+    href?: string;
+    detail?: string;
+}
+
+const { number, label, href, detail } = Astro.props;
+const segmentClass = "flex min-w-0 items-center gap-2";
+const headingClass = "text-ink m-0 truncate text-[15px] font-semibold";
+---
+
+<ol class="m-0 flex min-w-0 list-none items-center gap-2 p-0 text-[15px]">
+    <li class="shrink-0">
+        <a href="/" class="text-ink inline-flex min-h-11 items-center gap-2 font-bold tracking-[-0.02em] no-underline">
+            <BrandMark />
+            <span class="max-sm:sr-only">{copy.nav.brand}</span>
+        </a>
+    </li>
+    <li class:list={[segmentClass, detail && "shrink-0"]}>
+        <span aria-hidden="true" class="text-muted">
+            /
+        </span>
+        {detail ? (
+            <a
+                href={href}
+                class="text-ink-soft hover:text-accent inline-flex min-h-11 items-center font-medium whitespace-nowrap no-underline transition-colors"
+            >
+                {number && <span class="eyebrow mr-1.5">{number}</span>} {label}
+            </a>
+        ) : (
+            <h1 class={headingClass}>
+                {number && <span class="eyebrow mr-1.5">{number}</span>} {label}
+            </h1>
+        )}
+    </li>
+    {detail && (
+        <li class={segmentClass}>
+            <span aria-hidden="true" class="text-muted">
+                /
+            </span>
+            <h1 class={headingClass} title={detail}>
+                {detail}
+            </h1>
+        </li>
+    )}
+</ol>

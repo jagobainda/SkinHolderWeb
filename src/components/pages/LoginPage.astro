@@ -1,22 +1,21 @@
 ---
-import BrandMark from "../ui/BrandMark.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { copy } from "../../lib/copy.ts";
 import { LoginForm } from "../sections/login/LoginForm.tsx";
-import { SectionHeader } from "../ui/SectionHeader.tsx";
+import { RequestAccess } from "../sections/login/RequestAccess.tsx";
+import Breadcrumb from "../ui/Breadcrumb.astro";
 import { Toast } from "../ui/Toast.tsx";
 
 export type LoginStatus = keyof typeof copy.auth.statuses;
 
 interface Props {
     title: string;
-    heading: string;
     description: string;
     returnTo: string;
     status?: LoginStatus;
 }
 
-const { title, heading, description, returnTo, status } = Astro.props;
+const { title, description, returnTo, status } = Astro.props;
 const statusMessage = status ? copy.auth.statuses[status] : null;
 const statusVariant = status === "session_expired" ? "error" : status === "logged_out_local" ? "info" : "success";
 ---
@@ -26,46 +25,23 @@ const statusVariant = status === "session_expired" ? "error" : status === "logge
         {copy.common.skipToContent}
     </a>
 
-    <header class="pt-6 lg:pt-8">
-        <div class="page-container flex items-center justify-between gap-4">
-            <div class="inline-flex items-center gap-3">
-                <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
-                    <BrandMark />
-                </span>
-                <span class="text-ink text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
-                <span class="text-muted text-[13px] font-medium">/ {copy.nav.brandScope}</span>
-            </div>
-            <span class="text-muted text-[12px] font-medium">{copy.auth.sectionMeta}</span>
+    <header>
+        <div class="page-container py-2">
+            <Breadcrumb number="00" label={copy.auth.section} />
         </div>
     </header>
 
-    <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-12 lg:py-20">
-        <div class="layout-grid w-full items-center gap-y-12">
-            <div class="col-span-12 lg:col-span-5">
-                <SectionHeader number="00" title={copy.auth.section} meta={copy.nav.brand} as="div" />
-                <h1 class="text-ink text-display m-0 leading-[1.05] font-semibold tracking-[-0.03em]">{heading}</h1>
-                <p class="text-muted mt-5 mb-0 max-w-sm text-[17px] leading-relaxed font-normal">
-                    {copy.auth.subtitle}
-                </p>
+    <main id="main" tabindex="-1" class="page-container flex flex-1 flex-col items-center justify-center py-6">
+        <div class="w-full max-w-md">
+            <div class="neu-card">
+                {statusMessage && (
+                    <div class="mb-6">
+                        <Toast message={statusMessage} variant={statusVariant} />
+                    </div>
+                )}
+                <LoginForm client:load returnTo={returnTo} />
             </div>
-
-            <div class="col-span-12 lg:col-span-5 lg:col-start-8">
-                <div class="neu-card">
-                    {statusMessage && (
-                        <div class="mb-6">
-                            <Toast message={statusMessage} variant={statusVariant} />
-                        </div>
-                    )}
-                    <LoginForm client:load returnTo={returnTo} />
-                </div>
-            </div>
+            <RequestAccess client:idle />
         </div>
     </main>
-
-    <footer class="mt-auto py-8">
-        <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span>{copy.auth.privateNotice}</span>
-            <span>{copy.nav.footerMeta}</span>
-        </div>
-    </footer>
 </BaseLayout>

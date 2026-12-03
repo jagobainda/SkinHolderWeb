@@ -1,24 +1,20 @@
 ---
-import BrandMark from "../ui/BrandMark.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { copy } from "../../lib/copy.ts";
 import { ArrowLink } from "../ui/ArrowLink.tsx";
-import { SectionHeader } from "../ui/SectionHeader.tsx";
+import Breadcrumb from "../ui/Breadcrumb.astro";
 
 interface Props {
     title: string;
-    heading: string;
     description: string;
     apiUnavailable: boolean;
     retryHref: string;
 }
 
-const { title, heading, description, apiUnavailable, retryHref } = Astro.props;
-const displayCode = apiUnavailable ? copy.common.errorPage.unavailableCode : copy.common.errorPage.code;
-const displayHeading = apiUnavailable ? copy.common.errorPage.unavailableTitle : heading;
-const displayDescription = apiUnavailable
-    ? copy.common.errorPage.unavailableDescription
-    : copy.common.errorPage.genericDescription;
+const { title, description, apiUnavailable, retryHref } = Astro.props;
+const text = copy.common.errorPage;
+const displayCode = apiUnavailable ? text.unavailableCode : text.code;
+const displayDescription = apiUnavailable ? text.unavailableDescription : text.genericDescription;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -26,61 +22,32 @@ const displayDescription = apiUnavailable
         {copy.common.skipToContent}
     </a>
 
-    <header class="pt-6 lg:pt-8">
-        <div class="page-container flex items-center justify-between gap-4">
-            <a href="/" class="text-ink inline-flex items-center gap-3 no-underline">
-                <span class="neu-raised-sm grid h-11 w-11 place-items-center rounded-full">
-                    <BrandMark />
-                </span>
-                <span class="text-[16px] font-bold tracking-[-0.02em]">{copy.nav.brand}</span>
-            </a>
-            <span class="neu-inset-sm text-danger tnum rounded-full px-3 py-1.5 text-[12px] font-bold">
-                HTTP {displayCode}
-            </span>
+    <header>
+        <div class="page-container py-2">
+            <Breadcrumb number="00" label={text.section} />
         </div>
     </header>
 
-    <main id="main" tabindex="-1" class="page-container flex flex-1 items-start py-12 lg:py-20">
-        <div class="layout-grid w-full gap-y-8">
-            <div class="col-span-12 lg:col-span-5">
-                <SectionHeader
-                    number="00"
-                    title={copy.common.errorPage.section}
-                    meta={`HTTP ${displayCode}`}
-                    as="div"
-                />
-                <p
-                    aria-hidden="true"
-                    class="tnum text-danger m-0 text-[clamp(5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.04em]"
-                >
-                    {displayCode}
-                </p>
-            </div>
-
-            <div class="col-span-12 lg:col-span-5 lg:col-start-7">
-                <div class="neu-card">
-                    <h1 class="text-ink text-h2 m-0 leading-tight font-semibold tracking-[-0.03em]">
-                        {displayHeading}
-                    </h1>
-                    <p class="text-muted mt-4 mb-0 max-w-prose text-[16px] leading-relaxed">{displayDescription}</p>
-                    <div class="mt-8 flex flex-wrap items-center gap-5">
-                        <a
-                            href={retryHref}
-                            class="neu-press text-accent rounded-control inline-flex min-h-12 items-center px-6 py-2.5 text-[15px] font-bold no-underline"
-                        >
-                            {copy.common.errorPage.retry}
-                        </a>
-                        <ArrowLink href="/">{copy.common.errorPage.backHome}</ArrowLink>
-                    </div>
+    <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-6">
+        <div class="layout-grid w-full items-center gap-y-8">
+            <p
+                aria-hidden="true"
+                class="tnum text-danger col-span-12 m-0 text-[clamp(5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.04em] lg:col-span-5"
+            >
+                {displayCode}
+            </p>
+            <div class="neu-card col-span-12 lg:col-span-5 lg:col-start-7">
+                <p class="text-muted m-0 max-w-prose text-[16px] leading-relaxed">{displayDescription}</p>
+                <div class="mt-6 flex flex-wrap items-center gap-5">
+                    <a
+                        href={retryHref}
+                        class="neu-press text-accent rounded-control inline-flex min-h-12 items-center px-6 py-2.5 text-[15px] font-bold no-underline"
+                    >
+                        {text.retry}
+                    </a>
+                    <ArrowLink href="/">{text.backHome}</ArrowLink>
                 </div>
             </div>
         </div>
     </main>
-
-    <footer class="mt-auto py-8">
-        <div class="page-container text-muted flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span>{copy.nav.brand}</span>
-            <span>{copy.nav.footerMeta}</span>
-        </div>
-    </footer>
 </BaseLayout>

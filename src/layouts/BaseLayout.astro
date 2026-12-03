@@ -5,9 +5,10 @@ import "../styles/global.css";
 interface Props {
     title: string;
     description: string;
+    fit?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, fit = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,7 +26,7 @@ const { title, description } = Astro.props;
         <meta name="description" content={description} />
         <slot name="head" />
     </head>
-    <body class="bg-paper text-ink flex min-h-dvh flex-col font-sans antialiased">
+    <body class:list={["bg-paper text-ink flex flex-col font-sans antialiased", fit ? "h-dvh" : "min-h-dvh"]}>
         <slot />
     </body>
 </html>

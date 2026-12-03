@@ -36,7 +36,6 @@ const common = {
         label: "Filtros",
         marketLabel: "Mercado",
         rangeLabel: "Rango",
-        granularityLabel: "Agrupación",
         periodLabel: "Periodo",
         ranges: {
             "30d": "30 días",
@@ -45,12 +44,6 @@ const common = {
             ytd: "Año en curso",
             all: "Todo",
         },
-        granularities: {
-            record: "Registro",
-            day: "Día",
-            week: "Semana",
-            month: "Mes",
-        },
         periods: {
             "1d": "1 día",
             "7d": "7 días",
@@ -58,6 +51,20 @@ const common = {
             "90d": "90 días",
             "1y": "1 año",
         },
+    },
+    updating: "Actualizando datos…",
+    registroPrefix: "Registro",
+    empty: {
+        noHistoryTitle: "Todavía no tienes registros",
+        noHistoryDescription:
+            "Los registros se crean desde SkinHolder Desktop o la app Android. En cuanto guardes el primero, aquí aparecerán sus estadísticas.",
+        noRangeTitle: "No hay registros en este rango",
+        noRangeDescription: "Ningún registro cae dentro del rango seleccionado. Amplía el rango para ver datos.",
+        resetRange: "Ver todo el histórico",
+    },
+    nullReasons: {
+        missingPrice: "Sin precio en este registro",
+        gamerpayClosed: "Sin precio: GamerPay es un mercado histórico, cerrado en mayo de 2026",
     },
     notFound: {
         code: "404",
@@ -70,7 +77,6 @@ const common = {
         code: "500",
         unavailableCode: "503",
         section: "Incidencia",
-        unavailableTitle: "No se puede conectar con el servidor",
         unavailableDescription:
             "El servicio de datos no responde en este momento. Comprueba la conexión o inténtalo de nuevo en unos segundos.",
         genericDescription: "Ha ocurrido un error inesperado al procesar la petición.",
@@ -81,19 +87,14 @@ const common = {
 
 const nav = {
     brand: "SkinHolder",
-    brandScope: "Cartera",
     primaryNavLabel: "Navegación principal",
     logout: "Cerrar sesión",
     openMenu: "Menú",
     closeMenu: "Cerrar menú",
     menuTitle: "Navegación",
-    userLabel: "Usuario",
-    lastRegistroLabel: "Último registro",
-    footerMeta: "Importes en EUR · Hora de Madrid",
+    userLabel: "Usuario:",
     sections: {
         summary: "Resumen",
-        evolution: "Evolución",
-        markets: "Mercados",
         items: "Items",
         movers: "Movimientos",
         composition: "Composición",
@@ -139,8 +140,6 @@ const errors = {
 
 const auth = {
     section: "Acceso",
-    sectionMeta: "Acceso privado",
-    subtitle: "Introduce tus credenciales para consultar las estadísticas de tu cartera.",
     usernameLabel: "Usuario",
     passwordLabel: "Contraseña",
     submit: "Iniciar sesión",
@@ -157,7 +156,13 @@ const auth = {
     validationPasswordLength: "La contraseña debe tener entre 1 y 128 caracteres.",
     networkError: "No se puede conectar con el servidor. Inténtalo de nuevo.",
     unexpectedError: "No se ha podido iniciar sesión. Inténtalo de nuevo.",
-    privateNotice: "El registro de nuevas cuentas es privado.",
+    requestAccess: {
+        prompt: "¿No tienes cuenta?",
+        trigger: "Solicitar acceso",
+        title: "Solicitar acceso",
+        body: "SkinHolder es una herramienta privada. Si quieres acceder, escribe a",
+        email: "skinholder@jagoba.dev",
+    },
     deviceName: {
         fallback: "Navegador web",
         unknownBrowser: "Navegador",
@@ -188,19 +193,11 @@ const charts = {
     valueAxis: "Valor",
     categoryAxis: "Categoría",
     detail: "Detalle",
-    periodAxis: "Periodo",
-    percentAxis: "Porcentaje",
     individualShare: "Cuota individual",
     cumulativeShare: "Acumulado",
     countAxis: "Registros",
     less: "Menos",
     more: "Más",
-    peak: "Pico",
-    valley: "Valle",
-    recovery: "Recuperación",
-    unrecovered: "Sin recuperar",
-    drawdownPercent: "Caída (%)",
-    drawdownAbsolute: "Caída",
     waterfallStart: "Inicio",
     waterfallPositive: "Contribución positiva",
     waterfallNegative: "Contribución negativa",
@@ -213,12 +210,8 @@ const charts = {
     waterfallBalance: "Acumulado",
     paretoItem: "Posición",
     paretoThreshold: "Umbral 80 %",
-    sparklineEmpty: "Sin tendencia disponible",
     weekdaysShort: ["L", "M", "X", "J", "V", "S", "D"],
-    weekdaysMedium: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
     monthsShort: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
-    weekPrefix: "S",
-    quarterPrefix: "T",
     summaries: {
         bar: (title: string, count: number, highest: string, lowest: string) =>
             `${title}. ${count} categorías. Mayor valor: ${highest}. Menor valor: ${lowest}.`,
@@ -226,10 +219,6 @@ const charts = {
             `${total} ${unit} · ${activeDays} días con actividad`,
         calendar: (title: string, total: string, unit: string, activeDays: string, dailyMaximum: string) =>
             `${title}. ${total} ${unit} repartidos en ${activeDays} días activos. Máximo diario: ${dailyMaximum}.`,
-        recoveredOn: (date: string) => `Recuperación el ${date}`,
-        drawdownEpisode: (title: string, drop: string, peak: string, valley: string, recovery: string) =>
-            `${title}. Mayor caída ${drop}, Pico ${peak}, Valle ${valley}, ${recovery}.`,
-        drawdownDeepest: (title: string, deepest: string) => `${title}. Caída máxima observada: ${deepest}.`,
         lineSeries: (label: string, first: string, last: string) => `${label}: de ${first} a ${last}`,
         linePeriod: (from: string, to: string) => `Periodo ${from} a ${to}. `,
         paretoStrip: (threshold: string, index: number, total: number, cumulative: string) =>
@@ -238,11 +227,6 @@ const charts = {
             `El umbral del ${threshold} % se alcanza en la posición ${index} con ${cumulative}.`,
         pareto: (title: string, count: number, threshold: string) =>
             `${title}. ${count} posiciones ordenadas por peso. ${threshold}`,
-        periodsWithoutData: (title: string) => `${title}. Todos los periodos sin dato.`,
-        periodHeatmap: (title: string, count: number, best: string, worst: string) =>
-            `${title}. ${count} periodos con rentabilidad. Mejor: ${best}. Peor: ${worst}.`,
-        sparkline: (label: string, first: string, last: string, minimum: string, maximum: string) =>
-            `${label}: inicio ${first}, fin ${last}, mínimo ${minimum}, máximo ${maximum}.`,
         waterfall: (title: string, steps: number, first: string, last: string) =>
             `${title}. ${steps} pasos desde ${first} hasta ${last}.`,
     },
@@ -253,23 +237,10 @@ const summary = {
         number: "01",
         title: "Valoración actual",
     },
-    sectionMarkets: {
-        number: "02",
-        title: "Mercados, extremos y drawdown",
-    },
-    sectionChanges: {
-        number: "03",
-        title: "Variación por periodo",
-    },
-    sectionCoverage: {
-        number: "04",
-        title: "Cobertura y registros del rango",
-    },
     hero: {
         bestMarketLabel: "Valor en mejor mercado",
         tiedBestMarketsLabel: "Valor en mejores mercados empatados",
         selectedMarketLabel: "Valor actual en",
-        bestMarketBadge: "Mejor",
         bestMarketPrefix: "Mejor mercado:",
         tiedMarketsPrefix: "Empate en cabeza:",
         noBestMarket: "Sin mercado valorado en el último registro",
@@ -280,8 +251,9 @@ const summary = {
         profitLossApproxReason:
             "Compara el total guardado en el último registro con el coste actual de las posiciones; es una aproximación.",
         drawdownLabel: "Drawdown actual",
-        lastRegistroPrefix: "Último registro:",
-        viewEvolution: "Ver evolución completa",
+    },
+    series: {
+        investedLineLabel: "Invertido actual",
     },
     miniChart: {
         title: "Tendencia en el rango",
@@ -289,53 +261,16 @@ const summary = {
         emptyMessage: "No hay suficientes registros valorados en este rango para trazar la tendencia.",
         yAxisLabel: "Valor (€)",
     },
-    marketsTable: {
-        caption: "Resumen actual, beneficio estimado, extremos y drawdown por mercado",
-        columns: {
-            market: "Mercado",
-            trend: "Tendencia",
-            value: "Valor actual",
-            profitLoss: "P/L estimado",
-            maximum: "Máximo del rango",
-            minimum: "Mínimo del rango",
-            drawdown: "Drawdown actual",
-        },
-        sparklineLabel: "Evolución de",
-    },
-    changesTable: {
-        caption: "Cambios de valoración por periodo y mercado con su registro de referencia",
-        columns: {
-            period: "Periodo",
-            baseline: "Registro base",
-        },
-        periods: {
-            previous: "Registro anterior",
-            "7d": "7 días",
-            "30d": "30 días",
-            "90d": "90 días",
-            "1y": "1 año",
-            total: "Inicio del rango",
-        },
-    },
     coverage: {
         distinctItems: "Items distintos",
         distinctItemsNote: "Posiciones actuales con cantidad positiva",
         units: "Unidades totales",
         unitsNote: "Suma de unidades en cartera actual",
-        registroCount: "Registros en el rango",
-        registroCountNote: "Consultas guardadas en el periodo activo",
-        firstRegistro: "Primer registro",
-        lastRegistro: "Último registro",
-        holdingsNote:
-            "Los conteos de items, unidades y el coste invertido reflejan las posiciones actuales de la cartera.",
     },
     nullReasons: {
         noRegistros: "Sin registros en el rango",
         gamerpayClosed: "GamerPay cerró en mayo de 2026; sin precio en el último registro",
         missingPrice: "Precio o total ausente en el último registro",
-        missingExtreme: "Sin observaciones positivas en el rango",
-        missingBaseline: "Sin registro base dentro del rango para este periodo",
-        missingChangeValue: "Falta total en el registro base o en el cierre",
         zeroBase: "Porcentaje no calculable porque el valor base es cero",
         noDrawdown: "Sin drawdown disponible por falta de valoración actual",
     },
@@ -355,258 +290,11 @@ const summary = {
     updating: "Actualizando datos…",
 } as const;
 
-const evolution = {
-    sectionSeries: {
-        number: "01",
-        title: "Serie de valoración",
-    },
-    sectionDrawdown: {
-        number: "02",
-        title: "Drawdown y peor episodio",
-    },
-    sectionPerformance: {
-        number: "03",
-        title: "Rentabilidades por periodo y rachas",
-    },
-    sectionPoints: {
-        number: "04",
-        title: "Serie de cierres",
-    },
-    series: {
-        chartTitle: "Evolución por mercado",
-        chartDescription: "Totales guardados por mercado frente a la línea constante de coste invertido actual.",
-        investedLineLabel: "Invertido actual",
-        investedApproxReason:
-            "Coste actual de las posiciones mostrado como línea constante; no representa el coste histórico en cada fecha.",
-        pointsMeta: "puntos",
-        granularityPrefix: "Agrupación:",
-        emptyMessage: "No hay puntos valorados en este rango para trazar la evolución.",
-        yAxisLabel: "Valor (€)",
-    },
-    drawdown: {
-        detailMarketLabel: "Mercado en gráfico",
-        chartTitle: "Caída desde máximo acumulado",
-        chartDescription:
-            "Porcentaje por debajo del máximo observado hasta cada cierre. El peor episodio se calcula sobre todos los registros del rango.",
-        emptyMessage: "No hay suficientes observaciones con precio para calcular el drawdown en este mercado.",
-        tableCaption: "Drawdown actual y peor episodio por mercado",
-        columns: {
-            market: "Mercado",
-            current: "Drawdown actual",
-            worstDrop: "Peor caída",
-            peak: "Pico",
-            valley: "Valle",
-            recovery: "Recuperación",
-        },
-        unrecovered: "Sin recuperar",
-        noEpisode: "Sin caída registrada en el rango",
-        noCurrentDrawdown: "Sin observaciones valoradas en el rango",
-        noValueInLastRegistro: "Sin valoración en el último registro del rango",
-    },
-    performance: {
-        cadenceLabel: "Cadencia del análisis",
-        cadences: {
-            month: "Mensual",
-            week: "Semanal",
-            day: "Diaria",
-        },
-        cadenceUnits: {
-            month: "meses",
-            week: "semanas",
-            day: "días",
-        },
-        heatmapTitle: "Mapa de rentabilidades",
-        heatmapDescription:
-            "Rentabilidad simple entre cierres de periodos consecutivos. Los huecos sin base consecutiva se muestran sin dato.",
-        heatmapEmpty: "No hay periodos con cierre registrado para este mercado.",
-        heatmapTruncatedNote:
-            "Mostrando las últimas 16 semanas con registros; consulta la tabla inferior para el detalle completo.",
-        summaryCaption: "Métricas de rentabilidad, volatilidad y rachas por mercado",
-        columns: {
-            market: "Mercado",
-            best: "Mejor periodo",
-            worst: "Peor periodo",
-            volatility: "Volatilidad",
-            positivePercent: "Periodos positivos",
-            longestPositive: "Racha + máx.",
-            longestNegative: "Racha − máx.",
-            currentStreak: "Racha actual",
-            observed: "Cierres / válidos",
-        },
-        streakPositiveLabel: "Racha positiva",
-        streakNegativeLabel: "Racha negativa",
-        streakNeutralLabel: "Sin racha activa",
-        detailTitle: "Detalle de cierres por periodo",
-        detailShowAll: "Mostrar todos los periodos",
-        detailShowLess: "Mostrar menos",
-        detailCaption: "Cierres y rentabilidades del periodo seleccionado",
-        detailColumns: {
-            period: "Periodo",
-            close: "Registro de cierre",
-            returnPercent: "Rentabilidad %",
-            returnAbsolute: "Cambio €",
-        },
-        nullReasons: {
-            noBestOrWorst: "Sin periodos con rentabilidad calculable",
-            volatilityNeedsTwo: "Requiere al menos dos periodos con rentabilidad calculable",
-            noCalculableReturns: "Sin periodos con rentabilidad calculable",
-            noConsecutiveBase: "Sin cierre válido en el periodo anterior consecutivo",
-            zeroBase: "Porcentaje no calculable por base cero",
-        },
-    },
-    pointsTable: {
-        caption: "Puntos de la serie de evolución con registro de cierre e inicio de periodo",
-        showAll: "Mostrar todos los puntos",
-        showLess: "Mostrar los 12 más recientes",
-        columns: {
-            registro: "Registro",
-            date: "Fecha de cierre",
-            periodStart: "Inicio de periodo",
-        },
-        notGrouped: "Punto por registro",
-        missingValue: "Sin total registrado en este mercado",
-        gamerpayClosed: "GamerPay cerrado o sin total en este registro",
-    },
-    empty: {
-        noHistoryTitle: "Todavía no tienes registros guardados",
-        noHistoryDescription:
-            "Este visor es de solo lectura. Crea registros desde SkinHolder Desktop o la app Android para analizar la evolución histórica de tu cartera.",
-        noRangeTitle: "Sin registros en este rango de fechas",
-        noRangeDescription:
-            "No hay registros dentro del rango seleccionado. Cambia el rango a Todo o crea nuevos registros desde SkinHolder Desktop o la app Android.",
-        resetRange: "Ver todo el histórico",
-    },
-    error: {
-        title: "No se pudo cargar la evolución",
-    },
-    updating: "Actualizando datos…",
-} as const;
-
-const markets = {
-    updating: "Actualizando datos…",
-    errorTitle: "No se han podido cargar los mercados",
-    registroPrefix: "Registro",
-    detailMarketLabel: "Mercado en detalle",
-    showDetail: (count: number) => `Ver detalle por registro (${count})`,
-    empty: {
-        noHistoryTitle: "Todavía no tienes registros",
-        noHistoryDescription:
-            "Los registros se crean desde SkinHolder Desktop o la app Android. En cuanto guardes el primero, aquí aparecerán sus estadísticas.",
-        noRangeTitle: "No hay registros en este rango",
-        noRangeDescription: "Ningún registro cae dentro del rango seleccionado. Amplía el rango para ver datos.",
-        resetRange: "Ver todo el histórico",
-    },
-    nullReasons: {
-        missingPrice: "Sin precio en este registro",
-        gamerpayClosed: "Sin precio: GamerPay es un mercado histórico, cerrado en mayo de 2026",
-        missingTotal: "Falta el total de uno de los dos mercados en este registro",
-    },
-    liquidation: {
-        number: "01",
-        title: "Liquidación estimada",
-        approxReason:
-            "Estimación con las cantidades actuales y los precios del último registro del rango. Si alguna unidad no tiene precio, el bruto y el neto solo cubren las unidades valoradas.",
-        netLabel: "Neto estimado",
-        grossLabel: "Bruto",
-        coverageLabel: "Cobertura",
-        coverage: (priced: string, holding: string) => `${priced} de ${holding} unidades`,
-        conditions: {
-            steam: "Saldo del monedero de Steam, no dinero retirable.",
-            gamerpay: null,
-            csfloat: "No incluye costes de retirada.",
-        },
-        tableCaption: "Liquidación por mercado: bruto valorado, comisión de venta, neto estimado y cobertura",
-        columns: {
-            market: "Mercado",
-            gross: "Bruto valorado",
-            fee: "Comisión de venta",
-            feeAmount: "Comisión estimada",
-            net: "Neto estimado",
-            coverage: "Cobertura",
-        },
-        reasons: {
-            marketClosed: "Mercado cerrado: sin comisión ni neto estimado",
-            noPrices: "Sin precios en el último registro: no hay neto estimado",
-            noGross: "Ninguna unidad tiene precio en este mercado",
-            noHoldings: "No hay unidades en cartera",
-        },
-        fee: {
-            base: (percent: string) => `${percent} del mercado`,
-            game: (percent: string) => `${percent} del juego`,
-            sellerProceeds: "sobre el neto que recibe el vendedor",
-            grossPrice: "sobre el precio bruto",
-            minimum: (amount: string) => `mínimo ${amount} por unidad`,
-        },
-    },
-    winners: {
-        number: "02",
-        title: "Ganadores del último registro",
-        winnerLabel: "Items con el precio más alto",
-        comparableLabel: "Items comparables",
-        comparableNote: "Con precio en al menos dos mercados, incluidos los vendidos",
-        tiedLabel: "Empates en el precio máximo",
-        tiedNote: "Se cuentan aparte, sin ganador único",
-        singleMarketTitle: "Comparación no disponible con un solo mercado",
-        singleMarketDescription:
-            "Ganadores, spreads y ratios comparan mercados entre sí. Selecciona «Todos» en el filtro de mercado para verlos.",
-    },
-    history: {
-        number: "03",
-        title: "Spreads y ratios históricos",
-        spreadChartTitle: "Spread entre totales",
-        spreadChartDescription:
-            "Total guardado del primer mercado menos el del segundo en cada registro. Por encima de cero, el primero vale más.",
-        ratioChartTitle: "Ratio entre totales",
-        ratioChartDescription:
-            "Total guardado del primer mercado dividido entre el del segundo en cada registro. 1,00 significa paridad.",
-        parity: "Paridad",
-        spreadAxis: "Spread (€)",
-        ratioAxis: "Ratio",
-        emptyMessage: "No hay registros con totales comparables en este rango.",
-        tableCaption: "Spread y ratio entre totales por registro, del más reciente al más antiguo",
-        registroColumn: "Registro",
-        spreadSuffix: "spread",
-        ratioSuffix: "ratio",
-        points: "registros",
-    },
-    topSpreads: {
-        number: "04",
-        title: "Mayores spreads por item",
-        chartTitle: "Top 10 spreads por item",
-        chartDescription:
-            "Precio unitario más alto menos el más bajo entre los mercados con precio en el último registro. Incluye items ya vendidos.",
-        valueAxis: "Spread (€)",
-        emptyMessage: "Ningún item tiene precio en al menos dos mercados en el último registro.",
-        tableCaption: "Diez mayores spreads por item con el precio unitario de cada mercado",
-        columns: {
-            rank: "#",
-            item: "Item",
-            spread: "Spread",
-        },
-    },
-} as const;
-
 const items = {
-    sectionSummary: "Resumen de posiciones y referencias",
     sectionTable: "Posiciones en cartera",
-    approxExplanation:
-        "Aproximación: el valor por item, P/L, peso y variaciones se calculan multiplicando el precio del registro por la cantidad actual.",
-    referenceRegistroLabel: "Registro de referencia",
-    baselinesTitle: "Registros base de comparación",
-    baselinePrevious: "Anterior",
-    baseline7d: "Hace 7 días",
-    baseline30d: "Hace 30 días",
-    noBaselineInRange: "Sin registro base en el rango",
     kpiPositions: "Posiciones",
     kpiUnits: "Unidades totales",
     kpiInvested: "Invertido actual",
-    kpiLoadedMeta: (visible: number, total: number) => `Mostrando ${visible} de ${total} posiciones`,
-    positionsTableCaption: "Resumen de posiciones en beneficio, pérdida, equilibrio y sin precio por mercado",
-    positionsMarket: "Mercado",
-    positionsProfit: "En beneficio ≈",
-    positionsLoss: "En pérdida ≈",
-    positionsBreakEven: "En equilibrio ≈",
-    positionsUnpriced: "Sin precio",
     tableMarketSelectorLabel: "Mercado mostrado en tabla",
     searchLabel: "Buscar por nombre",
     searchPlaceholder: "Filtra por nombre de item…",
@@ -624,16 +312,9 @@ const items = {
         price: "Precio",
         value: "Valor ≈",
         profitLoss: "P/L ≈",
-        weightPercent: "Peso ≈",
-        changePrevious: "Ant. ≈",
         change7d: "7d ≈",
         change30d: "30d ≈",
-        maximumPrice: "Máx.",
-        minimumPrice: "Mín.",
-        breakEven: "Equil. ≈",
     },
-    noRegistrosInRangeNotice:
-        "No hay registros en el rango seleccionado; se muestran tus posiciones actuales y su coste, sin precios de mercado para este rango.",
     emptyTitle: "Todavía no tienes posiciones ni registros",
     emptyDescription:
         "Añade items y crea registros desde SkinHolder Desktop o la app Android para consultar sus estadísticas aquí.",
@@ -653,8 +334,6 @@ const items = {
         holdingUnavailable: "No se ha podido cargar el inventario completo para calcular este dato",
     },
     detail: {
-        backToItems: "Volver a items",
-        itemIdPrefix: "Item",
         sectionPosition: "Posición y extremos por mercado",
         sectionPriceChart: "Evolución del precio unitario",
         sectionValueChart: "Evolución del valor estimado",
@@ -700,49 +379,29 @@ const items = {
 } as const;
 
 const movers = {
-    updating: markets.updating,
+    updating: common.updating,
     errorTitle: "No se han podido cargar los movimientos",
-    empty: markets.empty,
+    empty: common.empty,
     detailMarketLabel: "Mercado del ranking",
     limitLabel: "Items por ranking",
     limitApply: "Aplicar",
-    approxReason:
-        "El cambio de valor se estima con la cantidad actual de cada item; el porcentaje es la variación de su precio unitario.",
     reference: {
-        number: "01",
-        title: "Referencia de la comparación",
-        currentLabel: "Registro actual",
-        baselineLabel: "Registro base",
-        periodLabel: "Periodo comparado",
         noBaselineTitle: "No hay registro base para este periodo",
         noBaselineDescription:
             "No existe ningún registro en la fecha de corte ni antes. Elige un periodo más corto para comparar.",
-        noBaselineReason: "Sin registro en la fecha de corte o antes",
-        requirement: "Solo entran los items en cartera con precio en ambos registros y cambio distinto de cero.",
     },
     percent: {
-        number: "02",
         title: "Por variación de precio",
         chartTitle: "Subidas y bajadas por porcentaje",
         chartDescription:
             "Variación del precio unitario entre el registro base y el actual. Mayores subidas arriba y mayores bajadas abajo.",
         valueAxis: "Variación de precio",
     },
-    value: {
-        number: "03",
-        title: "Por cambio de valor estimado",
-        chartTitle: "Subidas y bajadas por cambio de valor",
-        chartDescription:
-            "Cambio de valor a cantidad actual entre el registro base y el actual. Mayores subidas arriba y mayores bajadas abajo.",
-        valueAxis: "Cambio de valor (€)",
-    },
-    chartCapNote: "El gráfico muestra hasta 10 subidas y 10 bajadas; las tablas recogen el ranking completo.",
     risers: "Subidas",
     fallers: "Bajadas",
     tableCaption: (list: string, metric: string) => `${list} ${metric}`,
     captionMetric: {
         percent: "por variación de precio",
-        value: "por cambio de valor estimado",
     },
     columns: {
         rank: "#",
@@ -762,9 +421,9 @@ const movers = {
 } as const;
 
 const composition = {
-    updating: markets.updating,
+    updating: common.updating,
     errorTitle: "No se ha podido cargar la composición",
-    empty: markets.empty,
+    empty: common.empty,
     detailMarketLabel: "Mercado en detalle",
     approxReason:
         "Valor por item = precio del último registro del rango × cantidad actual. Pesos, concentración y grupos usan esa valoración.",
@@ -870,7 +529,6 @@ const composition = {
 const registros = {
     sectionOverview: "Resumen del histórico",
     sectionTable: "Listado de registros",
-    pageSizeLabel: "Registros por página",
     totalCountLabel: "Registros en rango",
     pageRangeMeta: (start: number, end: number, total: number) => `Mostrando ${start}–${end} de ${total}`,
     tableCaption: "Registros paginados con totales por mercado y variación frente al registro anterior",
@@ -902,17 +560,11 @@ const registros = {
         zeroBase: "Porcentaje no calculable porque la base es cero",
     },
     detail: {
-        backToRegistros: "Volver a registros",
         registroPrefix: "Registro",
-        heading: (date: string) => `Registro del ${date}`,
         sectionTotals: "Totales guardados",
         sectionAttribution: "Atribución del cambio",
         sectionItems: "Desglose por item",
         compareToLabel: "Comparar con",
-        compareToIdLabel: "Comparar con el registro nº",
-        compareToIdSubmit: "Comparar",
-        compareAutoOption: "Registro anterior (automático)",
-        compareAutoOptionWithDate: (id: number, date: string) => `Registro anterior (#${id} · ${date})`,
         compareLimitHint: (total: number) => `Se muestran los 100 registros más recientes de un total de ${total}.`,
         comparedAgainst: "Comparado frente a",
         approxAttributionExplanation:
@@ -1099,8 +751,6 @@ export const copy = {
     auth,
     charts,
     summary,
-    evolution,
-    markets,
     items,
     movers,
     composition,
