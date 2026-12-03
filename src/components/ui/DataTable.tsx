@@ -94,9 +94,10 @@ export function DataTable<T>({
     }
 
     const tableClass = stackedMobile ? "data-table data-table-stacked" : "data-table";
+    const scrollClass = stackedMobile ? "md:-mx-4 md:overflow-x-auto md:px-4" : "-mx-4 overflow-x-auto px-4";
 
     return (
-        <div className={`w-full overflow-x-auto ${className}`.trim()}>
+        <div className={`${scrollClass} ${className}`.trim()}>
             <table className={tableClass}>
                 {caption && (
                     <caption
