@@ -18,7 +18,7 @@ import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDate, formatInteger, formatRatio } from "../../../lib/format.ts";
-import { RequestState } from "../markets/SharedBlocks.tsx";
+import { RequestState } from "../shared/SharedBlocks.tsx";
 import { calendarBounds, hoursToDays, summarizeRegistros, toCalendarDays, toMonthlyBars } from "./activity-data.ts";
 
 export type ActivityFilterQuery = { range: Range };

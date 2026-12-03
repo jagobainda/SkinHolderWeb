@@ -328,33 +328,6 @@ export function buildCalendarWeeks(
     return { blocks, maxValue, activeDays, totalCount };
 }
 
-export type DivergingLevel = "missing" | -3 | -2 | -1 | 0 | 1 | 2 | 3;
-
-export function computeDivergingMaxAbs(values: readonly (number | null | undefined)[]): number {
-    let maxAbs = 0;
-    for (const val of values) {
-        if (typeof val === "number" && Number.isFinite(val)) {
-            const abs = Math.abs(val);
-            if (abs > maxAbs) {
-                maxAbs = abs;
-            }
-        }
-    }
-    return maxAbs;
-}
-
-export function computeDivergingLevel(value: number | null | undefined, maxAbs: number): DivergingLevel {
-    if (value === null || value === undefined || !Number.isFinite(value)) {
-        return "missing";
-    }
-    if (value === 0 || maxAbs <= 0) {
-        return 0;
-    }
-    const ratio = Math.min(1, Math.abs(value) / maxAbs);
-    const magnitude: 1 | 2 | 3 = ratio <= 1 / 3 ? 1 : ratio <= 2 / 3 ? 2 : 3;
-    return value > 0 ? magnitude : (-magnitude as -1 | -2 | -3);
-}
-
 export interface WaterfallLayoutResult {
     bars: WaterfallBarLayout[];
     domain: [number, number];

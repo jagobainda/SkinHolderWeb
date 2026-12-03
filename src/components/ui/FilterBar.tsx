@@ -4,13 +4,11 @@ import type { SegmentedOption } from "./SegmentedControl.tsx";
 
 export type FilterMarket = "all" | "steam" | "gamerpay" | "csfloat";
 export type FilterRange = "30d" | "90d" | "1y" | "ytd" | "all";
-export type FilterGranularity = "record" | "day" | "week" | "month";
 export type FilterPeriod = "1d" | "7d" | "30d" | "90d" | "1y";
 
 export interface FilterValues {
     market?: FilterMarket;
     range?: FilterRange;
-    granularity?: FilterGranularity;
     period?: FilterPeriod;
 }
 
@@ -18,7 +16,6 @@ export interface FilterBarProps {
     values: FilterValues;
     showMarket?: boolean;
     showRange?: boolean;
-    showGranularity?: boolean;
     showPeriod?: boolean;
     onChange?: (patch: Partial<FilterValues>) => void;
     buildHref?: (patch: Partial<FilterValues>) => string;
@@ -38,13 +35,6 @@ const RANGE_OPTIONS: readonly SegmentedOption<FilterRange>[] = [
     { value: "1y", label: copy.common.filters.ranges["1y"] },
     { value: "ytd", label: copy.common.filters.ranges.ytd },
     { value: "all", label: copy.common.filters.ranges.all },
-];
-
-const GRANULARITY_OPTIONS: readonly SegmentedOption<FilterGranularity>[] = [
-    { value: "record", label: copy.common.filters.granularities.record },
-    { value: "day", label: copy.common.filters.granularities.day },
-    { value: "week", label: copy.common.filters.granularities.week },
-    { value: "month", label: copy.common.filters.granularities.month },
 ];
 
 const PERIOD_OPTIONS: readonly SegmentedOption<FilterPeriod>[] = [
@@ -94,7 +84,6 @@ export function FilterBar({
     values,
     showMarket = true,
     showRange = true,
-    showGranularity = false,
     showPeriod = false,
     onChange,
     buildHref,
@@ -102,7 +91,6 @@ export function FilterBar({
 }: FilterBarProps) {
     const market = values.market ?? "all";
     const range = values.range ?? "all";
-    const granularity = values.granularity ?? "record";
     const period = values.period ?? "7d";
     const useLinks = !onChange && Boolean(buildHref);
 
@@ -142,23 +130,6 @@ export function FilterBar({
                         options={RANGE_OPTIONS}
                         value={range}
                         onChange={next => onChange?.({ range: next })}
-                    />
-                ))}
-
-            {showGranularity &&
-                (useLinks && buildHref ? (
-                    <StaticFilterGroup
-                        label={copy.common.filters.granularityLabel}
-                        options={GRANULARITY_OPTIONS}
-                        current={granularity}
-                        getHref={next => buildHref({ granularity: next })}
-                    />
-                ) : (
-                    <SegmentedControl
-                        label={copy.common.filters.granularityLabel}
-                        options={GRANULARITY_OPTIONS}
-                        value={granularity}
-                        onChange={next => onChange?.({ granularity: next })}
                     />
                 ))}
 

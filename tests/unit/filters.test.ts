@@ -21,27 +21,12 @@ describe("Madrid calendar filters", () => {
     });
 
     it("parses allowed filters and falls back on invalid values", () => {
-        const params = new URLSearchParams(
-            "market=steam&range=90d&limit=0&page=3&pageSize=101&granularity=record&period=7d&compareTo=9",
-        );
-        expect(
-            parsePageFilters(params, [
-                "market",
-                "range",
-                "limit",
-                "page",
-                "pageSize",
-                "granularity",
-                "period",
-                "compareTo",
-            ]),
-        ).toEqual({
+        const params = new URLSearchParams("market=steam&range=90d&limit=0&page=3&period=7d&compareTo=9");
+        expect(parsePageFilters(params, ["market", "range", "limit", "page", "period", "compareTo"])).toEqual({
             market: "steam",
             range: "90d",
             limit: 10,
             page: 3,
-            pageSize: 50,
-            granularity: "record",
             period: "7d",
             compareTo: 9,
         });

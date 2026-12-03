@@ -7,9 +7,9 @@ import { ClientApiError, fetchApi } from "./api";
 type Status = "idle" | "loading" | "error";
 type FilterState<T> = { data: T; status: Status; error: ClientApiError | null };
 
-function toApiQuery({ range, granularity, from, to, ...query }: Query): Query {
+function toApiQuery({ range, from, to, ...query }: Query): Query {
     const dates = typeof range === "string" ? rangeToDates(range as Range) : { from, to };
-    return { ...query, ...dates, granularity: granularity === "record" ? undefined : granularity };
+    return { ...query, ...dates };
 }
 
 export function useFilteredData<T, Q extends Query = Query>(endpoint: string, initialQuery: Q, initialData: T) {

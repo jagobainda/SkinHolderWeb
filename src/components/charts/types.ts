@@ -109,30 +109,7 @@ export interface LineChartProps extends ChartBaseProps {
     xMode?: "time" | "linear";
     includeZero?: boolean;
     height?: number;
-}
-
-export interface DrawdownPoint {
-    date: string | Date;
-    percent: number;
-    absolute?: number;
-}
-
-export interface DrawdownEpisode {
-    peakDate: string | Date;
-    valleyDate: string | Date;
-    recoveryDate: string | Date | null;
-    maxDropPercent: number;
-    maxDropAbsolute?: number;
-}
-
-export interface DrawdownChartProps extends ChartBaseProps {
-    points: readonly DrawdownPoint[];
-    worstEpisode?: DrawdownEpisode | null;
-    colorToken?: string;
-    formatX?: (date: Date) => string;
-    formatPercent?: (value: number) => string;
-    formatMoney?: (value: number) => string;
-    height?: number;
+    fit?: boolean;
 }
 
 export interface BarDatum {
@@ -172,27 +149,6 @@ export interface CalendarHeatmapProps extends ChartBaseProps {
     colorToken?: string;
     formatValue?: (value: number) => string;
     unitLabel?: string;
-}
-
-export interface PeriodReturnCell {
-    id: string;
-    periodStart: string;
-    rowKey: string;
-    colKey: string;
-    colLabel: string;
-    value: number | null;
-    secondaryValue?: number | null;
-}
-
-export interface PeriodHeatmapProps extends ChartBaseProps {
-    cells: readonly PeriodReturnCell[];
-    columns?: readonly { key: string; label: string }[];
-    rows?: readonly string[];
-    positiveColorToken?: string;
-    negativeColorToken?: string;
-    neutralColorToken?: string;
-    formatValue?: (value: number) => string;
-    formatSecondary?: (value: number) => string;
 }
 
 export type WaterfallStepKind = "start" | "delta" | "residual" | "total";
@@ -251,16 +207,4 @@ export interface ParetoChartProps extends ChartBaseProps {
     formatPercent?: (value: number) => string;
     thresholdPercent?: number;
     height?: number;
-}
-
-export interface SparklineProps {
-    values: readonly (number | null)[];
-    label: string;
-    colorToken?: string;
-    area?: boolean;
-    width?: number;
-    height?: number;
-    formatValue?: (value: number) => string;
-    valuePreset?: ChartValuePreset;
-    className?: string;
 }

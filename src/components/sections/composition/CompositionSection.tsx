@@ -24,8 +24,8 @@ import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { getOrderedMarkets } from "../../../lib/markets.ts";
-import { missingPriceReason, resolveDetailMarket } from "../markets/shared.ts";
-import { MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../markets/SharedBlocks.tsx";
+import { missingPriceReason, resolveDetailMarket } from "../shared/market.ts";
+import { MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../shared/SharedBlocks.tsx";
 import {
     buildConcentrationRows,
     buildGroupBars,

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
     buildCalendarWeeks,
-    computeDivergingLevel,
-    computeDivergingMaxAbs,
     computeNumericDomain,
     computeParetoSeries,
     computeSequentialLevel,
@@ -159,22 +157,6 @@ describe("calendar Madrid Monday-first grouping", () => {
         expect(computeSequentialLevel(5, 10)).toBe(2);
         expect(computeSequentialLevel(7, 10)).toBe(3);
         expect(computeSequentialLevel(10, 10)).toBe(4);
-    });
-});
-
-describe("diverging scale centered at zero", () => {
-    it("separates missing from zero and scales positive and negative arms symmetrically", () => {
-        const maxAbs = computeDivergingMaxAbs([-24, -4, 0, null, 12, 18]);
-        expect(maxAbs).toBe(24);
-        expect(computeDivergingLevel(null, maxAbs)).toBe("missing");
-        expect(computeDivergingLevel(undefined, maxAbs)).toBe("missing");
-        expect(computeDivergingLevel(0, maxAbs)).toBe(0);
-        expect(computeDivergingLevel(6, maxAbs)).toBe(1);
-        expect(computeDivergingLevel(14, maxAbs)).toBe(2);
-        expect(computeDivergingLevel(24, maxAbs)).toBe(3);
-        expect(computeDivergingLevel(-6, maxAbs)).toBe(-1);
-        expect(computeDivergingLevel(-14, maxAbs)).toBe(-2);
-        expect(computeDivergingLevel(-24, maxAbs)).toBe(-3);
     });
 });
 

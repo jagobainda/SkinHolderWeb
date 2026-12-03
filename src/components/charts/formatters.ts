@@ -15,7 +15,6 @@ export {
     formatMoney as defaultFormatMoney,
     formatPoints as defaultFormatPercent,
     formatSignedMoney as defaultFormatSignedMoney,
-    formatSignedPoints as defaultFormatSignedPercent,
 };
 
 const MADRID_TIME_ZONE = "Europe/Madrid";

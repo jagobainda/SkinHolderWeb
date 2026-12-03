@@ -6,5 +6,5 @@ export function resolveDetailMarket(markets: readonly Market[], preferred: Marke
 }
 
 export function missingPriceReason(market: Market): string {
-    return market === "gamerpay" ? copy.markets.nullReasons.gamerpayClosed : copy.markets.nullReasons.missingPrice;
+    return market === "gamerpay" ? copy.common.nullReasons.gamerpayClosed : copy.common.nullReasons.missingPrice;
 }

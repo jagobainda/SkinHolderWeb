@@ -1,10 +1,8 @@
 import { z } from "astro/zod";
 import {
-    granularitySchema,
     limitSchema,
     marketSchema,
     pageSchema,
-    pageSizeSchema,
     periodSchema,
     registroIdSchema,
     toSearchParams,
@@ -16,7 +14,6 @@ export { todayInMadrid } from "./calendar";
 
 const rangeSchema = z.enum(["30d", "90d", "1y", "ytd", "all"]);
 export type Range = z.infer<typeof rangeSchema>;
-export type Granularity = z.infer<typeof granularitySchema> | "record";
 export type Period = z.infer<typeof periodSchema>;
 
 export function rangeToDates(range: Range, todayMadrid = todayInMadrid()): DateQuery {
@@ -35,11 +32,9 @@ export function rangeToDates(range: Range, todayMadrid = todayInMadrid()): DateQ
 const filterSchemas = {
     market: marketSchema.catch("all"),
     range: rangeSchema.catch("all"),
-    granularity: z.union([z.literal("record"), granularitySchema]).catch("record"),
     period: periodSchema.catch("7d"),
     limit: limitSchema.catch(10),
     page: pageSchema.catch(1),
-    pageSize: pageSizeSchema.catch(50),
     compareTo: registroIdSchema.optional().catch(undefined),
 };
 

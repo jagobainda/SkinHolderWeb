@@ -9,7 +9,7 @@ export function RegistroRef({ registro }: { registro: RegistroPointDto }) {
             href={`/registros/${registro.registroId}`}
             className="tnum text-ink underline decoration-rule underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
         >
-            {copy.markets.registroPrefix} #{registro.registroId} · {formatDateTime(registro.date)}
+            {copy.common.registroPrefix} #{registro.registroId} · {formatDateTime(registro.date)}
         </a>
     );
 }
@@ -49,7 +49,7 @@ export function MarketPicker({
 
 export function RequestState({
     loading,
-    loadingLabel = copy.markets.updating,
+    loadingLabel = copy.common.updating,
     error,
     errorTitle,
     onRetry,
@@ -91,7 +91,7 @@ export function NoRegistrosState({
     resetHref: string;
     onReset?: () => void;
 }) {
-    const empty = copy.markets.empty;
+    const empty = copy.common.empty;
     if (fullRange) return <EmptyState title={empty.noHistoryTitle} description={empty.noHistoryDescription} />;
     return (
         <EmptyState
