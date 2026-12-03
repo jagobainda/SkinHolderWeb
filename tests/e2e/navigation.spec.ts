@@ -18,9 +18,10 @@ test("visits every section and both details with one heading and no console erro
             "page",
         );
         await expect(page.locator("h1")).toHaveCount(1);
+        await expect(page.locator("h1")).toHaveText(section.nav);
     }
 
-    await page.goto("/items");
+    await page.goto("/items?q=Redline");
     await page.getByRole("link", { name: "AK-47 | Redline (Field-Tested)" }).first().click();
     await expect(page).toHaveURL(/\/items\/1(\?|$)/);
     await waitForHydration(page);
@@ -32,19 +33,20 @@ test("visits every section and both details with one heading and no console erro
     await expect(page).toHaveURL(/\/registros\/78(\?|$)/);
     await waitForHydration(page);
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText("Registro #78 · 30/11/2026 20:45");
 
     expect(errors).toEqual([]);
 });
 
 test("shows the unavailable page with a retry link when the API is down", async ({ page }) => {
-    const response = await page.goto(`${offlineBaseURL}/evolucion?market=steam`);
+    const response = await page.goto(`${offlineBaseURL}/items?market=steam`);
     expect(response?.status()).toBe(503);
-    await expect(page.locator("h1")).toHaveText("No se puede conectar con el servidor");
-    await expect(page.getByRole("link", { name: "Reintentar" })).toHaveAttribute("href", "/evolucion?market=steam");
+    await expect(page.locator("h1")).toHaveText("00 Incidencia");
+    await expect(page.getByRole("link", { name: "Reintentar" })).toHaveAttribute("href", "/items?market=steam");
 });
 
 test("answers unknown routes with the 404 page", async ({ page }) => {
     const response = await page.goto("/no-existe");
     expect(response?.status()).toBe(404);
-    await expect(page.locator("h1")).toHaveText("Página no encontrada");
+    await expect(page.locator("h1")).toHaveText("00 Ruta no encontrada");
 });

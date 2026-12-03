@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { devices, expect, test, type Browser, type Page } from "@playwright/test";
 import { passwords } from "./fixtures/users.ts";
-import { login, newLoggedInPage, submitLogin } from "./support/auth.ts";
+import { login, newLoggedInPage, storageStatePath, submitLogin } from "./support/auth.ts";
+import { waitForHydration } from "./support/pages.ts";
 
 const temporaryPassword = "e2e-temporary-password-2026";
 const openedPages: Page[] = [];
@@ -66,9 +67,11 @@ test("changes the password, keeps the current session and revokes the others", a
         await form.getByLabel("Contraseña actual").fill(currentPassword);
         await form.getByLabel("Nueva contraseña", { exact: true }).fill(newPassword);
         await form.getByLabel("Confirmar nueva contraseña").fill(confirmPassword);
+        await expect(submit).toBeEnabled({ timeout: 30_000 });
         await submit.click();
     };
 
+    await expect(submit).toBeEnabled({ timeout: 30_000 });
     await submit.click();
     await expect(form).toContainText("Introduce tu contraseña actual.");
     await expect(form).toContainText("Introduce la nueva contraseña.");
@@ -82,7 +85,11 @@ test("changes the password, keeps the current session and revokes the others", a
     await fill(passwords["web-pass"], passwords["web-pass"], passwords["web-pass"]);
     await expect(form).toContainText("La nueva contraseña no puede ser igual a la actual.");
 
+    const change = current.waitForRequest(
+        request => new URL(request.url()).pathname === "/api/account/password" && request.method() === "PUT",
+    );
     await fill(passwords["web-pass"], temporaryPassword, temporaryPassword);
+    expect((await change).postDataJSON()).toMatchObject({ turnstileToken: expect.any(String) });
     await expect(form.getByRole("status")).toContainText("Contraseña actualizada correctamente.");
 
     await expectSignedOut(other);
@@ -92,6 +99,33 @@ test("changes the password, keeps the current session and revokes the others", a
 
     await fill(temporaryPassword, passwords["web-pass"], passwords["web-pass"]);
     await expect(form.getByRole("status")).toContainText("Contraseña actualizada correctamente.");
+});
+
+test.describe("sessions table", () => {
+    test.use({ storageState: storageStatePath("web-demo") });
+
+    test("keeps the session buttons inside the table container", async ({ page }) => {
+        await page.goto("/cuenta");
+        await waitForHydration(page);
+        const buttons = page.getByRole("button", { name: /^Cerrar sesión:/ });
+        await expect(buttons).not.toHaveCount(0);
+
+        for (const button of await buttons.all()) {
+            const margins = await button.evaluate(element => {
+                const container = element.closest("table")!.parentElement!;
+                const box = element.getBoundingClientRect();
+                const frame = container.getBoundingClientRect();
+                return {
+                    left: box.left - frame.left,
+                    right: frame.right - box.right,
+                    overflow: container.scrollWidth - container.clientWidth,
+                };
+            });
+            expect(margins.left).toBeGreaterThanOrEqual(0);
+            expect(margins.right).toBeGreaterThanOrEqual(0);
+            expect(margins.overflow).toBeLessThanOrEqual(0);
+        }
+    });
 });
 
 test("deletes the account after confirming the password", async ({ page }) => {

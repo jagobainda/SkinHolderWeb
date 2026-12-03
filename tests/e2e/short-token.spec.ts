@@ -5,7 +5,6 @@ import { filterGroup, waitForHydration } from "./support/pages.ts";
 const endpoints = [
     "/api/stats/summary",
     "/api/stats/evolution",
-    "/api/stats/markets",
     "/api/stats/items",
     "/api/stats/movers",
     "/api/stats/composition",
@@ -18,7 +17,7 @@ const endpoints = [
 test("refreshes an expired access token without signing out", { tag: "@short-token" }, async ({ page }) => {
     test.setTimeout(240_000);
     await login(page, "web-demo");
-    await page.goto("/evolucion");
+    await page.goto("/");
     await waitForHydration(page);
 
     await page.waitForTimeout(65_000);
@@ -29,9 +28,9 @@ test("refreshes an expired access token without signing out", { tag: "@short-tok
     expect(statuses).toEqual(endpoints.map(() => 200));
 
     await page.reload();
-    await expect(page).toHaveURL(/\/evolucion$/);
+    await expect(page).toHaveURL(/\/$/);
     await waitForHydration(page);
-    const response = page.waitForResponse(candidate => new URL(candidate.url()).pathname === "/api/stats/evolution");
+    const response = page.waitForResponse(candidate => new URL(candidate.url()).pathname === "/api/stats/summary");
     await filterGroup(page, "Mercado").getByText("Steam", { exact: true }).click();
     expect((await response).status()).toBe(200);
 

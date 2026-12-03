@@ -21,15 +21,15 @@ function searchParams(page: Page) {
     return Object.fromEntries(new URL(page.url()).searchParams);
 }
 
-test("keeps market, range and granularity in a shareable URL", async ({ page }) => {
+test("keeps market and range in a shareable URL", async ({ page }) => {
     const errors = collectPageErrors(page);
-    await page.goto("/evolucion");
+    await page.goto("/");
     await waitForHydration(page);
+    await expect(page.getByRole("region", { name: "Filtros" }).getByRole("group")).toHaveText([/^Mercado/, /^Rango/]);
 
-    await choose(page, "/api/stats/evolution", "Mercado", "Steam");
-    await choose(page, "/api/stats/evolution", "Rango", "90 días");
-    await choose(page, "/api/stats/evolution", "Agrupación", "Semana");
-    expect(searchParams(page)).toMatchObject({ market: "steam", range: "90d", granularity: "week" });
+    await choose(page, "/api/stats/summary", "Mercado", "Steam");
+    await choose(page, "/api/stats/summary", "Rango", "90 días");
+    expect(searchParams(page)).toEqual({ market: "steam", range: "90d" });
 
     const shared = page.url();
     await page.reload();
@@ -37,12 +37,11 @@ test("keeps market, range and granularity in a shareable URL", async ({ page }) 
     expect(page.url()).toBe(shared);
     await expect(option(page, "Mercado", "Steam")).toBeChecked();
     await expect(option(page, "Rango", "90 días")).toBeChecked();
-    await expect(option(page, "Agrupación", "Semana")).toBeChecked();
 
     const fresh = await page.context().newPage();
     await fresh.goto(shared);
     await waitForHydration(fresh);
-    await expect(option(fresh, "Agrupación", "Semana")).toBeChecked();
+    await expect(option(fresh, "Rango", "90 días")).toBeChecked();
     await fresh.close();
 
     expect(errors).toEqual([]);
@@ -60,20 +59,29 @@ test("keeps the movers period across reloads", async ({ page }) => {
     await expect(option(page, "Periodo", "30 días")).toBeChecked();
 });
 
-test("paginates registros with a stable URL", async ({ page }) => {
-    await page.goto("/registros");
+test("paginates registros with a fixed page size and a stable URL", async ({ page }) => {
+    await page.goto("/registros?pageSize=50");
     await waitForHydration(page);
+    await expect(page.getByLabel("Registros por página")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Ver detalle" })).toHaveCount(8);
     const pagination = page.getByRole("navigation", { name: "Paginación de registros" });
-    await expect(pagination).toContainText("Página 1 de 2");
+    await expect(pagination).toContainText("Página 1 de 10");
 
     const response = page.waitForResponse(candidate => new URL(candidate.url()).pathname === "/api/stats/registros");
     await pagination.getByRole("link", { name: "Siguiente" }).click();
-    expect((await response).status()).toBe(200);
-    await expect(pagination).toContainText("Página 2 de 2");
+    const request = new URL((await response).url());
+    expect(request.searchParams.get("pageSize")).toBe("8");
+    await expect(pagination).toContainText("Página 2 de 10");
     expect(searchParams(page)).toMatchObject({ page: "2" });
+    await expect(page.getByRole("link", { name: "Ver detalle" })).toHaveCount(8);
 
     await page.reload();
     await waitForHydration(page);
-    await expect(page.getByRole("navigation", { name: "Paginación de registros" })).toContainText("Página 2 de 2");
+    await expect(page.getByRole("navigation", { name: "Paginación de registros" })).toContainText("Página 2 de 10");
+
+    await page.goto("/registros?page=10");
+    await waitForHydration(page);
+    await expect(page.getByRole("navigation", { name: "Paginación de registros" })).toContainText("Página 10 de 10");
+    await expect(page.getByRole("link", { name: "Ver detalle" })).toHaveCount(6);
     await expect(page.locator('main a[href="/registros/1"]').first()).toBeVisible();
 });

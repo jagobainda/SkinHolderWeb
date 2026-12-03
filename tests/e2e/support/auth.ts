@@ -1,7 +1,7 @@
 import { expect, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 import { passwords, type Username } from "../fixtures/users.ts";
 
-export const storageStatePath = (username: Username) => `test-results/.auth/${username}.json`;
+export const storageStatePath = (username: Username) => `.data/e2e-auth/${username}.json`;
 
 export async function fillLogin(page: Page, username: string, password: string) {
     await page.getByLabel("Usuario").fill(username);

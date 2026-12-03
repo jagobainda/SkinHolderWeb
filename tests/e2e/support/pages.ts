@@ -1,15 +1,13 @@
 import { expect, type Page } from "@playwright/test";
 
 export const sections = [
-    { name: "resumen", path: "/", nav: "01 Resumen" },
-    { name: "evolucion", path: "/evolucion", nav: "02 Evolución" },
-    { name: "mercados", path: "/mercados", nav: "03 Mercados" },
-    { name: "items", path: "/items", nav: "04 Items" },
-    { name: "movimientos", path: "/movimientos", nav: "05 Movimientos" },
-    { name: "composicion", path: "/composicion", nav: "06 Composición" },
-    { name: "registros", path: "/registros", nav: "07 Registros" },
-    { name: "actividad", path: "/actividad", nav: "08 Actividad" },
-    { name: "cuenta", path: "/cuenta", nav: "09 Cuenta" },
+    { name: "resumen", path: "/", nav: "01 Resumen", fit: true },
+    { name: "items", path: "/items", nav: "02 Items", fit: true },
+    { name: "movimientos", path: "/movimientos", nav: "03 Movimientos", fit: true },
+    { name: "composicion", path: "/composicion", nav: "04 Composición", fit: false },
+    { name: "registros", path: "/registros", nav: "05 Registros", fit: true },
+    { name: "actividad", path: "/actividad", nav: "06 Actividad", fit: false },
+    { name: "cuenta", path: "/cuenta", nav: "07 Cuenta", fit: false },
 ] as const;
 
 export const details = [
@@ -39,4 +37,24 @@ export function filterGroup(page: Page, group: string) {
 
 export async function waitForHydration(page: Page) {
     await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+}
+
+export async function showLastItemsPage(page: Page) {
+    const next = page.getByRole("navigation", { name: "Posiciones en cartera" }).getByRole("button", {
+        name: "Siguiente",
+    });
+    if ((await next.count()) === 0) return;
+    await expect(next).toBeEnabled();
+    while (await next.isEnabled()) await next.click();
+}
+
+export function documentOverflow(page: Page) {
+    return page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return {
+            vertical: document.documentElement.scrollHeight - window.innerHeight,
+            horizontal: document.documentElement.scrollWidth - window.innerWidth,
+        };
+    });
 }

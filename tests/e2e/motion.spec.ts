@@ -4,8 +4,8 @@ import { filterGroup, sections, waitForHydration } from "./support/pages.ts";
 
 test.use({ storageState: storageStatePath("web-demo") });
 
-async function openEvolution(page: Page) {
-    await page.goto("/evolucion");
+async function openSummary(page: Page) {
+    await page.goto("/");
     await waitForHydration(page);
     await expect(filterGroup(page, "Mercado").getByRole("radio").first()).toBeAttached();
 }
@@ -78,11 +78,11 @@ test("moves keyboard focus through the skip link and the primary navigation", as
 });
 
 test("changes a segmented control with the arrow keys", async ({ page }) => {
-    await openEvolution(page);
+    await openSummary(page);
     const market = filterGroup(page, "Mercado");
     await market.getByRole("radio", { name: "Todos" }).focus();
 
-    const response = page.waitForResponse(candidate => new URL(candidate.url()).pathname === "/api/stats/evolution");
+    const response = page.waitForResponse(candidate => new URL(candidate.url()).pathname === "/api/stats/summary");
     await page.keyboard.press("ArrowRight");
     const steam = market.getByRole("radio", { name: "Steam" });
     await expect(steam).toBeChecked();
@@ -94,7 +94,7 @@ test("changes a segmented control with the arrow keys", async ({ page }) => {
 });
 
 test("keeps the last choice when a segmented control changes twice quickly", async ({ page }) => {
-    await openEvolution(page);
+    await openSummary(page);
     const market = filterGroup(page, "Mercado");
 
     await market.getByText("Steam", { exact: true }).click();
@@ -107,7 +107,7 @@ test("keeps the last choice when a segmented control changes twice quickly", asy
 });
 
 test("animates the segmented indicator with a spring", async ({ page }) => {
-    await openEvolution(page);
+    await openSummary(page);
     expect(await intermediateIndicatorFrames(page, "Mercado", "CSFloat")).toBeGreaterThan(0);
     await expectIndicatorOn(page, "Mercado", "CSFloat");
 });
@@ -128,34 +128,14 @@ test("closes the confirmation dialog with Escape and returns the focus", async (
     await expect(trigger).toBeFocused();
 });
 
-test.describe("mobile", () => {
-    test.use({ viewport: { width: 390, height: 844 } });
-
-    test("closes the navigation menu with Escape and returns the focus", async ({ page }) => {
-        await page.goto("/");
-        const trigger = page.getByRole("button", { name: "Menú", exact: true });
-
-        await trigger.focus();
-        await page.keyboard.press("Enter");
-        const menu = page.getByRole("dialog", { name: "Navegación" });
-        await expect(menu).toBeVisible();
-        await expect(trigger).toHaveAttribute("aria-expanded", "true");
-
-        await page.keyboard.press("Escape");
-        await expect(menu).toBeHidden();
-        await expect(trigger).toBeFocused();
-        await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    });
-});
-
 test.describe("reduced motion", () => {
     test.use({ contextOptions: { reducedMotion: "reduce" } });
 
     test("moves the segmented indicator without animation", async ({ page }) => {
-        await openEvolution(page);
+        await openSummary(page);
         expect(await intermediateIndicatorFrames(page, "Mercado", "CSFloat")).toBe(0);
         await expectIndicatorOn(page, "Mercado", "CSFloat");
-        await expect(page.getByRole("banner").getByRole("link", { name: "02 Evolución" })).toHaveCSS(
+        await expect(page.getByRole("banner").getByRole("link", { name: "02 Items" })).toHaveCSS(
             "transition-duration",
             "1e-05s",
         );

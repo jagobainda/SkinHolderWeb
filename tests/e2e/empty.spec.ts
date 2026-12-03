@@ -15,6 +15,7 @@ test("shows the empty state for an account without registros", async ({ page }) 
         expect(response?.status()).toBe(200);
         await waitForHydration(page);
         await expect(page.locator("h1")).toHaveCount(1);
+        await expect(page.locator("h1")).toHaveText(section.nav);
     }
 
     expect(errors).toEqual([]);

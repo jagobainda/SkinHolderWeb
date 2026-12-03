@@ -4,13 +4,13 @@ import { login, storageStatePath, submitLogin } from "./support/auth.ts";
 
 test.describe("signed out", () => {
     test("signs in and returns to the requested page", async ({ page }) => {
-        await page.goto("/evolucion?market=steam&range=90d");
-        await expect(page).toHaveURL(/\/login\?returnTo=%2Fevolucion%3Fmarket%3Dsteam%26range%3D90d$/);
+        await page.goto("/items?market=steam&range=90d");
+        await expect(page).toHaveURL(/\/login\?returnTo=%2Fitems%3Fmarket%3Dsteam%26range%3D90d$/);
 
         await submitLogin(page, "web-demo", passwords["web-demo"]);
 
-        await expect(page).toHaveURL(/\/evolucion\?market=steam&range=90d$/);
-        await expect(page.getByRole("heading", { level: 1, name: "Evolución de cartera" })).toBeVisible();
+        await expect(page).toHaveURL(/\/items\?market=steam&range=90d$/);
+        await expect(page.getByRole("heading", { level: 1, name: "02 Items" })).toBeVisible();
 
         const cookie = (await page.context().cookies()).find(candidate => candidate.name === "__Host-sh_session");
         expect(cookie).toMatchObject({ domain: "127.0.0.1", path: "/", httpOnly: true, secure: true, sameSite: "Lax" });
@@ -47,6 +47,6 @@ test.describe("signed in", () => {
     test("redirects the login page to the summary", async ({ page }) => {
         await page.goto("/login");
         await expect(page).toHaveURL(/\/$/);
-        await expect(page.getByRole("heading", { level: 1, name: "Resumen de cartera" })).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1, name: "01 Resumen" })).toBeVisible();
     });
 });

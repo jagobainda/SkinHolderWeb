@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { storageStatePath, submitLogin, waitForTurnstileToken } from "./support/auth.ts";
 import { offlineBaseURL } from "./support/servers.ts";
-import { dataPages, filterGroup, sections, viewports, waitForHydration } from "./support/pages.ts";
+import { dataPages, filterGroup, sections, showLastItemsPage, viewports, waitForHydration } from "./support/pages.ts";
 
 async function expectDialogSettled(page: Page) {
     const dialog = page.getByRole("dialog");
@@ -38,8 +38,17 @@ for (const viewport of viewports) {
             await waitForTurnstileToken(page);
             await shot(page, "login-logged-out");
 
+            await page.goto("/login");
+            await waitForHydration(page);
+            await page.getByRole("button", { name: "Solicitar acceso" }).click();
+            await expectDialogSettled(page);
+            await shot(page, "login-solicitar-acceso");
+
             await page.goto("/no-existe");
             await shot(page, "404");
+
+            await page.goto("/500");
+            await shot(page, "500");
         });
 
         test.describe("with data", () => {
@@ -57,16 +66,19 @@ for (const viewport of viewports) {
                 await page.goto(`${offlineBaseURL}/`);
                 await shot(page, "error-api-unavailable");
 
-                await page.goto("/evolucion");
+                await page.goto("/no-existe");
+                await shot(page, "404-autenticado");
+
+                await page.goto("/");
                 await waitForHydration(page);
-                await page.route("**/api/stats/evolution?*", () => undefined);
+                await page.route("**/api/stats/summary?*", () => undefined);
                 await filterGroup(page, "Mercado").getByText("Steam", { exact: true }).click();
-                await shot(page, "evolucion-loading");
+                await shot(page, "resumen-loading");
                 await page.unrouteAll({ behavior: "ignoreErrors" });
 
-                await page.goto("/mercados");
+                await page.goto("/items");
                 await waitForHydration(page);
-                await page.route("**/api/stats/markets?*", route =>
+                await page.route("**/api/stats/items?*", route =>
                     route.fulfill({
                         status: 503,
                         contentType: "application/json",
@@ -75,8 +87,25 @@ for (const viewport of viewports) {
                 );
                 await filterGroup(page, "Rango").getByText("90 días", { exact: true }).click();
                 await expect(page.getByRole("alert").first()).toBeVisible();
-                await shot(page, "mercados-error");
+                await shot(page, "items-error");
                 await page.unrouteAll();
+
+                await page.goto("/items");
+                await waitForHydration(page);
+                await showLastItemsPage(page);
+                await shot(page, "items-ultima-pagina");
+
+                await page.goto("/registros?page=10");
+                await waitForHydration(page);
+                await shot(page, "registros-ultima-pagina");
+
+                await page.goto("/movimientos?period=1y&limit=10");
+                await waitForHydration(page);
+                await shot(page, "movimientos-limite-maximo");
+
+                await page.goto("/registros/78?compareTo=70");
+                await waitForHydration(page);
+                await shot(page, "registro-detalle-comparado");
 
                 await page.goto("/cuenta");
                 await waitForHydration(page);
@@ -91,7 +120,7 @@ for (const viewport of viewports) {
                 await shot(page, "cuenta-dialog-delete");
                 await page.keyboard.press("Escape");
 
-                if (viewport.width < 1024) {
+                if (viewport.width < 1280) {
                     await page.goto("/");
                     await page.getByRole("button", { name: "Menú", exact: true }).click();
                     await expect(page.getByRole("dialog", { name: "Navegación" })).toBeVisible();

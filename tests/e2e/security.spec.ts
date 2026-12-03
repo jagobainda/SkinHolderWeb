@@ -51,17 +51,47 @@ test("serves the login page with security headers and no CSP violations", async 
 test.describe("signed in", () => {
     test.use({ storageState: storageStatePath("web-demo") });
 
-    test("serves a data page with security headers and no CSP violations", async ({ page }) => {
+    for (const path of ["/", "/items", "/registros"]) {
+        test(`serves ${path} with security headers and without the Turnstile origin`, async ({ page }) => {
+            const violations = await recordCspViolations(page);
+            const response = await page.goto(path);
+
+            const headers = response!.headers();
+            expectSecurityHeaders(headers);
+            expect(headers["content-security-policy"]).not.toContain("challenges.cloudflare.com");
+            await waitForHydration(page);
+            await filterGroup(page, "Mercado").getByText("Steam", { exact: true }).click();
+            await expect(page).toHaveURL(/market=steam/);
+            expect(violations).toEqual([]);
+        });
+    }
+
+    test("serves the account page with the Turnstile origin and no CSP violations", async ({ page }) => {
         const violations = await recordCspViolations(page);
-        const response = await page.goto("/evolucion");
+        const response = await page.goto("/cuenta");
 
         const headers = response!.headers();
         expectSecurityHeaders(headers);
-        expect(headers["content-security-policy"]).not.toContain("challenges.cloudflare.com");
-        await waitForHydration(page);
-        await filterGroup(page, "Mercado").getByText("Steam", { exact: true }).click();
-        await expect(page).toHaveURL(/market=steam/);
+        expect(headers["content-security-policy"]).toContain("frame-src https://challenges.cloudflare.com");
+        await waitForTurnstileToken(page);
         expect(violations).toEqual([]);
+    });
+
+    test("rejects a password change without a Turnstile token", async ({ page }) => {
+        await page.goto("/cuenta");
+        const result = await page.evaluate(async () => {
+            const response = await fetch("/api/account/password", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    currentPassword: "e2e-not-the-current-password",
+                    newPassword: "e2e-never-applied-password-2026",
+                    confirmPassword: "e2e-never-applied-password-2026",
+                }),
+            });
+            return { status: response.status, body: await response.json() };
+        });
+        expect(result).toMatchObject({ status: 400, body: { code: "turnstile_required" } });
     });
 
     test("rejects cross-origin state changes and keeps the session", async ({ page }) => {
@@ -85,6 +115,6 @@ test.describe("signed in", () => {
 
         await page.goto("/");
         await expect(page).toHaveURL(/\/$/);
-        await expect(page.getByRole("heading", { level: 1, name: "Resumen de cartera" })).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1, name: "01 Resumen" })).toBeVisible();
     });
 });
