@@ -1,30 +1,9 @@
-import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
 import { useEffect, useRef, useState } from "react";
 import type { SubmitEvent } from "react";
+import { TurnstileField, useTurnstile } from "../../../lib/client/turnstile.tsx";
 import { copy } from "../../../lib/copy.ts";
 import { Button } from "../../ui/Button.tsx";
 import { TextField } from "../../ui/TextField.tsx";
-
-interface TurnstileRenderOptions {
-    sitekey: string;
-    action: string;
-    theme: "dark" | "light" | "auto";
-    callback: (token: string) => void;
-    "expired-callback": () => void;
-    "error-callback": () => void;
-}
-
-interface TurnstileApi {
-    render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
-    reset: (widgetId?: string) => void;
-    remove: (widgetId?: string) => void;
-}
-
-declare global {
-    interface Window {
-        turnstile?: TurnstileApi;
-    }
-}
 
 interface LoginErrorResponse {
     code?: string;
@@ -41,121 +20,21 @@ export interface LoginFormProps {
     returnTo?: string;
 }
 
-const TURNSTILE_SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-const TURNSTILE_SCRIPT_ID = "cf-turnstile-api";
-
-function loadTurnstileScript(): Promise<TurnstileApi> {
-    if (typeof window === "undefined") {
-        return Promise.reject(new Error("Turnstile requires browser environment"));
-    }
-    if (window.turnstile) {
-        return Promise.resolve(window.turnstile);
-    }
-
-    return new Promise((resolve, reject) => {
-        const existing = document.getElementById(TURNSTILE_SCRIPT_ID);
-        if (existing instanceof HTMLScriptElement) {
-            if (window.turnstile) {
-                resolve(window.turnstile);
-                return;
-            }
-            existing.addEventListener(
-                "load",
-                () => {
-                    if (window.turnstile) resolve(window.turnstile);
-                    else reject(new Error("Turnstile API missing after load"));
-                },
-                { once: true },
-            );
-            existing.addEventListener("error", () => reject(new Error("Turnstile script failed")), { once: true });
-            return;
-        }
-
-        const script = document.createElement("script");
-        script.id = TURNSTILE_SCRIPT_ID;
-        script.src = TURNSTILE_SCRIPT_SRC;
-        script.async = true;
-        script.addEventListener(
-            "load",
-            () => {
-                if (window.turnstile) resolve(window.turnstile);
-                else reject(new Error("Turnstile API missing after load"));
-            },
-            { once: true },
-        );
-        script.addEventListener("error", () => reject(new Error("Turnstile script failed")), { once: true });
-        document.head.appendChild(script);
-    });
-}
-
 export function LoginForm({ returnTo }: LoginFormProps) {
-    const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-    const [turnstileState, setTurnstileState] = useState<"loading" | "ready" | "error">("loading");
     const [submitting, setSubmitting] = useState(false);
     const [formError, setFormError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string }>({});
     const [errorFocusRequest, setErrorFocusRequest] = useState(0);
+    const turnstile = useTurnstile("login", () => setFormError(copy.auth.turnstileExpired));
 
     const submittingRef = useRef(false);
-    const widgetContainerRef = useRef<HTMLDivElement>(null);
-    const widgetIdRef = useRef<string | null>(null);
     const errorRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        let active = true;
-
-        loadTurnstileScript()
-            .then(api => {
-                if (!active || !widgetContainerRef.current) return;
-                const id = api.render(widgetContainerRef.current, {
-                    sitekey: PUBLIC_TURNSTILE_SITE_KEY,
-                    action: "login",
-                    theme: "dark",
-                    callback: token => {
-                        if (!active) return;
-                        setTurnstileToken(token);
-                        setTurnstileState("ready");
-                    },
-                    "expired-callback": () => {
-                        if (!active) return;
-                        setTurnstileToken(null);
-                        setFormError(copy.auth.turnstileExpired);
-                    },
-                    "error-callback": () => {
-                        if (!active) return;
-                        setTurnstileToken(null);
-                        setTurnstileState("error");
-                    },
-                });
-                widgetIdRef.current = id;
-                setTurnstileState("ready");
-            })
-            .catch(() => {
-                if (!active) return;
-                setTurnstileState("error");
-            });
-
-        return () => {
-            active = false;
-            if (widgetIdRef.current && window.turnstile) {
-                window.turnstile.remove(widgetIdRef.current);
-                widgetIdRef.current = null;
-            }
-        };
-    }, []);
 
     useEffect(() => {
         if (errorFocusRequest > 0) errorRef.current?.focus();
     }, [errorFocusRequest]);
 
     const focusError = () => setErrorFocusRequest(count => count + 1);
-
-    const resetTurnstile = () => {
-        setTurnstileToken(null);
-        if (widgetIdRef.current && window.turnstile) {
-            window.turnstile.reset(widgetIdRef.current);
-        }
-    };
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -184,9 +63,9 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             return;
         }
 
-        if (!turnstileToken) {
+        if (!turnstile.token) {
             setFieldErrors({});
-            setFormError(turnstileState === "error" ? copy.auth.turnstileUnavailable : copy.auth.turnstileRequired);
+            setFormError(turnstile.status === "error" ? copy.auth.turnstileUnavailable : copy.auth.turnstileRequired);
             focusError();
             return;
         }
@@ -205,7 +84,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             } = {
                 username: trimmedUsername,
                 password,
-                turnstileToken,
+                turnstileToken: turnstile.token,
             };
 
             if (returnTo && returnTo !== "/") {
@@ -230,7 +109,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             }
 
             const errorBody = (await response.json().catch(() => ({}))) as LoginErrorResponse;
-            resetTurnstile();
+            turnstile.reset();
 
             if (errorBody.fieldErrors) {
                 setFieldErrors({
@@ -246,7 +125,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             );
             focusError();
         } catch {
-            resetTurnstile();
+            turnstile.reset();
             setFormError(copy.auth.networkError);
             focusError();
         } finally {
@@ -288,20 +167,7 @@ export function LoginForm({ returnTo }: LoginFormProps) {
                 disabled={submitting}
             />
 
-            <div className="flex flex-col gap-2">
-                <span className="eyebrow">{copy.auth.verificationLabel}</span>
-                <div ref={widgetContainerRef} className="min-h-16" />
-                {turnstileState === "loading" && (
-                    <p role="status" className="m-0 text-[12px] text-muted">
-                        {copy.auth.turnstileLoading}
-                    </p>
-                )}
-                {turnstileState === "error" && (
-                    <p role="alert" className="m-0 text-[13px] font-medium text-danger">
-                        {copy.auth.turnstileUnavailable}
-                    </p>
-                )}
-            </div>
+            <TurnstileField containerRef={turnstile.containerRef} status={turnstile.status} />
 
             <div className="pt-2">
                 <Button type="submit" variant="primary" fullWidth loading={submitting} disabled={submitting}>

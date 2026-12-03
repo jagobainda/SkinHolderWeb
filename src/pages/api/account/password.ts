@@ -12,6 +12,10 @@ const schema = z
                 .min(15, copy.errors.invalidNewPassword)
                 .max(128, copy.errors.invalidNewPassword),
             confirmPassword: z.string({ error: copy.errors.passwordsDoNotMatch }),
+            turnstileToken: z
+                .string({ error: copy.errors.turnstile_failed })
+                .max(2048, copy.errors.turnstile_failed)
+                .optional(),
         },
         { error: copy.errors.validation_failed },
     )

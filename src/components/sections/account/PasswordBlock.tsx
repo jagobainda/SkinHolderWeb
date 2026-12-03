@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { Button, SectionHeader, TextField, Toast } from "../../ui/index.ts";
 import { fetchApi } from "../../../lib/client/api.ts";
+import { TurnstileField, useTurnstile } from "../../../lib/client/turnstile.tsx";
 import { copy } from "../../../lib/copy.ts";
 import {
     splitServerError,
@@ -27,6 +28,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
     const [success, setSuccess] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const { coolingDown, startCooldown } = useCooldown();
+    const turnstile = useTurnstile("change_password", () => setFormError(copy.auth.turnstileExpired));
 
     function update(field: PasswordField, value: string) {
         setForm(current => ({ ...current, [field]: value }));
@@ -35,7 +37,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
 
     async function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (submitting || coolingDown) return;
+        if (submitting || coolingDown || !turnstile.token) return;
         setSuccess(false);
         setFormError(null);
 
@@ -45,7 +47,10 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
 
         setSubmitting(true);
         try {
-            await fetchApi<void>("/api/account/password", { method: "PUT", body: form });
+            await fetchApi<void>("/api/account/password", {
+                method: "PUT",
+                body: { ...form, turnstileToken: turnstile.token },
+            });
             setForm(EMPTY_FORM);
             setSuccess(true);
             onChanged();
@@ -56,6 +61,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
             setFormError(split.formError ?? null);
             startCooldown(apiError.retryAfterSeconds);
         } finally {
+            turnstile.reset();
             setSubmitting(false);
         }
     }
@@ -88,6 +94,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
                         {field("currentPassword", text.current, "current-password")}
                         {field("newPassword", text.next, "new-password", text.nextHint)}
                         {field("confirmPassword", text.confirm, "new-password")}
+                        <TurnstileField containerRef={turnstile.containerRef} status={turnstile.status} />
                         {formError && (
                             <p role="alert" className="m-0 text-[14px] font-medium text-danger">
                                 {formError}
@@ -97,7 +104,7 @@ export function PasswordBlock({ hydrated, onChanged }: PasswordBlockProps) {
                             <Toast message={text.success} variant="success" onDismiss={() => setSuccess(false)} />
                         )}
                         <div>
-                            <Button type="submit" loading={submitting} disabled={coolingDown}>
+                            <Button type="submit" loading={submitting} disabled={coolingDown || !turnstile.token}>
                                 {text.submit}
                             </Button>
                         </div>

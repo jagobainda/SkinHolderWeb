@@ -5,15 +5,13 @@ import type { LoginStatus } from "../components/pages/LoginPage.astro";
 import { sanitizeReturnTo } from "../lib/auth/return-to.ts";
 import { hasSession } from "../lib/auth/session.ts";
 import { copy } from "../lib/copy.ts";
+import { allowTurnstile } from "../lib/csp.ts";
 
 if (await hasSession(Astro)) {
     return Astro.redirect("/", 303);
 }
 
-Astro.csp?.insertScriptResource("'self'");
-Astro.csp?.insertScriptResource("https://challenges.cloudflare.com");
-Astro.csp?.insertDirective("frame-src https://challenges.cloudflare.com");
-Astro.csp?.insertDirective("connect-src 'self' https://challenges.cloudflare.com");
+allowTurnstile(Astro.csp);
 
 const page = await getEntry("pages", "login");
 if (!page) throw new Error("Missing pages/login entry");
@@ -23,10 +21,4 @@ const rawStatus = Astro.url.searchParams.get("status");
 const status = rawStatus && Object.hasOwn(copy.auth.statuses, rawStatus) ? (rawStatus as LoginStatus) : undefined;
 ---
 
-<LoginPage
-    title={page.data.title}
-    heading={page.data.heading}
-    description={page.data.description}
-    returnTo={returnTo}
-    status={status}
-/>
+<LoginPage title={page.data.title} description={page.data.description} returnTo={returnTo} status={status} />
