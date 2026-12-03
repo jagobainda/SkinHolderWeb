@@ -19,7 +19,6 @@ if (!page) throw new Error("Missing pages/items entry");
 
 <ItemsPage
     title={page.data.title}
-    heading={page.data.heading}
     description={page.data.description}
     username={Astro.locals.user?.username}
     initialData={result.data}

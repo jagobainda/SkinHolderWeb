@@ -5,14 +5,14 @@ import type {
     Market,
     MarketFilter,
     MarketMap,
-    PositionGroupDto,
-    PriceExtremeDto,
     RegistroPointDto,
 } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
 import { formatMoney } from "../../../lib/format.ts";
 import { MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 import { CHART_TOKENS, type LineSeries, type PointAnnotation, type ReferenceLine } from "../../charts/types.ts";
+
+export const ITEMS_PAGE_SIZE = 8;
 
 export const ITEMS_SORT_KEYS = [
     "name",
@@ -22,13 +22,8 @@ export const ITEMS_SORT_KEYS = [
     "price",
     "value",
     "profitLoss",
-    "weightPercent",
-    "changePrevious",
     "change7d",
     "change30d",
-    "maximumPrice",
-    "minimumPrice",
-    "breakEven",
 ] as const;
 
 export type ItemsSortKey = (typeof ITEMS_SORT_KEYS)[number];
@@ -42,17 +37,8 @@ export interface ItemsTableUrlState {
 }
 
 export interface HoldingsSummaryTotals {
-    totalPositions: number;
     totalUnits: number;
     totalInvested: number;
-}
-
-export interface PositionMarketRow {
-    market: Market;
-    profit: PositionGroupDto;
-    loss: PositionGroupDto;
-    breakEven: PositionGroupDto;
-    unpricedCount: number;
 }
 
 export interface ItemHoldingContext {
@@ -62,12 +48,14 @@ export interface ItemHoldingContext {
     breakEven: MarketMap<number | null>;
 }
 
+type HistoryObservation = { value: number; registro: RegistroPointDto };
+
 export interface ItemMarketSummary {
     market: Market;
-    lastPrice: { value: number; registro: RegistroPointDto } | null;
-    lastValue: { value: number; registro: RegistroPointDto } | null;
-    maximumPrice: PriceExtremeDto | null;
-    minimumPrice: PriceExtremeDto | null;
+    lastPrice: HistoryObservation | null;
+    lastValue: HistoryObservation | null;
+    maximumPrice: HistoryObservation | null;
+    minimumPrice: HistoryObservation | null;
     breakEven: number | null;
 }
 
@@ -129,21 +117,31 @@ export function getHoldingSortValue(
             return marketData?.value ?? null;
         case "profitLoss":
             return marketData?.profitLoss?.absolute ?? null;
-        case "weightPercent":
-            return marketData?.weightPercent ?? null;
-        case "changePrevious":
-            return marketData?.changes.previous?.percent ?? null;
         case "change7d":
             return marketData?.changes["7d"]?.percent ?? null;
         case "change30d":
             return marketData?.changes["30d"]?.percent ?? null;
-        case "maximumPrice":
-            return marketData?.maximumPrice?.value ?? null;
-        case "minimumPrice":
-            return marketData?.minimumPrice?.value ?? null;
-        case "breakEven":
-            return marketData?.breakEven ?? null;
     }
+}
+
+const itemNameCollator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+
+export function sortHoldings(
+    holdings: readonly HoldingDto[],
+    market: Market,
+    sortKey: ItemsSortKey,
+    direction: SortDirection,
+): HoldingDto[] {
+    const sign = direction === "asc" ? 1 : -1;
+    return holdings.toSorted((left, right) => {
+        const a = getHoldingSortValue(left, market, sortKey);
+        const b = getHoldingSortValue(right, market, sortKey);
+        if (a === null) return b === null ? 0 : 1;
+        if (b === null) return -1;
+        const comparison =
+            typeof a === "number" && typeof b === "number" ? a - b : itemNameCollator.compare(String(a), String(b));
+        return sign * comparison;
+    });
 }
 
 export function summarizeHoldingsTotals(holdings: readonly HoldingDto[]): HoldingsSummaryTotals {
@@ -154,29 +152,9 @@ export function summarizeHoldingsTotals(holdings: readonly HoldingDto[]): Holdin
         totalInvested += item.invested;
     }
     return {
-        totalPositions: holdings.length,
         totalUnits,
         totalInvested,
     };
-}
-
-export function buildPositionSummaryRows(
-    positions: ItemsDto["positions"],
-    visibleMarkets: readonly Market[],
-): PositionMarketRow[] {
-    const rows: PositionMarketRow[] = [];
-    for (const market of visibleMarkets) {
-        const entry = positions[market];
-        if (!entry) continue;
-        rows.push({
-            market,
-            profit: entry.profit,
-            loss: entry.loss,
-            breakEven: entry.breakEven,
-            unpricedCount: entry.unpricedCount,
-        });
-    }
-    return rows;
 }
 
 export function extractItemHoldingContext(itemsDto: ItemsDto, itemId: number): ItemHoldingContext | null {
@@ -200,10 +178,10 @@ export function computeHistoryMarketStats(
     holdingContext: ItemHoldingContext | null,
 ): ItemMarketSummary[] {
     return visibleMarkets.map(market => {
-        let lastPrice: { value: number; registro: RegistroPointDto } | null = null;
-        let lastValue: { value: number; registro: RegistroPointDto } | null = null;
-        let maximumPrice: PriceExtremeDto | null = null;
-        let minimumPrice: PriceExtremeDto | null = null;
+        let lastPrice: HistoryObservation | null = null;
+        let lastValue: HistoryObservation | null = null;
+        let maximumPrice: HistoryObservation | null = null;
+        let minimumPrice: HistoryObservation | null = null;
 
         for (const snapshot of history) {
             const point = snapshot.markets[market];

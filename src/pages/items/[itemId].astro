@@ -45,13 +45,13 @@ const holdingContext = allItems ? extractItemHoldingContext(allItems, itemId) : 
 const page = await getEntry("pages", "item");
 if (!page) throw new Error("Missing pages/item entry");
 
-const heading = resolvedName ?? page.data.heading;
+const detail = resolvedName ?? page.data.title;
 const title = resolvedName ? `${resolvedName} — ${page.data.title}` : page.data.title;
 ---
 
 <ItemDetailPage
     title={title}
-    heading={heading}
+    detail={detail}
     description={page.data.description}
     username={Astro.locals.user?.username}
     initialData={result.data.history}

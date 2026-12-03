@@ -4,10 +4,9 @@ import type { HoldingDto, ItemChangePeriod, ItemsDto, Market, MarketFilter } fro
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
-import { formatDate, formatDateTime, formatInteger, formatMoney } from "../../../lib/format.ts";
-import { MARKET_ORDER, getVisibleMarkets } from "../../../lib/markets.ts";
+import { formatInteger, formatMoney } from "../../../lib/format.ts";
+import { MARKET_ORDER } from "../../../lib/markets.ts";
 import {
-    ApproxIndicator,
     Button,
     DataTable,
     Delta,
@@ -24,17 +23,17 @@ import {
     type DataTableColumn,
     type FilterValues,
     type SegmentedOption,
-    type SelectOption,
 } from "../../ui/index.ts";
+import { computePagination } from "../registros/mappers.ts";
 import {
-    buildPositionSummaryRows,
+    ITEMS_PAGE_SIZE,
     filterHoldingsByQuery,
     getHoldingSortValue,
     resolveTableMarket,
+    sortHoldings,
     summarizeHoldingsTotals,
     type ItemsSortKey,
     type ItemsTableUrlState,
-    type PositionMarketRow,
     type SortDirection,
 } from "./mappers.ts";
 
@@ -54,23 +53,6 @@ const TABLE_MARKET_OPTIONS: readonly SegmentedOption<Market>[] = MARKET_ORDER.ma
     value: market,
     label: copy.common.markets[market],
 }));
-
-const SORT_OPTIONS: readonly SelectOption[] = [
-    { value: "value", label: copy.items.columns.value },
-    { value: "name", label: copy.items.columns.item },
-    { value: "quantity", label: copy.items.columns.quantity },
-    { value: "averagePurchasePrice", label: copy.items.columns.averagePurchasePrice },
-    { value: "invested", label: copy.items.columns.invested },
-    { value: "price", label: copy.items.columns.price },
-    { value: "profitLoss", label: copy.items.columns.profitLoss },
-    { value: "weightPercent", label: copy.items.columns.weightPercent },
-    { value: "changePrevious", label: copy.items.columns.changePrevious },
-    { value: "change7d", label: copy.items.columns.change7d },
-    { value: "change30d", label: copy.items.columns.change30d },
-    { value: "maximumPrice", label: copy.items.columns.maximumPrice },
-    { value: "minimumPrice", label: copy.items.columns.minimumPrice },
-    { value: "breakEven", label: copy.items.columns.breakEven },
-];
 
 function syncClientParams(next: { q: string; sort: ItemsSortKey; dir: SortDirection; tableMarket?: Market }) {
     if (typeof window === "undefined") return;
@@ -127,6 +109,7 @@ function buildStaticHref(
 
 export function ItemsSection({ initialData, initialMarket, initialRange, initialTableState }: ItemsSectionProps) {
     const hydrated = useHydrated();
+    const [page, setPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState(initialTableState.q);
     const [sortKey, setSortKey] = useState<ItemsSortKey>(initialTableState.sort);
     const [sortDir, setSortDir] = useState<SortDirection>(initialTableState.dir);
@@ -138,7 +121,6 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         initialData,
     );
 
-    const visibleMarkets = useMemo(() => getVisibleMarkets(query.market), [query.market]);
     const activeTableMarket = resolveTableMarket(query.market, selectedTableMarket);
     const hasRegistro = data.registro !== null;
 
@@ -147,12 +129,16 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         () => filterHoldingsByQuery(data.holdings.items, searchQuery),
         [data.holdings.items, searchQuery],
     );
-    const positionRows = useMemo(
-        () => buildPositionSummaryRows(data.positions, visibleMarkets),
-        [data.positions, visibleMarkets],
+    const sortedHoldings = useMemo(
+        () => sortHoldings(filteredHoldings, activeTableMarket, sortKey, sortDir),
+        [filteredHoldings, activeTableMarket, sortKey, sortDir],
     );
+    const pagination = computePagination(page, ITEMS_PAGE_SIZE, sortedHoldings.length);
+    const pageRows =
+        pagination.startIndex > 0 ? sortedHoldings.slice(pagination.startIndex - 1, pagination.endIndex) : [];
 
     const handleFilterChange = (patch: Partial<FilterValues>) => {
+        setPage(1);
         const nextMarket = (patch.market ?? query.market) as MarketFilter;
         const nextRange = (patch.range ?? query.range) as Range;
         setQuery({ market: nextMarket, range: nextRange });
@@ -163,11 +149,13 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
     };
 
     const handleTableMarketChange = (market: Market) => {
+        setPage(1);
         setSelectedTableMarket(market);
         syncClientParams({ q: searchQuery, sort: sortKey, dir: sortDir, tableMarket: market });
     };
 
     const handleSearchChange = (value: string) => {
+        setPage(1);
         setSearchQuery(value);
         syncClientParams({
             q: value,
@@ -178,6 +166,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
     };
 
     const handleSortChange = (nextKey: ItemsSortKey, nextDir: SortDirection) => {
+        setPage(1);
         setSortKey(nextKey);
         setSortDir(nextDir);
         syncClientParams({
@@ -206,7 +195,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
             }
 
             return (
-                <div className="flex flex-col items-end gap-0.5 text-[13px] whitespace-nowrap">
+                <div className="inline-flex items-baseline gap-1.5 text-[13px] whitespace-nowrap">
                     <Delta value={change.percent} kind="points" nullReason={copy.items.nullReasons.zeroBase} />
                     <Value value={change.absolute} format="signedMoney" className="text-[11px] text-muted" />
                 </div>
@@ -220,15 +209,13 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 sortable: true,
                 sortValue: row => getHoldingSortValue(row, activeTableMarket, "name"),
                 render: row => (
-                    <div className="flex max-w-[220px] min-w-[160px] flex-col gap-0.5 text-[13px]">
-                        <a
-                            href={`/items/${row.itemId}`}
-                            className="font-semibold text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                        >
-                            {row.name}
-                        </a>
-                        <span className="tnum text-[11px] text-muted">#{row.itemId}</span>
-                    </div>
+                    <a
+                        href={`/items/${row.itemId}`}
+                        title={row.name}
+                        className="inline-flex min-h-11 max-w-52 min-w-0 items-center text-[13px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-offset-[-2px] xl:max-w-60"
+                    >
+                        <span className="truncate">{row.name}</span>
+                    </a>
                 ),
             },
             {
@@ -308,7 +295,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         );
                     }
                     return (
-                        <div className="flex flex-col items-end gap-0.5 text-[13px] whitespace-nowrap">
+                        <div className="inline-flex items-baseline gap-1.5 text-[13px] whitespace-nowrap">
                             <Delta value={profitLoss.absolute} kind="money" />
                             <Delta
                                 value={profitLoss.percent}
@@ -319,29 +306,6 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         </div>
                     );
                 },
-            },
-            {
-                key: "weightPercent",
-                header: copy.items.columns.weightPercent,
-                numeric: true,
-                sortable: true,
-                sortValue: row => getHoldingSortValue(row, activeTableMarket, "weightPercent"),
-                render: row => (
-                    <Value
-                        value={row.markets[activeTableMarket]?.weightPercent ?? null}
-                        format="points"
-                        nullReason={getPriceNullReason(activeTableMarket, hasRegistro)}
-                        className="text-[13px] whitespace-nowrap"
-                    />
-                ),
-            },
-            {
-                key: "changePrevious",
-                header: copy.items.columns.changePrevious,
-                numeric: true,
-                sortable: true,
-                sortValue: row => getHoldingSortValue(row, activeTableMarket, "changePrevious"),
-                render: row => renderChangeCell(row, "previous"),
             },
             {
                 key: "change7d",
@@ -359,154 +323,18 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 sortValue: row => getHoldingSortValue(row, activeTableMarket, "change30d"),
                 render: row => renderChangeCell(row, "30d"),
             },
-            {
-                key: "maximumPrice",
-                header: copy.items.columns.maximumPrice,
-                numeric: true,
-                sortable: true,
-                sortValue: row => getHoldingSortValue(row, activeTableMarket, "maximumPrice"),
-                render: row => {
-                    const extreme = row.markets[activeTableMarket]?.maximumPrice ?? null;
-                    if (!extreme) {
-                        return (
-                            <Value
-                                value={null}
-                                format="money"
-                                nullReason={copy.items.nullReasons.noObservationsInRange}
-                                className="text-[13px] whitespace-nowrap"
-                            />
-                        );
-                    }
-                    return (
-                        <div className="flex flex-col items-end gap-0.5 text-[13px] whitespace-nowrap">
-                            <Value value={extreme.value} format="money" />
-                            <a
-                                href={`/registros/${extreme.registro.registroId}`}
-                                className="tnum text-[11px] text-muted no-underline transition-colors hover:text-accent"
-                            >
-                                {formatDate(extreme.registro.date)}
-                            </a>
-                        </div>
-                    );
-                },
-            },
-            {
-                key: "minimumPrice",
-                header: copy.items.columns.minimumPrice,
-                numeric: true,
-                sortable: true,
-                sortValue: row => getHoldingSortValue(row, activeTableMarket, "minimumPrice"),
-                render: row => {
-                    const extreme = row.markets[activeTableMarket]?.minimumPrice ?? null;
-                    if (!extreme) {
-                        return (
-                            <Value
-                                value={null}
-                                format="money"
-                                nullReason={copy.items.nullReasons.noObservationsInRange}
-                                className="text-[13px] whitespace-nowrap"
-                            />
-                        );
-                    }
-                    return (
-                        <div className="flex flex-col items-end gap-0.5 text-[13px] whitespace-nowrap">
-                            <Value value={extreme.value} format="money" />
-                            <a
-                                href={`/registros/${extreme.registro.registroId}`}
-                                className="tnum text-[11px] text-muted no-underline transition-colors hover:text-accent"
-                            >
-                                {formatDate(extreme.registro.date)}
-                            </a>
-                        </div>
-                    );
-                },
-            },
-            {
-                key: "breakEven",
-                header: copy.items.columns.breakEven,
-                numeric: true,
-                sortable: true,
-                sortValue: row => getHoldingSortValue(row, activeTableMarket, "breakEven"),
-                render: row => (
-                    <Value
-                        value={row.markets[activeTableMarket]?.breakEven ?? null}
-                        format="money"
-                        nullReason={
-                            activeTableMarket === "gamerpay"
-                                ? copy.items.nullReasons.gamerpayClosed
-                                : copy.items.nullReasons.noBreakEven
-                        }
-                        className="text-[13px] whitespace-nowrap"
-                    />
-                ),
-            },
         ];
     }, [activeTableMarket, data.baselines, hasRegistro]);
-
-    const positionColumns = useMemo<DataTableColumn<PositionMarketRow>[]>(
-        () => [
-            {
-                key: "market",
-                header: copy.items.positionsMarket,
-                render: row => <MarketLabel market={row.market} />,
-            },
-            {
-                key: "profit",
-                header: copy.items.positionsProfit,
-                numeric: true,
-                render: row => (
-                    <div className="flex flex-col items-end gap-0.5">
-                        <span className="font-semibold text-ink">{formatInteger(row.profit.count)}</span>
-                        <span className="text-[12px] text-muted">
-                            {formatMoney(row.profit.value)} · <Delta value={row.profit.profitLoss} kind="money" />
-                        </span>
-                    </div>
-                ),
-            },
-            {
-                key: "loss",
-                header: copy.items.positionsLoss,
-                numeric: true,
-                render: row => (
-                    <div className="flex flex-col items-end gap-0.5">
-                        <span className="font-semibold text-ink">{formatInteger(row.loss.count)}</span>
-                        <span className="text-[12px] text-muted">
-                            {formatMoney(row.loss.value)} · <Delta value={row.loss.profitLoss} kind="money" />
-                        </span>
-                    </div>
-                ),
-            },
-            {
-                key: "breakEven",
-                header: copy.items.positionsBreakEven,
-                numeric: true,
-                render: row => (
-                    <div className="flex flex-col items-end gap-0.5">
-                        <span className="font-semibold text-ink">{formatInteger(row.breakEven.count)}</span>
-                        <span className="text-[12px] text-muted">
-                            {formatMoney(row.breakEven.value)} · <Delta value={row.breakEven.profitLoss} kind="money" />
-                        </span>
-                    </div>
-                ),
-            },
-            {
-                key: "unpricedCount",
-                header: copy.items.positionsUnpriced,
-                numeric: true,
-                render: row => <Value value={row.unpricedCount} format="integer" />,
-            },
-        ],
-        [],
-    );
 
     const isTotallyEmpty = data.holdings.totalCount === 0 && data.registro === null;
 
     return (
-        <div>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <FilterBar
                 values={{ market: query.market, range: query.range }}
                 showMarket
                 showRange
+                className="mb-4!"
                 onChange={hydrated ? handleFilterChange : undefined}
                 buildHref={
                     hydrated
@@ -534,11 +362,11 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
             ) : (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={
+                    className={`flex min-h-0 flex-1 flex-col gap-4 ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
-                    }
+                    }`.trim()}
                 >
                     {status === "loading" && (
                         <p role="status" className="sr-only">
@@ -546,149 +374,86 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         </p>
                     )}
 
-                    <section className="neu-card mb-10">
-                        <SectionHeader
-                            number="01"
-                            title={copy.items.sectionSummary}
-                            meta={
-                                data.registro ? (
-                                    <span>
-                                        {copy.items.referenceRegistroLabel}:{" "}
-                                        <a
-                                            href={`/registros/${data.registro.registroId}`}
-                                            className="text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
-                                        >
-                                            #{data.registro.registroId} · {formatDateTime(data.registro.date)}
-                                        </a>
-                                    </span>
-                                ) : (
-                                    <span>{copy.items.nullReasons.noRegistro}</span>
-                                )
-                            }
+                    <div className="grid gap-3 sm:grid-cols-3">
+                        <Kpi
+                            label={copy.items.kpiInvested}
+                            value={formatMoney(holdingsTotals.totalInvested)}
+                            className="py-3!"
                         />
+                        <Kpi
+                            label={copy.items.kpiPositions}
+                            value={formatInteger(data.holdings.totalCount)}
+                            className="py-3!"
+                        />
+                        <Kpi
+                            label={copy.items.kpiUnits}
+                            value={formatInteger(holdingsTotals.totalUnits)}
+                            className="py-3!"
+                        />
+                    </div>
 
-                        {!hasRegistro && (
-                            <p className="neu-note neu-note-accent mb-5 text-[13px]">
-                                {copy.items.noRegistrosInRangeNotice}
-                            </p>
-                        )}
-
-                        {data.isApproximation && (
-                            <div className="mb-5">
-                                <ApproxIndicator reason={copy.items.approxExplanation} showText />
-                            </div>
-                        )}
-
-                        <div className="layout-grid mb-6 gap-y-5">
-                            <div className="col-span-12 sm:col-span-4">
-                                <Kpi label={copy.items.kpiPositions} value={formatInteger(data.holdings.totalCount)} />
-                            </div>
-                            <div className="col-span-12 sm:col-span-4">
-                                <Kpi label={copy.items.kpiUnits} value={formatInteger(holdingsTotals.totalUnits)} />
-                            </div>
-                            <div className="col-span-12 sm:col-span-4">
-                                <Kpi label={copy.items.kpiInvested} value={formatMoney(holdingsTotals.totalInvested)} />
-                            </div>
-                        </div>
-
-                        <div className="mb-6 pt-4">
-                            <p className="eyebrow m-0 mb-3">{copy.items.baselinesTitle}</p>
-                            <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                                {(
-                                    [
-                                        ["previous", copy.items.baselinePrevious],
-                                        ["7d", copy.items.baseline7d],
-                                        ["30d", copy.items.baseline30d],
-                                    ] as const
-                                ).map(([periodKey, label]) => {
-                                    const baseline = data.baselines[periodKey];
-                                    return (
-                                        <div key={periodKey} className="neu-inset-sm rounded-chip px-4 py-3">
-                                            <dt className="eyebrow">{label}</dt>
-                                            <dd className="tnum m-0 mt-1 text-[14px] text-ink">
-                                                {baseline ? (
-                                                    <a
-                                                        href={`/registros/${baseline.registroId}`}
-                                                        className="text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
-                                                    >
-                                                        #{baseline.registroId} · {formatDateTime(baseline.date)}
-                                                    </a>
-                                                ) : (
-                                                    <Value
-                                                        value={null}
-                                                        format="datetime"
-                                                        nullReason={copy.items.noBaselineInRange}
-                                                    />
+                    <section className="neu-card min-w-0 py-4">
+                        <div className="mb-2 flex flex-wrap items-end gap-x-8 gap-y-3">
+                            <SectionHeader
+                                number="01"
+                                className="mb-0! gap-y-1 xl:flex-col xl:items-start"
+                                title={copy.items.sectionTable}
+                                meta={
+                                    <>
+                                        <MarketLabel market={activeTableMarket} />
+                                        {pagination.startIndex > 0 && (
+                                            <span>
+                                                {copy.registros.pageRangeMeta(
+                                                    pagination.startIndex,
+                                                    pagination.endIndex,
+                                                    pagination.totalCount,
                                                 )}
-                                            </dd>
-                                        </div>
-                                    );
-                                })}
-                            </dl>
-                        </div>
-
-                        {positionRows.length > 0 && (
-                            <DataTable
-                                columns={positionColumns}
-                                rows={positionRows}
-                                rowKey={row => row.market}
-                                caption={copy.items.positionsTableCaption}
+                                            </span>
+                                        )}
+                                    </>
+                                }
                             />
-                        )}
-                    </section>
 
-                    <section className="neu-card">
-                        <SectionHeader
-                            number="02"
-                            title={copy.items.sectionTable}
-                            meta={
-                                <>
-                                    <MarketLabel market={activeTableMarket} />
-                                    <span>
-                                        {copy.items.kpiLoadedMeta(filteredHoldings.length, data.holdings.totalCount)}
-                                    </span>
-                                </>
-                            }
-                        />
-
-                        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
-                            <div className="md:col-span-4">
-                                <TextField
-                                    label={copy.items.searchLabel}
-                                    type="search"
-                                    value={searchQuery}
-                                    placeholder={copy.items.searchPlaceholder}
-                                    onChange={event => handleSearchChange(event.currentTarget.value)}
-                                />
-                            </div>
-
-                            {query.market === "all" && (
-                                <div className="md:col-span-4">
-                                    <SegmentedControl
-                                        label={copy.items.tableMarketSelectorLabel}
-                                        options={TABLE_MARKET_OPTIONS}
-                                        value={activeTableMarket}
-                                        onChange={handleTableMarketChange}
+                            <div className="flex flex-wrap items-end gap-4">
+                                <div className="w-full md:w-72">
+                                    <TextField
+                                        label={copy.items.searchLabel}
+                                        type="search"
+                                        value={searchQuery}
+                                        placeholder={copy.items.searchPlaceholder}
+                                        onChange={event => handleSearchChange(event.currentTarget.value)}
                                     />
                                 </div>
-                            )}
 
-                            <div className={query.market === "all" ? "md:col-span-2" : "md:col-span-4"}>
-                                <Select
-                                    label={copy.items.sortFieldLabel}
-                                    options={SORT_OPTIONS}
-                                    value={sortKey}
-                                    onChange={event =>
-                                        handleSortChange(event.currentTarget.value as ItemsSortKey, sortDir)
-                                    }
-                                />
-                            </div>
+                                {query.market === "all" && (
+                                    <div>
+                                        <SegmentedControl
+                                            label={copy.items.tableMarketSelectorLabel}
+                                            options={TABLE_MARKET_OPTIONS}
+                                            value={activeTableMarket}
+                                            onChange={handleTableMarketChange}
+                                        />
+                                    </div>
+                                )}
 
-                            <div className="flex items-end gap-2 md:col-span-2">
+                                <div className="md:hidden">
+                                    <Select
+                                        label={copy.items.sortFieldLabel}
+                                        options={holdingsColumns.map(({ key, header }) => ({
+                                            value: key,
+                                            label: header,
+                                        }))}
+                                        value={sortKey}
+                                        onChange={event =>
+                                            handleSortChange(event.currentTarget.value as ItemsSortKey, sortDir)
+                                        }
+                                    />
+                                </div>
+
                                 <Button
                                     variant="secondary"
                                     size="sm"
-                                    fullWidth
+                                    className="md:hidden"
                                     onClick={() => handleSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")}
                                     aria-label={`${copy.items.sortDirectionLabel}: ${
                                         sortDir === "asc" ? copy.items.sortAsc : copy.items.sortDesc
@@ -706,13 +471,13 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
 
                         <DataTable
                             columns={holdingsColumns}
-                            rows={filteredHoldings}
+                            rows={pageRows}
                             rowKey={row => String(row.itemId)}
                             caption={copy.items.tableCaption(copy.common.markets[activeTableMarket])}
                             sortKey={sortKey}
                             sortDirection={sortDir}
                             onSortChange={(nextKey, nextDir) => handleSortChange(nextKey as ItemsSortKey, nextDir)}
-                            className="[&_th]:whitespace-nowrap"
+                            className="md:[&_td]:py-0 [&_th]:whitespace-nowrap"
                             emptyState={
                                 <EmptyState
                                     title={copy.items.emptySearchTitle}
@@ -725,6 +490,35 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                 />
                             }
                         />
+
+                        {pagination.totalPages > 1 && (
+                            <nav
+                                aria-label={copy.items.sectionTable}
+                                className="mt-2 flex flex-wrap items-center justify-between gap-2"
+                            >
+                                <span role="status" className="tnum text-[12px] text-muted">
+                                    {copy.registros.pageIndicator(page, pagination.totalPages)}
+                                </span>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={!hydrated || !pagination.hasPrevious}
+                                        onClick={() => setPage(current => current - 1)}
+                                    >
+                                        {copy.registros.previousPage}
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={!hydrated || !pagination.hasNext}
+                                        onClick={() => setPage(current => current + 1)}
+                                    >
+                                        {copy.registros.nextPage}
+                                    </Button>
+                                </div>
+                            </nav>
+                        )}
                     </section>
                 </div>
             )}

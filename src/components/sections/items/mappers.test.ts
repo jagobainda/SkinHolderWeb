@@ -8,7 +8,6 @@ import {
     buildItemPriceSeries,
     buildItemValueReferenceLines,
     buildItemValueSeries,
-    buildPositionSummaryRows,
     computeHistoryMarketStats,
     extractItemHoldingContext,
     filterHoldingsByQuery,
@@ -16,6 +15,7 @@ import {
     parseItemsTableParams,
     resolveTableMarket,
     sortHistoryDescending,
+    sortHoldings,
     summarizeHoldingsTotals,
 } from "./mappers.ts";
 
@@ -64,30 +64,30 @@ describe("items mappers", () => {
         expect(getHoldingSortValue(redline, "steam", "price")).toBe(51.03);
         expect(getHoldingSortValue(redline, "steam", "value")).toBe(408.24);
         expect(getHoldingSortValue(redline, "steam", "profitLoss")).toBe(189.04);
-        expect(getHoldingSortValue(redline, "steam", "weightPercent")).toBeCloseTo(1.768, 3);
-        expect(getHoldingSortValue(redline, "steam", "changePrevious")).toBeCloseTo(5.893, 3);
         expect(getHoldingSortValue(redline, "steam", "change7d")).toBeCloseTo(-5.254, 3);
         expect(getHoldingSortValue(redline, "steam", "change30d")).toBeCloseTo(-2.41, 2);
-        expect(getHoldingSortValue(redline, "steam", "maximumPrice")).toBe(55.12);
-        expect(getHoldingSortValue(redline, "steam", "minimumPrice")).toBe(21.1);
-        expect(getHoldingSortValue(redline, "steam", "breakEven")).toBe(31.51);
 
         expect(getHoldingSortValue(redline, "gamerpay", "price")).toBeNull();
-        expect(getHoldingSortValue(redline, "gamerpay", "breakEven")).toBeNull();
-        expect(getHoldingSortValue(redline, "gamerpay", "maximumPrice")).toBe(36.38);
     });
 
-    it("summarizes holdings totals and position groups from the real fixture", () => {
+    it("summarizes the quantity and cost of the current holdings", () => {
         const totals = summarizeHoldingsTotals(itemsFixture.holdings.items);
-        expect(totals.totalPositions).toBe(28);
-        expect(totals.totalUnits).toBeGreaterThan(0);
-        expect(totals.totalInvested).toBeGreaterThan(0);
+        expect(totals.totalUnits).toBe(233);
+        expect(totals.totalInvested).toBeCloseTo(12076.43, 2);
+    });
 
-        const rows = buildPositionSummaryRows(itemsFixture.positions, ["steam", "gamerpay", "csfloat"]);
-        expect(rows).toHaveLength(3);
-        expect(rows[0].profit.count).toBe(27);
-        expect(rows[0].unpricedCount).toBe(1);
-        expect(rows[1].unpricedCount).toBe(28);
+    it("sorts the full inventory in both directions with missing prices last", () => {
+        const holdings = itemsFixture.holdings.items;
+        const ascending = sortHoldings(holdings, "steam", "price", "asc");
+        const descending = sortHoldings(holdings, "steam", "price", "desc");
+        const lastIndex = holdings.length - 1;
+
+        expect(ascending[0].markets.steam?.price).toBeGreaterThan(0);
+        expect(ascending[0].itemId).toBe(descending[lastIndex - 1].itemId);
+        expect(descending[0].itemId).toBe(ascending[lastIndex - 1].itemId);
+        expect(ascending[lastIndex].markets.steam?.price).toBeNull();
+        expect(descending[lastIndex].markets.steam?.price).toBeNull();
+        expect(holdings[0].itemId).toBe(1);
     });
 
     it("computes item detail market stats, series with null gaps, reference lines and annotations", () => {
