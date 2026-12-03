@@ -1,11 +1,11 @@
 ---
 import { getEntry } from "astro:content";
 import RegistroDetailPage from "../../components/pages/RegistroDetailPage.astro";
-import { ApiError } from "../../lib/api/errors.ts";
+import { buildCompareOptions } from "../../components/sections/registros/mappers.ts";
 import { loadPageData } from "../../lib/api/page.ts";
 import { registroIdSchema } from "../../lib/api/queries.ts";
 import { getAttribution, getRegistroDetail, getRegistros } from "../../lib/api/server.ts";
-import type { AttributionDto } from "../../lib/api/types.ts";
+import { madridDateKey } from "../../lib/calendar.ts";
 import { copy } from "../../lib/copy.ts";
 import { parsePageFilters } from "../../lib/filters.ts";
 import { formatDateTime } from "../../lib/format.ts";
@@ -17,49 +17,41 @@ if (!parsedRegistroId.success) {
 const registroId = parsedRegistroId.data;
 
 const { market, compareTo } = parsePageFilters(Astro.url.searchParams, ["market", "compareTo"]);
-const compareToNumeric = typeof compareTo === "number" ? compareTo : undefined;
-const sameRegistroRequested = compareTo !== undefined && String(compareTo) === String(registroId);
 
-const loadSafeAttribution = async (): Promise<{ data: AttributionDto | null; error: string | null }> => {
-    if (sameRegistroRequested) {
-        return { data: null, error: copy.errors.sameRegistro };
-    }
-    try {
-        const data = await getAttribution(Astro, { registroId, compareTo, market });
-        return { data, error: null };
-    } catch (error) {
-        if (compareTo !== undefined && error instanceof ApiError && (error.status === 400 || error.status === 404)) {
-            return { data: null, error: error.message };
-        }
-        throw error;
-    }
-};
-
-const result = await loadPageData(Astro, {
-    detail: () => getRegistroDetail(Astro, registroId, { market }),
-    attributionResult: loadSafeAttribution,
-    candidates: () => getRegistros(Astro, { market: "all", page: 1, pageSize: 100 }),
+const result = await loadPageData(Astro, async () => {
+    const detail = await getRegistroDetail(Astro, registroId, { market });
+    const candidates = await getRegistros(Astro, {
+        market: "all",
+        to: madridDateKey(new Date(detail.registro.date)),
+        page: 1,
+        pageSize: 100,
+    });
+    const compareOptions = buildCompareOptions(candidates.items, detail.registro);
+    const validCompareTo = compareOptions.some(option => option.value === String(compareTo))
+        ? Number(compareTo)
+        : undefined;
+    const attribution = await getAttribution(Astro, { registroId, compareTo: validCompareTo, market });
+    return { detail, attribution, compareOptions, compareCandidatesTotal: candidates.totalCount, validCompareTo };
 });
 if (!result.ok) return result.response;
 
 const pageEntry = await getEntry("pages", "registro");
 if (!pageEntry) throw new Error("Missing pages/registro entry");
 
-const formattedDate = formatDateTime(result.data.detail.registro.date);
-const heading = copy.registros.detail.heading(formattedDate);
-const title = `${copy.registros.detail.registroPrefix} #${result.data.detail.registro.registroId} — ${pageEntry.data.title}`;
+const registroLabel = `${copy.registros.detail.registroPrefix} #${result.data.detail.registro.registroId}`;
+const detail = `${registroLabel} · ${formatDateTime(result.data.detail.registro.date)}`;
+const title = `${registroLabel} — ${pageEntry.data.title}`;
 ---
 
 <RegistroDetailPage
     title={title}
-    heading={heading}
+    detail={detail}
     description={pageEntry.data.description}
     username={Astro.locals.user?.username}
     initialDetail={result.data.detail}
-    initialAttribution={result.data.attributionResult.data}
-    initialAttributionError={result.data.attributionResult.error}
-    compareCandidates={result.data.candidates.items}
-    compareCandidatesTotal={result.data.candidates.totalCount}
+    initialAttribution={result.data.attribution}
+    compareOptions={result.data.compareOptions}
+    compareCandidatesTotal={result.data.compareCandidatesTotal}
     initialMarket={market}
-    initialCompareTo={compareToNumeric}
+    initialCompareTo={result.data.validCompareTo}
 />

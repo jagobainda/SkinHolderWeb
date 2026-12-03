@@ -1,17 +1,13 @@
 ---
 import { getEntry } from "astro:content";
 import RegistrosPage from "../../components/pages/RegistrosPage.astro";
+import { REGISTROS_PAGE_SIZE } from "../../components/sections/registros/mappers.ts";
 import { loadPageData } from "../../lib/api/page.ts";
 import { getRegistros } from "../../lib/api/server.ts";
 import { parsePageFilters, rangeToDates } from "../../lib/filters.ts";
 
-const { market, range, page, pageSize } = parsePageFilters(Astro.url.searchParams, [
-    "market",
-    "range",
-    "page",
-    "pageSize",
-]);
-const query = { market, ...rangeToDates(range), page, pageSize };
+const { market, range, page } = parsePageFilters(Astro.url.searchParams, ["market", "range", "page"]);
+const query = { market, ...rangeToDates(range), page, pageSize: REGISTROS_PAGE_SIZE };
 
 const result = await loadPageData(Astro, () => getRegistros(Astro, query));
 if (!result.ok) return result.response;
@@ -22,12 +18,10 @@ if (!pageEntry) throw new Error("Missing pages/registros entry");
 
 <RegistrosPage
     title={pageEntry.data.title}
-    heading={pageEntry.data.heading}
     description={pageEntry.data.description}
     username={Astro.locals.user?.username}
     initialData={result.data}
     initialMarket={market}
     initialRange={range}
     initialPage={page}
-    initialPageSize={pageSize}
 />

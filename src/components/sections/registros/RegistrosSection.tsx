@@ -16,27 +16,24 @@ import {
     Kpi,
     MarketLabel,
     SectionHeader,
-    SegmentedControl,
     Value,
     type DataTableColumn,
     type FilterValues,
 } from "../../ui/index.ts";
 import { getVisibleMarkets } from "../../../lib/markets.ts";
-import { computePagination, getTotalNullReason, pageSizeOptions } from "./mappers.ts";
+import { computePagination, getTotalNullReason, REGISTROS_PAGE_SIZE } from "./mappers.ts";
 
 export interface RegistrosSectionProps {
     initialData: RegistrosPageDto;
     initialMarket: MarketFilter;
     initialRange: Range;
     initialPage: number;
-    initialPageSize: number;
 }
 
 type RegistrosFilterQuery = {
     market: MarketFilter;
     range: Range;
     page: number;
-    pageSize: number;
 };
 
 function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
@@ -49,22 +46,15 @@ function getChangeNullReason(market: Market, hasPrevious: boolean): string {
     return copy.registros.nullReasons.missingComparisonTotal;
 }
 
-export function RegistrosSection({
-    initialData,
-    initialMarket,
-    initialRange,
-    initialPage,
-    initialPageSize,
-}: RegistrosSectionProps) {
+export function RegistrosSection({ initialData, initialMarket, initialRange, initialPage }: RegistrosSectionProps) {
     const hydrated = useHydrated();
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<RegistrosPageDto, RegistrosFilterQuery>(
-        "/api/stats/registros",
+        `/api/stats/registros?pageSize=${REGISTROS_PAGE_SIZE}`,
         {
             market: initialMarket,
             range: initialRange,
             page: initialPage,
-            pageSize: initialPageSize,
         },
         initialData,
     );
@@ -80,12 +70,7 @@ export function RegistrosSection({
             market: (patch.market ?? query.market) as MarketFilter,
             range: (patch.range ?? query.range) as Range,
             page: 1,
-            pageSize: query.pageSize,
         });
-    };
-
-    const handlePageSizeChange = (value: string) => {
-        setQuery({ ...query, page: 1, pageSize: Number(value) });
     };
 
     const handlePageNavigate = (event: MouseEvent<HTMLAnchorElement>, targetPage: number) => {
@@ -187,11 +172,12 @@ export function RegistrosSection({
     const showOutOfRangePage = data.totalCount > 0 && data.items.length === 0;
 
     return (
-        <div>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <FilterBar
                 values={{ market: query.market, range: query.range }}
                 showMarket
                 showRange
+                className="mb-4!"
                 onChange={hydrated ? handleFilterChange : undefined}
                 buildHref={hydrated ? undefined : patch => buildPageHref("/registros", query, { ...patch, page: 1 })}
             />
@@ -201,18 +187,18 @@ export function RegistrosSection({
                     title={copy.common.errorDefaultTitle}
                     description={error.message}
                     onRetry={retry}
-                    className="mb-8"
+                    className="mb-4"
                 />
             )}
 
             {!error && (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={
+                    className={`flex min-h-0 flex-1 flex-col ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
-                    }
+                    }`}
                 >
                     {status === "loading" && (
                         <p role="status" className="sr-only">
@@ -244,10 +230,25 @@ export function RegistrosSection({
                         />
                     ) : (
                         <>
-                            <section className="neu-card mb-10">
+                            <section className="neu-card mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
+                                <SectionHeader number="01" title={copy.registros.sectionOverview} className="mb-0!" />
+                                <Kpi
+                                    label={copy.registros.totalCountLabel}
+                                    value={formatInteger(data.totalCount)}
+                                    className="py-3!"
+                                />
+                                <div className="flex flex-wrap items-center gap-4">
+                                    {visibleMarkets.map(market => (
+                                        <MarketLabel key={market} market={market} />
+                                    ))}
+                                </div>
+                            </section>
+
+                            <section className="neu-card min-h-0 py-4">
                                 <SectionHeader
-                                    number="01"
-                                    title={copy.registros.sectionOverview}
+                                    number="02"
+                                    title={copy.registros.sectionTable}
+                                    className="mb-3!"
                                     meta={
                                         pagination.startIndex > 0
                                             ? copy.registros.pageRangeMeta(
@@ -257,73 +258,6 @@ export function RegistrosSection({
                                               )
                                             : undefined
                                     }
-                                />
-
-                                <div className="layout-grid items-end gap-y-5">
-                                    <div className="col-span-12 sm:col-span-4">
-                                        <Kpi
-                                            label={copy.registros.totalCountLabel}
-                                            value={formatInteger(data.totalCount)}
-                                        />
-                                    </div>
-
-                                    <div className="col-span-12 flex flex-wrap items-center gap-4 pb-5 sm:col-span-4">
-                                        {visibleMarkets.map(market => (
-                                            <MarketLabel key={market} market={market} />
-                                        ))}
-                                    </div>
-
-                                    <div className="col-span-12 flex justify-start pb-4 sm:col-span-4 sm:justify-end">
-                                        {hydrated ? (
-                                            <SegmentedControl
-                                                label={copy.registros.pageSizeLabel}
-                                                options={pageSizeOptions(query.pageSize).map(size => ({
-                                                    value: String(size),
-                                                    label: String(size),
-                                                }))}
-                                                value={String(query.pageSize)}
-                                                onChange={handlePageSizeChange}
-                                            />
-                                        ) : (
-                                            <div
-                                                role="group"
-                                                aria-label={copy.registros.pageSizeLabel}
-                                                className="flex flex-col gap-1.5"
-                                            >
-                                                <span className="eyebrow">{copy.registros.pageSizeLabel}</span>
-                                                <div className="neu-raised-sm inline-flex rounded-row p-1.5">
-                                                    {pageSizeOptions(query.pageSize).map(size => {
-                                                        const active = size === query.pageSize;
-                                                        return (
-                                                            <a
-                                                                key={size}
-                                                                href={buildPageHref("/registros", query, {
-                                                                    page: 1,
-                                                                    pageSize: size,
-                                                                })}
-                                                                aria-current={active ? "true" : undefined}
-                                                                className={`tnum inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] no-underline transition-[box-shadow,color] duration-200 ease-out ${
-                                                                    active
-                                                                        ? "neu-inset-sm font-bold text-accent"
-                                                                        : "font-medium text-ink hover:text-accent"
-                                                                }`}
-                                                            >
-                                                                {size}
-                                                            </a>
-                                                        );
-                                                    })}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                            </section>
-
-                            <section className="neu-card">
-                                <SectionHeader
-                                    number="02"
-                                    title={copy.registros.sectionTable}
-                                    meta={copy.registros.pageIndicator(pagination.page, pagination.totalPages)}
                                 />
 
                                 {showOutOfRangePage ? (
@@ -348,12 +282,13 @@ export function RegistrosSection({
                                             rows={data.items}
                                             rowKey={row => String(row.registro.registroId)}
                                             caption={copy.registros.tableCaption}
+                                            className="md:[&_td]:py-0"
                                         />
 
                                         {pagination.totalPages > 1 && (
                                             <nav
                                                 aria-label={copy.registros.paginationLabel}
-                                                className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-5"
+                                                className="mt-2 flex flex-wrap items-center justify-between gap-4"
                                             >
                                                 <span className="tnum text-[12px] text-muted">
                                                     {copy.registros.pageIndicator(

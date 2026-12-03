@@ -1,21 +1,17 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
-import PageHeader from "../ui/PageHeader.astro";
-import type { AttributionDto, MarketFilter, RegistroDetailDto, RegistroStatsDto } from "../../lib/api/types.ts";
-import { copy } from "../../lib/copy.ts";
-import { formatDateTime } from "../../lib/format.ts";
+import type { AttributionDto, MarketFilter, RegistroDetailDto } from "../../lib/api/types.ts";
+import type { SelectOption } from "../ui/index.ts";
 import { RegistroDetailSection } from "../sections/registros/RegistroDetailSection.tsx";
-import { Badge } from "../ui/Badge.tsx";
 
 interface Props {
     title: string;
-    heading: string;
+    detail: string;
     description: string;
     username?: string;
     initialDetail: RegistroDetailDto;
-    initialAttribution: AttributionDto | null;
-    initialAttributionError: string | null;
-    compareCandidates: readonly RegistroStatsDto[];
+    initialAttribution: AttributionDto;
+    compareOptions: readonly SelectOption[];
     compareCandidatesTotal: number;
     initialMarket: MarketFilter;
     initialCompareTo?: number;
@@ -23,45 +19,24 @@ interface Props {
 
 const {
     title,
-    heading,
+    detail,
     description,
     username,
     initialDetail,
     initialAttribution,
-    initialAttributionError,
-    compareCandidates,
+    compareOptions,
     compareCandidatesTotal,
     initialMarket,
     initialCompareTo,
 } = Astro.props;
 ---
 
-<AppLayout
-    title={title}
-    description={description}
-    activeHref="/registros"
-    username={username}
-    lastRegistroAt={initialDetail.registro.date}
->
-    <PageHeader
-        heading={heading}
-        description={description}
-        backHref="/registros"
-        backLabel={copy.registros.detail.backToRegistros}
-        detail
-    >
-        <Badge variant="muted">
-            {copy.registros.detail.registroPrefix} #{initialDetail.registro.registroId}
-        </Badge>
-        <span class="tnum text-muted text-[13px]">{formatDateTime(initialDetail.registro.date)}</span>
-    </PageHeader>
-
+<AppLayout title={title} description={description} activeHref="/registros" username={username} detail={detail}>
     <RegistroDetailSection
         client:load
         initialDetail={initialDetail}
         initialAttribution={initialAttribution}
-        initialAttributionError={initialAttributionError}
-        compareCandidates={compareCandidates}
+        compareOptions={compareOptions}
         compareCandidatesTotal={compareCandidatesTotal}
         initialMarket={initialMarket}
         initialCompareTo={initialCompareTo}

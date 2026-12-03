@@ -7,7 +7,6 @@ import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
     computePagination,
-    pageSizeOptions,
     rankItemsByLargestValue,
     summarizeAttributionStatuses,
 } from "./mappers.ts";
@@ -25,12 +24,6 @@ const attributionFixture = JSON.parse(
 ) as AttributionDto;
 
 describe("registros mappers", () => {
-    it("keeps a valid page size from the URL among the options", () => {
-        expect(pageSizeOptions(50)).toEqual([25, 50, 100]);
-        expect(pageSizeOptions(80)).toEqual([25, 50, 80, 100]);
-        expect(pageSizeOptions(1)).toEqual([1, 25, 50, 100]);
-    });
-
     it("computes pagination ranges and ellipsis cleanly", () => {
         const page1 = computePagination(1, 50, registrosFixture.totalCount);
         expect(page1.totalPages).toBe(2);
@@ -56,20 +49,22 @@ describe("registros mappers", () => {
         expect(empty.totalPages).toBe(1);
     });
 
-    it("builds compareTo options excluding current registro and including external baseline", () => {
-        const options = buildCompareOptions(registrosFixture.items, 78, attributionFixture.baseline, false);
-        expect(options[0].value).toBe("");
-        expect(options[0].label).toContain("#77");
-        expect(options.some(opt => opt.value === "78")).toBe(false);
-        expect(options.some(opt => opt.value === "77")).toBe(true);
+    it("builds compareTo options only from earlier registros, newest first, labelled with id and date", () => {
+        const current = registrosFixture.items.find(entry => entry.registro.registroId === 77)!.registro;
+        const options = buildCompareOptions(registrosFixture.items, current);
 
-        const withOldBaseline = buildCompareOptions(
-            registrosFixture.items,
-            78,
-            { registroId: 1, date: "2025-01-10T11:00:00+01:00" },
-            true,
-        );
-        expect(withOldBaseline.some(opt => opt.value === "1")).toBe(true);
+        expect(options[0]).toEqual({ value: "76", label: "#76 · 29/11/2026 12:00" });
+        expect(options.at(-1)?.value).toBe("29");
+        expect(options).toHaveLength(48);
+        expect(options.some(option => option.value === "77" || option.value === "78")).toBe(false);
+    });
+
+    it("keeps an earlier registro with the same instant and excludes the current one", () => {
+        const [first, second] = registrosFixture.items;
+        const sameInstant = { ...second, registro: { ...second.registro, date: first.registro.date } };
+        const options = buildCompareOptions([first, sameInstant], first.registro);
+
+        expect(options.map(option => option.value)).toEqual([String(second.registro.registroId)]);
     });
 
     it("builds exact waterfall bridge steps including explicit residual for Steam and CSFloat", () => {

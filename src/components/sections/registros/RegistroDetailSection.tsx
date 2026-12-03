@@ -6,7 +6,6 @@ import type {
     Market,
     MarketFilter,
     RegistroDetailDto,
-    RegistroStatsDto,
     RegistroStatsItemDto,
 } from "../../../lib/api/types.ts";
 import { ClientApiError, fetchApi } from "../../../lib/client/api.ts";
@@ -28,15 +27,14 @@ import {
     MarketLabel,
     SectionHeader,
     Select,
-    TextField,
     Value,
     type BadgeVariant,
     type DataTableColumn,
     type FilterValues,
+    type SelectOption,
 } from "../../ui/index.ts";
 import {
     buildAttributionWaterfallSteps,
-    buildCompareOptions,
     getTotalNullReason,
     rankItemsByLargestValue,
     summarizeAttributionStatuses,
@@ -44,9 +42,8 @@ import {
 
 export interface RegistroDetailSectionProps {
     initialDetail: RegistroDetailDto;
-    initialAttribution: AttributionDto | null;
-    initialAttributionError: string | null;
-    compareCandidates: readonly RegistroStatsDto[];
+    initialAttribution: AttributionDto;
+    compareOptions: readonly SelectOption[];
     compareCandidatesTotal: number;
     initialMarket: MarketFilter;
     initialCompareTo?: number;
@@ -103,8 +100,7 @@ function getItemPriceNullReason(market: Market): string {
 export function RegistroDetailSection({
     initialDetail,
     initialAttribution,
-    initialAttributionError,
-    compareCandidates,
+    compareOptions,
     compareCandidatesTotal,
     initialMarket,
     initialCompareTo,
@@ -114,13 +110,11 @@ export function RegistroDetailSection({
     const [market, setMarket] = useState<MarketFilter>(initialMarket);
     const [compareTo, setCompareTo] = useState<number | undefined>(initialCompareTo);
     const [detail, setDetail] = useState<RegistroDetailDto | null>(initialDetail);
-    const [attribution, setAttribution] = useState<AttributionDto | null>(initialAttribution);
+    const [attribution, setAttribution] = useState<AttributionDto>(initialAttribution);
     const [detailStatus, setDetailStatus] = useState<"idle" | "loading" | "error">("idle");
     const [detailError, setDetailError] = useState<string | null>(null);
-    const [attributionStatus, setAttributionStatus] = useState<"idle" | "loading" | "error">(
-        initialAttributionError ? "error" : "idle",
-    );
-    const [attributionError, setAttributionError] = useState<string | null>(initialAttributionError);
+    const [attributionStatus, setAttributionStatus] = useState<"idle" | "loading" | "error">("idle");
+    const [attributionError, setAttributionError] = useState<string | null>(null);
     const [showAllAttributionItems, setShowAllAttributionItems] = useState(false);
     const [showAllDetailItems, setShowAllDetailItems] = useState(false);
 
@@ -136,15 +130,9 @@ export function RegistroDetailSection({
 
     const visibleMarkets = useMemo(() => getVisibleMarkets(market), [market]);
 
-    const compareOptions = useMemo(
-        () =>
-            buildCompareOptions(compareCandidates, registroId, attribution?.baseline ?? null, compareTo !== undefined),
-        [compareCandidates, registroId, attribution?.baseline, compareTo],
-    );
-
     const rankedAttributionItems = useMemo(
-        () => rankItemsByLargestValue(attribution?.items ?? [], visibleMarkets),
-        [attribution?.items, visibleMarkets],
+        () => rankItemsByLargestValue(attribution.items, visibleMarkets),
+        [attribution.items, visibleMarkets],
     );
     const visibleAttributionItems = showAllAttributionItems
         ? rankedAttributionItems
@@ -157,7 +145,7 @@ export function RegistroDetailSection({
         ? rankedDetailItems
         : rankedDetailItems.slice(0, INITIAL_VISIBLE_ITEMS);
 
-    const statusCounts = useMemo(() => summarizeAttributionStatuses(attribution?.items ?? []), [attribution?.items]);
+    const statusCounts = useMemo(() => summarizeAttributionStatuses(attribution.items), [attribution.items]);
 
     const loadAttribution = (nextMarket: MarketFilter, nextCompareTo: number | undefined) => {
         attributionAbortRef.current?.abort();
@@ -172,6 +160,7 @@ export function RegistroDetailSection({
         }).then(
             nextAttribution => {
                 if (controller.signal.aborted) return;
+                syncDetailUrl(nextMarket, nextCompareTo);
                 setAttribution(nextAttribution);
                 setAttributionStatus("idle");
                 setAttributionError(null);
@@ -179,7 +168,6 @@ export function RegistroDetailSection({
             (err: unknown) => {
                 if (controller.signal.aborted) return;
                 const message = err instanceof ClientApiError ? err.message : copy.errors.api_unavailable;
-                setAttribution(null);
                 setAttributionStatus("error");
                 setAttributionError(message);
             },
@@ -222,9 +210,8 @@ export function RegistroDetailSection({
     };
 
     const handleCompareChange = (rawValue: string) => {
-        const nextCompareTo = rawValue ? Number(rawValue) : undefined;
+        const nextCompareTo = Number(rawValue);
         setCompareTo(nextCompareTo);
-        syncDetailUrl(market, nextCompareTo);
         loadAttribution(market, nextCompareTo);
     };
 
@@ -373,6 +360,10 @@ export function RegistroDetailSection({
         return cols;
     }, [visibleMarkets]);
 
+    const selectedBaselineId = attributionError
+        ? attribution.baseline?.registroId
+        : (compareTo ?? attribution.baseline?.registroId);
+
     const detailColSpan = visibleMarkets.length === 1 ? "col-span-12 lg:col-span-6" : "col-span-12 md:col-span-4";
 
     return (
@@ -419,7 +410,7 @@ export function RegistroDetailSection({
 
                     <div className="layout-grid gap-y-5">
                         {visibleMarkets.map(m => {
-                            const marketChange = attribution?.baseline
+                            const marketChange = attribution.baseline
                                 ? (attribution.markets[m]?.totalChange ?? null)
                                 : null;
                             return (
@@ -476,7 +467,7 @@ export function RegistroDetailSection({
                     number="02"
                     title={copy.registros.detail.sectionAttribution}
                     meta={
-                        attribution?.baseline ? (
+                        attribution.baseline ? (
                             <span>
                                 {copy.registros.detail.comparedAgainst}:{" "}
                                 <a
@@ -490,60 +481,39 @@ export function RegistroDetailSection({
                     }
                 />
 
-                <form
-                    method="get"
-                    action={`/registros/${registroId}`}
-                    className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
-                >
-                    {market !== "all" && <input type="hidden" name="market" value={market} />}
-                    <div className="md:col-span-6 lg:col-span-5">
-                        <Select
-                            name="compareTo"
-                            label={copy.registros.detail.compareToLabel}
-                            options={compareOptions}
-                            value={compareTo !== undefined ? String(compareTo) : ""}
-                            hint={
-                                compareCandidatesTotal > 100
-                                    ? copy.registros.detail.compareLimitHint(compareCandidatesTotal)
-                                    : undefined
-                            }
-                            onChange={event => handleCompareChange(event.currentTarget.value)}
-                        />
-                    </div>
-                    <noscript>
-                        <div className="md:col-span-3">
-                            <button
-                                type="submit"
-                                className="neu-press inline-flex min-h-11 items-center rounded-control border-0 px-5 text-[13px] font-semibold text-ink"
-                            >
-                                {copy.common.confirm}
-                            </button>
+                {compareOptions.length > 0 && (
+                    <form
+                        method="get"
+                        action={`/registros/${registroId}`}
+                        className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
+                    >
+                        {market !== "all" && <input type="hidden" name="market" value={market} />}
+                        <div className="md:col-span-6 lg:col-span-5">
+                            <Select
+                                name="compareTo"
+                                label={copy.registros.detail.compareToLabel}
+                                options={compareOptions}
+                                value={selectedBaselineId === undefined ? "" : String(selectedBaselineId)}
+                                hint={
+                                    compareCandidatesTotal > 100
+                                        ? copy.registros.detail.compareLimitHint(compareCandidatesTotal)
+                                        : undefined
+                                }
+                                onChange={event => handleCompareChange(event.currentTarget.value)}
+                            />
                         </div>
-                    </noscript>
-                </form>
-
-                <form
-                    method="get"
-                    action={`/registros/${registroId}`}
-                    className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
-                >
-                    {market !== "all" && <input type="hidden" name="market" value={market} />}
-                    <div className="md:col-span-6 lg:col-span-5">
-                        <TextField
-                            name="compareTo"
-                            label={copy.registros.detail.compareToIdLabel}
-                            inputMode="numeric"
-                            pattern="[0-9]{1,19}"
-                            autoComplete="off"
-                            required
-                        />
-                    </div>
-                    <div className="md:col-span-3">
-                        <Button type="submit" variant="secondary">
-                            {copy.registros.detail.compareToIdSubmit}
-                        </Button>
-                    </div>
-                </form>
+                        <noscript>
+                            <div className="md:col-span-3">
+                                <button
+                                    type="submit"
+                                    className="neu-press inline-flex min-h-11 items-center rounded-control border-0 px-5 text-[13px] font-semibold text-ink"
+                                >
+                                    {copy.common.confirm}
+                                </button>
+                            </div>
+                        </noscript>
+                    </form>
+                )}
 
                 {attributionError ? (
                     <ErrorState
@@ -551,7 +521,7 @@ export function RegistroDetailSection({
                         description={attributionError}
                         onRetry={() => loadAttribution(market, compareTo)}
                     />
-                ) : attribution === null || !detail ? null : attribution.baseline === null ? (
+                ) : !detail ? null : attribution.baseline === null ? (
                     <EmptyState
                         title={copy.registros.detail.firstRegistroTitle}
                         description={copy.registros.detail.firstRegistroDescription}

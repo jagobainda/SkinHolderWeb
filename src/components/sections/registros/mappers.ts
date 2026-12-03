@@ -12,7 +12,7 @@ import { formatDateTime } from "../../../lib/format.ts";
 import type { WaterfallStep } from "../../charts/types.ts";
 import type { SelectOption } from "../../ui/index.ts";
 
-const REGISTROS_PAGE_SIZES = [25, 50, 100];
+export const REGISTROS_PAGE_SIZE = 8;
 
 export interface PaginationSummary {
     page: number;
@@ -34,10 +34,6 @@ export interface AttributionStatusCounts {
 
 export function getTotalNullReason(market: Market): string {
     return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
-}
-
-export function pageSizeOptions(current: number): number[] {
-    return [...new Set([...REGISTROS_PAGE_SIZES, current])].sort((a, b) => a - b);
 }
 
 export function computePagination(page: number, pageSize: number, totalCount: number): PaginationSummary {
@@ -74,41 +70,16 @@ export function computePagination(page: number, pageSize: number, totalCount: nu
     };
 }
 
-export function buildCompareOptions(
-    registros: readonly RegistroStatsDto[],
-    currentRegistroId: number,
-    currentBaseline: RegistroPointDto | null,
-    isExplicitCompare: boolean,
-): SelectOption[] {
-    const autoLabel =
-        !isExplicitCompare && currentBaseline
-            ? copy.registros.detail.compareAutoOptionWithDate(
-                  currentBaseline.registroId,
-                  formatDateTime(currentBaseline.date),
-              )
-            : copy.registros.detail.compareAutoOption;
-
-    const options: SelectOption[] = [{ value: "", label: autoLabel }];
-    const seen = new Set<number>([currentRegistroId]);
-
-    for (const entry of registros) {
-        const id = entry.registro.registroId;
-        if (seen.has(id)) continue;
-        seen.add(id);
-        options.push({
-            value: String(id),
-            label: `#${id} · ${formatDateTime(entry.registro.date)}`,
-        });
-    }
-
-    if (currentBaseline && !seen.has(currentBaseline.registroId)) {
-        options.push({
-            value: String(currentBaseline.registroId),
-            label: `#${currentBaseline.registroId} · ${formatDateTime(currentBaseline.date)}`,
-        });
-    }
-
-    return options;
+export function buildCompareOptions(registros: readonly RegistroStatsDto[], current: RegistroPointDto): SelectOption[] {
+    const currentTime = Date.parse(current.date);
+    return registros
+        .filter(
+            ({ registro }) => registro.registroId !== current.registroId && Date.parse(registro.date) <= currentTime,
+        )
+        .map(({ registro }) => ({
+            value: String(registro.registroId),
+            label: `#${registro.registroId} · ${formatDateTime(registro.date)}`,
+        }));
 }
 
 function roundCents(value: number): number {
