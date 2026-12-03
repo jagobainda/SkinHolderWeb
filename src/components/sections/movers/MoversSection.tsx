@@ -2,13 +2,11 @@ import { useMemo, useState } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import { BarChart } from "../../charts/index.ts";
 import {
-    ApproxIndicator,
     Button,
     DataTable,
     Delta,
     EmptyState,
     FilterBar,
-    Kpi,
     MarketLabel,
     SectionHeader,
     Select,
@@ -20,18 +18,11 @@ import type { Market, MarketFilter, MarketMoversDto, MoverDto, MoversDto } from 
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Period } from "../../../lib/filters.ts";
-import { formatDate, formatInteger } from "../../../lib/format.ts";
+import { formatInteger } from "../../../lib/format.ts";
 import { getOrderedMarkets } from "../../../lib/markets.ts";
-import { resolveDetailMarket } from "../markets/shared.ts";
-import { ItemLink, MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../markets/SharedBlocks.tsx";
-import {
-    buildMoverBars,
-    getLimitOptions,
-    getMoverList,
-    hasMovers,
-    type MoverDirection,
-    type MoverMetric,
-} from "./movers-data.ts";
+import { resolveDetailMarket } from "../shared/market.ts";
+import { ItemLink, MarketPicker, NoRegistrosState, RequestState } from "../shared/SharedBlocks.tsx";
+import { buildMoverBars, getLimitOptions, hasMovers } from "./movers-data.ts";
 
 export type MoversFilterQuery = { market: MarketFilter; period: Period; limit: number };
 
@@ -57,7 +48,11 @@ const moverColumns: DataTableColumn<RankedMover>[] = [
     {
         key: "item",
         header: text.columns.item,
-        render: row => <ItemLink itemId={row.itemId} name={row.name} />,
+        render: row => (
+            <div title={row.name} className="[&_a]:block [&_a]:min-h-11 [&_a]:content-center md:[&_a]:truncate">
+                <ItemLink itemId={row.itemId} name={row.name} />
+            </div>
+        ),
     },
     {
         key: "quantity",
@@ -86,56 +81,44 @@ const moverColumns: DataTableColumn<RankedMover>[] = [
     },
 ];
 
-function MoverTable({
-    dto,
-    metric,
-    direction,
-}: {
-    dto: MarketMoversDto;
-    metric: MoverMetric;
-    direction: MoverDirection;
-}) {
-    const rows = getMoverList(dto, metric, direction).map((mover, index) => ({ ...mover, rank: index + 1 }));
+function MoverTable({ movers, direction }: { movers: readonly MoverDto[]; direction: "risers" | "fallers" }) {
+    const rows = movers.map((mover, index) => ({ ...mover, rank: index + 1 }));
     return (
-        <div>
-            <h3 className="eyebrow mt-0 mb-3">{text[direction]}</h3>
+        <div className="min-w-0">
+            <h3 className="eyebrow mt-0 mb-2">{text[direction]}</h3>
             <DataTable
-                caption={text.tableCaption(text[direction], text.captionMetric[metric])}
+                caption={text.tableCaption(text[direction], text.captionMetric.percent)}
                 columns={moverColumns}
                 rows={rows}
                 rowKey={row => String(row.itemId)}
                 emptyState={<EmptyState description={text.emptyList[direction]} />}
+                className="md:[&_table]:table-fixed md:[&_td]:py-0 md:[&_td]:text-[13px] md:[&_td:not(:last-child)]:pr-2 md:[&_th:first-child]:w-7 md:[&_th:not(:last-child)]:pr-2 md:[&_th:nth-child(3)]:w-20 md:[&_th:nth-child(4)]:w-20 md:[&_th:nth-child(5)]:w-22"
             />
         </div>
     );
 }
 
-function MoverRanking({ dto, market, metric }: { dto: MarketMoversDto; market: Market; metric: MoverMetric }) {
-    const bars = useMemo(() => buildMoverBars(dto, metric), [dto, metric]);
-    const section = text[metric];
+function MoverRanking({ dto, market }: { dto: MarketMoversDto; market: Market }) {
+    const bars = useMemo(() => buildMoverBars(dto), [dto]);
 
     if (!hasMovers(dto)) {
         return <EmptyState description={market === "gamerpay" ? text.gamerpayEmpty : text.emptyChart} />;
     }
 
     return (
-        <div className="layout-grid gap-y-10">
-            <div className="col-span-12 lg:col-span-5">
-                <BarChart
-                    title={section.chartTitle}
-                    description={section.chartDescription}
-                    data={bars}
-                    orientation="horizontal"
-                    colorMode="polarity"
-                    valuePreset={metric === "percent" ? "signedPercent" : "signedMoney"}
-                    valueAxisLabel={section.valueAxis}
-                />
-                <p className="mt-3 mb-0 text-[12px] text-muted">{text.chartCapNote}</p>
-            </div>
-            <div className="col-span-12 space-y-8 lg:col-span-7">
-                <MoverTable dto={dto} metric={metric} direction="risers" />
-                <MoverTable dto={dto} metric={metric} direction="fallers" />
-            </div>
+        <div className="grid gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
+            <BarChart
+                className="min-w-0 md:col-span-2 xl:col-span-1"
+                title={text.percent.chartTitle}
+                description={text.percent.chartDescription}
+                data={bars}
+                orientation="horizontal"
+                colorMode="polarity"
+                valuePreset="signedPercent"
+                valueAxisLabel={text.percent.valueAxis}
+            />
+            <MoverTable movers={dto.risersByPercent} direction="risers" />
+            <MoverTable movers={dto.fallersByPercent} direction="fallers" />
         </div>
     );
 }
@@ -164,8 +147,8 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
     const { registro, baseline } = data;
 
     return (
-        <div>
-            <div className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-4">
+        <div className="flex min-w-0 flex-col xl:min-h-0 xl:flex-1">
+            <div className="mb-4 flex shrink-0 flex-wrap items-end gap-x-6 gap-y-4">
                 <FilterBar
                     className="mb-0!"
                     values={query}
@@ -206,89 +189,38 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
             {!error && !registro && <NoRegistrosState fullRange resetHref="/movimientos" />}
 
             {!error && registro && (
-                <div
-                    className={`space-y-10 transition-opacity lg:space-y-12 ${loading ? "opacity-60" : "opacity-100"}`}
+                <section
+                    className={`neu-card min-w-0 transition-opacity xl:min-h-0 xl:flex-1 ${loading ? "opacity-60" : "opacity-100"}`}
+                    aria-label={text.percent.title}
                 >
-                    <section className="neu-card" aria-label={text.reference.title}>
-                        <SectionHeader
-                            number={text.reference.number}
-                            title={text.reference.title}
-                            meta={data.isApproximation && <ApproxIndicator reason={text.approxReason} showText />}
+                    <SectionHeader
+                        className="mb-4!"
+                        number="01"
+                        title={text.percent.title}
+                        meta={
+                            baseline &&
+                            detailMarket &&
+                            (markets.length > 1 ? (
+                                <MarketPicker
+                                    label={text.detailMarketLabel}
+                                    markets={markets}
+                                    value={detailMarket}
+                                    onChange={setPreferredMarket}
+                                />
+                            ) : (
+                                <MarketLabel market={detailMarket} />
+                            ))
+                        }
+                    />
+                    {!baseline ? (
+                        <EmptyState
+                            title={text.reference.noBaselineTitle}
+                            description={text.reference.noBaselineDescription}
                         />
-                        <div className="layout-grid gap-y-5">
-                            <div className="col-span-12 md:col-span-4">
-                                <Kpi
-                                    label={text.reference.currentLabel}
-                                    value={formatDate(registro.date)}
-                                    note={<RegistroRef registro={registro} />}
-                                />
-                            </div>
-                            <div className="col-span-12 md:col-span-4">
-                                <Kpi
-                                    label={text.reference.baselineLabel}
-                                    value={
-                                        baseline ? (
-                                            formatDate(baseline.date)
-                                        ) : (
-                                            <Value
-                                                value={null}
-                                                format="date"
-                                                nullReason={text.reference.noBaselineReason}
-                                            />
-                                        )
-                                    }
-                                    note={baseline && <RegistroRef registro={baseline} />}
-                                />
-                            </div>
-                            <div className="col-span-12 md:col-span-4">
-                                <Kpi
-                                    label={text.reference.periodLabel}
-                                    value={copy.common.filters.periods[data.period]}
-                                    note={text.reference.requirement}
-                                />
-                            </div>
-                        </div>
-                        {!baseline && (
-                            <EmptyState
-                                className="mt-6"
-                                title={text.reference.noBaselineTitle}
-                                description={text.reference.noBaselineDescription}
-                            />
-                        )}
-                    </section>
-
-                    {baseline && detailMarket && detail && (
-                        <>
-                            {(["percent", "value"] as const).map(metric => (
-                                <section key={metric} className="neu-card" aria-label={text[metric].title}>
-                                    <SectionHeader
-                                        number={text[metric].number}
-                                        title={text[metric].title}
-                                        meta={
-                                            <>
-                                                <MarketLabel market={detailMarket} />
-                                                {metric === "value" && data.isApproximation && (
-                                                    <ApproxIndicator reason={text.approxReason} />
-                                                )}
-                                            </>
-                                        }
-                                    />
-                                    {metric === "percent" && (
-                                        <div className="mb-6">
-                                            <MarketPicker
-                                                label={text.detailMarketLabel}
-                                                markets={markets}
-                                                value={detailMarket}
-                                                onChange={setPreferredMarket}
-                                            />
-                                        </div>
-                                    )}
-                                    <MoverRanking dto={detail} market={detailMarket} metric={metric} />
-                                </section>
-                            ))}
-                        </>
+                    ) : (
+                        detailMarket && detail && <MoverRanking dto={detail} market={detailMarket} />
                     )}
-                </div>
+                </section>
             )}
         </div>
     );

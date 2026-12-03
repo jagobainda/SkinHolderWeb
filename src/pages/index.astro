@@ -22,7 +22,6 @@ if (!result.ok) return result.response;
 
 <SummaryPage
     title={page.data.title}
-    heading={page.data.heading}
     description={page.data.description}
     username={Astro.locals.user?.username}
     initialSummary={result.data.data?.[0] ?? null}

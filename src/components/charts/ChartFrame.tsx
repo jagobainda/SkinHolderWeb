@@ -21,6 +21,7 @@ export interface ChartFrameProps {
     tableRows: readonly ChartTableRow[];
     srSummary: string;
     hasData: boolean;
+    fit?: boolean;
     className?: string;
     children: ReactNode;
 }
@@ -41,6 +42,7 @@ export function ChartFrame({
     tableRows,
     srSummary,
     hasData,
+    fit = false,
     className,
     children,
 }: ChartFrameProps) {
@@ -52,7 +54,7 @@ export function ChartFrame({
 
     return (
         <figure
-            className={`m-0 w-full text-(--color-ink) ${className ?? ""}`}
+            className={`m-0 w-full text-(--color-ink) ${fit ? "min-w-0 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col" : ""} ${className ?? ""}`}
             aria-busy={effectiveStatus === "loading" ? "true" : undefined}
         >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -128,17 +130,27 @@ export function ChartFrame({
                         </p>
                     ) : null}
                     <div
-                        className={
+                        className={`${
                             showTable
                                 ? "hidden"
                                 : effectiveStatus === "loading"
                                   ? "pointer-events-none relative opacity-50 transition-opacity duration-150 motion-reduce:transition-none"
                                   : "relative"
-                        }
+                        } ${fit ? "xl:min-h-0 xl:flex-1" : ""}`}
                     >
                         {children}
                     </div>
-                    <div id={tableId} className={showTable ? "block overflow-x-auto pt-1" : "sr-only"}>
+                    <div
+                        id={tableId}
+                        className={
+                            showTable
+                                ? `block overflow-x-auto pt-1 ${fit ? "xl:min-h-0 xl:overflow-auto" : ""}`
+                                : "sr-only"
+                        }
+                        tabIndex={showTable ? 0 : undefined}
+                        role={showTable ? "region" : undefined}
+                        aria-label={showTable ? title : undefined}
+                    >
                         <table className="data-table text-left text-xs tabular-nums">
                             <caption className="sr-only">{title}</caption>
                             <thead>

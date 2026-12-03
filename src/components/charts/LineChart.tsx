@@ -1,7 +1,7 @@
 import { bisector } from "d3-array";
 import { scaleLinear, scaleTime } from "d3-scale";
 import { area as d3Area, line as d3Line } from "d3-shape";
-import { useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
 import { ChartFrame } from "./ChartFrame";
@@ -80,12 +80,34 @@ export function LineChart({
     xMode = "time",
     includeZero = false,
     height = 300,
+    fit = false,
 }: LineChartProps) {
     const titleId = useId();
     const descId = useId();
     const { ref: chartRef, width: chartWidth } = useChartWidth();
+    const [plot, setPlot] = useState<HTMLDivElement | null>(null);
+    const [plotBoxHeight, setPlotBoxHeight] = useState(0);
     const [hiddenIds, setHiddenIds] = useState<string[]>([]);
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+    const fitRef = useCallback(
+        (element: HTMLDivElement | null) => {
+            chartRef(element);
+            setPlot(element);
+        },
+        [chartRef],
+    );
+
+    useEffect(() => {
+        if (!plot) return;
+        const measure = () => {
+            if (plot.clientHeight > 0) setPlotBoxHeight(plot.clientHeight);
+        };
+        const observer = new ResizeObserver(measure);
+        measure();
+        observer.observe(plot);
+        return () => observer.disconnect();
+    }, [plot]);
 
     const yFormatter = useMemo(() => resolveValueFormatter(valuePreset, formatY), [valuePreset, formatY]);
 
@@ -166,7 +188,7 @@ export function LineChart({
         [allFiniteValues, includeZero],
     );
 
-    const svgHeight = Math.max(220, height);
+    const svgHeight = fit ? Math.max(140, plotBoxHeight || height) : Math.max(220, height);
     const marginTop = yAxisLabel ? 26 : 16;
     const marginBottom = 34;
 
@@ -516,24 +538,25 @@ export function LineChart({
             tableRows={tableRows}
             srSummary={srSummary}
             hasData={hasData}
+            fit={fit}
             className={className}
         >
             <ChartTooltip heading={tooltipHeading} entries={tooltipEntries} align={tooltipAlign} />
             <div
-                ref={chartRef}
+                ref={fit ? fitRef : chartRef}
                 tabIndex={0}
                 role="group"
                 aria-label={`${title}. ${copy.charts.keyboardHint}`}
                 onKeyDown={handleKeyDown}
                 onBlur={() => setActiveIndex(null)}
-                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+                className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${fit ? "h-48 xl:h-full" : ""}`}
             >
                 <svg
                     viewBox={`0 0 ${chartWidth} ${svgHeight}`}
                     role="img"
                     aria-labelledby={titleId}
                     aria-describedby={descId}
-                    className="block h-auto w-full select-none"
+                    className={`block w-full select-none ${fit ? "h-full" : "h-auto"}`}
                 >
                     <title id={titleId}>{title}</title>
                     <desc id={descId}>{srSummary}</desc>

@@ -1,20 +1,9 @@
-import type {
-    ChangeDto,
-    EvolutionDto,
-    Market,
-    MarketFilter,
-    MarketMap,
-    PriceExtremeDto,
-    RegistroPointDto,
-    StatsSummaryDto,
-    SummaryPeriod,
-} from "../../../lib/api/types.ts";
+import { CHART_TOKENS, type LineSeries, type ReferenceLine } from "../../charts/index.ts";
+import type { ChangeDto, EvolutionDto, Market, MarketFilter, StatsSummaryDto } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
-import { getOrderedMarkets } from "../../../lib/markets.ts";
+import { MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
 
-export const SUMMARY_PERIOD_ORDER: readonly SummaryPeriod[] = ["previous", "7d", "30d", "90d", "1y", "total"];
-
-export function getMarketMissingReason(market: Market, hasRegistros: boolean): string {
+function getMarketMissingReason(market: Market, hasRegistros: boolean): string {
     if (!hasRegistros) return copy.summary.nullReasons.noRegistros;
     if (market === "gamerpay") return copy.summary.nullReasons.gamerpayClosed;
     return copy.summary.nullReasons.missingPrice;
@@ -71,94 +60,31 @@ export function resolveHeroMetric(summary: StatsSummaryDto, marketFilter: Market
     };
 }
 
-export function buildMarketSparklines(
-    evolution: EvolutionDto | null,
-    markets: readonly Market[],
-): MarketMap<(number | null)[]> {
-    const result: MarketMap<(number | null)[]> = {};
-    for (const market of markets) {
-        result[market] = evolution ? evolution.points.map(point => point.values[market] ?? null) : [];
-    }
-    return result;
+export function buildEvolutionLineSeries(evolution: EvolutionDto, markets: readonly Market[]): LineSeries[] {
+    if (evolution.points.length === 0) return [];
+    return markets.map(market => ({
+        id: market,
+        label: copy.common.markets[market],
+        colorToken: MARKET_CHART_TOKEN[market],
+        note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
+        points: evolution.points.map(point => ({
+            x: point.registro.date,
+            key: String(point.registro.registroId),
+            y: point.values[market] ?? null,
+        })),
+    }));
 }
 
-export interface SummaryMarketRow {
-    market: Market;
-    isBest: boolean;
-    sparkline: (number | null)[];
-    value: number | null;
-    valueNullReason: string;
-    profitLoss: ChangeDto | null;
-    maximum: PriceExtremeDto | null;
-    minimum: PriceExtremeDto | null;
-    drawdown: ChangeDto | null;
-}
-
-export function buildSummaryMarketRows(summary: StatsSummaryDto, evolution: EvolutionDto | null): SummaryMarketRow[] {
-    const markets = getOrderedMarkets(summary.markets);
-    const sparklines = buildMarketSparklines(evolution, markets);
-    const hasRegistros = summary.registroCount > 0;
-    const bestSet = new Set(summary.bestMarkets);
-
-    return markets.map(market => {
-        const dto = summary.markets[market];
-        return {
-            market,
-            isBest: bestSet.has(market),
-            sparkline: sparklines[market] ?? [],
-            value: dto?.value ?? null,
-            valueNullReason: getMarketMissingReason(market, hasRegistros),
-            profitLoss: dto?.profitLoss ?? null,
-            maximum: dto?.maximum ?? null,
-            minimum: dto?.minimum ?? null,
-            drawdown: dto?.drawdown ?? null,
-        };
-    });
-}
-
-export interface SummaryChangeCell {
-    change: ChangeDto | null;
-    nullReason: string;
-}
-
-export interface SummaryChangeRow {
-    period: SummaryPeriod;
-    label: string;
-    baseline: RegistroPointDto | null;
-    baselineNullReason: string;
-    markets: MarketMap<SummaryChangeCell>;
-}
-
-export function buildSummaryChangeRows(summary: StatsSummaryDto, markets: readonly Market[]): SummaryChangeRow[] {
-    const hasRegistros = summary.registroCount > 0;
-
-    return SUMMARY_PERIOD_ORDER.map(period => {
-        const entry = summary.changes[period];
-        const marketCells: MarketMap<SummaryChangeCell> = {};
-
-        for (const market of markets) {
-            const change = entry ? (entry.markets[market] ?? null) : null;
-            let nullReason: string;
-            if (!hasRegistros) {
-                nullReason = copy.summary.nullReasons.noRegistros;
-            } else if (!entry) {
-                nullReason = copy.summary.nullReasons.missingBaseline;
-            } else if (market === "gamerpay" && summary.markets.gamerpay?.value === null) {
-                nullReason = copy.summary.nullReasons.gamerpayClosed;
-            } else {
-                nullReason = copy.summary.nullReasons.missingChangeValue;
-            }
-            marketCells[market] = { change, nullReason };
-        }
-
-        return {
-            period,
-            label: copy.summary.changesTable.periods[period],
-            baseline: entry?.baseline ?? null,
-            baselineNullReason: hasRegistros
-                ? copy.summary.nullReasons.missingBaseline
-                : copy.summary.nullReasons.noRegistros,
-            markets: marketCells,
-        };
-    });
+export function buildEvolutionReferenceLines(evolution: EvolutionDto): ReferenceLine[] {
+    if (evolution.points.length === 0) return [];
+    return [
+        {
+            id: "invested",
+            value: evolution.investedLine,
+            label: copy.summary.series.investedLineLabel,
+            colorToken: CHART_TOKENS.invested,
+            dashed: true,
+            isApproximation: evolution.isApproximation,
+        },
+    ];
 }

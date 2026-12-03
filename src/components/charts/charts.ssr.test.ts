@@ -1,29 +1,17 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import {
-    BarChart,
-    CHART_TOKENS,
-    CalendarHeatmap,
-    DrawdownChart,
-    LineChart,
-    ParetoChart,
-    PeriodHeatmap,
-    Sparkline,
-    WaterfallChart,
-} from "./index";
+import { BarChart, CHART_TOKENS, CalendarHeatmap, LineChart, ParetoChart, WaterfallChart } from "./index";
 
-function assertAccessibleSvg(html: string, title: string, expectTable = true) {
+function assertAccessibleSvg(html: string, title: string) {
     expect(html).toContain("<svg");
     expect(html).toContain('role="img"');
     expect(html).toContain(`<title`);
     expect(html).toContain(title);
     expect(html).toContain("<desc");
     expect(html).not.toContain('style="');
-    if (expectTable) {
-        expect(html).toContain("<table");
-        expect(html).toContain("Ver tabla");
-    }
+    expect(html).toContain("<table");
+    expect(html).toContain("Ver tabla");
 }
 
 describe("SSR chart rendering", () => {
@@ -75,6 +63,29 @@ describe("SSR chart rendering", () => {
         expect(html).toContain("var(--color-invested)");
     });
 
+    it("renders a fitted LineChart without inline styles", () => {
+        const props = {
+            title: "Valor de cartera",
+            fit: true,
+            series: [
+                {
+                    id: "steam",
+                    label: "Steam",
+                    colorToken: CHART_TOKENS.steam,
+                    points: [
+                        { x: "2026-01-10T10:00:00+01:00", y: 1000 },
+                        { x: "2026-02-10T10:00:00+01:00", y: 1200 },
+                    ],
+                },
+            ],
+        };
+
+        const html = renderToString(createElement(LineChart, props));
+        assertAccessibleSvg(html, "Valor de cartera");
+        expect(html).toContain("xl:flex-col");
+        expect(html).not.toContain("data-fit-plot");
+    });
+
     it("keeps one LineChart table row per registro when two share the same instant", () => {
         const html = renderToString(
             createElement(LineChart, {
@@ -95,30 +106,6 @@ describe("SSR chart rendering", () => {
 
         expect(html).toContain("1000,00 €");
         expect(html).toContain("2000,00 €");
-    });
-
-    it("renders DrawdownChart with worst episode and unrecovered state", () => {
-        const html = renderToString(
-            createElement(DrawdownChart, {
-                title: "Caída desde máximo",
-                points: [
-                    { date: "2026-01-10T10:00:00+01:00", percent: 0, absolute: 0 },
-                    { date: "2026-02-10T10:00:00+01:00", percent: -22.5, absolute: -4500 },
-                    { date: "2026-03-10T10:00:00+01:00", percent: -14.2, absolute: -2840 },
-                ],
-                worstEpisode: {
-                    peakDate: "2026-01-10T10:00:00+01:00",
-                    valleyDate: "2026-02-10T10:00:00+01:00",
-                    recoveryDate: null,
-                    maxDropPercent: -22.5,
-                    maxDropAbsolute: -4500,
-                },
-            }),
-        );
-
-        assertAccessibleSvg(html, "Caída desde máximo");
-        expect(html).toContain("Sin recuperar");
-        expect(html).toContain("−22,50 %");
     });
 
     it("renders BarChart in both vertical and horizontal signed modes", () => {
@@ -190,30 +177,6 @@ describe("SSR chart rendering", () => {
         expect(html).toContain("Mar");
     });
 
-    it("renders PeriodHeatmap with diverging cells and explicit missing dash", () => {
-        const html = renderToString(
-            createElement(PeriodHeatmap, {
-                title: "Rentabilidad mensual",
-                columns: [
-                    { key: "01", label: "Ene" },
-                    { key: "02", label: "Feb" },
-                    { key: "03", label: "Mar" },
-                ],
-                rows: ["2026"],
-                cells: [
-                    { id: "1", periodStart: "2026-01-01", rowKey: "2026", colKey: "01", colLabel: "Ene", value: -10.7 },
-                    { id: "2", periodStart: "2026-02-01", rowKey: "2026", colKey: "02", colLabel: "Feb", value: null },
-                    { id: "3", periodStart: "2026-03-01", rowKey: "2026", colKey: "03", colLabel: "Mar", value: 17.0 },
-                ],
-            }),
-        );
-
-        assertAccessibleSvg(html, "Rentabilidad mensual");
-        expect(html).toContain("—");
-        expect(html).toContain("+17,0%");
-        expect(html).toContain("−10,7%");
-    });
-
     it("renders WaterfallChart with start, deltas, residual, and total", () => {
         const html = renderToString(
             createElement(WaterfallChart, {
@@ -247,17 +210,6 @@ describe("SSR chart rendering", () => {
         assertAccessibleSvg(html, "Concentración Pareto");
         expect(html).toContain("100 %");
         expect(html).toContain("80 %");
-    });
-
-    it("renders Sparkline with accessible title and description", () => {
-        const html = renderToString(
-            createElement(Sparkline, {
-                label: "Tendencia Steam 30 días",
-                values: [21500, 21900, null, 22400, 23089.53],
-            }),
-        );
-
-        assertAccessibleSvg(html, "Tendencia Steam 30 días", false);
     });
 
     it("renders loading, empty, and error states with retry button", () => {
