@@ -9,7 +9,6 @@ import {
     evolutionQuerySchema,
     itemHistoryQuerySchema,
     itemsQuerySchema,
-    marketsQuerySchema,
     moversQuerySchema,
     registroDetailQuerySchema,
     registrosQuerySchema,
@@ -20,7 +19,6 @@ import {
     type EvolutionQuery,
     type ItemHistoryQuery,
     type ItemsQuery,
-    type MarketsQuery,
     type MoversQuery,
     type RegistroDetailQuery,
     type RegistrosQuery,
@@ -35,7 +33,6 @@ import type {
     EvolutionDto,
     ItemHistoryDto,
     ItemsDto,
-    MarketsDto,
     MoversDto,
     RegistroDetailDto,
     RegistrosPageDto,
@@ -53,10 +50,6 @@ export function getEvolution(ctx: APIContext, q: EvolutionQuery) {
 
 export function getAttribution(ctx: APIContext, q: AttributionQuery) {
     return authenticatedApi<AttributionDto>(ctx, "/stats/attribution", { query: attributionQuerySchema.parse(q) });
-}
-
-export function getMarkets(ctx: APIContext, q: MarketsQuery) {
-    return authenticatedApi<MarketsDto>(ctx, "/stats/markets", { query: marketsQuerySchema.parse(q) });
 }
 
 const pageSize = 100;
@@ -154,11 +147,14 @@ export function getUserSettings(ctx: APIContext) {
     return authenticatedApi<UserInfoDto>(ctx, "/UserSettings");
 }
 
-export function changePassword(ctx: APIContext, body: { currentPassword: string; newPassword: string }) {
-    const { currentPassword, newPassword } = body;
+export function changePassword(
+    ctx: APIContext,
+    body: { currentPassword: string; newPassword: string; turnstileToken?: string },
+) {
+    const { currentPassword, newPassword, turnstileToken } = body;
     return authenticatedApi<void>(ctx, "/UserSettings/password", {
         method: "PUT",
-        body: { currentPassword, newPassword },
+        body: { currentPassword, newPassword, turnstileToken },
     });
 }
 

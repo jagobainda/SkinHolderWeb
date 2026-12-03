@@ -3,14 +3,13 @@
     "distinctItems": 0,
     "units": 0,
     "registroCount": 0,
-    "firstRegistro": null,
     "lastRegistro": null,
     "bestMarkets": [],
     "markets": {
-        "steam": { "value": null, "maximum": null, "minimum": null, "drawdown": null, "profitLoss": null },
-        "gamerpay": { "value": null, "maximum": null, "minimum": null, "drawdown": null, "profitLoss": null },
-        "csfloat": { "value": null, "maximum": null, "minimum": null, "drawdown": null, "profitLoss": null }
+        "steam": { "value": null, "drawdown": null, "profitLoss": null },
+        "gamerpay": { "value": null, "drawdown": null, "profitLoss": null },
+        "csfloat": { "value": null, "drawdown": null, "profitLoss": null }
     },
-    "changes": { "previous": null, "7d": null, "30d": null, "90d": null, "1y": null, "total": null },
+    "changes": { "7d": null, "30d": null, "1y": null },
     "invested": 0
 }

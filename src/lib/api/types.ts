@@ -28,68 +28,40 @@ export type UserInfoDto = { userId: number; username: string; createdAt: string 
 
 export type RegistroPointDto = { registroId: number; date: string };
 export type ChangeDto = { absolute: number; percent: number | null };
-export type PortfolioChangeDto = { baseline: RegistroPointDto; markets: MarketMap<ChangeDto | null> };
-export type PriceExtremeDto = { registro: RegistroPointDto; value: number };
+export type PortfolioChangeDto = { markets: MarketMap<ChangeDto | null> };
 export type PortfolioMarketDto = {
     value: number | null;
     profitLoss: ChangeDto | null;
-    maximum: PriceExtremeDto | null;
-    minimum: PriceExtremeDto | null;
     drawdown: ChangeDto | null;
 };
-export type SummaryPeriod = "previous" | "7d" | "30d" | "90d" | "1y" | "total";
+export type SummaryPeriod = "7d" | "30d" | "1y";
 export type StatsSummaryDto = {
     invested: number;
     profitLossIsApproximation: boolean;
     distinctItems: number;
     units: number;
     registroCount: number;
-    firstRegistro: RegistroPointDto | null;
     lastRegistro: RegistroPointDto | null;
     bestMarkets: Market[];
     markets: MarketMap<PortfolioMarketDto>;
     changes: Record<SummaryPeriod, PortfolioChangeDto | null>;
 };
 
-export type PerformancePeriod = "day" | "week" | "month";
 export type EvolutionPointDto = {
     registro: RegistroPointDto;
-    periodStart: string | null;
     values: MarketMap<number | null>;
-};
-export type DrawdownPointDto = { registro: RegistroPointDto; change: ChangeDto };
-export type DrawdownEpisodeDto = {
-    peak: RegistroPointDto;
-    valley: RegistroPointDto;
-    recovery: RegistroPointDto | null;
-    change: ChangeDto;
-};
-export type PeriodReturnDto = { periodStart: string; close: RegistroPointDto; change: ChangeDto | null };
-export type StreaksDto = { longestPositive: number; longestNegative: number; current: number };
-export type PeriodPerformanceDto = {
-    periods: PeriodReturnDto[];
-    best: PeriodReturnDto | null;
-    worst: PeriodReturnDto | null;
-    volatility: number | null;
-    positivePercent: number | null;
-    streaks: StreaksDto;
-};
-export type MarketPerformanceDto = {
-    drawdown: DrawdownPointDto[];
-    maximumDrawdown: DrawdownEpisodeDto | null;
-    byPeriod: Record<PerformancePeriod, PeriodPerformanceDto>;
 };
 export type EvolutionDto = {
     points: EvolutionPointDto[];
     investedLine: number;
     isApproximation: boolean;
-    performance: MarketMap<MarketPerformanceDto>;
 };
 
+export type RegistroChangeDto = { baseline: RegistroPointDto; markets: MarketMap<ChangeDto | null> };
 export type RegistroStatsDto = {
     registro: RegistroPointDto;
     totals: MarketMap<number | null>;
-    previous: PortfolioChangeDto | null;
+    previous: RegistroChangeDto | null;
 };
 export type RegistroStatsItemDto = {
     itemId: number;
@@ -117,52 +89,20 @@ export type AttributionMarketDto = {
     residual: number | null;
 };
 export type AttributionDto = {
-    registro: RegistroPointDto;
     baseline: RegistroPointDto | null;
     isApproximation: boolean;
     items: AttributionItemDto[];
     markets: MarketMap<AttributionMarketDto>;
 };
 
-export type MarketPairDto = { market: Market; referenceMarket: Market; spread: number | null; ratio: number | null };
-export type MarketComparisonPointDto = { registro: RegistroPointDto; comparisons: MarketPairDto[] };
-export type ItemSpreadDto = { itemId: number; name: string; spread: number; prices: MarketMap<number | null> };
-export type MarketSaleFeeDto = {
-    basePercent: number;
-    gamePercent: number | null;
-    minimumFee: number | null;
-    basis: "sellerProceeds" | "grossPrice";
-};
-export type LiquidationDto = {
-    grossPricedValue: number | null;
-    netValue: number | null;
-    saleFee: MarketSaleFeeDto | null;
-    pricedUnits: number;
-    holdingUnits: number;
-    unavailableReason: "marketClosed" | "noPrices" | null;
-};
-export type MarketsDto = {
-    registro: RegistroPointDto | null;
-    history: MarketComparisonPointDto[];
-    winners: MarketMap<number>;
-    comparableItems: number;
-    tiedItems: number;
-    topSpreads: ItemSpreadDto[];
-    isLiquidationApproximation: boolean;
-    liquidation: MarketMap<LiquidationDto>;
-};
-
 export type PageDto<T> = { page: number; pageSize: number; totalCount: number; items: T[] };
 export type RegistrosPageDto = PageDto<RegistroStatsDto>;
-export type ItemChangePeriod = "previous" | "7d" | "30d";
+export type ItemChangePeriod = "7d" | "30d";
 export type ItemMarketDto = {
     price: number | null;
     value: number | null;
     profitLoss: ChangeDto | null;
-    weightPercent: number | null;
     changes: Record<ItemChangePeriod, ChangeDto | null>;
-    maximumPrice: PriceExtremeDto | null;
-    minimumPrice: PriceExtremeDto | null;
     breakEven: number | null;
 };
 export type HoldingDto = {
@@ -173,19 +113,11 @@ export type HoldingDto = {
     invested: number;
     markets: MarketMap<ItemMarketDto>;
 };
-export type PositionGroupDto = { count: number; value: number; profitLoss: number };
-export type PositionsDto = {
-    profit: PositionGroupDto;
-    loss: PositionGroupDto;
-    breakEven: PositionGroupDto;
-    unpricedCount: number;
-};
 export type ItemsDto = {
     registro: RegistroPointDto | null;
     baselines: Record<ItemChangePeriod, RegistroPointDto | null>;
     isApproximation: boolean;
     holdings: PageDto<HoldingDto>;
-    positions: MarketMap<PositionsDto>;
 };
 export type PricedHoldingDto = { price: number | null; value: number | null };
 export type ItemSnapshotDto = { registro: RegistroPointDto; markets: MarketMap<PricedHoldingDto> };
@@ -197,19 +129,14 @@ export type ItemHistoryDto = {
     history: ItemSnapshotDto[];
 };
 
-export type MoversPeriod = "1d" | "7d" | "30d" | "90d" | "1y";
 export type MoverDto = { itemId: number; name: string; quantity: number; change: ChangeDto };
 export type MarketMoversDto = {
     risersByPercent: MoverDto[];
     fallersByPercent: MoverDto[];
-    risersByValue: MoverDto[];
-    fallersByValue: MoverDto[];
 };
 export type MoversDto = {
-    period: MoversPeriod;
     registro: RegistroPointDto | null;
     baseline: RegistroPointDto | null;
-    isApproximation: boolean;
     markets: MarketMap<MarketMoversDto>;
 };
 

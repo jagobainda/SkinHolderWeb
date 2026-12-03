@@ -15,12 +15,10 @@ import { GET as composition } from "../../src/pages/api/stats/composition";
 import { GET as evolution } from "../../src/pages/api/stats/evolution";
 import { GET as items } from "../../src/pages/api/stats/items/index";
 import { GET as history } from "../../src/pages/api/stats/items/[itemId]/history";
-import { GET as markets } from "../../src/pages/api/stats/markets";
 import { GET as movers } from "../../src/pages/api/stats/movers";
 import { GET as detail } from "../../src/pages/api/stats/registros/[registroId]";
 import { GET as registros } from "../../src/pages/api/stats/registros/index";
 import { GET as summary } from "../../src/pages/api/stats/summary";
-import { rangeToDates } from "../../src/lib/filters";
 import { makeContext, simulateFetch, tokens, upstreamCall } from "./context";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -42,14 +40,18 @@ const statsCases: StatsCase[] = [
         allowed: "market=steam&from=2024-02-29&to=2025-03-01",
         invalid: "market=external",
     },
-    { handler: evolution, path: "evolution", allowed: "market=all&granularity=day", invalid: "granularity=record" },
+    {
+        handler: evolution,
+        path: "evolution",
+        allowed: "market=all&from=2024-02-29&to=2025-03-01",
+        invalid: "from=2025-02-29",
+    },
     {
         handler: attribution,
         path: "attribution",
         allowed: "market=steam&registroId=9223372036854775807&compareTo=7",
         invalid: "registroId=7&compareTo=7",
     },
-    { handler: markets, path: "markets", allowed: "market=csfloat", invalid: "from=2025-02-29" },
     { handler: items, path: "items", allowed: "market=all", invalid: "from=2025-01-01&to=2024-01-01" },
     {
         handler: history,
@@ -147,9 +149,8 @@ describe("statistics endpoints", () => {
         expect(fetch).not.toHaveBeenCalled();
     });
 
-    it("omits date parameters for Todo", async () => {
-        const params = new URLSearchParams({ market: "all", ...rangeToDates("all", "2026-01-01") });
-        const { ctx } = makeContext("/api/stats/summary?" + params, { auth: tokens() });
+    it("leaves omitted date parameters out of the upstream query", async () => {
+        const { ctx } = makeContext("/api/stats/summary?market=all", { auth: tokens() });
         const fetch = simulateFetch().mockResolvedValueOnce(Response.json({}));
         expect((await summary(ctx)).status).toBe(200);
         expect(Object.fromEntries(upstreamCall(fetch.mock.calls[0]).url.searchParams)).toEqual({ market: "all" });
@@ -157,10 +158,12 @@ describe("statistics endpoints", () => {
 
     it("aggregates pages of 100 into a complete holdings response", async () => {
         const { ctx } = makeContext("/api/stats/items?page=9&pageSize=1&market=steam", { auth: tokens() });
+        const baselines = { "7d": { registroId: 74, date: "2026-11-23T18:00:00+01:00" }, "30d": null };
         const upstreamPage = (page: number, ids: number[]) =>
             Response.json({
                 registro: null,
-                positions: { steam: { unpricedCount: 101 } },
+                baselines,
+                isApproximation: true,
                 holdings: { page, pageSize: 100, totalCount: 101, items: ids.map(itemId => ({ itemId })) },
             });
         const fetch = simulateFetch()
@@ -179,29 +182,33 @@ describe("statistics endpoints", () => {
         expect(body.holdings.items.map((row: { itemId: number }) => row.itemId)).toEqual(
             Array.from({ length: 101 }, (_, index) => index + 1),
         );
-        expect(body.positions.steam.unpricedCount).toBe(101);
+        expect(body.baselines).toEqual(baselines);
         expect(fetch.mock.calls.map(call => upstreamCall(call).url.search)).toEqual([
             "?market=steam&page=1&pageSize=100",
             "?market=steam&page=2&pageSize=100",
         ]);
     });
 
-    it("rejects pages taken from a different registro", async () => {
+    it.each([
+        { difference: "registro", registroId: 78, baseline: null },
+        { difference: "baseline", registroId: 77, baseline: { registroId: 74, date: "2026-11-23T18:00:00+01:00" } },
+    ])("rejects pages with a different $difference", async ({ registroId, baseline }) => {
         const { ctx } = makeContext("/api/stats/items", { auth: tokens() });
-        const upstreamPage = (registroId: number, ids: number[]) =>
+        const upstreamPage = (id: number, sevenDayBaseline: typeof baseline, ids: number[]) =>
             Response.json({
-                registro: { registroId, date: "2026-11-30T20:45:00+01:00" },
-                baselines: { previous: null, "7d": null, "30d": null },
+                registro: { registroId: id, date: "2026-11-30T20:45:00+01:00" },
+                baselines: { "7d": sevenDayBaseline, "30d": null },
                 holdings: { totalCount: 101, items: ids.map(itemId => ({ itemId })) },
             });
         simulateFetch()
             .mockResolvedValueOnce(
                 upstreamPage(
                     77,
+                    null,
                     Array.from({ length: 100 }, (_, index) => index + 1),
                 ),
             )
-            .mockResolvedValueOnce(upstreamPage(78, [101]));
+            .mockResolvedValueOnce(upstreamPage(registroId, baseline, [101]));
         const response = await items(ctx);
         expect(response.status).toBe(503);
         expect(await response.json()).toMatchObject({ code: "api_unavailable" });
@@ -425,18 +432,56 @@ describe("account endpoints", () => {
         expect(session.destroy).toHaveBeenCalledOnce();
     });
 
-    it("forwards the two password fields and discards confirmation and unknown fields", async () => {
+    it.each([
+        { scenario: "without a Turnstile token", turnstileToken: undefined },
+        { scenario: "with a 2048-character Turnstile token", turnstileToken: "x".repeat(2048) },
+    ])("forwards only upstream password fields $scenario", async ({ turnstileToken }) => {
         const currentPassword = "current example";
         const newPassword = "updated example";
         const { ctx, session } = makeContext("/api/account/password?foo=bar", {
             auth: tokens(),
-            init: json("PUT", { currentPassword, newPassword, confirmPassword: newPassword, token: "ignored" }),
+            init: json("PUT", {
+                currentPassword,
+                newPassword,
+                confirmPassword: newPassword,
+                turnstileToken,
+                client: "desktop",
+            }),
         });
         const fetch = simulateFetch().mockResolvedValueOnce(new Response(null, { status: 204 }));
         expect((await password(ctx)).status).toBe(204);
-        expect(upstreamCall(fetch.mock.calls[0]).body).toEqual({ currentPassword, newPassword });
-        expect(upstreamCall(fetch.mock.calls[0]).url.search).toBe("");
+        const call = upstreamCall(fetch.mock.calls[0]);
+        expect(call.url.pathname).toBe("/UserSettings/password");
+        expect(call.url.search).toBe("");
+        expect(call.method).toBe("PUT");
+        expect(call.body).toStrictEqual({
+            currentPassword,
+            newPassword,
+            ...(turnstileToken === undefined ? {} : { turnstileToken }),
+        });
         expect(session.destroy).not.toHaveBeenCalled();
+    });
+
+    it("rejects a password change with a Turnstile token over 2048 characters", async () => {
+        const { ctx } = makeContext("/api/account/password", {
+            auth: tokens(),
+            init: json("PUT", {
+                currentPassword: "old password",
+                newPassword: "updated example",
+                confirmPassword: "updated example",
+                turnstileToken: "x".repeat(2049),
+            }),
+        });
+        const fetch = simulateFetch();
+        const response = await password(ctx);
+
+        expect(response.status).toBe(400);
+        expect(await response.json()).toEqual({
+            code: "validation_failed",
+            message: "Los datos introducidos no son válidos.",
+            fieldErrors: { turnstileToken: "La verificación de seguridad ha fallado. Inténtalo de nuevo." },
+        });
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it.each([

@@ -80,7 +80,6 @@ const fieldMessages = new Map([
     ["turnstileToken", copy.errors.turnstile_required],
     ["market", copy.errors.invalidOption],
     ["period", copy.errors.invalidOption],
-    ["granularity", copy.errors.invalidOption],
     ["from", copy.errors.invalidDates],
     ["to", copy.errors.invalidDates],
     ["registroId", copy.errors.invalidNumber],

@@ -5,7 +5,6 @@ import { copy } from "../copy";
 z.config({ jitless: true });
 
 export const marketSchema = z.enum(["all", "steam", "gamerpay", "csfloat"], { error: copy.errors.invalidOption });
-export const granularitySchema = z.enum(["day", "week", "month"], { error: copy.errors.invalidOption });
 export const periodSchema = z.enum(["1d", "7d", "30d", "90d", "1y"], { error: copy.errors.invalidOption });
 
 const decimalDigits = /^\d{1,19}$/;
@@ -24,7 +23,7 @@ function integerSchema(max: number) {
 }
 
 export const pageSchema = integerSchema(maxInt32);
-export const pageSizeSchema = integerSchema(100);
+const pageSizeSchema = integerSchema(100);
 export const limitSchema = integerSchema(100);
 export const itemIdSchema = integerSchema(maxInt32);
 export const registroIdSchema = z.union(
@@ -59,13 +58,7 @@ function validateDateRange(q: DateQuery, ctx: z.RefinementCtx) {
 }
 
 export const summaryQuerySchema = z.object({ ...market, ...dates }).superRefine(validateDateRange);
-export const evolutionQuerySchema = z
-    .object({
-        ...market,
-        ...dates,
-        granularity: granularitySchema.optional(),
-    })
-    .superRefine(validateDateRange);
+export const evolutionQuerySchema = summaryQuerySchema;
 export const attributionQuerySchema = z
     .object({
         ...market,
@@ -73,7 +66,6 @@ export const attributionQuerySchema = z
         compareTo: registroIdSchema.optional(),
     })
     .refine(q => q.registroId !== q.compareTo, { path: ["compareTo"], error: copy.errors.sameRegistro });
-export const marketsQuerySchema = summaryQuerySchema;
 export const itemsQuerySchema = summaryQuerySchema;
 export const itemHistoryQuerySchema = z
     .object({ ...market, ...dates, itemId: itemIdSchema })
@@ -99,7 +91,6 @@ export type DateQuery = { from?: string; to?: string };
 export type SummaryQuery = z.infer<typeof summaryQuerySchema>;
 export type EvolutionQuery = z.infer<typeof evolutionQuerySchema>;
 export type AttributionQuery = z.infer<typeof attributionQuerySchema>;
-export type MarketsQuery = z.infer<typeof marketsQuerySchema>;
 export type ItemsQuery = z.infer<typeof itemsQuerySchema>;
 export type ItemHistoryQuery = z.infer<typeof itemHistoryQuerySchema>;
 export type MoversQuery = z.infer<typeof moversQuerySchema>;

@@ -4,10 +4,15 @@ import type {
     AttributionDto,
     CompositionDto,
     EvolutionDto,
+    EvolutionPointDto,
     ItemHistoryDto,
+    ItemMarketDto,
     ItemsDto,
-    MarketsDto,
+    MarketMoversDto,
     MoversDto,
+    PortfolioChangeDto,
+    PortfolioMarketDto,
+    RegistroChangeDto,
     RegistroDetailDto,
     RegistrosPageDto,
     StatsSummaryDto,
@@ -18,12 +23,13 @@ import composition from "../fixtures/api/composition.json";
 import evolution from "../fixtures/api/evolution.json";
 import history from "../fixtures/api/item-history.json";
 import items from "../fixtures/api/items.json";
-import markets from "../fixtures/api/markets.json";
 import movers from "../fixtures/api/movers.json";
 import detail from "../fixtures/api/registro-detail.json";
 import registros from "../fixtures/api/registros.json";
 import empty from "../fixtures/api/summary-empty.json";
 import summary from "../fixtures/api/summary.json";
+
+type RecordedItemMarket = (typeof items.holdings.items)[number]["markets"]["steam"];
 
 it("matches public DTO property names to recorded API responses", () => {
     expectTypeOf<keyof ActivityDto>().toEqualTypeOf<keyof typeof activity>();
@@ -32,29 +38,34 @@ it("matches public DTO property names to recorded API responses", () => {
     expectTypeOf<keyof EvolutionDto>().toEqualTypeOf<keyof typeof evolution>();
     expectTypeOf<keyof ItemHistoryDto>().toEqualTypeOf<keyof typeof history>();
     expectTypeOf<keyof ItemsDto>().toEqualTypeOf<keyof typeof items>();
-    expectTypeOf<keyof MarketsDto>().toEqualTypeOf<keyof typeof markets>();
     expectTypeOf<keyof MoversDto>().toEqualTypeOf<keyof typeof movers>();
     expectTypeOf<keyof RegistroDetailDto>().toEqualTypeOf<keyof typeof detail>();
     expectTypeOf<keyof RegistrosPageDto>().toEqualTypeOf<keyof typeof registros>();
     expectTypeOf<keyof StatsSummaryDto>().toEqualTypeOf<keyof typeof summary>();
     expectTypeOf<keyof StatsSummaryDto>().toEqualTypeOf<keyof typeof empty>();
     expectTypeOf<keyof StatsSummaryDto["changes"]>().toEqualTypeOf<keyof typeof summary.changes>();
+    expectTypeOf<keyof StatsSummaryDto["changes"]>().toEqualTypeOf<keyof typeof empty.changes>();
+    expectTypeOf<keyof PortfolioChangeDto>().toEqualTypeOf<keyof (typeof summary.changes)["7d"]>();
+    expectTypeOf<keyof PortfolioMarketDto>().toEqualTypeOf<keyof typeof summary.markets.steam>();
+    expectTypeOf<keyof EvolutionPointDto>().toEqualTypeOf<keyof (typeof evolution.points)[number]>();
     expectTypeOf<keyof ItemsDto["baselines"]>().toEqualTypeOf<keyof typeof items.baselines>();
     expectTypeOf<keyof ItemsDto["holdings"]>().toEqualTypeOf<keyof typeof items.holdings>();
+    expectTypeOf<keyof ItemMarketDto>().toEqualTypeOf<keyof RecordedItemMarket>();
+    expectTypeOf<keyof ItemMarketDto["changes"]>().toEqualTypeOf<keyof RecordedItemMarket["changes"]>();
+    expectTypeOf<keyof MarketMoversDto>().toEqualTypeOf<keyof typeof movers.markets.steam>();
+    expectTypeOf<keyof RegistroChangeDto>().toEqualTypeOf<
+        keyof NonNullable<(typeof registros.items)[number]["previous"]>
+    >();
     expectTypeOf<keyof NonNullable<AttributionDto["markets"]["steam"]>>().toEqualTypeOf<
         keyof typeof attribution.markets.steam
     >();
     expect(Object.keys(summary).sort()).toEqual(Object.keys(empty).sort());
-    expect(Object.keys(evolution.performance.steam.byPeriod).sort()).toEqual(["day", "month", "week"]);
-    expect(Object.keys(items.holdings.items[0].markets.steam.changes).sort()).toEqual(["30d", "7d", "previous"]);
 });
 
 it("preserves observed nulls independently of absent market keys", () => {
-    expect(empty.firstRegistro).toBeNull();
     expect(empty.lastRegistro).toBeNull();
-    expect(empty.changes.total).toBeNull();
+    expect(empty.changes).toEqual({ "7d": null, "30d": null, "1y": null });
     expect(summary.markets.gamerpay.value).toBeNull();
-    expect(summary.changes.previous?.markets.gamerpay).toBeNull();
-    expect(markets.liquidation.gamerpay.saleFee).toBeNull();
+    expect(summary.changes["7d"].markets.gamerpay).toBeNull();
     expect(items.holdings.items[0].markets.gamerpay.breakEven).toBeNull();
 });
