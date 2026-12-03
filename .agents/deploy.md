@@ -24,8 +24,9 @@ These paths assume sibling repository checkouts.
    credentials through the API service environment as described in its authentication contract.
 3. In Cloudflare, create a Turnstile widget for the web hostname `skinholder.jagoba.dev`. Give the
    public site key to the web build. Set `Turnstile__SecretKey` in the API environment only, set
-   `Turnstile__AllowedHostnames__0=skinholder.jagoba.dev` and set `Turnstile__ExpectedAction=login`.
-   The API needs outbound HTTPS to Cloudflare for Siteverify. [Cloudflare hostname management](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/)
+   `Turnstile__AllowedHostnames__0=skinholder.jagoba.dev`. The API checks the widget action
+   (`login` or `change_password`) by default through `Turnstile__VerifyAction`, which stays `true` in
+   production. The API needs outbound HTTPS to Cloudflare for Siteverify. [Cloudflare hostname management](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/)
 4. Start the API and check for HTTP 200 on `GET http://127.0.0.1:5071/` before starting the web.
 
 ## Build and run the web
@@ -204,7 +205,7 @@ origin Astro uses for CSRF checks. [ADR 0004](decisions/0004-client-ip-from-trus
 The standalone adapter serves static assets before middleware, so nginx adds baseline headers when
 the upstream did not supply them. The same fallback covers proxy errors and early Astro rejections,
 such as the origin check's 403: a response without `Cache-Control` gets `private, no-store`. Astro
-owns the application CSP and cache policy, including Turnstile's login-only exception and
+owns the application CSP and cache policy, including Turnstile's exception on `/login` and `/cuenta` and
 `private, no-store` on middleware responses. The adapter sends immutable caching for `/_astro/`
 assets, so the fallback does not apply to them. Keep shared caches off for HTML and application
 endpoints. [ADR 0013](decisions/0013-csp.md), [nginx response headers](https://nginx.org/en/docs/http/ngx_http_headers_module.html)

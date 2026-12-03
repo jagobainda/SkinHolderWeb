@@ -47,7 +47,7 @@ plugin sorts classes.
 | `src/pages/`         | Thin Astro routes.                                                                     |
 | `src/layouts/`       | Shared HTML document structure.                                                        |
 | `src/components/`    | SVG charts, sections, UI primitives and per-page composition, including React islands. |
-| `src/content/pages/` | Page titles, headings and descriptions validated by `src/content.config.ts`.           |
+| `src/content/pages/` | Page titles and descriptions validated by `src/content.config.ts`.                     |
 | `src/lib/`           | Shared TypeScript helpers and types.                                                   |
 | `src/styles/`        | Tailwind entry point and theme tokens.                                                 |
 

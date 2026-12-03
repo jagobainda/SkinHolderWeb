@@ -22,11 +22,12 @@ code critically, so bugs that contradict a comment go unnoticed. Details in
 ## Current state
 
 SkinHolderWeb uses Astro SSR with standalone Node and React islands. It includes login and logout,
-a shared app layout, the 404 and error pages, and the BFF endpoints for portfolio statistics and
-account management. The nine numbered sections are implemented: summary, evolution, markets, items
-with item detail, movers, composition, registros with registro detail and attribution, activity and
-account. UI primitives, SVG chart components, Vitest unit tests, Playwright end-to-end and axe
-tests and GitHub Actions CI support them.
+a shared app layout with a single top bar and breadcrumb, the 404 and error pages, and the BFF
+endpoints for portfolio statistics and account management. The seven numbered sections are
+implemented: summary, items with item detail, movers, composition, registros with registro detail
+and attribution, activity and account, where the password change requires Turnstile. UI
+primitives, SVG chart components, Vitest unit tests, Playwright end-to-end and axe tests and
+GitHub Actions CI support them.
 
 ## Topics
 
@@ -57,5 +58,5 @@ tests and GitHub Actions CI support them.
 | Why charts use D3 primitives in React SVG                                    | [0010-chart-library.md](.agents/decisions/0010-chart-library.md)                                   |
 | Why the BFF aggregates inventory pages                                       | [0011-items-aggregation.md](.agents/decisions/0011-items-aggregation.md)                           |
 | Why the session directory is resolved at runtime and the cookie is host-only | [0012-session-storage-and-cookie.md](.agents/decisions/0012-session-storage-and-cookie.md)         |
-| Why the content security policy allows Turnstile only on login               | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |
+| Why the content security policy allows Turnstile only on login and account   | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |
 | Why the neumorphic surface keeps the dark palette and uses Manrope           | [0014-dark-neumorphic-surface.md](.agents/decisions/0014-dark-neumorphic-surface.md)               |

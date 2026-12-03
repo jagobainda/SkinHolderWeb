@@ -46,6 +46,7 @@ a shared or production database. Paths below assume the sibling `SkinHolderAPI` 
 | `Turnstile__SecretKey`                 | `1x0000000000000000000000000000000AA`, the Cloudflare test secret that passes                      |
 | `Jwt__AccessTokenMinutes`              | `10`                                                                                               |
 | `RateLimiting__Login__PermitLimit`     | `100`, so the suite's logins from one loopback address stay under the limit                        |
+| `RateLimiting__Global__PermitLimit`    | `1000`, so the suite's page loads for one user stay under the per-user limit                       |
 
 ```powershell
 dotnet run --no-launch-profile --project ../SkinHolderAPI/SkinHolderAPI/SkinHolderAPI.csproj
@@ -63,16 +64,22 @@ browser contexts send `x-real-ip: 127.0.0.1` through `extraHTTPHeaders` in place
 port to render the unavailable-API page. The global setup fails with a clear message when the API
 does not answer at `API_BASE_URL`.
 
-| Command                              | API settings                                               | Covers                                                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run test:e2e`                   | Default table above                                        | Login, logout, filters, navigation, account mutations, CSRF, headers, CSP, cookie, empty state, motion and axe in both viewports |
-| `npm run test:e2e:short-token`       | `Jwt__AccessTokenMinutes=1`                                | Transparent refresh after expiry and concurrent requests during rotation                                                         |
-| `npm run test:e2e:turnstile-failure` | `Turnstile__SecretKey=2x0000000000000000000000000000000AA` | The failing site key `2x00000000000000000000AB` built on port 4312, and the API rejection with widget reset                      |
-| `npm run test:e2e:screenshots`       | Default table above                                        | Full-page PNGs of every page and state at 1440×900 and 390×844 in `test-results/screenshots/`                                    |
+| Command                              | API settings                                               | Covers                                                                                                                                                                                                                                                                                         |
+| ------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run test:e2e`                   | Default table above                                        | Login, logout, filters, navigation, account mutations, CSRF, headers, CSP on login and account, cookie, empty state, motion, layout without document scroll at 1440×900 and without horizontal scroll at 390×844, single top bar and breadcrumb, registro comparison and axe in both viewports |
+| `npm run test:e2e:short-token`       | `Jwt__AccessTokenMinutes=1`                                | Transparent refresh after expiry and concurrent requests during rotation                                                                                                                                                                                                                       |
+| `npm run test:e2e:turnstile-failure` | `Turnstile__SecretKey=2x0000000000000000000000000000000AA` | The failing site key `2x00000000000000000000AB` built on port 4312 and the API rejection with widget reset, on the login and on the password change                                                                                                                                            |
+| `npm run test:e2e:screenshots`       | Default table above                                        | Full-page PNGs of every page and state at 1440×900 and 390×844 in `test-results/screenshots/`                                                                                                                                                                                                  |
 
-Restart the API with the listed settings and reseed the database before each scenario. The scenarios
-are tagged `@short-token`, `@turnstile-failure` and `@screenshots`, and the default project excludes
-them. Other Playwright CLI options pass through after `--`.
+Restart the API with the listed settings and reseed the database before each scenario.
+
+Before `npm run test:e2e:turnstile-failure`, start the API with the default settings, run
+`npx playwright test --project=setup` to store the `web-demo` and `web-empty` sessions in
+`.data/e2e-auth/`, then restart the API with the failing secret without reseeding. The failing secret
+rejects every web sign-in, so the password-change tests reuse that session.
+
+The scenarios are tagged `@short-token`, `@turnstile-failure` and `@screenshots`, and the default
+project excludes them. Other Playwright CLI options pass through after `--`.
 
 | Variable                      | Default                 | Use                                                         |
 | ----------------------------- | ----------------------- | ----------------------------------------------------------- |
@@ -84,9 +91,9 @@ them. Other Playwright CLI options pass through after `--`.
 ## Writing end-to-end tests
 
 - Use only data from the seed. Read passwords from `tests/e2e/fixtures/users.ts`.
-- Reuse the `web-demo` and `web-empty` storage states from `auth.setup.ts` for read-only tests. Sign
-  in again for tests that end or revoke sessions, and give their contexts a unique user agent to find
-  their rows in the session table.
+- Reuse the `web-demo` and `web-empty` storage states from `auth.setup.ts`, stored in
+  `.data/e2e-auth/`, for read-only tests. Sign in again for tests that end or revoke sessions, and
+  give their contexts a unique user agent to find their rows in the session table.
 - Wait for hydration with `waitForHydration` before interacting with islands. It uses a locator
   instead of `waitForFunction`, which the page CSP reports as `eval`.
 - Click the visible label text of segmented controls. Their transparent radio inputs sit under the label text.

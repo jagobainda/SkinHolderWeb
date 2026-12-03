@@ -96,9 +96,10 @@ Model structured or repeated content as a collection with a Zod schema and a loa
 `src/content.config.ts`. Use `getCollection` or `getEntry` to read it.
 
 Store Spanish (Spain) page copy in `src/content/pages/<route>.json`. The `pages` schema requires
-the string fields `title`, `heading` and `description`. Read the entry with
-`getEntry("pages", "<route>")`, pass `title` and `description` to `BaseLayout`, and render the
-heading in the page body. Store other UI strings in the single shared copy module `src/lib/copy.ts`.
+the string fields `title` and `description`. Read the entry with `getEntry("pages", "<route>")`
+and pass `title` and `description` to the layout. The page `<h1>` is the last `Breadcrumb`
+segment, rendered by `AppLayout` (or by the page on login, 404 and error); do not add a separate
+heading block. Store other UI strings in the single shared copy module `src/lib/copy.ts`.
 
 ## Indexing
 

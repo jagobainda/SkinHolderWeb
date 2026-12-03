@@ -4,9 +4,9 @@ SkinHolderWeb is a private Spanish-language application for viewing the signed-i
 statistics and managing their account. The Astro server acts as a backend for the frontend (BFF)
 and connects to SkinHolderAPI over loopback.
 
-It includes the login flow, the statistics and account API endpoints, and the summary, evolution,
-markets, items, movers, composition, registros, activity and account pages, built on shared UI and
-chart components.
+It includes the login flow, the statistics and account API endpoints, and the summary, items,
+movers, composition, registros, activity and account pages, built on shared UI and chart
+components.
 
 ## Stack
 

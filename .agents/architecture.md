@@ -17,6 +17,20 @@ The contract lives in the SkinHolderAPI repository (sibling repo): its
 `docs/stats.md` (the `/stats` endpoints). Read them before touching auth or
 API calls; they win over this summary.
 
+## Routes
+
+- Pages, in navigation order from `src/lib/navigation.ts`: `/` (`01 Resumen`), `/items` and
+  `/items/[itemId]` (`02 Items`), `/movimientos` (`03`), `/composicion` (`04`), `/registros` and
+  `/registros/[registroId]` (`05`), `/actividad` (`06`) and `/cuenta` (`07`). Also `/login` and
+  the 404 and 500 pages.
+- Session endpoints: `POST /auth/login` and `POST /auth/logout`.
+- Statistics endpoints, all `GET` under `/api/stats/`: `summary`, `evolution` (`market`, `from`,
+  `to`), `items`, `items/[itemId]/history`, `movers`, `composition`, `registros`,
+  `registros/[registroId]`, `attribution` and `activity`.
+- Account endpoints under `/api/account`: `DELETE /api/account`, `GET me`, `GET settings`,
+  `PUT password` (optional `turnstileToken`, at most 2048 characters), `GET sessions`,
+  `DELETE sessions/[sessionId]` and `POST logout-all`.
+
 ## Request flow
 
 SSR loaders and explicit same-origin `/api/*` JSON endpoints share the API client and query schemas.
@@ -31,7 +45,9 @@ IP supplied by nginx and takes the HTTPS origin from Astro's allowed-domain conf
 The middleware checks CSRF and authentication, exposes the authenticated user to pages and applies
 private, no-store caching and security headers. An unavailable API produces a 503 with the shared
 error page for HTML requests and a JSON error for API endpoints. Astro generates the production
-CSP and gives Turnstile its required origins on the login page. [ADR 0013](decisions/0013-csp.md)
+CSP. Only `/login` and `/cuenta` add the Turnstile origins, through `allowTurnstile` in
+`src/lib/csp.ts`. The widget loader, `useTurnstile` and `TurnstileField` live in
+`src/lib/client/turnstile.tsx` and serve both forms. [ADR 0013](decisions/0013-csp.md)
 
 ## Binding rules
 
@@ -42,6 +58,9 @@ CSP and gives Turnstile its required origins on the login page. [ADR 0013](decis
   `client=web`, `deviceName` derived from the `User-Agent`, and the Turnstile
   token from the widget (`action="login"`). Regenerate the session ID after
   login.
+- The password change forwards the Turnstile token from the widget
+  (`action="change_password"`) as `turnstileToken`. The API requires it for web
+  sessions.
 - On every API call forward the browser `User-Agent` and overwrite
   `X-Forwarded-For` with a single client IP taken from the trusted reverse proxy.
 - Refresh in middleware when less than 60 s remain on the access token, with a
