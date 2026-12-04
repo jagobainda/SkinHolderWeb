@@ -1,0 +1,62 @@
+---
+import { getEntry } from "astro:content";
+import ItemDetailPage from "../../components/pages/ItemDetailPage.astro";
+import { extractItemHoldingContext } from "../../components/sections/items/mappers.ts";
+import { isApiUnavailableError } from "../../lib/api/errors.ts";
+import { loadPageData } from "../../lib/api/page.ts";
+import { itemIdSchema } from "../../lib/api/queries.ts";
+import { getAllItems, getItemHistory } from "../../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../../lib/filters.ts";
+
+const parsedItemId = itemIdSchema.safeParse(Astro.params.itemId);
+if (!parsedItemId.success) {
+    return Astro.rewrite("/404");
+}
+const itemId = parsedItemId.data;
+
+const { market, range } = parsePageFilters(Astro.url.searchParams, ["market", "range"]);
+const query = { market, ...rangeToDates(range) };
+
+const result = await loadPageData(Astro, {
+    history: () => getItemHistory(Astro, itemId, query),
+    allItems: () =>
+        getAllItems(Astro, { market: "all" }).catch(error => {
+            if (isApiUnavailableError(error)) return null;
+            throw error;
+        }),
+});
+if (!result.ok) return result.response;
+
+let resolvedName = result.data.history.name;
+if (resolvedName === null && result.data.history.history.length === 0) {
+    if (range === "all") {
+        return Astro.rewrite("/404");
+    }
+    const probe = await loadPageData(Astro, () => getItemHistory(Astro, itemId, { market: "all" }));
+    if (!probe.ok) return probe.response;
+    if (probe.data.name === null && probe.data.history.length === 0) {
+        return Astro.rewrite("/404");
+    }
+    resolvedName = probe.data.name;
+}
+
+const { allItems } = result.data;
+const holdingContext = allItems ? extractItemHoldingContext(allItems, itemId) : null;
+const page = await getEntry("pages", "item");
+if (!page) throw new Error("Missing pages/item entry");
+
+const detail = resolvedName ?? page.data.title;
+const title = resolvedName ? `${resolvedName} — ${page.data.title}` : page.data.title;
+---
+
+<ItemDetailPage
+    title={title}
+    detail={detail}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialData={result.data.history}
+    holdingContext={holdingContext}
+    holdingUnavailable={allItems === null}
+    initialMarket={market}
+    initialRange={range}
+/>

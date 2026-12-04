@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { copy } from "../../lib/copy.ts";
+import { ArrowLink } from "../ui/ArrowLink.tsx";
+import Breadcrumb from "../ui/Breadcrumb.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    apiUnavailable: boolean;
+    retryHref: string;
+}
+
+const { title, description, apiUnavailable, retryHref } = Astro.props;
+const text = copy.common.errorPage;
+const displayCode = apiUnavailable ? text.unavailableCode : text.code;
+const displayDescription = apiUnavailable ? text.unavailableDescription : text.genericDescription;
+---
+
+<BaseLayout title={title} description={description}>
+    <a href="#main" class="skip-link">
+        {copy.common.skipToContent}
+    </a>
+
+    <header>
+        <div class="page-container py-2">
+            <Breadcrumb number="00" label={text.section} />
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-6">
+        <div class="layout-grid w-full items-center gap-y-8">
+            <p
+                aria-hidden="true"
+                class="tnum text-danger col-span-12 m-0 text-[clamp(5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.04em] lg:col-span-5"
+            >
+                {displayCode}
+            </p>
+            <div class="neu-card col-span-12 lg:col-span-5 lg:col-start-7">
+                <p class="text-muted m-0 max-w-prose text-[16px] leading-relaxed">{displayDescription}</p>
+                <div class="mt-6 flex flex-wrap items-center gap-5">
+                    <a
+                        href={retryHref}
+                        class="neu-press text-accent rounded-control inline-flex min-h-12 items-center px-6 py-2.5 text-[15px] font-bold no-underline"
+                    >
+                        {text.retry}
+                    </a>
+                    <ArrowLink href="/">{text.backHome}</ArrowLink>
+                </div>
+            </div>
+        </div>
+    </main>
+</BaseLayout>

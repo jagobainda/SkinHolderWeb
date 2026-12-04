@@ -1,0 +1,61 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { AuthMeDto, AuthSessionDto, UserInfoDto } from "../../lib/api/types.ts";
+import { copy } from "../../lib/copy.ts";
+import { AccountSection } from "../sections/account/AccountSection.tsx";
+import { formatDateTime, formatInteger, formatLocalDate } from "../../lib/format.ts";
+import { SectionHeader } from "../ui/index.ts";
+
+interface Props {
+    title: string;
+    description: string;
+    me: AuthMeDto;
+    settings: UserInfoDto;
+    sessions: AuthSessionDto[];
+}
+
+const { title, description, me, settings, sessions } = Astro.props;
+const text = copy.account.info;
+const details = [
+    { label: text.createdAt, value: formatLocalDate(settings.createdAt), wide: false },
+    { label: text.createdAtMadrid, value: formatDateTime(me.createdAt), wide: false },
+    { label: text.client, value: copy.account.clients[me.client], wide: false },
+    { label: text.userId, value: formatInteger(settings.userId), wide: false },
+    { label: text.sessionId, value: me.sessionId, wide: true },
+];
+---
+
+<AppLayout title={title} description={description} activeHref="/cuenta" username={settings.username}>
+    <div class="space-y-10 lg:space-y-12">
+        <section class="neu-card">
+            <SectionHeader number="01" title={text.title} />
+            <div class="layout-grid gap-y-5">
+                <div class="neu-inset-sm rounded-row col-span-12 px-6 py-6 lg:col-span-5">
+                    <p class="text-ink m-0 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none font-normal tracking-[-0.035em] break-all">
+                        {settings.username}
+                    </p>
+                    <p class="eyebrow mt-3 mb-0">{text.username}</p>
+                </div>
+                <dl class="col-span-12 m-0 grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                    {details.map(detail => (
+                        <div class:list={["neu-inset-sm rounded-row px-5 py-4", detail.wide && "sm:col-span-2"]}>
+                            <dt class="eyebrow">{detail.label}</dt>
+                            <dd
+                                class:list={[
+                                    "tnum m-0 mt-1",
+                                    detail.wide
+                                        ? "text-ink-soft text-[14px] break-all"
+                                        : "text-ink text-[18px] font-semibold",
+                                ]}
+                            >
+                                {detail.value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
+
+        <AccountSection client:idle initialSessions={sessions} />
+    </div>
+</AppLayout>

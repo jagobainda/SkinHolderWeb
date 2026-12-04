@@ -1,0 +1,28 @@
+---
+import { getEntry } from "astro:content";
+import ItemsPage from "../../components/pages/ItemsPage.astro";
+import { parseItemsTableParams } from "../../components/sections/items/mappers.ts";
+import { loadPageData } from "../../lib/api/page.ts";
+import { getAllItems } from "../../lib/api/server.ts";
+import { parsePageFilters, rangeToDates } from "../../lib/filters.ts";
+
+const { market, range } = parsePageFilters(Astro.url.searchParams, ["market", "range"]);
+const tableState = parseItemsTableParams(Astro.url.searchParams, market);
+const query = { market, ...rangeToDates(range) };
+
+const result = await loadPageData(Astro, () => getAllItems(Astro, query));
+if (!result.ok) return result.response;
+
+const page = await getEntry("pages", "items");
+if (!page) throw new Error("Missing pages/items entry");
+---
+
+<ItemsPage
+    title={page.data.title}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialData={result.data}
+    initialMarket={market}
+    initialRange={range}
+    initialTableState={tableState}
+/>

@@ -1,0 +1,15 @@
+{
+    "profitLossIsApproximation": true,
+    "distinctItems": 0,
+    "units": 0,
+    "registroCount": 0,
+    "lastRegistro": null,
+    "bestMarkets": [],
+    "markets": {
+        "steam": { "value": null, "drawdown": null, "profitLoss": null },
+        "gamerpay": { "value": null, "drawdown": null, "profitLoss": null },
+        "csfloat": { "value": null, "drawdown": null, "profitLoss": null }
+    },
+    "changes": { "7d": null, "30d": null, "1y": null },
+    "invested": 0
+}

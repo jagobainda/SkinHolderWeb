@@ -1,0 +1,25 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { ActivityDto } from "../../lib/api/types.ts";
+import { ActivitySection, type ActivityFilterQuery } from "../sections/activity/ActivitySection.tsx";
+
+interface Props {
+    title: string;
+    description: string;
+    username?: string;
+    initialActivity: ActivityDto | null;
+    initialQuery: ActivityFilterQuery;
+    initialError: string | null;
+}
+
+const { title, description, username, initialActivity, initialQuery, initialError } = Astro.props;
+---
+
+<AppLayout title={title} description={description} activeHref="/actividad" username={username}>
+    <ActivitySection
+        client:idle
+        initialActivity={initialActivity}
+        initialQuery={initialQuery}
+        initialError={initialError}
+    />
+</AppLayout>

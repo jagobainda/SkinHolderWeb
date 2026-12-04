@@ -1,0 +1,29 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { ItemsDto, MarketFilter } from "../../lib/api/types.ts";
+import type { Range } from "../../lib/filters.ts";
+import { ItemsSection } from "../sections/items/ItemsSection.tsx";
+import type { ItemsTableUrlState } from "../sections/items/mappers.ts";
+
+interface Props {
+    title: string;
+    description: string;
+    username?: string;
+    initialData: ItemsDto;
+    initialMarket: MarketFilter;
+    initialRange: Range;
+    initialTableState: ItemsTableUrlState;
+}
+
+const { title, description, username, initialData, initialMarket, initialRange, initialTableState } = Astro.props;
+---
+
+<AppLayout title={title} description={description} activeHref="/items" username={username} fit>
+    <ItemsSection
+        client:load
+        initialData={initialData}
+        initialMarket={initialMarket}
+        initialRange={initialRange}
+        initialTableState={initialTableState}
+    />
+</AppLayout>

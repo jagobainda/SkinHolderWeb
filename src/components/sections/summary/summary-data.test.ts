@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { EvolutionDto, StatsSummaryDto } from "../../../lib/api/types.ts";
+import { copy } from "../../../lib/copy.ts";
+import { buildEvolutionLineSeries, buildEvolutionReferenceLines, resolveHeroMetric } from "./summary-data.ts";
+import { getOrderedMarkets } from "../../../lib/markets.ts";
+
+function loadFixture<T>(name: string): T {
+    const filePath = resolve(process.cwd(), "tests/fixtures/api", name);
+    return JSON.parse(readFileSync(filePath, "utf8")) as T;
+}
+
+const summaryFixture = loadFixture<StatsSummaryDto>("summary.json");
+const summaryEmptyFixture = loadFixture<StatsSummaryDto>("summary-empty.json");
+const evolutionFixture = loadFixture<EvolutionDto>("evolution.json");
+
+describe("summary-data", () => {
+    it("selects the API bestMarket for the hero KPI when market=all", () => {
+        const hero = resolveHeroMetric(summaryFixture, "all");
+        expect(hero.kind).toBe("best");
+        expect(hero.primaryMarket).toBe("steam");
+        expect(hero.bestMarkets).toEqual(["steam"]);
+        expect(hero.value).toBe(23089.53);
+        expect(hero.profitLoss?.absolute).toBe(11013.1);
+        expect(hero.drawdown?.absolute).toBe(-530.52);
+    });
+
+    it("marks tied bestMarkets when multiple markets share the lead", () => {
+        const tied: StatsSummaryDto = {
+            ...summaryFixture,
+            bestMarkets: ["steam", "csfloat"],
+        };
+        const hero = resolveHeroMetric(tied, "all");
+        expect(hero.kind).toBe("tied");
+        expect(hero.primaryMarket).toBe("steam");
+        expect(hero.bestMarkets).toEqual(["steam", "csfloat"]);
+    });
+
+    it("uses the filtered market and explains GamerPay closure when value is null", () => {
+        const hero = resolveHeroMetric(summaryFixture, "gamerpay");
+        expect(hero.kind).toBe("selected");
+        expect(hero.primaryMarket).toBe("gamerpay");
+        expect(hero.value).toBeNull();
+        expect(hero.profitLoss).toBeNull();
+        expect(hero.nullReason).toBe(copy.summary.nullReasons.gamerpayClosed);
+    });
+
+    it("handles empty summary with no registros", () => {
+        const hero = resolveHeroMetric(summaryEmptyFixture, "all");
+        expect(hero.kind).toBe("none");
+        expect(hero.primaryMarket).toBeNull();
+        expect(hero.value).toBeNull();
+        expect(hero.nullReason).toBe(copy.summary.nullReasons.noRegistros);
+    });
+
+    it("builds mini line series preserving null gaps and GamerPay historical note", () => {
+        const markets = getOrderedMarkets(summaryFixture.markets);
+        const series = buildEvolutionLineSeries(evolutionFixture, markets);
+        expect(series).toHaveLength(3);
+        expect(series.map(s => s.id)).toEqual(["steam", "gamerpay", "csfloat"]);
+
+        const gamerpay = series[1];
+        expect(gamerpay.note).toBe(copy.common.markets.gamerpayHistorical);
+        expect(gamerpay.points.some(p => p.y !== null)).toBe(true);
+        expect(gamerpay.points.some(p => p.y === null)).toBe(true);
+        expect(gamerpay.points[gamerpay.points.length - 1].y).toBeNull();
+    });
+
+    it("builds invested reference line marked as approximation", () => {
+        const refs = buildEvolutionReferenceLines(evolutionFixture);
+        expect(refs).toHaveLength(1);
+        expect(refs[0].value).toBe(evolutionFixture.investedLine);
+        expect(refs[0].dashed).toBe(true);
+        expect(refs[0].isApproximation).toBe(true);
+    });
+});

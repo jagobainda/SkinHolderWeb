@@ -1,0 +1,632 @@
+{
+    "itemId": 1,
+    "name": "AK-47 | Redline (Field-Tested)",
+    "quantity": 8,
+    "isApproximation": true,
+    "history": [
+        {
+            "registro": { "registroId": 1, "date": "2025-01-10T11:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 31.81, "value": 254.48 },
+                "gamerpay": { "price": 24.49, "value": 195.92 },
+                "csfloat": { "price": 26.4, "value": 211.2 }
+            }
+        },
+        {
+            "registro": { "registroId": 2, "date": "2025-01-10T19:30:00+01:00" },
+            "markets": {
+                "steam": { "price": 29.92, "value": 239.36 },
+                "gamerpay": { "price": 23.03, "value": 184.24 },
+                "csfloat": { "price": 25.13, "value": 201.04 }
+            }
+        },
+        {
+            "registro": { "registroId": 3, "date": "2025-01-11T10:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 31.5, "value": 252.0 },
+                "gamerpay": { "price": 23.62, "value": 188.96 },
+                "csfloat": { "price": 25.51, "value": 204.08 }
+            }
+        },
+        {
+            "registro": { "registroId": 4, "date": "2025-02-08T08:28:00+01:00" },
+            "markets": {
+                "steam": { "price": 31.81, "value": 254.48 },
+                "gamerpay": { "price": 24.17, "value": 193.36 },
+                "csfloat": { "price": 25.76, "value": 206.08 }
+            }
+        },
+        {
+            "registro": { "registroId": 5, "date": "2025-02-15T15:02:00+01:00" },
+            "markets": {
+                "steam": { "price": 32.76, "value": 262.08 },
+                "gamerpay": { "price": 24.24, "value": 193.92 },
+                "csfloat": { "price": 26.53, "value": 212.24 }
+            }
+        },
+        {
+            "registro": { "registroId": 6, "date": "2025-02-19T11:07:00+01:00" },
+            "markets": {
+                "steam": { "price": 34.02, "value": 272.16 },
+                "gamerpay": { "price": 25.51, "value": 204.08 },
+                "csfloat": { "price": 27.55, "value": 220.4 }
+            }
+        },
+        {
+            "registro": { "registroId": 7, "date": "2025-03-31T11:46:00+02:00" },
+            "markets": {
+                "steam": { "price": 33.07, "value": 264.56 },
+                "gamerpay": { "price": 25.13, "value": 201.04 },
+                "csfloat": { "price": 27.77, "value": 222.16 }
+            }
+        },
+        {
+            "registro": { "registroId": 8, "date": "2025-04-23T15:13:00+02:00" },
+            "markets": {
+                "steam": { "price": 38.74, "value": 309.92 },
+                "gamerpay": { "price": 29.05, "value": 232.4 },
+                "csfloat": { "price": 33.31, "value": 266.48 }
+            }
+        },
+        {
+            "registro": { "registroId": 9, "date": "2025-05-04T13:16:00+02:00" },
+            "markets": {
+                "steam": { "price": 34.96, "value": 279.68 },
+                "gamerpay": { "price": 25.52, "value": 204.16 },
+                "csfloat": { "price": 27.96, "value": 223.68 }
+            }
+        },
+        {
+            "registro": { "registroId": 10, "date": "2025-05-11T19:44:00+02:00" },
+            "markets": {
+                "steam": { "price": 34.96, "value": 279.68 },
+                "gamerpay": { "price": 26.22, "value": 209.76 },
+                "csfloat": { "price": 28.66, "value": 229.28 }
+            }
+        },
+        {
+            "registro": { "registroId": 11, "date": "2025-05-23T11:27:00+02:00" },
+            "markets": {
+                "steam": { "price": 37.8, "value": 302.4 },
+                "gamerpay": { "price": 27.59, "value": 220.72 },
+                "csfloat": { "price": 30.24, "value": 241.92 }
+            }
+        },
+        {
+            "registro": { "registroId": 12, "date": "2025-06-01T10:15:00+02:00" },
+            "markets": {
+                "steam": { "price": 37.17, "value": 297.36 },
+                "gamerpay": { "price": 27.5, "value": 220.0 },
+                "csfloat": { "price": 30.85, "value": 246.8 }
+            }
+        },
+        {
+            "registro": { "registroId": 13, "date": "2025-06-11T13:34:00+02:00" },
+            "markets": {
+                "steam": { "price": 39.37, "value": 314.96 },
+                "gamerpay": { "price": 29.52, "value": 236.16 },
+                "csfloat": { "price": 33.46, "value": 267.68 }
+            }
+        },
+        {
+            "registro": { "registroId": 14, "date": "2025-06-16T11:57:00+02:00" },
+            "markets": {
+                "steam": { "price": 38.74, "value": 309.92 },
+                "gamerpay": { "price": 29.82, "value": 238.56 },
+                "csfloat": { "price": 30.99, "value": 247.92 }
+            }
+        },
+        {
+            "registro": { "registroId": 15, "date": "2025-06-23T21:42:00+02:00" },
+            "markets": {
+                "steam": { "price": 40.32, "value": 322.56 },
+                "gamerpay": { "price": 29.43, "value": 235.44 },
+                "csfloat": { "price": 34.27, "value": 274.16 }
+            }
+        },
+        {
+            "registro": { "registroId": 16, "date": "2025-07-06T12:06:00+02:00" },
+            "markets": {
+                "steam": { "price": 38.43, "value": 307.44 },
+                "gamerpay": { "price": 28.43, "value": 227.44 },
+                "csfloat": { "price": 31.51, "value": 252.08 }
+            }
+        },
+        {
+            "registro": { "registroId": 17, "date": "2025-07-08T13:06:00+02:00" },
+            "markets": {
+                "steam": { "price": 40.0, "value": 320.0 },
+                "gamerpay": { "price": 30.4, "value": 243.2 },
+                "csfloat": { "price": 32.8, "value": 262.4 }
+            }
+        },
+        {
+            "registro": { "registroId": 18, "date": "2025-07-15T15:36:00+02:00" },
+            "markets": {
+                "steam": { "price": 38.43, "value": 307.44 },
+                "gamerpay": { "price": 28.82, "value": 230.56 },
+                "csfloat": { "price": 31.12, "value": 248.96 }
+            }
+        },
+        {
+            "registro": { "registroId": 19, "date": "2025-07-22T16:51:00+02:00" },
+            "markets": {
+                "steam": { "price": 41.26, "value": 330.08 },
+                "gamerpay": { "price": 30.53, "value": 244.24 },
+                "csfloat": { "price": 33.42, "value": 267.36 }
+            }
+        },
+        {
+            "registro": { "registroId": 20, "date": "2025-07-31T18:37:00+02:00" },
+            "markets": {
+                "steam": { "price": null, "value": null },
+                "gamerpay": { "price": 31.41, "value": 251.28 },
+                "csfloat": { "price": 33.93, "value": 271.44 }
+            }
+        },
+        {
+            "registro": { "registroId": 21, "date": "2025-08-01T16:36:00+02:00" },
+            "markets": {
+                "steam": { "price": 40.95, "value": 327.6 },
+                "gamerpay": { "price": 30.71, "value": 245.68 },
+                "csfloat": { "price": 33.98, "value": 271.84 }
+            }
+        },
+        {
+            "registro": { "registroId": 22, "date": "2025-08-08T20:02:00+02:00" },
+            "markets": {
+                "steam": { "price": 41.26, "value": 330.08 },
+                "gamerpay": { "price": 31.77, "value": 254.16 },
+                "csfloat": { "price": 34.24, "value": 273.92 }
+            }
+        },
+        {
+            "registro": { "registroId": 23, "date": "2025-08-11T08:42:00+02:00" },
+            "markets": {
+                "steam": { "price": 40.0, "value": 320.0 },
+                "gamerpay": { "price": 30.0, "value": 240.0 },
+                "csfloat": { "price": 32.4, "value": 259.2 }
+            }
+        },
+        {
+            "registro": { "registroId": 24, "date": "2025-08-14T11:49:00+02:00" },
+            "markets": {
+                "steam": { "price": 43.78, "value": 350.24 },
+                "gamerpay": { "price": 33.71, "value": 269.68 },
+                "csfloat": { "price": 36.77, "value": 294.16 }
+            }
+        },
+        {
+            "registro": { "registroId": 25, "date": "2025-08-16T11:23:00+02:00" },
+            "markets": {
+                "steam": { "price": 41.89, "value": 335.12 },
+                "gamerpay": { "price": 31.83, "value": 254.64 },
+                "csfloat": { "price": 35.18, "value": 281.44 }
+            }
+        },
+        {
+            "registro": { "registroId": 26, "date": "2025-08-18T16:28:00+02:00" },
+            "markets": {
+                "steam": { "price": 41.26, "value": 330.08 },
+                "gamerpay": { "price": 30.11, "value": 240.88 },
+                "csfloat": { "price": 35.07, "value": 280.56 }
+            }
+        },
+        {
+            "registro": { "registroId": 27, "date": "2025-08-29T11:16:00+02:00" },
+            "markets": {
+                "steam": { "price": 44.73, "value": 357.84 },
+                "gamerpay": { "price": 32.65, "value": 261.2 },
+                "csfloat": { "price": 37.12, "value": 296.96 }
+            }
+        },
+        {
+            "registro": { "registroId": 28, "date": "2025-08-31T21:38:00+02:00" },
+            "markets": {
+                "steam": { "price": 43.78, "value": 350.24 },
+                "gamerpay": { "price": 32.39, "value": 259.12 },
+                "csfloat": { "price": 36.33, "value": 290.64 }
+            }
+        },
+        {
+            "registro": { "registroId": 29, "date": "2025-09-16T21:50:00+02:00" },
+            "markets": {
+                "steam": { "price": 45.67, "value": 365.36 },
+                "gamerpay": { "price": 33.79, "value": 270.32 },
+                "csfloat": { "price": 37.44, "value": 299.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 30, "date": "2025-10-02T14:06:00+02:00" },
+            "markets": {
+                "steam": { "price": 44.41, "value": 355.28 },
+                "gamerpay": { "price": 34.19, "value": 273.52 },
+                "csfloat": { "price": 38.19, "value": 305.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
+            "markets": {
+                "steam": { "price": 44.41, "value": 355.28 },
+                "gamerpay": { "price": 32.86, "value": 262.88 },
+                "csfloat": { "price": 36.86, "value": 294.88 }
+            }
+        },
+        {
+            "registro": { "registroId": 32, "date": "2025-10-09T13:24:00+02:00" },
+            "markets": {
+                "steam": { "price": 47.56, "value": 380.48 },
+                "gamerpay": { "price": 36.14, "value": 289.12 },
+                "csfloat": { "price": 40.42, "value": 323.36 }
+            }
+        },
+        {
+            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
+            "markets": {
+                "steam": { "price": 44.1, "value": 352.8 },
+                "gamerpay": { "price": 33.95, "value": 271.6 },
+                "csfloat": { "price": 37.92, "value": 303.36 }
+            }
+        },
+        {
+            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
+            "markets": {
+                "steam": { "price": 46.3, "value": 370.4 },
+                "gamerpay": { "price": 34.72, "value": 277.76 },
+                "csfloat": { "price": 37.96, "value": 303.68 }
+            }
+        },
+        {
+            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
+            "markets": {
+                "steam": { "price": 48.51, "value": 388.08 },
+                "gamerpay": { "price": 36.38, "value": 291.04 },
+                "csfloat": { "price": 39.77, "value": 318.16 }
+            }
+        },
+        {
+            "registro": { "registroId": 36, "date": "2025-11-12T20:44:00+01:00" },
+            "markets": {
+                "steam": { "price": 42.21, "value": 337.68 },
+                "gamerpay": { "price": 31.23, "value": 249.84 },
+                "csfloat": { "price": 35.45, "value": 283.6 }
+            }
+        },
+        {
+            "registro": { "registroId": 37, "date": "2025-11-16T12:01:00+01:00" },
+            "markets": {
+                "steam": { "price": 44.1, "value": 352.8 },
+                "gamerpay": { "price": 33.51, "value": 268.08 },
+                "csfloat": { "price": 37.04, "value": 296.32 }
+            }
+        },
+        {
+            "registro": { "registroId": 38, "date": "2025-12-01T08:52:00+01:00" },
+            "markets": {
+                "steam": { "price": 38.11, "value": 304.88 },
+                "gamerpay": { "price": 28.58, "value": 228.64 },
+                "csfloat": { "price": 30.48, "value": 243.84 }
+            }
+        },
+        {
+            "registro": { "registroId": 39, "date": "2025-12-21T19:04:00+01:00" },
+            "markets": {
+                "steam": { "price": 34.02, "value": 272.16 },
+                "gamerpay": { "price": 24.83, "value": 198.64 },
+                "csfloat": { "price": 28.57, "value": 228.56 }
+            }
+        },
+        {
+            "registro": { "registroId": 40, "date": "2025-12-23T14:43:00+01:00" },
+            "markets": {
+                "steam": { "price": 36.85, "value": 294.8 },
+                "gamerpay": { "price": 28.0, "value": 224.0 },
+                "csfloat": { "price": 30.58, "value": 244.64 }
+            }
+        },
+        {
+            "registro": { "registroId": 41, "date": "2025-12-29T16:59:00+01:00" },
+            "markets": {
+                "steam": { "price": 31.81, "value": 254.48 },
+                "gamerpay": { "price": 23.85, "value": 190.8 },
+                "csfloat": { "price": 25.76, "value": 206.08 }
+            }
+        },
+        {
+            "registro": { "registroId": 42, "date": "2025-12-31T21:53:00+01:00" },
+            "markets": {
+                "steam": { "price": 33.39, "value": 267.12 },
+                "gamerpay": { "price": 25.04, "value": 200.32 },
+                "csfloat": { "price": 26.71, "value": 213.68 }
+            }
+        },
+        {
+            "registro": { "registroId": 43, "date": "2026-01-09T10:39:00+01:00" },
+            "markets": {
+                "steam": { "price": 30.87, "value": 246.96 },
+                "gamerpay": { "price": 23.15, "value": 185.2 },
+                "csfloat": { "price": 26.54, "value": 212.32 }
+            }
+        },
+        {
+            "registro": { "registroId": 44, "date": "2026-01-10T17:17:00+01:00" },
+            "markets": {
+                "steam": { "price": 32.76, "value": 262.08 },
+                "gamerpay": { "price": 24.89, "value": 199.12 },
+                "csfloat": { "price": 27.84, "value": 222.72 }
+            }
+        },
+        {
+            "registro": { "registroId": 45, "date": "2026-01-16T13:42:00+01:00" },
+            "markets": {
+                "steam": { "price": 27.72, "value": 221.76 },
+                "gamerpay": { "price": 20.51, "value": 164.08 },
+                "csfloat": { "price": 23.83, "value": 190.64 }
+            }
+        },
+        {
+            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
+            "markets": {
+                "steam": { "price": 21.1, "value": 168.8 },
+                "gamerpay": { "price": 15.61, "value": 124.88 },
+                "csfloat": { "price": 18.14, "value": 145.12 }
+            }
+        },
+        {
+            "registro": { "registroId": 47, "date": "2026-03-27T09:18:00+01:00" },
+            "markets": {
+                "steam": { "price": 26.46, "value": 211.68 },
+                "gamerpay": { "price": 20.1, "value": 160.8 },
+                "csfloat": { "price": 21.69, "value": 173.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 48, "date": "2026-04-07T10:22:00+02:00" },
+            "markets": {
+                "steam": { "price": 26.77, "value": 214.16 },
+                "gamerpay": { "price": 20.34, "value": 162.72 },
+                "csfloat": { "price": 22.48, "value": 179.84 }
+            }
+        },
+        {
+            "registro": { "registroId": 49, "date": "2026-04-27T13:47:00+02:00" },
+            "markets": {
+                "steam": { "price": 27.72, "value": 221.76 },
+                "gamerpay": { "price": 21.34, "value": 170.72 },
+                "csfloat": { "price": 22.45, "value": 179.6 }
+            }
+        },
+        {
+            "registro": { "registroId": 50, "date": "2026-04-29T12:05:00+02:00" },
+            "markets": {
+                "steam": { "price": 29.61, "value": 236.88 },
+                "gamerpay": { "price": 21.91, "value": 175.28 },
+                "csfloat": { "price": 23.68, "value": 189.44 }
+            }
+        },
+        {
+            "registro": { "registroId": 51, "date": "2026-05-02T14:12:00+02:00" },
+            "markets": {
+                "steam": { "price": 31.81, "value": 254.48 },
+                "gamerpay": { "price": 24.49, "value": 195.92 },
+                "csfloat": { "price": 25.44, "value": 203.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 52, "date": "2026-05-05T16:18:00+02:00" },
+            "markets": {
+                "steam": { "price": 30.24, "value": 241.92 },
+                "gamerpay": { "price": 22.37, "value": 178.96 },
+                "csfloat": { "price": 26.0, "value": 208.0 }
+            }
+        },
+        {
+            "registro": { "registroId": 53, "date": "2026-05-15T15:00:00+02:00" },
+            "markets": {
+                "steam": { "price": 29.61, "value": 236.88 },
+                "gamerpay": { "price": 22.5, "value": 180.0 },
+                "csfloat": { "price": 24.57, "value": 196.56 }
+            }
+        },
+        {
+            "registro": { "registroId": 54, "date": "2026-05-16T11:00:00+02:00" },
+            "markets": {
+                "steam": { "price": 31.18, "value": 249.44 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 25.56, "value": 204.48 }
+            }
+        },
+        {
+            "registro": { "registroId": 55, "date": "2026-05-17T19:19:00+02:00" },
+            "markets": {
+                "steam": { "price": 30.87, "value": 246.96 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 26.54, "value": 212.32 }
+            }
+        },
+        {
+            "registro": { "registroId": 56, "date": "2026-05-29T16:33:00+02:00" },
+            "markets": {
+                "steam": { "price": 31.18, "value": 249.44 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 26.19, "value": 209.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 57, "date": "2026-06-14T15:19:00+02:00" },
+            "markets": {
+                "steam": { "price": 34.02, "value": 272.16 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 28.57, "value": 228.56 }
+            }
+        },
+        {
+            "registro": { "registroId": 58, "date": "2026-06-29T15:58:00+02:00" },
+            "markets": {
+                "steam": { "price": 39.06, "value": 312.48 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 32.02, "value": 256.16 }
+            }
+        },
+        {
+            "registro": { "registroId": 59, "date": "2026-07-09T09:54:00+02:00" },
+            "markets": {
+                "steam": { "price": 35.59, "value": 284.72 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 30.6, "value": 244.8 }
+            }
+        },
+        {
+            "registro": { "registroId": 60, "date": "2026-07-12T10:38:00+02:00" },
+            "markets": {
+                "steam": { "price": 37.48, "value": 299.84 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 31.1, "value": 248.8 }
+            }
+        },
+        {
+            "registro": { "registroId": 61, "date": "2026-08-03T13:53:00+02:00" },
+            "markets": {
+                "steam": { "price": 40.95, "value": 327.6 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 33.16, "value": 265.28 }
+            }
+        },
+        {
+            "registro": { "registroId": 62, "date": "2026-09-16T13:52:00+02:00" },
+            "markets": {
+                "steam": { "price": 47.56, "value": 380.48 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 39.47, "value": 315.76 }
+            }
+        },
+        {
+            "registro": { "registroId": 63, "date": "2026-09-23T20:06:00+02:00" },
+            "markets": {
+                "steam": { "price": 46.3, "value": 370.4 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 38.42, "value": 307.36 }
+            }
+        },
+        {
+            "registro": { "registroId": 64, "date": "2026-10-10T20:30:00+02:00" },
+            "markets": {
+                "steam": { "price": 48.82, "value": 390.56 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 39.54, "value": 316.32 }
+            }
+        },
+        {
+            "registro": { "registroId": 65, "date": "2026-10-13T14:28:00+02:00" },
+            "markets": {
+                "steam": { "price": 49.14, "value": 393.12 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 42.26, "value": 338.08 }
+            }
+        },
+        {
+            "registro": { "registroId": 66, "date": "2026-10-20T12:31:00+02:00" },
+            "markets": {
+                "steam": { "price": 49.77, "value": 398.16 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 40.81, "value": 326.48 }
+            }
+        },
+        {
+            "registro": { "registroId": 67, "date": "2026-10-21T09:55:00+02:00" },
+            "markets": {
+                "steam": { "price": 48.51, "value": 388.08 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 39.29, "value": 314.32 }
+            }
+        },
+        {
+            "registro": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" },
+            "markets": {
+                "steam": { "price": 52.29, "value": 418.32 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 44.44, "value": 355.52 }
+            }
+        },
+        {
+            "registro": { "registroId": 69, "date": "2026-11-02T09:34:00+01:00" },
+            "markets": {
+                "steam": { "price": 49.77, "value": 398.16 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 41.3, "value": 330.4 }
+            }
+        },
+        {
+            "registro": { "registroId": 70, "date": "2026-11-05T15:54:00+01:00" },
+            "markets": {
+                "steam": { "price": 52.6, "value": 420.8 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 44.71, "value": 357.68 }
+            }
+        },
+        {
+            "registro": { "registroId": 71, "date": "2026-11-09T13:45:00+01:00" },
+            "markets": {
+                "steam": { "price": 52.6, "value": 420.8 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 43.13, "value": 345.04 }
+            }
+        },
+        {
+            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
+            "markets": {
+                "steam": { "price": 52.29, "value": 418.32 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 41.83, "value": 334.64 }
+            }
+        },
+        {
+            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 55.12, "value": 440.96 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 47.4, "value": 379.2 }
+            }
+        },
+        {
+            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 53.86, "value": 430.88 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 43.62, "value": 348.96 }
+            }
+        },
+        {
+            "registro": { "registroId": 75, "date": "2026-11-28T12:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 51.97, "value": 415.76 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 43.13, "value": 345.04 }
+            }
+        },
+        {
+            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 52.29, "value": 418.32 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 43.92, "value": 351.36 }
+            }
+        },
+        {
+            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
+            "markets": {
+                "steam": { "price": 48.19, "value": 385.52 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 40.47, "value": 323.76 }
+            }
+        },
+        {
+            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+            "markets": {
+                "steam": { "price": 51.03, "value": 408.24 },
+                "gamerpay": { "price": null, "value": null },
+                "csfloat": { "price": 42.35, "value": 338.8 }
+            }
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+---
+import { getEntry } from "astro:content";
+import MoversPage from "../components/pages/MoversPage.astro";
+import { MAX_MOVERS_LIMIT } from "../components/sections/movers/movers-data.ts";
+import { loadPageData } from "../lib/api/page.ts";
+import { getMovers } from "../lib/api/server.ts";
+import { parsePageFilters } from "../lib/filters.ts";
+
+const page = await getEntry("pages", "movimientos");
+if (!page) throw new Error("Missing pages/movimientos entry");
+
+const query = parsePageFilters(Astro.url.searchParams, ["market", "period", "limit"]);
+const filters = { ...query, limit: Math.min(query.limit, MAX_MOVERS_LIMIT) };
+
+const result = await loadPageData(Astro, () => getMovers(Astro, filters));
+
+if (!result.ok) return result.response;
+---
+
+<MoversPage
+    title={page.data.title}
+    description={page.data.description}
+    username={Astro.locals.user?.username}
+    initialMovers={result.data}
+    initialQuery={filters}
+/>

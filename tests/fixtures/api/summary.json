@@ -1,0 +1,49 @@
+{
+    "profitLossIsApproximation": true,
+    "distinctItems": 28,
+    "units": 233,
+    "registroCount": 78,
+    "lastRegistro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+    "bestMarkets": ["steam"],
+    "markets": {
+        "steam": {
+            "value": 23089.53,
+            "drawdown": { "absolute": -530.52, "percent": -2.2460579041957997548692742 },
+            "profitLoss": { "absolute": 11013.1, "percent": 91.19499719701931779507685632 }
+        },
+        "gamerpay": {
+            "value": null,
+            "drawdown": null,
+            "profitLoss": null
+        },
+        "csfloat": {
+            "value": 20559.82,
+            "drawdown": { "absolute": -1372.24, "percent": -6.25677660921956259466734999 },
+            "profitLoss": { "absolute": 8483.39, "percent": 70.2474986399126231841694938 }
+        }
+    },
+    "changes": {
+        "7d": {
+            "markets": {
+                "steam": { "absolute": -530.52, "percent": -2.2460579041957997548692742 },
+                "gamerpay": null,
+                "csfloat": { "absolute": -1372.24, "percent": -6.25677660921956259466734999 }
+            }
+        },
+        "30d": {
+            "markets": {
+                "steam": { "absolute": 119.44, "percent": 0.51998054861778948188709753 },
+                "gamerpay": null,
+                "csfloat": { "absolute": -812.93, "percent": -3.80358166356692517341006656 }
+            }
+        },
+        "1y": {
+            "markets": {
+                "steam": { "absolute": 3282.55, "percent": 16.57269306072909651042208353 },
+                "gamerpay": null,
+                "csfloat": { "absolute": 2265.68, "percent": 12.38473084823883494933350242 }
+            }
+        }
+    },
+    "invested": 12076.43
+}

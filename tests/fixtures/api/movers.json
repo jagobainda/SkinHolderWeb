@@ -1,0 +1,259 @@
+{
+    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
+    "baseline": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
+    "markets": {
+        "steam": {
+            "risersByPercent": [
+                {
+                    "itemId": 13,
+                    "name": "Five-SeveN | Angry Mob (Well-Worn)",
+                    "quantity": 12,
+                    "change": { "absolute": 13.08, "percent": 20.03676470588235294117647059 }
+                },
+                {
+                    "itemId": 6,
+                    "name": "M4A4 | The Emperor (Minimal Wear)",
+                    "quantity": 3,
+                    "change": { "absolute": 73.92, "percent": 19.27710843373493975903614458 }
+                },
+                {
+                    "itemId": 5,
+                    "name": "M4A1-S | Printstream (Factory New)",
+                    "quantity": 4,
+                    "change": { "absolute": 432.0, "percent": 12.04819277108433734939759036 }
+                },
+                {
+                    "itemId": 20,
+                    "name": "Paris 2023 Legends Sticker Capsule",
+                    "quantity": 1,
+                    "change": { "absolute": 0.07, "percent": 10.76923076923076923076923077 }
+                },
+                {
+                    "itemId": 19,
+                    "name": "Revolution Case",
+                    "quantity": 20,
+                    "change": { "absolute": 1.6, "percent": 10.38961038961038961038961039 }
+                },
+                {
+                    "itemId": 12,
+                    "name": "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
+                    "quantity": 5,
+                    "change": { "absolute": 3.1, "percent": 8.10457516339869281045751634 }
+                },
+                {
+                    "itemId": 18,
+                    "name": "Sticker | Crown (Foil)",
+                    "quantity": 3,
+                    "change": { "absolute": 167.16, "percent": 8.04597701149425287356321839 }
+                },
+                {
+                    "itemId": 25,
+                    "name": "Music Kit | Various Artists, Hotline Miami",
+                    "quantity": 16,
+                    "change": { "absolute": 7.68, "percent": 6.97674418604651162790697674 }
+                },
+                {
+                    "itemId": 26,
+                    "name": "Operation Broken Fang Case Key",
+                    "quantity": 3,
+                    "change": { "absolute": 6.54, "percent": 6.36496350364963503649635036 }
+                },
+                {
+                    "itemId": 3,
+                    "name": "AWP | Asiimov (Well-Worn)",
+                    "quantity": 2,
+                    "change": { "absolute": 7.44, "percent": 1.76470588235294117647058824 }
+                }
+            ],
+            "fallersByPercent": [
+                {
+                    "itemId": 7,
+                    "name": "USP-S | Cortex (Field-Tested)",
+                    "quantity": 10,
+                    "change": { "absolute": -12.4, "percent": -11.22171945701357466063348416 }
+                },
+                {
+                    "itemId": 21,
+                    "name": "Katowice 2019 Returning Challengers (Holo/Foil)",
+                    "quantity": 8,
+                    "change": { "absolute": -21.84, "percent": -11.22071516646115906288532676 }
+                },
+                {
+                    "itemId": 15,
+                    "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+                    "quantity": 2,
+                    "change": { "absolute": -158.76, "percent": -10.46511627906976744186046512 }
+                },
+                {
+                    "itemId": 22,
+                    "name": "Lt. Commander Ricksaw | NSWC SEAL",
+                    "quantity": 15,
+                    "change": { "absolute": -26.85, "percent": -7.90286975717439293598233996 }
+                },
+                {
+                    "itemId": 14,
+                    "name": "★ Karambit | Doppler (Factory New)",
+                    "quantity": 3,
+                    "change": { "absolute": -532.8, "percent": -7.22891566265060240963855422 }
+                },
+                {
+                    "itemId": 16,
+                    "name": "★ Sport Gloves | Vice (Battle-Scarred)",
+                    "quantity": 1,
+                    "change": { "absolute": -73.8, "percent": -6.81818181818181818181818182 }
+                },
+                {
+                    "itemId": 1,
+                    "name": "AK-47 | Redline (Field-Tested)",
+                    "quantity": 8,
+                    "change": { "absolute": -22.64, "percent": -5.25436316375789082807278128 }
+                },
+                {
+                    "itemId": 23,
+                    "name": "Patch | Metal Master Guardian",
+                    "quantity": 2,
+                    "change": { "absolute": -0.26, "percent": -2.94117647058823529411764706 }
+                },
+                {
+                    "itemId": 11,
+                    "name": "MP9 | Starlight Protector (Minimal Wear)",
+                    "quantity": 18,
+                    "change": { "absolute": -3.42, "percent": -2.22482435597189695550351288 }
+                },
+                {
+                    "itemId": 8,
+                    "name": "Glock-18 | Bullet Queen (Battle-Scarred)",
+                    "quantity": 17,
+                    "change": { "absolute": -2.89, "percent": -1.88470066518847006651884701 }
+                }
+            ]
+        },
+        "gamerpay": { "risersByPercent": [], "fallersByPercent": [] },
+        "csfloat": {
+            "risersByPercent": [
+                {
+                    "itemId": 13,
+                    "name": "Five-SeveN | Angry Mob (Well-Worn)",
+                    "quantity": 12,
+                    "change": { "absolute": 13.56, "percent": 22.6 }
+                },
+                {
+                    "itemId": 26,
+                    "name": "Operation Broken Fang Case Key",
+                    "quantity": 3,
+                    "change": { "absolute": 11.91, "percent": 14.13817663817663817663817664 }
+                },
+                {
+                    "itemId": 12,
+                    "name": "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
+                    "quantity": 5,
+                    "change": { "absolute": 4.15, "percent": 11.54381084840055632823365786 }
+                },
+                {
+                    "itemId": 19,
+                    "name": "Revolution Case",
+                    "quantity": 20,
+                    "change": { "absolute": 1.6, "percent": 10.52631578947368421052631579 }
+                },
+                {
+                    "itemId": 20,
+                    "name": "Paris 2023 Legends Sticker Capsule",
+                    "quantity": 1,
+                    "change": { "absolute": 0.07, "percent": 10.44776119402985074626865672 }
+                },
+                {
+                    "itemId": 3,
+                    "name": "AWP | Asiimov (Well-Worn)",
+                    "quantity": 2,
+                    "change": { "absolute": 27.62, "percent": 7.89323273891175125743026978 }
+                },
+                {
+                    "itemId": 4,
+                    "name": "Souvenir AWP | Acheron (Battle-Scarred)",
+                    "quantity": 9,
+                    "change": { "absolute": 7.47, "percent": 7.53176043557168784029038113 }
+                },
+                {
+                    "itemId": 18,
+                    "name": "Sticker | Crown (Foil)",
+                    "quantity": 3,
+                    "change": { "absolute": 120.6, "percent": 5.86356277075219883603903207 }
+                },
+                {
+                    "itemId": 5,
+                    "name": "M4A1-S | Printstream (Factory New)",
+                    "quantity": 4,
+                    "change": { "absolute": 187.92, "percent": 5.82329317269076305220883534 }
+                },
+                {
+                    "itemId": 10,
+                    "name": "P250 | See Ya Later (Factory New)",
+                    "quantity": 11,
+                    "change": { "absolute": 8.36, "percent": 3.68038740920096852300242131 }
+                }
+            ],
+            "fallersByPercent": [
+                {
+                    "itemId": 7,
+                    "name": "USP-S | Cortex (Field-Tested)",
+                    "quantity": 10,
+                    "change": { "absolute": -15.3, "percent": -15.05905511811023622047244094 }
+                },
+                {
+                    "itemId": 21,
+                    "name": "Katowice 2019 Returning Challengers (Holo/Foil)",
+                    "quantity": 8,
+                    "change": { "absolute": -27.6, "percent": -13.77245508982035928143712575 }
+                },
+                {
+                    "itemId": 15,
+                    "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+                    "quantity": 2,
+                    "change": { "absolute": -179.56, "percent": -12.32953843195956988065973605 }
+                },
+                {
+                    "itemId": 14,
+                    "name": "★ Karambit | Doppler (Factory New)",
+                    "quantity": 3,
+                    "change": { "absolute": -716.61, "percent": -10.12796160303919407085799569 }
+                },
+                {
+                    "itemId": 22,
+                    "name": "Lt. Commander Ricksaw | NSWC SEAL",
+                    "quantity": 15,
+                    "change": { "absolute": -30.75, "percent": -8.79073756432246998284734134 }
+                },
+                {
+                    "itemId": 16,
+                    "name": "★ Sport Gloves | Vice (Battle-Scarred)",
+                    "quantity": 1,
+                    "change": { "absolute": -93.23, "percent": -8.70031822466101141316012953 }
+                },
+                {
+                    "itemId": 8,
+                    "name": "Glock-18 | Bullet Queen (Battle-Scarred)",
+                    "quantity": 17,
+                    "change": { "absolute": -7.14, "percent": -5.0119331742243436754176611 }
+                },
+                {
+                    "itemId": 9,
+                    "name": "Desert Eagle | Printstream (Well-Worn)",
+                    "quantity": 4,
+                    "change": { "absolute": -7.16, "percent": -3.30807614119386435039733875 }
+                },
+                {
+                    "itemId": 1,
+                    "name": "AK-47 | Redline (Field-Tested)",
+                    "quantity": 8,
+                    "change": { "absolute": -10.16, "percent": -2.91150848234754699679046309 }
+                },
+                {
+                    "itemId": 30,
+                    "name": "Charm | Hot Hands",
+                    "quantity": 11,
+                    "change": { "absolute": -1.43, "percent": -2.86975717439293598233995585 }
+                }
+            ]
+        }
+    }
+}

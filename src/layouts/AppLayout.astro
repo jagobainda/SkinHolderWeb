@@ -1,0 +1,280 @@
+---
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import BaseLayout from "./BaseLayout.astro";
+import { copy } from "../lib/copy.ts";
+import { NAV_ITEMS } from "../lib/navigation.ts";
+
+interface Props {
+    title: string;
+    description: string;
+    activeHref: string;
+    username?: string;
+    detail?: string;
+    fit?: boolean;
+}
+
+const { title, description, activeHref, username, detail, fit = false } = Astro.props;
+
+function isNavActive(href: string, current: string): boolean {
+    if (href === "/") return current === "/";
+    return current === href || current.startsWith(`${href}/`);
+}
+
+const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
+---
+
+<BaseLayout title={title} description={description} fit={fit}>
+    <slot name="head" slot="head" />
+    <a href="#main" class="skip-link">
+        {copy.common.skipToContent}
+    </a>
+
+    <header>
+        <div class="page-container flex items-center justify-between gap-2.5 py-2">
+            {section ? (
+                <Breadcrumb number={section.number} label={section.label} href={section.href} detail={detail} inNav />
+            ) : (
+                <Breadcrumb number="00" label={detail ?? title} />
+            )}
+
+            <nav aria-label={copy.nav.primaryNavLabel} class="hidden shrink-0 xl:block">
+                <ul class="neu-raised-sm m-0 flex list-none rounded-full p-1">
+                    {NAV_ITEMS.map(item => {
+                        const active = isNavActive(item.href, activeHref);
+                        return (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[13px] whitespace-nowrap no-underline transition-[box-shadow,color] duration-200 ease-out",
+                                        active
+                                            ? "neu-inset-sm text-accent font-bold"
+                                            : "text-ink hover:text-accent font-medium",
+                                    ]}
+                                >
+                                    <span class:list={["tnum text-[11px] font-bold", active ? "" : "text-muted"]}>
+                                        {item.number}
+                                    </span>
+                                    <span>{item.label}</span>
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
+
+            <div class="hidden shrink-0 items-center gap-3 xl:flex">
+                {username && (
+                    <p class="text-muted m-0 max-w-44 truncate text-[12px]" title={username}>
+                        {copy.nav.userLabel} <strong class="text-ink font-semibold">{username}</strong>
+                    </p>
+                )}
+                <form method="post" action="/auth/logout" class="shrink-0">
+                    <button
+                        type="submit"
+                        class="neu-press text-ink rounded-control inline-flex min-h-11 items-center border-0 px-3.5 text-[13px] font-semibold whitespace-nowrap"
+                    >
+                        {copy.nav.logout}
+                    </button>
+                </form>
+            </div>
+
+            <button
+                type="button"
+                id="mobile-nav-trigger"
+                aria-expanded="false"
+                aria-controls="mobile-nav-dialog"
+                class="neu-press text-ink rounded-control inline-flex min-h-11 shrink-0 items-center gap-2 border-0 px-4 text-[13px] font-semibold xl:hidden"
+            >
+                <span>{copy.nav.openMenu}</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                        d="M2 4H14M2 8H14M2 12H14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    ></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <dialog
+        id="mobile-nav-dialog"
+        aria-labelledby="mobile-nav-title"
+        class="rounded-t-card fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-b-none"
+    >
+        <div class="page-container py-6">
+            <div class="mb-5 flex items-center justify-between">
+                <span id="mobile-nav-title" class="eyebrow">
+                    {copy.nav.menuTitle}
+                </span>
+                <button
+                    type="button"
+                    id="mobile-nav-close"
+                    class="neu-press text-ink rounded-control inline-flex min-h-11 items-center gap-2 border-0 px-4 text-[13px] font-semibold"
+                >
+                    <span>{copy.nav.closeMenu}</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                        <path
+                            d="M2 2L12 12M12 2L2 12"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+
+            {username && (
+                <p class="text-muted mb-5 text-[12px] break-all">
+                    {copy.nav.userLabel} <strong class="text-ink font-semibold">{username}</strong>
+                </p>
+            )}
+
+            <nav aria-label={copy.nav.primaryNavLabel}>
+                <ul class="m-0 grid list-none gap-3 p-0">
+                    {NAV_ITEMS.map(item => {
+                        const active = isNavActive(item.href, activeHref);
+                        return (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "rounded-row flex min-h-12 items-center justify-between px-5 py-2.5 text-[15px] no-underline",
+                                        active
+                                            ? "neu-inset-sm text-accent font-bold"
+                                            : "neu-press text-ink font-medium",
+                                    ]}
+                                >
+                                    <span class="inline-flex items-baseline gap-3">
+                                        <span class="tnum text-muted text-[12px] font-bold">{item.number}</span>
+                                        <span>{item.label}</span>
+                                    </span>
+                                    {active && (
+                                        <span aria-hidden="true" class="bg-accent inline-block h-2 w-2 rounded-full" />
+                                    )}
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </nav>
+
+            <form method="post" action="/auth/logout" class="mt-6">
+                <button
+                    type="submit"
+                    class="neu-press text-ink rounded-control inline-flex min-h-12 w-full items-center justify-center border-0 px-4 text-[14px] font-semibold"
+                >
+                    {copy.nav.logout}
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <main id="main" tabindex="-1" class:list={["page-container py-6", fit ? "flex min-h-0 flex-1 flex-col" : "flex-1"]}>
+        <slot />
+    </main>
+</BaseLayout>
+
+<script>
+    import { restoreFocus } from "../lib/client/focus.ts";
+    import { Spring } from "../lib/motion/spring.ts";
+    import { prefersReducedMotion, subscribeReducedMotion } from "../lib/motion/reduced-motion.ts";
+
+    const trigger = document.getElementById("mobile-nav-trigger");
+    const dialog = document.getElementById("mobile-nav-dialog");
+    const closeButton = document.getElementById("mobile-nav-close");
+
+    if (
+        trigger instanceof HTMLButtonElement &&
+        dialog instanceof HTMLDialogElement &&
+        closeButton instanceof HTMLButtonElement
+    ) {
+        let closing = false;
+        const spring = new Spring(
+            0,
+            value => {
+                dialog.style.transform = value === 0 ? "" : `translateY(${value}px)`;
+            },
+            {
+                damping: 1,
+                frequency: 26,
+                onRest: () => {
+                    if (closing && dialog.open) {
+                        dialog.close();
+                        dialog.style.transform = "";
+                        trigger.setAttribute("aria-expanded", "false");
+                        restoreFocus(trigger);
+                    }
+                },
+            },
+        );
+
+        const move = (target: number) => {
+            if (prefersReducedMotion()) {
+                spring.target = target;
+                spring.finish();
+            } else {
+                spring.to(target);
+            }
+        };
+
+        const openMenu = () => {
+            if (!dialog.open) {
+                dialog.showModal();
+                trigger.setAttribute("aria-expanded", "true");
+                if (!prefersReducedMotion()) {
+                    spring.jump(dialog.offsetHeight + 24);
+                } else {
+                    spring.jump(0);
+                }
+            }
+            closing = false;
+            move(0);
+        };
+
+        const closeMenu = () => {
+            if (!dialog.open) return;
+            closing = true;
+            move(dialog.offsetHeight + 24);
+        };
+
+        trigger.addEventListener("click", openMenu);
+        closeButton.addEventListener("click", closeMenu);
+        dialog.addEventListener("cancel", event => {
+            event.preventDefault();
+            closeMenu();
+        });
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) closeMenu();
+        });
+        dialog.addEventListener("close", () => {
+            spring.stop();
+            dialog.style.transform = "";
+            trigger.setAttribute("aria-expanded", "false");
+        });
+
+        const unsubscribe = subscribeReducedMotion(reduced => {
+            if (reduced) spring.finish();
+        });
+
+        const desktop = window.matchMedia("(min-width: 1280px)");
+        const closeOnDesktop = () => {
+            if (desktop.matches && dialog.open) {
+                dialog.close();
+                restoreFocus(trigger);
+            }
+        };
+        desktop.addEventListener("change", closeOnDesktop);
+
+        window.addEventListener("pagehide", event => {
+            if (event.persisted) return;
+            spring.dispose();
+            unsubscribe();
+            desktop.removeEventListener("change", closeOnDesktop);
+        });
+    }
+</script>

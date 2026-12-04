@@ -1,0 +1,32 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    description: string;
+    fit?: boolean;
+}
+
+const { title, description, fit = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="color-scheme" content="dark" />
+        <link rel="icon" href="/imgs/favicon/favicon.ico" sizes="any" />
+        <link rel="icon" href="/imgs/favicon/favicon.png" type="image/png" sizes="256x256" />
+        <link rel="apple-touch-icon" href="/imgs/favicon/favicon.png" />
+        <Font cssVariable="--font-manrope" preload />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <slot name="head" />
+    </head>
+    <body class:list={["bg-paper text-ink flex flex-col font-sans antialiased", fit ? "h-dvh" : "min-h-dvh"]}>
+        <slot />
+    </body>
+</html>

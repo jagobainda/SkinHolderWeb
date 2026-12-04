@@ -1,0 +1,57 @@
+---
+import { getEntry } from "astro:content";
+import RegistroDetailPage from "../../components/pages/RegistroDetailPage.astro";
+import { buildCompareOptions } from "../../components/sections/registros/mappers.ts";
+import { loadPageData } from "../../lib/api/page.ts";
+import { registroIdSchema } from "../../lib/api/queries.ts";
+import { getAttribution, getRegistroDetail, getRegistros } from "../../lib/api/server.ts";
+import { madridDateKey } from "../../lib/calendar.ts";
+import { copy } from "../../lib/copy.ts";
+import { parsePageFilters } from "../../lib/filters.ts";
+import { formatDateTime } from "../../lib/format.ts";
+
+const parsedRegistroId = registroIdSchema.safeParse(Astro.params.registroId);
+if (!parsedRegistroId.success) {
+    return Astro.rewrite("/404");
+}
+const registroId = parsedRegistroId.data;
+
+const { market, compareTo } = parsePageFilters(Astro.url.searchParams, ["market", "compareTo"]);
+
+const result = await loadPageData(Astro, async () => {
+    const detail = await getRegistroDetail(Astro, registroId, { market });
+    const candidates = await getRegistros(Astro, {
+        market: "all",
+        to: madridDateKey(new Date(detail.registro.date)),
+        page: 1,
+        pageSize: 100,
+    });
+    const compareOptions = buildCompareOptions(candidates.items, detail.registro);
+    const validCompareTo = compareOptions.some(option => option.value === String(compareTo))
+        ? Number(compareTo)
+        : undefined;
+    const attribution = await getAttribution(Astro, { registroId, compareTo: validCompareTo, market });
+    return { detail, attribution, compareOptions, compareCandidatesTotal: candidates.totalCount, validCompareTo };
+});
+if (!result.ok) return result.response;
+
+const pageEntry = await getEntry("pages", "registro");
+if (!pageEntry) throw new Error("Missing pages/registro entry");
+
+const registroLabel = `${copy.registros.detail.registroPrefix} #${result.data.detail.registro.registroId}`;
+const detail = `${registroLabel} · ${formatDateTime(result.data.detail.registro.date)}`;
+const title = `${registroLabel} — ${pageEntry.data.title}`;
+---
+
+<RegistroDetailPage
+    title={title}
+    detail={detail}
+    description={pageEntry.data.description}
+    username={Astro.locals.user?.username}
+    initialDetail={result.data.detail}
+    initialAttribution={result.data.attribution}
+    compareOptions={result.data.compareOptions}
+    compareCandidatesTotal={result.data.compareCandidatesTotal}
+    initialMarket={market}
+    initialCompareTo={result.data.validCompareTo}
+/>

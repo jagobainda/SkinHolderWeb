@@ -1,0 +1,47 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { copy } from "../../lib/copy.ts";
+import Breadcrumb from "../ui/Breadcrumb.astro";
+import NotFoundContent from "./NotFoundContent.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    username?: string;
+}
+
+const { title, description, username } = Astro.props;
+const authenticated = username !== undefined;
+const targetHref = authenticated ? "/" : "/login";
+const targetLabel = authenticated ? copy.common.notFound.backHome : copy.common.notFound.backLogin;
+---
+
+{authenticated ? (
+    <AppLayout
+        title={title}
+        description={description}
+        activeHref=""
+        username={username}
+        detail={copy.common.notFound.section}
+        fit
+    >
+        <div class="flex flex-1 items-center">
+            <NotFoundContent targetHref={targetHref} targetLabel={targetLabel} />
+        </div>
+    </AppLayout>
+) : (
+    <BaseLayout title={title} description={description}>
+        <a href="#main" class="skip-link">
+            {copy.common.skipToContent}
+        </a>
+        <header>
+            <div class="page-container py-2">
+                <Breadcrumb number="00" label={copy.common.notFound.section} />
+            </div>
+        </header>
+        <main id="main" tabindex="-1" class="page-container flex flex-1 items-center py-6">
+            <NotFoundContent targetHref={targetHref} targetLabel={targetLabel} />
+        </main>
+    </BaseLayout>
+)}

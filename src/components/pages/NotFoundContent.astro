@@ -1,0 +1,28 @@
+---
+import { copy } from "../../lib/copy.ts";
+import { ArrowLink } from "../ui/ArrowLink.tsx";
+
+interface Props {
+    targetHref: string;
+    targetLabel: string;
+}
+
+const { targetHref, targetLabel } = Astro.props;
+---
+
+<div class="layout-grid w-full items-center gap-y-8">
+    <p
+        aria-hidden="true"
+        class="tnum text-ink col-span-12 m-0 text-[clamp(5rem,14vw,10rem)] leading-[0.9] font-light tracking-[-0.04em] lg:col-span-5"
+    >
+        {copy.common.notFound.code}
+    </p>
+    <div class="neu-card col-span-12 lg:col-span-5 lg:col-start-7">
+        <p class="text-muted m-0 max-w-prose text-[16px] leading-relaxed">{copy.common.notFound.description}</p>
+        <div class="mt-6">
+            <ArrowLink href={targetHref} accent>
+                {targetLabel}
+            </ArrowLink>
+        </div>
+    </div>
+</div>

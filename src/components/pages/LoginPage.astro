@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { copy } from "../../lib/copy.ts";
+import { LoginForm } from "../sections/login/LoginForm.tsx";
+import { RequestAccess } from "../sections/login/RequestAccess.tsx";
+import Breadcrumb from "../ui/Breadcrumb.astro";
+import { Toast } from "../ui/Toast.tsx";
+
+export type LoginStatus = keyof typeof copy.auth.statuses;
+
+interface Props {
+    title: string;
+    description: string;
+    returnTo: string;
+    status?: LoginStatus;
+}
+
+const { title, description, returnTo, status } = Astro.props;
+const statusMessage = status ? copy.auth.statuses[status] : null;
+const statusVariant = status === "session_expired" ? "error" : status === "logged_out_local" ? "info" : "success";
+---
+
+<BaseLayout title={title} description={description}>
+    <a href="#main" class="skip-link">
+        {copy.common.skipToContent}
+    </a>
+
+    <main id="main" tabindex="-1" class="page-container flex flex-1 flex-col items-center justify-center py-6">
+        <div class="w-full max-w-md">
+            <div class="neu-card">
+                <Breadcrumb number="00" label={copy.auth.section} />
+                <hr class="my-5 h-0 border-0 border-t border-(--shadow-dark) shadow-[0_1px_0_var(--shadow-light)]" />
+                {statusMessage && (
+                    <div class="mb-6">
+                        <Toast message={statusMessage} variant={statusVariant} />
+                    </div>
+                )}
+                <LoginForm client:load returnTo={returnTo} />
+            </div>
+            <RequestAccess client:idle />
+        </div>
+    </main>
+</BaseLayout>

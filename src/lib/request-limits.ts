@@ -1,0 +1,1 @@
+export const MAX_REQUEST_BODY_BYTES = 16 * 1024;

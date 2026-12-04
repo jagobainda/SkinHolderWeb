@@ -1,0 +1,44 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import type { AttributionDto, MarketFilter, RegistroDetailDto } from "../../lib/api/types.ts";
+import type { SelectOption } from "../ui/index.ts";
+import { RegistroDetailSection } from "../sections/registros/RegistroDetailSection.tsx";
+
+interface Props {
+    title: string;
+    detail: string;
+    description: string;
+    username?: string;
+    initialDetail: RegistroDetailDto;
+    initialAttribution: AttributionDto;
+    compareOptions: readonly SelectOption[];
+    compareCandidatesTotal: number;
+    initialMarket: MarketFilter;
+    initialCompareTo?: number;
+}
+
+const {
+    title,
+    detail,
+    description,
+    username,
+    initialDetail,
+    initialAttribution,
+    compareOptions,
+    compareCandidatesTotal,
+    initialMarket,
+    initialCompareTo,
+} = Astro.props;
+---
+
+<AppLayout title={title} description={description} activeHref="/registros" username={username} detail={detail}>
+    <RegistroDetailSection
+        client:load
+        initialDetail={initialDetail}
+        initialAttribution={initialAttribution}
+        compareOptions={compareOptions}
+        compareCandidatesTotal={compareCandidatesTotal}
+        initialMarket={initialMarket}
+        initialCompareTo={initialCompareTo}
+    />
+</AppLayout>
