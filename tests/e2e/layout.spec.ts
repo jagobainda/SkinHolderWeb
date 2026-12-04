@@ -61,6 +61,22 @@ async function visitPublicPages(page: Page, check: (page: Page) => Promise<void>
 }
 
 test.describe("at 1440 px", () => {
+    test("shows the login breadcrumb inside the card above the form, after a separator", async ({ page }) => {
+        await page.goto("/login");
+        await expect(page.getByRole("banner")).toHaveCount(0);
+        const card = page.locator("main .neu-card");
+        const heading = card.locator("h1");
+        const separator = card.locator("hr");
+        await expect(heading).toHaveText("00 Acceso");
+        await expect(separator).toHaveCount(1);
+        const headingBox = (await heading.boundingBox())!;
+        const separatorBox = (await separator.boundingBox())!;
+        const usernameBox = (await card.getByRole("textbox", { name: /Usuario/ }).boundingBox())!;
+        expect(headingBox.y + headingBox.height).toBeLessThan(separatorBox.y);
+        expect(separatorBox.y + separatorBox.height).toBeLessThan(usernameBox.y);
+        await expect(page.getByText("Verificación de seguridad", { exact: true })).toHaveCount(0);
+    });
+
     test("fits the public pages without scroll", async ({ page }) => {
         await visitPublicPages(page, async current => {
             await expectNoScroll(current);
@@ -111,7 +127,7 @@ test.describe("at 1440 px", () => {
 
                 await expect(page.locator("h1")).toHaveCount(1);
                 await expect(breadcrumb.locator("h1")).toHaveText(section.nav);
-                await expect(breadcrumb).toHaveText(new RegExp(`^\\s*SkinHolder\\s*/\\s*${section.nav}\\s*$`));
+                expect((await breadcrumb.locator("h1").boundingBox())!.width).toBeLessThanOrEqual(1);
                 await expectNavigation(banner.getByRole("navigation"));
 
                 const logo = breadcrumb.locator('a[href="/"] img');
@@ -231,6 +247,8 @@ test.describe("at 390 px", () => {
         test("operates the navigation menu with the keyboard and restores the focus", async ({ page }) => {
             await page.goto("/movimientos");
             await expect(page.getByRole("banner").getByRole("navigation")).toBeHidden();
+            await expect(page.locator("h1")).toHaveText("03 Movimientos");
+            expect((await page.locator("h1").boundingBox())!.width).toBeGreaterThan(1);
             const trigger = page.getByRole("button", { name: "Menú", exact: true });
 
             await trigger.focus();
