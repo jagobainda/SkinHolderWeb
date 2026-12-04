@@ -40,7 +40,6 @@ GitHub Actions CI support them.
 | Writing or running unit, end-to-end or accessibility tests            | [.agents/testing.md](.agents/testing.md)             |
 | Changing documentation, agent instructions or recording a decision    | [.agents/documentation.md](.agents/documentation.md) |
 | Changing visual styles, UI primitives, motion or copy                 | [.agents/ui.md](.agents/ui.md)                       |
-| Deploying the app or configuring the reverse proxy or web service     | [.agents/deploy.md](.agents/deploy.md)               |
 
 ## Decisions
 

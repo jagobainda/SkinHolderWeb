@@ -10,7 +10,7 @@ password and deleting the account.
 Astro runs on the same VPS as SkinHolderAPI and calls it over loopback as a backend for the
 frontend (BFF). The browser sends application requests to Astro using the web session cookie.
 Astro keeps the API credentials in its server-side session and makes the upstream requests.
-[ADR 0001](decisions/0001-bff-with-server-side-session.md), [deployment guide](deploy.md)
+[ADR 0001](decisions/0001-bff-with-server-side-session.md)
 
 The contract lives in the SkinHolderAPI repository (sibling repo): its
 `docs/auth.md` (section "Web BFF (Astro 7)" and the HTTP reference) and

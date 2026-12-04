@@ -36,7 +36,3 @@ npm run build
 
 See the [development guide](.agents/development.md) for all commands and checks, and the
 [testing guide](.agents/testing.md) to run the end-to-end and accessibility suites against a local API.
-
-## Deployment
-
-See the [deployment guide](.agents/deploy.md) for the VPS setup, nginx, PM2, Turnstile and release checks.
