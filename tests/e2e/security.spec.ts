@@ -115,6 +115,6 @@ test.describe("signed in", () => {
 
         await page.goto("/");
         await expect(page).toHaveURL(/\/$/);
-        await expect(page.getByRole("heading", { level: 1, name: "01 Resumen" })).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1, name: "01 Resumen" })).toBeAttached();
     });
 });

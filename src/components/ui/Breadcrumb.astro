@@ -7,9 +7,10 @@ interface Props {
     label: string;
     href?: string;
     detail?: string;
+    inNav?: boolean;
 }
 
-const { number, label, href, detail } = Astro.props;
+const { number, label, href, detail, inNav = false } = Astro.props;
 const segmentClass = "flex min-w-0 items-center gap-2";
 const headingClass = "text-ink m-0 truncate text-[15px] font-semibold";
 ---
@@ -21,7 +22,7 @@ const headingClass = "text-ink m-0 truncate text-[15px] font-semibold";
             <span class="max-sm:sr-only">{copy.nav.brand}</span>
         </a>
     </li>
-    <li class:list={[segmentClass, detail && "shrink-0"]}>
+    <li class:list={[segmentClass, detail && "shrink-0", inNav && (detail ? "xl:hidden" : "xl:sr-only")]}>
         <span aria-hidden="true" class="text-muted">
             /
         </span>

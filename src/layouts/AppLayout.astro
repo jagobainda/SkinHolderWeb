@@ -32,7 +32,7 @@ const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
     <header>
         <div class="page-container flex items-center justify-between gap-2.5 py-2">
             {section ? (
-                <Breadcrumb number={section.number} label={section.label} href={section.href} detail={detail} />
+                <Breadcrumb number={section.number} label={section.label} href={section.href} detail={detail} inNav />
             ) : (
                 <Breadcrumb number="00" label={detail ?? title} />
             )}
@@ -47,7 +47,7 @@ const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
                                     href={item.href}
                                     aria-current={active ? "page" : undefined}
                                     class:list={[
-                                        "inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[13px] whitespace-nowrap no-underline transition-[box-shadow,color] duration-200 ease-out",
+                                        "inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[13px] whitespace-nowrap no-underline transition-[box-shadow,color] duration-200 ease-out",
                                         active
                                             ? "neu-inset-sm text-accent font-bold"
                                             : "text-ink hover:text-accent font-medium",
