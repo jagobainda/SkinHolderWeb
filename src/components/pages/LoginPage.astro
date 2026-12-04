@@ -25,15 +25,11 @@ const statusVariant = status === "session_expired" ? "error" : status === "logge
         {copy.common.skipToContent}
     </a>
 
-    <header>
-        <div class="page-container py-2">
-            <Breadcrumb number="00" label={copy.auth.section} />
-        </div>
-    </header>
-
     <main id="main" tabindex="-1" class="page-container flex flex-1 flex-col items-center justify-center py-6">
         <div class="w-full max-w-md">
             <div class="neu-card">
+                <Breadcrumb number="00" label={copy.auth.section} />
+                <hr class="my-5 h-0 border-0 border-t border-(--shadow-dark) shadow-[0_1px_0_var(--shadow-light)]" />
                 {statusMessage && (
                     <div class="mb-6">
                         <Toast message={statusMessage} variant={statusVariant} />

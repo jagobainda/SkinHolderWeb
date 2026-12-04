@@ -144,7 +144,6 @@ const auth = {
     passwordLabel: "Contraseña",
     submit: "Iniciar sesión",
     submitting: "Entrando…",
-    verificationLabel: "Verificación de seguridad",
     turnstileLoading: "Cargando verificación de seguridad…",
     turnstileUnavailable:
         "No se ha podido completar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",

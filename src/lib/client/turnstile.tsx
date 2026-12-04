@@ -144,7 +144,6 @@ export interface TurnstileFieldProps {
 export function TurnstileField({ containerRef, status }: TurnstileFieldProps) {
     return (
         <div className="flex flex-col gap-2">
-            <span className="eyebrow">{copy.auth.verificationLabel}</span>
             <div ref={containerRef} className="min-h-16" />
             {status === "loading" && (
                 <p role="status" className="m-0 text-[12px] text-muted">
