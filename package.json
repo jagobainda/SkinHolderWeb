@@ -20,13 +20,13 @@
         "test:e2e:screenshots": "playwright test --project=screenshots"
     },
     "dependencies": {
-        "@astrojs/node": "^11.1.14",
+        "@astrojs/node": "^11.1.15",
         "@astrojs/react": "^7.1.9",
         "@fontsource-variable/manrope": "^5.3.0",
         "@tailwindcss/vite": "^4.3.5",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "astro": "^7.4.13",
+        "astro": "^7.4.14",
         "d3-array": "^3.2.5",
         "d3-scale": "^4.0.3",
         "d3-shape": "^3.2.1",
@@ -37,7 +37,7 @@
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
         "@axe-core/playwright": "^4.14.1",
-        "@playwright/test": "^1.65.1",
+        "@playwright/test": "^1.65.2",
         "@types/d3-array": "^3.2.2",
         "@types/d3-scale": "^4.0.9",
         "@types/d3-shape": "^3.2.0",
