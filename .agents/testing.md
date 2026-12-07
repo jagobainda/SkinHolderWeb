@@ -15,7 +15,7 @@ the recorded API responses in `tests/fixtures/api/`. [ADR 0007](decisions/0007-t
 On Windows, run Vitest from a path with an uppercase drive letter such as `C:\...`. A lowercase
 drive letter such as `c:\...` can cause Vitest to fail with `failed to find the current suite`.
 
-The end-to-end suite drives the production build against a local SkinHolderAPI and MySQL. It does not
+The end-to-end suite drives the production build against a local SkinHolderAPI and PostgreSQL 18. It does not
 run in CI because it needs both services, the seeded database and outbound HTTPS to Cloudflare for
 the Turnstile test widget and Siteverify.
 
@@ -25,39 +25,52 @@ Use only disposable local data. The four test users exist only in `tests/e2e/fix
 their passwords in `tests/e2e/fixtures/users.ts` are not used anywhere else. Never point the suite at
 a shared or production database. Paths below assume the sibling `SkinHolderAPI` checkout.
 
-1. Start a dedicated MySQL 8.0 server bound to `127.0.0.1` on a free port such as `3317`, with its own
-   data directory initialized by `mysqld --initialize-insecure`.
-2. Load `../SkinHolderAPI/SkinHolderAPI/Utils/create_db_mysql.sql` as root. It drops and recreates
-   `SkinHolderDB` (v2 schema: `items(itemid, markethashname)`, `useritems` with `cantidad > 0` and
-   nullable `preciomediocompra`, `registros` with nullable `totalsteam`/`totalcsfloat`/`totalbuff`,
-   and `itemprecio` linked by `itemid` with snapshot quantity, cost and nullable market prices) and
-   `SkinHolderLog` (without `SkinHolderLog.users`), including auth and stats indexes.
-3. Load `tests/e2e/fixtures/seed.sql`. It seeds `SkinHolderDB` only: `web-demo` with 28 holdings
-   (including one without `preciomediocompra`) and 78 registros across `steam`, `csfloat` and `buff`
-   (with `NULL` prices/totals for absences, including Buff gaps for non-comparable attribution
-   checks), `web-empty` with none, and `web-pass` and `web-delete` for the account mutations.
-4. Create a local database user for the API with `SELECT, INSERT, UPDATE, DELETE` on `SkinHolderDB`
-   and `SELECT, INSERT, UPDATE, DELETE, EXECUTE` on `SkinHolderLog`.
-5. Start the API from its project directory with environment variables instead of user secrets:
+1. Start a dedicated PostgreSQL 18 cluster in a temporary data directory initialized with
+   `initdb -D <temp-dir> -U postgres --auth=trust --encoding=UTF8`, and start it bound to `127.0.0.1`
+   on a free port such as `5437` with `pg_ctl -D <temp-dir> -o "-h 127.0.0.1 -p 5437" start`.
+2. Create `skinholderdb` and `skinholderlog` with
+   `createdb -h 127.0.0.1 -p 5437 -U postgres --encoding=UTF8 --template=template0 <db>`, then apply
+   `../SkinHolderAPI/SkinHolderAPI/Utils/postgres/skinholderdb.sql` and
+   `../SkinHolderAPI/SkinHolderAPI/Utils/postgres/skinholderlog.sql` with
+   `psql -h 127.0.0.1 -p 5437 -U postgres -v ON_ERROR_STOP=1 --single-transaction -d <db> -f <script>`.
+   This creates `skinholderdb` (v2 schema: `items(itemid, markethashname)`, `useritems` with
+   `cantidad > 0` and nullable `preciomediocompra`, `registros` with nullable
+   `totalsteam`/`totalcsfloat`/`totalbuff`, and `itemprecio` linked by `itemid` with snapshot
+   quantity, cost and nullable market prices) and `skinholderlog` (without `skinholderlog.users`),
+   including auth and stats indexes.
+3. Load `tests/e2e/fixtures/seed.sql` into `skinholderdb` with `PGCLIENTENCODING=UTF8` and
+   `psql -h 127.0.0.1 -p 5437 -U postgres -v ON_ERROR_STOP=1 -d skinholderdb -f tests/e2e/fixtures/seed.sql`.
+   It seeds `skinholderdb` only: `web-demo` with 28 holdings (including one without
+   `preciomediocompra`) and 78 registros across `steam`, `csfloat` and `buff` (with `NULL`
+   prices/totals for absences, including Buff gaps for non-comparable attribution checks), `web-empty`
+   with none, and `web-pass` and `web-delete` for the account mutations.
+4. Create a non-superuser `LOGIN` role for the API (`NOSUPERUSER NOCREATEDB NOCREATEROLE`), set its
+   password interactively with `\password <local role>` or from an environment variable (never hardcode
+   it in files or commands), and grant `CONNECT` on `skinholderdb` and `skinholderlog`, plus `USAGE`
+   on schema `public` and `SELECT, INSERT, UPDATE, DELETE` on all tables in schema `public` in each
+   database (no `EXECUTE` or sequence privileges are needed).
+5. From the SkinHolderWeb repository root, set the environment variables below and run the API command.
 
-| Variable                               | Value                                                                                              |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `ASPNETCORE_ENVIRONMENT`               | `Development`, which accepts the Turnstile test hostname and action                                |
-| `ASPNETCORE_URLS`                      | `http://127.0.0.1:5071`                                                                            |
-| `ConnectionStrings__DefaultConnection` | `Server=127.0.0.1;Port=3317;User ID=<local user>;Password=<local password>;Database=SkinHolderDB;` |
-| `ConnectionStrings__LogConnection`     | The same connection string with `Database=SkinHolderLog;`                                          |
-| `Jwt__SigningKey`                      | A random Base64 key of at least 32 bytes generated for this machine                                |
-| `Turnstile__SecretKey`                 | `1x0000000000000000000000000000000AA`, the Cloudflare test secret that passes                      |
-| `Jwt__AccessTokenMinutes`              | `10`                                                                                               |
-| `RateLimiting__Login__PermitLimit`     | `100`, so the suite's logins from one loopback address stay under the limit                        |
-| `RateLimiting__Global__PermitLimit`    | `1000`, so the suite's page loads for one user stay under the per-user limit                       |
+| Variable                               | Value                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `ASPNETCORE_ENVIRONMENT`               | `Development`, which accepts the Turnstile test hostname and action                              |
+| `ASPNETCORE_URLS`                      | `http://127.0.0.1:5071`                                                                          |
+| `ConnectionStrings__DefaultConnection` | `Host=127.0.0.1;Port=5437;Database=skinholderdb;Username=<local user>;Password=<local password>` |
+| `ConnectionStrings__LogConnection`     | The same connection string with `Database=skinholderlog`                                         |
+| `Jwt__SigningKey`                      | A random Base64 key of at least 32 bytes generated for this machine                              |
+| `Turnstile__SecretKey`                 | `1x0000000000000000000000000000000AA`, the Cloudflare test secret that passes                    |
+| `Jwt__AccessTokenMinutes`              | `10`                                                                                             |
+| `RateLimiting__Login__PermitLimit`     | `100`, so the suite's logins from one loopback address stay under the limit                      |
+| `RateLimiting__Global__PermitLimit`    | `1000`, so the suite's page loads for one user stay under the per-user limit                     |
 
 ```powershell
 dotnet run --no-launch-profile --project ../SkinHolderAPI/SkinHolderAPI/SkinHolderAPI.csproj
 ```
 
-Repeat steps 2 and 3 before every run. The suite changes the `web-pass` password and restores it, and
-it deletes `web-delete`, so a second run against the same data fails.
+Before every run, drop and recreate `skinholderdb` and `skinholderlog`, repeat steps 2 and 3, and
+re-apply the database grants from step 4. The suite changes the `web-pass` password and restores it,
+and it deletes `web-delete`, so a second run against the same data fails. When finished, stop the
+cluster with `pg_ctl -D <temp-dir> stop -m fast` and delete its temporary directory.
 
 ## Running the suites
 

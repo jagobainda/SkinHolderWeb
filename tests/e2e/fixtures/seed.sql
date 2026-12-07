@@ -1,6 +1,4 @@
-USE SkinHolderDB;
-
-START TRANSACTION;
+BEGIN;
 
 INSERT INTO users (userid, username, passwordhash, createdat) VALUES
     (1, 'web-demo', 'AQAAAAIAA1tgAAAAENTB2RPMxSZcGAAA6aMFrW8ZhOzCyicK5gZDqCw7iAfWbJJnQZ9c6NxiY1VqjcBoag==', '2025-01-10 09:00:00'),
@@ -2347,5 +2345,10 @@ INSERT INTO itemprecio (registroid, itemid, cantidad, preciomediocompra, precios
     (81, 1, 2, 27.50, 51.34, 43.12, 45.19),
     (82, 19, 3, 0.39, 0.76, 0.77, 0.82),
     (83, 19, 3, 0.39, 0.83, 0.82, 0.86);
+
+SELECT setval(pg_get_serial_sequence('users', 'userid'), (SELECT MAX(userid) FROM users));
+SELECT setval(pg_get_serial_sequence('items', 'itemid'), (SELECT MAX(itemid) FROM items));
+SELECT setval(pg_get_serial_sequence('useritems', 'useritemid'), (SELECT MAX(useritemid) FROM useritems));
+SELECT setval(pg_get_serial_sequence('registros', 'registroid'), (SELECT MAX(registroid) FROM registros));
 
 COMMIT;
