@@ -1,234 +1,1054 @@
 {
-    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
-    "isApproximation": true,
+    "registro": {
+        "registroId": 78,
+        "date": "2026-11-30T20:45:00+01:00"
+    },
+    "isApproximation": false,
     "markets": {
         "steam": {
             "groups": {
                 "type": [
-                    { "group": "weaponSkin", "items": 13, "units": 118, "value": 9921.82 },
-                    { "group": "knife", "items": 2, "units": 5, "value": 8195.88 },
-                    { "group": "sticker", "items": 1, "units": 3, "value": 2244.72 },
-                    { "group": "gloves", "items": 2, "units": 5, "value": 1887.4 },
-                    { "group": "agent", "items": 1, "units": 15, "value": 312.9 },
-                    { "group": "capsule", "items": 2, "units": 9, "value": 173.52 },
-                    { "group": "musicKit", "items": 1, "units": 16, "value": 117.76 },
-                    { "group": "other", "items": 1, "units": 3, "value": 109.29 },
-                    { "group": "container", "items": 2, "units": 37, "value": 61.2 },
-                    { "group": "charm", "items": 1, "units": 11, "value": 55.11 },
-                    { "group": "patch", "items": 1, "units": 2, "value": 8.58 },
-                    { "group": "graffiti", "items": 1, "units": 9, "value": 1.35 }
+                    {
+                        "group": "weaponSkin",
+                        "items": 13,
+                        "units": 118,
+                        "value": 9921.82
+                    },
+                    {
+                        "group": "knife",
+                        "items": 2,
+                        "units": 5,
+                        "value": 8195.88
+                    },
+                    {
+                        "group": "sticker",
+                        "items": 1,
+                        "units": 3,
+                        "value": 2244.72
+                    },
+                    {
+                        "group": "gloves",
+                        "items": 2,
+                        "units": 5,
+                        "value": 1887.4
+                    },
+                    {
+                        "group": "agent",
+                        "items": 1,
+                        "units": 15,
+                        "value": 312.9
+                    },
+                    {
+                        "group": "capsule",
+                        "items": 2,
+                        "units": 9,
+                        "value": 173.52
+                    },
+                    {
+                        "group": "musicKit",
+                        "items": 1,
+                        "units": 16,
+                        "value": 117.76
+                    },
+                    {
+                        "group": "other",
+                        "items": 1,
+                        "units": 3,
+                        "value": 109.29
+                    },
+                    {
+                        "group": "container",
+                        "items": 2,
+                        "units": 37,
+                        "value": 61.2
+                    },
+                    {
+                        "group": "charm",
+                        "items": 1,
+                        "units": 11,
+                        "value": 55.11
+                    },
+                    {
+                        "group": "patch",
+                        "items": 1,
+                        "units": 2,
+                        "value": 8.58
+                    },
+                    {
+                        "group": "graffiti",
+                        "items": 1,
+                        "units": 9,
+                        "value": 1.35
+                    }
                 ],
                 "wear": [
-                    { "group": "FN", "items": 3, "units": 18, "value": 11103.14 },
-                    { "group": "MW", "items": 4, "units": 40, "value": 5096.98 },
-                    { "group": "none", "items": 11, "units": 105, "value": 3084.43 },
-                    { "group": "FT", "items": 4, "units": 25, "value": 1905.97 },
-                    { "group": "BS", "items": 3, "units": 27, "value": 1159.05 },
-                    { "group": "WW", "items": 3, "units": 18, "value": 739.96 }
+                    {
+                        "group": "FN",
+                        "items": 3,
+                        "units": 18,
+                        "value": 11103.14
+                    },
+                    {
+                        "group": "MW",
+                        "items": 4,
+                        "units": 40,
+                        "value": 5096.98
+                    },
+                    {
+                        "group": "none",
+                        "items": 11,
+                        "units": 105,
+                        "value": 3084.43
+                    },
+                    {
+                        "group": "FT",
+                        "items": 4,
+                        "units": 25,
+                        "value": 1905.97
+                    },
+                    {
+                        "group": "BS",
+                        "items": 3,
+                        "units": 27,
+                        "value": 1159.05
+                    },
+                    {
+                        "group": "WW",
+                        "items": 3,
+                        "units": 18,
+                        "value": 739.96
+                    }
                 ],
                 "statTrak": [
-                    { "group": "false", "items": 25, "units": 211, "value": 18079.4 },
-                    { "group": "true", "items": 3, "units": 22, "value": 5010.13 }
+                    {
+                        "group": "false",
+                        "items": 25,
+                        "units": 211,
+                        "value": 18079.4
+                    },
+                    {
+                        "group": "true",
+                        "items": 3,
+                        "units": 22,
+                        "value": 5010.13
+                    }
                 ],
                 "souvenir": [
-                    { "group": "false", "items": 26, "units": 207, "value": 23045.33 },
-                    { "group": "true", "items": 2, "units": 26, "value": 44.2 }
+                    {
+                        "group": "false",
+                        "items": 26,
+                        "units": 207,
+                        "value": 23045.33
+                    },
+                    {
+                        "group": "true",
+                        "items": 2,
+                        "units": 26,
+                        "value": 44.2
+                    }
                 ],
                 "weapon": [
-                    { "group": "Karambit", "items": 1, "units": 3, "value": 6837.6 },
-                    { "group": "none", "items": 13, "units": 110, "value": 4971.83 },
-                    { "group": "AK-47", "items": 2, "units": 23, "value": 4018.74 },
-                    { "group": "M4A1-S", "items": 1, "units": 4, "value": 4017.6 },
-                    { "group": "Bayonet", "items": 1, "units": 2, "value": 1358.28 },
-                    { "group": "M4A4", "items": 1, "units": 3, "value": 457.38 },
-                    { "group": "AWP", "items": 2, "units": 11, "value": 429.04 },
-                    { "group": "P250", "items": 1, "units": 11, "value": 247.94 },
-                    { "group": "Desert Eagle", "items": 1, "units": 4, "value": 232.56 },
-                    { "group": "Glock-18", "items": 1, "units": 17, "value": 150.45 },
-                    { "group": "MP9", "items": 1, "units": 18, "value": 150.3 },
-                    { "group": "USP-S", "items": 1, "units": 10, "value": 98.1 },
-                    { "group": "Five-SeveN", "items": 1, "units": 12, "value": 78.36 },
-                    { "group": "MAC-10", "items": 1, "units": 5, "value": 41.35 }
+                    {
+                        "group": "Karambit",
+                        "items": 1,
+                        "units": 3,
+                        "value": 6837.6
+                    },
+                    {
+                        "group": "none",
+                        "items": 13,
+                        "units": 110,
+                        "value": 4971.83
+                    },
+                    {
+                        "group": "AK-47",
+                        "items": 2,
+                        "units": 23,
+                        "value": 4018.74
+                    },
+                    {
+                        "group": "M4A1-S",
+                        "items": 1,
+                        "units": 4,
+                        "value": 4017.6
+                    },
+                    {
+                        "group": "Bayonet",
+                        "items": 1,
+                        "units": 2,
+                        "value": 1358.28
+                    },
+                    {
+                        "group": "M4A4",
+                        "items": 1,
+                        "units": 3,
+                        "value": 457.38
+                    },
+                    {
+                        "group": "AWP",
+                        "items": 2,
+                        "units": 11,
+                        "value": 429.04
+                    },
+                    {
+                        "group": "P250",
+                        "items": 1,
+                        "units": 11,
+                        "value": 247.94
+                    },
+                    {
+                        "group": "Desert Eagle",
+                        "items": 1,
+                        "units": 4,
+                        "value": 232.56
+                    },
+                    {
+                        "group": "Glock-18",
+                        "items": 1,
+                        "units": 17,
+                        "value": 150.45
+                    },
+                    {
+                        "group": "MP9",
+                        "items": 1,
+                        "units": 18,
+                        "value": 150.3
+                    },
+                    {
+                        "group": "USP-S",
+                        "items": 1,
+                        "units": 10,
+                        "value": 98.1
+                    },
+                    {
+                        "group": "Five-SeveN",
+                        "items": 1,
+                        "units": 12,
+                        "value": 78.36
+                    },
+                    {
+                        "group": "MAC-10",
+                        "items": 1,
+                        "units": 5,
+                        "value": 41.35
+                    }
                 ]
             },
             "concentration": {
                 "pareto": [
-                    { "items": 0, "cumulativePercent": 0 },
-                    { "items": 1, "cumulativePercent": 29.61342218745899115313304342 },
-                    { "items": 2, "cumulativePercent": 47.01351651592734888930177444 },
-                    { "items": 3, "cumulativePercent": 62.65047404602865454602150845 },
-                    { "items": 4, "cumulativePercent": 72.37228302178519874592510112 },
-                    { "items": 5, "cumulativePercent": 78.25494932118583617769612461 },
-                    { "items": 6, "cumulativePercent": 82.62316296607163506576357336 },
-                    { "items": 7, "cumulativePercent": 86.42921705205779416038351582 },
-                    { "items": 8, "cumulativePercent": 88.41011488757025370373498291 },
-                    { "items": 9, "cumulativePercent": 90.26827310906718326444929802 },
-                    { "items": 10, "cumulativePercent": 92.03634721018574219570515294 },
-                    { "items": 11, "cumulativePercent": 93.39150688645459652058746973 },
-                    { "items": 12, "cumulativePercent": 94.46532692523407795654567243 },
-                    { "items": 13, "cumulativePercent": 95.47253668654147572514468679 },
-                    { "items": 14, "cumulativePercent": 96.2209278404540932621842021 },
-                    { "items": 15, "cumulativePercent": 96.87252187463322120458926622 },
-                    { "items": 16, "cumulativePercent": 97.52346626371346666649342797 },
-                    { "items": 17, "cumulativePercent": 98.03348097600947269173517174 },
-                    { "items": 18, "cumulativePercent": 98.50681239505524798469262908 },
-                    { "items": 19, "cumulativePercent": 98.93168028972439023228277059 },
-                    { "items": 20, "cumulativePercent": 99.27105488938059804595416191 },
-                    { "items": 21, "cumulativePercent": 99.50973449871002138198568789 },
-                    { "items": 22, "cumulativePercent": 99.70116325451405896958491576 },
-                    { "items": 23, "cumulativePercent": 99.88024875343932942766699885 },
-                    { "items": 24, "cumulativePercent": 99.95387519797934388443593265 },
-                    { "items": 25, "cumulativePercent": 99.99103489763542176908754747 },
-                    { "items": 26, "cumulativePercent": 99.99688170352536409359566869 },
-                    { "items": 27, "cumulativePercent": 100 }
+                    {
+                        "items": 0,
+                        "cumulativePercent": 0
+                    },
+                    {
+                        "items": 1,
+                        "cumulativePercent": 29.613422187458994
+                    },
+                    {
+                        "items": 2,
+                        "cumulativePercent": 47.01351651592736
+                    },
+                    {
+                        "items": 3,
+                        "cumulativePercent": 62.65047404602866
+                    },
+                    {
+                        "items": 4,
+                        "cumulativePercent": 72.37228302178521
+                    },
+                    {
+                        "items": 5,
+                        "cumulativePercent": 78.25494932118585
+                    },
+                    {
+                        "items": 6,
+                        "cumulativePercent": 82.62316296607165
+                    },
+                    {
+                        "items": 7,
+                        "cumulativePercent": 86.4292170520578
+                    },
+                    {
+                        "items": 8,
+                        "cumulativePercent": 88.41011488757026
+                    },
+                    {
+                        "items": 9,
+                        "cumulativePercent": 90.26827310906718
+                    },
+                    {
+                        "items": 10,
+                        "cumulativePercent": 92.03634721018575
+                    },
+                    {
+                        "items": 11,
+                        "cumulativePercent": 93.39150688645461
+                    },
+                    {
+                        "items": 12,
+                        "cumulativePercent": 94.4653269252341
+                    },
+                    {
+                        "items": 13,
+                        "cumulativePercent": 95.4725366865415
+                    },
+                    {
+                        "items": 14,
+                        "cumulativePercent": 96.22092784045411
+                    },
+                    {
+                        "items": 15,
+                        "cumulativePercent": 96.87252187463325
+                    },
+                    {
+                        "items": 16,
+                        "cumulativePercent": 97.52346626371349
+                    },
+                    {
+                        "items": 17,
+                        "cumulativePercent": 98.03348097600949
+                    },
+                    {
+                        "items": 18,
+                        "cumulativePercent": 98.50681239505526
+                    },
+                    {
+                        "items": 19,
+                        "cumulativePercent": 98.9316802897244
+                    },
+                    {
+                        "items": 20,
+                        "cumulativePercent": 99.27105488938061
+                    },
+                    {
+                        "items": 21,
+                        "cumulativePercent": 99.50973449871003
+                    },
+                    {
+                        "items": 22,
+                        "cumulativePercent": 99.70116325451409
+                    },
+                    {
+                        "items": 23,
+                        "cumulativePercent": 99.88024875343933
+                    },
+                    {
+                        "items": 24,
+                        "cumulativePercent": 99.95387519797936
+                    },
+                    {
+                        "items": 25,
+                        "cumulativePercent": 99.99103489763543
+                    },
+                    {
+                        "items": 26,
+                        "cumulativePercent": 99.99688170352537
+                    },
+                    {
+                        "items": 27,
+                        "cumulativePercent": 100
+                    }
                 ],
-                "top1Percent": 29.61342218745899115313304342,
-                "top5Percent": 78.25494932118583617769612461,
-                "top10Percent": 92.03634721018574219570515294,
-                "hhi": 0.16037467490935871661124408
-            }
-        },
-        "gamerpay": {
-            "groups": {
-                "type": [
-                    { "group": "agent", "items": 1, "units": 15, "value": null },
-                    { "group": "capsule", "items": 2, "units": 9, "value": null },
-                    { "group": "charm", "items": 1, "units": 11, "value": null },
-                    { "group": "container", "items": 2, "units": 37, "value": null },
-                    { "group": "gloves", "items": 2, "units": 5, "value": null },
-                    { "group": "graffiti", "items": 1, "units": 9, "value": null },
-                    { "group": "knife", "items": 2, "units": 5, "value": null },
-                    { "group": "musicKit", "items": 1, "units": 16, "value": null },
-                    { "group": "other", "items": 1, "units": 3, "value": null },
-                    { "group": "patch", "items": 1, "units": 2, "value": null },
-                    { "group": "sticker", "items": 1, "units": 3, "value": null },
-                    { "group": "weaponSkin", "items": 13, "units": 118, "value": null }
-                ],
-                "wear": [
-                    { "group": "BS", "items": 3, "units": 27, "value": null },
-                    { "group": "FN", "items": 3, "units": 18, "value": null },
-                    { "group": "FT", "items": 4, "units": 25, "value": null },
-                    { "group": "MW", "items": 4, "units": 40, "value": null },
-                    { "group": "WW", "items": 3, "units": 18, "value": null },
-                    { "group": "none", "items": 11, "units": 105, "value": null }
-                ],
-                "statTrak": [
-                    { "group": "false", "items": 25, "units": 211, "value": null },
-                    { "group": "true", "items": 3, "units": 22, "value": null }
-                ],
-                "souvenir": [
-                    { "group": "false", "items": 26, "units": 207, "value": null },
-                    { "group": "true", "items": 2, "units": 26, "value": null }
-                ],
-                "weapon": [
-                    { "group": "AK-47", "items": 2, "units": 23, "value": null },
-                    { "group": "AWP", "items": 2, "units": 11, "value": null },
-                    { "group": "Bayonet", "items": 1, "units": 2, "value": null },
-                    { "group": "Desert Eagle", "items": 1, "units": 4, "value": null },
-                    { "group": "Five-SeveN", "items": 1, "units": 12, "value": null },
-                    { "group": "Glock-18", "items": 1, "units": 17, "value": null },
-                    { "group": "Karambit", "items": 1, "units": 3, "value": null },
-                    { "group": "M4A1-S", "items": 1, "units": 4, "value": null },
-                    { "group": "M4A4", "items": 1, "units": 3, "value": null },
-                    { "group": "MAC-10", "items": 1, "units": 5, "value": null },
-                    { "group": "MP9", "items": 1, "units": 18, "value": null },
-                    { "group": "P250", "items": 1, "units": 11, "value": null },
-                    { "group": "USP-S", "items": 1, "units": 10, "value": null },
-                    { "group": "none", "items": 13, "units": 110, "value": null }
-                ]
-            },
-            "concentration": {
-                "pareto": [],
-                "top1Percent": null,
-                "top5Percent": null,
-                "top10Percent": null,
-                "hhi": null
+                "top1Percent": 29.613422187458994,
+                "top5Percent": 78.25494932118585,
+                "top10Percent": 92.03634721018575,
+                "hhi": 0.1603746749093587
             }
         },
         "csfloat": {
             "groups": {
                 "type": [
-                    { "group": "weaponSkin", "items": 13, "units": 118, "value": 8083.54 },
-                    { "group": "knife", "items": 2, "units": 5, "value": 7635.73 },
-                    { "group": "sticker", "items": 1, "units": 3, "value": 2177.37 },
-                    { "group": "gloves", "items": 2, "units": 5, "value": 1865.9 },
-                    { "group": "agent", "items": 1, "units": 15, "value": 319.05 },
-                    { "group": "capsule", "items": 2, "units": 9, "value": 173.54 },
-                    { "group": "other", "items": 1, "units": 3, "value": 96.15 },
-                    { "group": "musicKit", "items": 1, "units": 16, "value": 95.36 },
-                    { "group": "container", "items": 2, "units": 37, "value": 56.58 },
-                    { "group": "charm", "items": 1, "units": 11, "value": 48.4 },
-                    { "group": "patch", "items": 1, "units": 2, "value": 7.12 },
-                    { "group": "graffiti", "items": 1, "units": 9, "value": 1.08 }
+                    {
+                        "group": "weaponSkin",
+                        "items": 13,
+                        "units": 118,
+                        "value": 8083.54
+                    },
+                    {
+                        "group": "knife",
+                        "items": 2,
+                        "units": 5,
+                        "value": 7635.73
+                    },
+                    {
+                        "group": "sticker",
+                        "items": 1,
+                        "units": 3,
+                        "value": 2177.37
+                    },
+                    {
+                        "group": "gloves",
+                        "items": 2,
+                        "units": 5,
+                        "value": 1865.9
+                    },
+                    {
+                        "group": "agent",
+                        "items": 1,
+                        "units": 15,
+                        "value": 319.05
+                    },
+                    {
+                        "group": "capsule",
+                        "items": 2,
+                        "units": 9,
+                        "value": 173.54
+                    },
+                    {
+                        "group": "other",
+                        "items": 1,
+                        "units": 3,
+                        "value": 96.15
+                    },
+                    {
+                        "group": "musicKit",
+                        "items": 1,
+                        "units": 16,
+                        "value": 95.36
+                    },
+                    {
+                        "group": "container",
+                        "items": 2,
+                        "units": 37,
+                        "value": 56.58
+                    },
+                    {
+                        "group": "charm",
+                        "items": 1,
+                        "units": 11,
+                        "value": 48.4
+                    },
+                    {
+                        "group": "patch",
+                        "items": 1,
+                        "units": 2,
+                        "value": 7.12
+                    },
+                    {
+                        "group": "graffiti",
+                        "items": 1,
+                        "units": 9,
+                        "value": 1.08
+                    }
                 ],
                 "wear": [
-                    { "group": "FN", "items": 3, "units": 18, "value": 10009.42 },
-                    { "group": "MW", "items": 4, "units": 40, "value": 3953.08 },
-                    { "group": "none", "items": 11, "units": 105, "value": 2974.65 },
-                    { "group": "FT", "items": 4, "units": 25, "value": 1741.98 },
-                    { "group": "BS", "items": 3, "units": 27, "value": 1220.31 },
-                    { "group": "WW", "items": 3, "units": 18, "value": 660.38 }
+                    {
+                        "group": "FN",
+                        "items": 3,
+                        "units": 18,
+                        "value": 10009.42
+                    },
+                    {
+                        "group": "MW",
+                        "items": 4,
+                        "units": 40,
+                        "value": 3953.08
+                    },
+                    {
+                        "group": "none",
+                        "items": 11,
+                        "units": 105,
+                        "value": 2974.65
+                    },
+                    {
+                        "group": "FT",
+                        "items": 4,
+                        "units": 25,
+                        "value": 1741.98
+                    },
+                    {
+                        "group": "BS",
+                        "items": 3,
+                        "units": 27,
+                        "value": 1220.31
+                    },
+                    {
+                        "group": "WW",
+                        "items": 3,
+                        "units": 18,
+                        "value": 660.38
+                    }
                 ],
                 "statTrak": [
-                    { "group": "false", "items": 25, "units": 211, "value": 16318.54 },
-                    { "group": "true", "items": 3, "units": 22, "value": 4241.28 }
+                    {
+                        "group": "false",
+                        "items": 25,
+                        "units": 211,
+                        "value": 16318.54
+                    },
+                    {
+                        "group": "true",
+                        "items": 3,
+                        "units": 22,
+                        "value": 4241.28
+                    }
                 ],
                 "souvenir": [
-                    { "group": "false", "items": 26, "units": 207, "value": 20413.39 },
-                    { "group": "true", "items": 2, "units": 26, "value": 146.43 }
+                    {
+                        "group": "false",
+                        "items": 26,
+                        "units": 207,
+                        "value": 20413.39
+                    },
+                    {
+                        "group": "true",
+                        "items": 2,
+                        "units": 26,
+                        "value": 146.43
+                    }
                 ],
                 "weapon": [
-                    { "group": "Karambit", "items": 1, "units": 3, "value": 6358.95 },
-                    { "group": "none", "items": 13, "units": 110, "value": 4840.55 },
-                    { "group": "M4A1-S", "items": 1, "units": 4, "value": 3414.96 },
-                    { "group": "AK-47", "items": 2, "units": 23, "value": 3263.2 },
-                    { "group": "Bayonet", "items": 1, "units": 2, "value": 1276.78 },
-                    { "group": "AWP", "items": 2, "units": 11, "value": 484.19 },
-                    { "group": "P250", "items": 1, "units": 11, "value": 235.51 },
-                    { "group": "Desert Eagle", "items": 1, "units": 4, "value": 209.28 },
-                    { "group": "MP9", "items": 1, "units": 18, "value": 141.12 },
-                    { "group": "Glock-18", "items": 1, "units": 17, "value": 135.32 },
-                    { "group": "USP-S", "items": 1, "units": 10, "value": 86.3 },
-                    { "group": "Five-SeveN", "items": 1, "units": 12, "value": 73.56 },
-                    { "group": "MAC-10", "items": 1, "units": 5, "value": 40.1 },
-                    { "group": "M4A4", "items": 1, "units": 3, "value": null }
+                    {
+                        "group": "Karambit",
+                        "items": 1,
+                        "units": 3,
+                        "value": 6358.95
+                    },
+                    {
+                        "group": "none",
+                        "items": 13,
+                        "units": 110,
+                        "value": 4840.55
+                    },
+                    {
+                        "group": "M4A1-S",
+                        "items": 1,
+                        "units": 4,
+                        "value": 3414.96
+                    },
+                    {
+                        "group": "AK-47",
+                        "items": 2,
+                        "units": 23,
+                        "value": 3263.2
+                    },
+                    {
+                        "group": "Bayonet",
+                        "items": 1,
+                        "units": 2,
+                        "value": 1276.78
+                    },
+                    {
+                        "group": "AWP",
+                        "items": 2,
+                        "units": 11,
+                        "value": 484.19
+                    },
+                    {
+                        "group": "P250",
+                        "items": 1,
+                        "units": 11,
+                        "value": 235.51
+                    },
+                    {
+                        "group": "Desert Eagle",
+                        "items": 1,
+                        "units": 4,
+                        "value": 209.28
+                    },
+                    {
+                        "group": "MP9",
+                        "items": 1,
+                        "units": 18,
+                        "value": 141.12
+                    },
+                    {
+                        "group": "Glock-18",
+                        "items": 1,
+                        "units": 17,
+                        "value": 135.32
+                    },
+                    {
+                        "group": "USP-S",
+                        "items": 1,
+                        "units": 10,
+                        "value": 86.3
+                    },
+                    {
+                        "group": "Five-SeveN",
+                        "items": 1,
+                        "units": 12,
+                        "value": 73.56
+                    },
+                    {
+                        "group": "MAC-10",
+                        "items": 1,
+                        "units": 5,
+                        "value": 40.1
+                    },
+                    {
+                        "group": "M4A4",
+                        "items": 1,
+                        "units": 3,
+                        "value": null
+                    }
                 ]
             },
             "concentration": {
                 "pareto": [
-                    { "items": 0, "cumulativePercent": 0 },
-                    { "items": 1, "cumulativePercent": 30.92901591550898791915493424 },
-                    { "items": 2, "cumulativePercent": 47.53888895914458395063770014 },
-                    { "items": 3, "cumulativePercent": 61.76274889566153789284147429 },
-                    { "items": 4, "cumulativePercent": 72.35316262496461544896793844 },
-                    { "items": 5, "cumulativePercent": 78.56323644856812948751496852 },
-                    { "items": 6, "cumulativePercent": 83.32174114364814477947764134 },
-                    { "items": 7, "cumulativePercent": 87.63870500811777535017329918 },
-                    { "items": 8, "cumulativePercent": 89.47500513136788162542279067 },
-                    { "items": 9, "cumulativePercent": 91.12287948046237758890885231 },
-                    { "items": 10, "cumulativePercent": 92.67469267727052085086348032 },
-                    { "items": 11, "cumulativePercent": 93.82017935954692210340362902 },
-                    { "items": 12, "cumulativePercent": 94.83808710387542303385924585 },
-                    { "items": 13, "cumulativePercent": 95.67856138818335958194186525 },
-                    { "items": 14, "cumulativePercent": 96.36494872036817442954267109 },
-                    { "items": 15, "cumulativePercent": 97.02312568884357936985829642 },
-                    { "items": 16, "cumulativePercent": 97.54185591118988395812803809 },
-                    { "items": 17, "cumulativePercent": 98.00951564751053267976081503 },
-                    { "items": 18, "cumulativePercent": 98.47333293773972729333233462 },
-                    { "items": 19, "cumulativePercent": 98.89308369431249884483424466 },
-                    { "items": 20, "cumulativePercent": 99.2508689278408079448166375 },
-                    { "items": 21, "cumulativePercent": 99.48627954914002165388607488 },
-                    { "items": 22, "cumulativePercent": 99.68132016719990739218534014 },
-                    { "items": 23, "cumulativePercent": 99.87480435139996361835852649 },
-                    { "items": 24, "cumulativePercent": 99.95651712904101300497767004 },
-                    { "items": 25, "cumulativePercent": 99.99114778242221964978292612 },
-                    { "items": 26, "cumulativePercent": 99.99640074669914425320844249 },
-                    { "items": 27, "cumulativePercent": 100 }
+                    {
+                        "items": 0,
+                        "cumulativePercent": 0
+                    },
+                    {
+                        "items": 1,
+                        "cumulativePercent": 30.92901591550899
+                    },
+                    {
+                        "items": 2,
+                        "cumulativePercent": 47.53888895914458
+                    },
+                    {
+                        "items": 3,
+                        "cumulativePercent": 61.76274889566153
+                    },
+                    {
+                        "items": 4,
+                        "cumulativePercent": 72.35316262496461
+                    },
+                    {
+                        "items": 5,
+                        "cumulativePercent": 78.56323644856813
+                    },
+                    {
+                        "items": 6,
+                        "cumulativePercent": 83.32174114364814
+                    },
+                    {
+                        "items": 7,
+                        "cumulativePercent": 87.63870500811778
+                    },
+                    {
+                        "items": 8,
+                        "cumulativePercent": 89.4750051313679
+                    },
+                    {
+                        "items": 9,
+                        "cumulativePercent": 91.12287948046239
+                    },
+                    {
+                        "items": 10,
+                        "cumulativePercent": 92.67469267727051
+                    },
+                    {
+                        "items": 11,
+                        "cumulativePercent": 93.82017935954691
+                    },
+                    {
+                        "items": 12,
+                        "cumulativePercent": 94.83808710387541
+                    },
+                    {
+                        "items": 13,
+                        "cumulativePercent": 95.67856138818335
+                    },
+                    {
+                        "items": 14,
+                        "cumulativePercent": 96.36494872036815
+                    },
+                    {
+                        "items": 15,
+                        "cumulativePercent": 97.02312568884356
+                    },
+                    {
+                        "items": 16,
+                        "cumulativePercent": 97.54185591118987
+                    },
+                    {
+                        "items": 17,
+                        "cumulativePercent": 98.00951564751053
+                    },
+                    {
+                        "items": 18,
+                        "cumulativePercent": 98.47333293773973
+                    },
+                    {
+                        "items": 19,
+                        "cumulativePercent": 98.8930836943125
+                    },
+                    {
+                        "items": 20,
+                        "cumulativePercent": 99.25086892784081
+                    },
+                    {
+                        "items": 21,
+                        "cumulativePercent": 99.48627954914002
+                    },
+                    {
+                        "items": 22,
+                        "cumulativePercent": 99.6813201671999
+                    },
+                    {
+                        "items": 23,
+                        "cumulativePercent": 99.87480435139996
+                    },
+                    {
+                        "items": 24,
+                        "cumulativePercent": 99.956517129041
+                    },
+                    {
+                        "items": 25,
+                        "cumulativePercent": 99.9911477824222
+                    },
+                    {
+                        "items": 26,
+                        "cumulativePercent": 99.99640074669914
+                    },
+                    {
+                        "items": 27,
+                        "cumulativePercent": 100
+                    }
                 ],
-                "top1Percent": 30.92901591550898791915493424,
-                "top5Percent": 78.56323644856812948751496852,
-                "top10Percent": 92.67469267727052085086348032,
-                "hhi": 0.1640412059017610680221881068
+                "top1Percent": 30.92901591550899,
+                "top5Percent": 78.56323644856813,
+                "top10Percent": 92.67469267727051,
+                "hhi": 0.16404120590176108
+            }
+        },
+        "buff": {
+            "groups": {
+                "type": [
+                    {
+                        "group": "weaponSkin",
+                        "items": 13,
+                        "units": 118,
+                        "value": 8560.36
+                    },
+                    {
+                        "group": "knife",
+                        "items": 2,
+                        "units": 5,
+                        "value": 8086.25
+                    },
+                    {
+                        "group": "sticker",
+                        "items": 1,
+                        "units": 3,
+                        "value": 2305.83
+                    },
+                    {
+                        "group": "gloves",
+                        "items": 2,
+                        "units": 5,
+                        "value": 1975.98
+                    },
+                    {
+                        "group": "agent",
+                        "items": 1,
+                        "units": 15,
+                        "value": 337.8
+                    },
+                    {
+                        "group": "capsule",
+                        "items": 2,
+                        "units": 9,
+                        "value": 183.74
+                    },
+                    {
+                        "group": "other",
+                        "items": 1,
+                        "units": 3,
+                        "value": 101.82
+                    },
+                    {
+                        "group": "musicKit",
+                        "items": 1,
+                        "units": 16,
+                        "value": 100.96
+                    },
+                    {
+                        "group": "container",
+                        "items": 2,
+                        "units": 37,
+                        "value": 59.96
+                    },
+                    {
+                        "group": "charm",
+                        "items": 1,
+                        "units": 11,
+                        "value": 51.26
+                    },
+                    {
+                        "group": "graffiti",
+                        "items": 1,
+                        "units": 9,
+                        "value": 1.17
+                    },
+                    {
+                        "group": "patch",
+                        "items": 1,
+                        "units": 2,
+                        "value": null
+                    }
+                ],
+                "wear": [
+                    {
+                        "group": "FN",
+                        "items": 3,
+                        "units": 18,
+                        "value": 10599.94
+                    },
+                    {
+                        "group": "MW",
+                        "items": 4,
+                        "units": 40,
+                        "value": 4186.22
+                    },
+                    {
+                        "group": "none",
+                        "items": 11,
+                        "units": 105,
+                        "value": 3142.54
+                    },
+                    {
+                        "group": "FT",
+                        "items": 4,
+                        "units": 25,
+                        "value": 1844.77
+                    },
+                    {
+                        "group": "BS",
+                        "items": 3,
+                        "units": 27,
+                        "value": 1292.32
+                    },
+                    {
+                        "group": "WW",
+                        "items": 3,
+                        "units": 18,
+                        "value": 699.34
+                    }
+                ],
+                "statTrak": [
+                    {
+                        "group": "false",
+                        "items": 25,
+                        "units": 211,
+                        "value": 17273.66
+                    },
+                    {
+                        "group": "true",
+                        "items": 3,
+                        "units": 22,
+                        "value": 4491.47
+                    }
+                ],
+                "souvenir": [
+                    {
+                        "group": "false",
+                        "items": 26,
+                        "units": 207,
+                        "value": 21610.02
+                    },
+                    {
+                        "group": "true",
+                        "items": 2,
+                        "units": 26,
+                        "value": 155.11
+                    }
+                ],
+                "weapon": [
+                    {
+                        "group": "Karambit",
+                        "items": 1,
+                        "units": 3,
+                        "value": 6734.13
+                    },
+                    {
+                        "group": "none",
+                        "items": 13,
+                        "units": 110,
+                        "value": 5118.52
+                    },
+                    {
+                        "group": "M4A1-S",
+                        "items": 1,
+                        "units": 4,
+                        "value": 3616.44
+                    },
+                    {
+                        "group": "AK-47",
+                        "items": 2,
+                        "units": 23,
+                        "value": 3455.7
+                    },
+                    {
+                        "group": "Bayonet",
+                        "items": 1,
+                        "units": 2,
+                        "value": 1352.12
+                    },
+                    {
+                        "group": "AWP",
+                        "items": 2,
+                        "units": 11,
+                        "value": 512.77
+                    },
+                    {
+                        "group": "P250",
+                        "items": 1,
+                        "units": 11,
+                        "value": 249.37
+                    },
+                    {
+                        "group": "Desert Eagle",
+                        "items": 1,
+                        "units": 4,
+                        "value": 221.64
+                    },
+                    {
+                        "group": "MP9",
+                        "items": 1,
+                        "units": 18,
+                        "value": 149.4
+                    },
+                    {
+                        "group": "Glock-18",
+                        "items": 1,
+                        "units": 17,
+                        "value": 143.31
+                    },
+                    {
+                        "group": "USP-S",
+                        "items": 1,
+                        "units": 10,
+                        "value": 91.4
+                    },
+                    {
+                        "group": "Five-SeveN",
+                        "items": 1,
+                        "units": 12,
+                        "value": 77.88
+                    },
+                    {
+                        "group": "MAC-10",
+                        "items": 1,
+                        "units": 5,
+                        "value": 42.45
+                    },
+                    {
+                        "group": "M4A4",
+                        "items": 1,
+                        "units": 3,
+                        "value": null
+                    }
+                ]
+            },
+            "concentration": {
+                "pareto": [
+                    {
+                        "items": 0,
+                        "cumulativePercent": 0
+                    },
+                    {
+                        "items": 1,
+                        "cumulativePercent": 30.93999438551481
+                    },
+                    {
+                        "items": 2,
+                        "cumulativePercent": 47.555746278565756
+                    },
+                    {
+                        "items": 3,
+                        "cumulativePercent": 61.78446901075252
+                    },
+                    {
+                        "items": 4,
+                        "cumulativePercent": 72.37861662209231
+                    },
+                    {
+                        "items": 5,
+                        "cumulativePercent": 78.59093880900319
+                    },
+                    {
+                        "items": 6,
+                        "cumulativePercent": 83.3511217254388
+                    },
+                    {
+                        "items": 7,
+                        "cumulativePercent": 87.66958892503742
+                    },
+                    {
+                        "items": 8,
+                        "cumulativePercent": 89.50656393965943
+                    },
+                    {
+                        "items": 9,
+                        "cumulativePercent": 91.15507235656298
+                    },
+                    {
+                        "items": 10,
+                        "cumulativePercent": 92.70709616712601
+                    },
+                    {
+                        "items": 11,
+                        "cumulativePercent": 93.85282789489425
+                    },
+                    {
+                        "items": 12,
+                        "cumulativePercent": 94.87115399724235
+                    },
+                    {
+                        "items": 13,
+                        "cumulativePercent": 95.71176464372137
+                    },
+                    {
+                        "items": 14,
+                        "cumulativePercent": 96.39818370025813
+                    },
+                    {
+                        "items": 15,
+                        "cumulativePercent": 97.05662222095616
+                    },
+                    {
+                        "items": 16,
+                        "cumulativePercent": 97.57557156791619
+                    },
+                    {
+                        "items": 17,
+                        "cumulativePercent": 98.04338407351574
+                    },
+                    {
+                        "items": 18,
+                        "cumulativePercent": 98.50724530476039
+                    },
+                    {
+                        "items": 19,
+                        "cumulativePercent": 98.9271830675948
+                    },
+                    {
+                        "items": 20,
+                        "cumulativePercent": 99.28500312196617
+                    },
+                    {
+                        "items": 21,
+                        "cumulativePercent": 99.5205174515383
+                    },
+                    {
+                        "items": 22,
+                        "cumulativePercent": 99.71555419149803
+                    },
+                    {
+                        "items": 23,
+                        "cumulativePercent": 99.90925852498927
+                    },
+                    {
+                        "items": 24,
+                        "cumulativePercent": 99.99104071512551
+                    },
+                    {
+                        "items": 25,
+                        "cumulativePercent": 99.99641628605018
+                    },
+                    {
+                        "items": 26,
+                        "cumulativePercent": 100
+                    }
+                ],
+                "top1Percent": 30.93999438551481,
+                "top5Percent": 78.59093880900319,
+                "top10Percent": 92.70709616712601,
+                "hhi": 0.1641567752962764
             }
         }
     }

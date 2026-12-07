@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
-import type { ItemHistoryDto, ItemSnapshotDto, Market, MarketFilter } from "../../../lib/api/types.ts";
+import type { ItemHistoryDto, ItemSnapshotDto, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
@@ -48,12 +48,6 @@ type ItemHistoryFilterQuery = {
 
 const INITIAL_HISTORY_ROWS = 12;
 
-function getHistoryNullReason(market: Market): string {
-    return market === "gamerpay"
-        ? copy.items.nullReasons.gamerpayNoPrice
-        : copy.items.nullReasons.noPriceInLastRegistro;
-}
-
 export function ItemDetailSection({
     initialData,
     holdingContext,
@@ -83,8 +77,8 @@ export function ItemDetailSection({
         [data.history, visibleMarkets],
     );
     const valueSeries = useMemo(
-        () => buildItemValueSeries(data.history, visibleMarkets),
-        [data.history, visibleMarkets],
+        () => buildItemValueSeries(data.history, visibleMarkets, data.isApproximation),
+        [data.history, visibleMarkets, data.isApproximation],
     );
     const priceReferenceLines = useMemo(
         () => buildItemPriceReferenceLines(holdingContext, query.market),
@@ -195,13 +189,7 @@ export function ItemDetailSection({
                     <Value
                         value={row.breakEven}
                         format="money"
-                        nullReason={
-                            row.market === "gamerpay"
-                                ? copy.items.nullReasons.gamerpayClosed
-                                : holdingContext === null
-                                  ? missingHoldingReason
-                                  : copy.items.nullReasons.noBreakEven
-                        }
+                        nullReason={holdingContext === null ? missingHoldingReason : copy.items.nullReasons.noBreakEven}
                     />
                 ),
             },
@@ -242,13 +230,13 @@ export function ItemDetailSection({
                     <Value
                         value={row.markets[market]?.price ?? null}
                         format="money"
-                        nullReason={getHistoryNullReason(market)}
+                        nullReason={copy.items.nullReasons.noPriceInLastRegistro}
                     />
                 ),
             });
             cols.push({
                 key: `${market}-value`,
-                header: copy.items.detail.colEstimatedValue(marketName),
+                header: copy.items.detail.colValue(marketName),
                 numeric: true,
                 sortable: true,
                 sortValue: row => row.markets[market]?.value ?? null,
@@ -256,7 +244,7 @@ export function ItemDetailSection({
                     <Value
                         value={row.markets[market]?.value ?? null}
                         format="money"
-                        nullReason={getHistoryNullReason(market)}
+                        nullReason={copy.items.nullReasons.noPriceInLastRegistro}
                     />
                 ),
             });
@@ -327,7 +315,11 @@ export function ItemDetailSection({
                                         <Value
                                             value={holdingContext?.averagePurchasePrice ?? null}
                                             format="money"
-                                            nullReason={missingHoldingReason}
+                                            nullReason={
+                                                holdingContext === null
+                                                    ? missingHoldingReason
+                                                    : copy.items.nullReasons.noPurchaseCost
+                                            }
                                         />
                                     }
                                 />
@@ -339,7 +331,11 @@ export function ItemDetailSection({
                                         <Value
                                             value={holdingContext?.invested ?? null}
                                             format="money"
-                                            nullReason={missingHoldingReason}
+                                            nullReason={
+                                                holdingContext === null
+                                                    ? missingHoldingReason
+                                                    : copy.items.nullReasons.noPurchaseCost
+                                            }
                                         />
                                     }
                                 />
@@ -388,16 +384,7 @@ export function ItemDetailSection({
                             </section>
 
                             <section className="neu-card mb-10">
-                                <SectionHeader
-                                    number="03"
-                                    title={copy.items.detail.sectionValueChart}
-                                    meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} showText />}
-                                />
-                                {data.quantity === 0 && (
-                                    <p className="neu-note mb-4 text-[13px] text-muted">
-                                        {copy.items.detail.soldValueNote}
-                                    </p>
-                                )}
+                                <SectionHeader number="03" title={copy.items.detail.sectionValueChart} />
                                 <LineChart
                                     title={copy.items.detail.valueChartTitle}
                                     description={copy.items.detail.valueChartDescription}
@@ -412,11 +399,7 @@ export function ItemDetailSection({
                             </section>
 
                             <section className="neu-card">
-                                <SectionHeader
-                                    number="04"
-                                    title={copy.items.detail.sectionHistoryTable}
-                                    meta={<ApproxIndicator reason={copy.items.detail.valueChartDescription} />}
-                                />
+                                <SectionHeader number="04" title={copy.items.detail.sectionHistoryTable} />
                                 <DataTable
                                     key={query.market}
                                     columns={historyColumns}

@@ -24,7 +24,7 @@ import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { getOrderedMarkets } from "../../../lib/markets.ts";
-import { missingPriceReason, resolveDetailMarket } from "../shared/market.ts";
+import { resolveDetailMarket } from "../shared/market.ts";
 import { MarketPicker, NoRegistrosState, RegistroRef, RequestState } from "../shared/SharedBlocks.tsx";
 import {
     buildConcentrationRows,
@@ -49,7 +49,6 @@ export interface CompositionSectionProps {
 }
 
 const text = copy.composition;
-const approxShort = copy.common.approxShort;
 
 const METRIC_OPTIONS = (["value", "units", "items"] as const).map(metric => ({
     value: metric,
@@ -64,7 +63,7 @@ const concentrationColumns: DataTableColumn<ConcentrationRow>[] = [
     },
     ...(["top1", "top5", "top10"] as const).map<DataTableColumn<ConcentrationRow>>(key => ({
         key,
-        header: `${text.concentration.columns[key]} ${approxShort}`,
+        header: text.concentration.columns[key],
         numeric: true,
         render: row => (
             <Value value={row[`${key}Percent`]} format="points" nullReason={text.concentration.noValuedHoldings} />
@@ -72,7 +71,7 @@ const concentrationColumns: DataTableColumn<ConcentrationRow>[] = [
     })),
     {
         key: "hhi",
-        header: `${text.concentration.columns.hhi} ${approxShort}`,
+        header: text.concentration.columns.hhi,
         numeric: true,
         emphasis: true,
         render: row => <Value value={row.hhi} format="hhi" nullReason={text.concentration.noValuedHoldings} />,
@@ -91,7 +90,7 @@ const concentrationColumns: DataTableColumn<ConcentrationRow>[] = [
     },
 ];
 
-function groupColumns(dimension: GroupDimension, market: Market): DataTableColumn<CompositionGroupDto>[] {
+function groupColumns(dimension: GroupDimension): DataTableColumn<CompositionGroupDto>[] {
     return [
         {
             key: "group",
@@ -112,16 +111,10 @@ function groupColumns(dimension: GroupDimension, market: Market): DataTableColum
         },
         {
             key: "value",
-            header: `${text.groups.columns.value} ${approxShort}`,
+            header: text.groups.columns.value,
             numeric: true,
             emphasis: true,
-            render: row => (
-                <Value
-                    value={row.value}
-                    format="money"
-                    nullReason={market === "gamerpay" ? missingPriceReason(market) : text.groups.noValue}
-                />
-            ),
+            render: row => <Value value={row.value} format="money" nullReason={text.groups.noValue} />,
         },
     ];
 }
@@ -161,7 +154,7 @@ function GroupDistribution({
                 <div className="col-span-12 lg:col-span-5">
                     <DataTable
                         caption={text.groups.tableCaption(info.noun)}
-                        columns={groupColumns(dimension, market)}
+                        columns={groupColumns(dimension)}
                         rows={rows}
                         rowKey={row => row.group}
                     />

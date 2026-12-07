@@ -1,318 +1,942 @@
 {
     "points": [
         {
-            "registro": { "registroId": 1, "date": "2025-01-10T11:00:00+01:00" },
-            "values": { "steam": 13901.85, "gamerpay": 10753.97, "csfloat": 12912.86 }
-        },
-        {
-            "registro": { "registroId": 2, "date": "2025-01-10T19:30:00+01:00" },
-            "values": { "steam": 13686.6, "gamerpay": 10598.5, "csfloat": 12721.72 }
-        },
-        {
-            "registro": { "registroId": 3, "date": "2025-01-11T10:00:00+01:00" },
-            "values": { "steam": 14219.77, "gamerpay": 10989.19, "csfloat": 13104.42 }
-        },
-        {
-            "registro": { "registroId": 4, "date": "2025-02-08T08:28:00+01:00" },
-            "values": { "steam": 14432.65, "gamerpay": 11166.35, "csfloat": 13135.66 }
-        },
-        {
-            "registro": { "registroId": 5, "date": "2025-02-15T15:02:00+01:00" },
-            "values": { "steam": 14411.83, "gamerpay": 11063.8, "csfloat": 13370.62 }
-        },
-        {
-            "registro": { "registroId": 6, "date": "2025-02-19T11:07:00+01:00" },
-            "values": { "steam": 14469.32, "gamerpay": 11293.75, "csfloat": 13585.56 }
-        },
-        {
-            "registro": { "registroId": 7, "date": "2025-03-31T11:46:00+02:00" },
-            "values": { "steam": 15916.47, "gamerpay": 12184.4, "csfloat": 14765.44 }
-        },
-        {
-            "registro": { "registroId": 8, "date": "2025-04-23T15:13:00+02:00" },
-            "values": { "steam": 15955.23, "gamerpay": 12355.19, "csfloat": 14820.01 }
-        },
-        {
-            "registro": { "registroId": 9, "date": "2025-05-04T13:16:00+02:00" },
-            "values": { "steam": 15831.22, "gamerpay": 12094.16, "csfloat": 14605.75 }
-        },
-        {
-            "registro": { "registroId": 10, "date": "2025-05-11T19:44:00+02:00" },
-            "values": { "steam": 16436.79, "gamerpay": 12683.88, "csfloat": 15200.87 }
-        },
-        {
-            "registro": { "registroId": 11, "date": "2025-05-23T11:27:00+02:00" },
-            "values": { "steam": 17191.14, "gamerpay": 13179.38, "csfloat": 15933.94 }
-        },
-        {
-            "registro": { "registroId": 12, "date": "2025-06-01T10:15:00+02:00" },
-            "values": { "steam": 16920.58, "gamerpay": 12912.17, "csfloat": 15494.61 }
-        },
-        {
-            "registro": { "registroId": 13, "date": "2025-06-11T13:34:00+02:00" },
-            "values": { "steam": 16895.29, "gamerpay": 13013.23, "csfloat": 15615.43 }
-        },
-        {
-            "registro": { "registroId": 14, "date": "2025-06-16T11:57:00+02:00" },
-            "values": { "steam": 16889.74, "gamerpay": 12959.33, "csfloat": 15598.18 }
-        },
-        {
-            "registro": { "registroId": 15, "date": "2025-06-23T21:42:00+02:00" },
-            "values": { "steam": 17841.12, "gamerpay": 13580.87, "csfloat": 16448.58 }
-        },
-        {
-            "registro": { "registroId": 16, "date": "2025-07-06T12:06:00+02:00" },
-            "values": { "steam": 17605.95, "gamerpay": 13408.04, "csfloat": 16197.93 }
-        },
-        {
-            "registro": { "registroId": 17, "date": "2025-07-08T13:06:00+02:00" },
-            "values": { "steam": 17663.64, "gamerpay": 13697.47, "csfloat": 16267.41 }
-        },
-        {
-            "registro": { "registroId": 18, "date": "2025-07-15T15:36:00+02:00" },
-            "values": { "steam": 18295.21, "gamerpay": 14291.83, "csfloat": 17086.93 }
-        },
-        {
-            "registro": { "registroId": 19, "date": "2025-07-22T16:51:00+02:00" },
-            "values": { "steam": 17727.43, "gamerpay": 13765.09, "csfloat": 16244.93 }
-        },
-        {
-            "registro": { "registroId": 20, "date": "2025-07-31T18:37:00+02:00" },
-            "values": { "steam": 17951.77, "gamerpay": 14091.27, "csfloat": 17115.8 }
-        },
-        {
-            "registro": { "registroId": 21, "date": "2025-08-01T16:36:00+02:00" },
-            "values": { "steam": 18181.29, "gamerpay": 14017.72, "csfloat": 16996.01 }
-        },
-        {
-            "registro": { "registroId": 22, "date": "2025-08-08T20:02:00+02:00" },
-            "values": { "steam": 18522.46, "gamerpay": 14342.99, "csfloat": 17028.52 }
-        },
-        {
-            "registro": { "registroId": 23, "date": "2025-08-11T08:42:00+02:00" },
-            "values": { "steam": 18416.01, "gamerpay": 14322.12, "csfloat": 17129.27 }
-        },
-        {
-            "registro": { "registroId": 24, "date": "2025-08-14T11:49:00+02:00" },
-            "values": { "steam": 18678.49, "gamerpay": 14322.23, "csfloat": 14685.8 }
-        },
-        {
-            "registro": { "registroId": 25, "date": "2025-08-16T11:23:00+02:00" },
-            "values": { "steam": 18643.02, "gamerpay": 14335.19, "csfloat": 17102.08 }
-        },
-        {
-            "registro": { "registroId": 26, "date": "2025-08-18T16:28:00+02:00" },
-            "values": { "steam": 18950.72, "gamerpay": 14842.23, "csfloat": 17563.67 }
-        },
-        {
-            "registro": { "registroId": 27, "date": "2025-08-29T11:16:00+02:00" },
-            "values": { "steam": 18912.1, "gamerpay": 14597.86, "csfloat": 17319.29 }
-        },
-        {
-            "registro": { "registroId": 28, "date": "2025-08-31T21:38:00+02:00" },
-            "values": { "steam": 19276.9, "gamerpay": 14930.03, "csfloat": 17851.54 }
-        },
-        {
-            "registro": { "registroId": 29, "date": "2025-09-16T21:50:00+02:00" },
-            "values": { "steam": 19900.18, "gamerpay": 15305.57, "csfloat": 18028.36 }
-        },
-        {
-            "registro": { "registroId": 30, "date": "2025-10-02T14:06:00+02:00" },
-            "values": { "steam": 20137.44, "gamerpay": 15632.75, "csfloat": 18236.63 }
-        },
-        {
-            "registro": { "registroId": 31, "date": "2025-10-06T15:15:00+02:00" },
-            "values": { "steam": 20070.19, "gamerpay": 15417.32, "csfloat": 18626.23 }
-        },
-        {
-            "registro": { "registroId": 32, "date": "2025-10-09T13:24:00+02:00" },
-            "values": { "steam": 20134.55, "gamerpay": 15524.4, "csfloat": 18387.09 }
-        },
-        {
-            "registro": { "registroId": 33, "date": "2025-10-10T09:28:00+02:00" },
-            "values": { "steam": 20493.74, "gamerpay": 15679.83, "csfloat": 19218.29 }
-        },
-        {
-            "registro": { "registroId": 34, "date": "2025-10-26T13:45:00+01:00" },
-            "values": { "steam": 20727.62, "gamerpay": 16132.75, "csfloat": 18919.38 }
-        },
-        {
-            "registro": { "registroId": 35, "date": "2025-10-29T17:31:00+01:00" },
-            "values": { "steam": 20574.65, "gamerpay": 15752.66, "csfloat": 19063.25 }
-        },
-        {
-            "registro": { "registroId": 36, "date": "2025-11-12T20:44:00+01:00" },
-            "values": { "steam": 19681.59, "gamerpay": 15072.94, "csfloat": 18490.73 }
-        },
-        {
-            "registro": { "registroId": 37, "date": "2025-11-16T12:01:00+01:00" },
-            "values": { "steam": 19806.98, "gamerpay": 15395.47, "csfloat": 18294.14 }
-        },
-        {
-            "registro": { "registroId": 38, "date": "2025-12-01T08:52:00+01:00" },
-            "values": { "steam": 17947.91, "gamerpay": 13801.7, "csfloat": 16466.19 }
-        },
-        {
-            "registro": { "registroId": 39, "date": "2025-12-21T19:04:00+01:00" },
-            "values": { "steam": 16159.66, "gamerpay": 12312.85, "csfloat": 14939.62 }
-        },
-        {
-            "registro": { "registroId": 40, "date": "2025-12-23T14:43:00+01:00" },
-            "values": { "steam": 15415.61, "gamerpay": 12003.83, "csfloat": 14130.46 }
-        },
-        {
-            "registro": { "registroId": 41, "date": "2025-12-29T16:59:00+01:00" },
-            "values": { "steam": 15220.7, "gamerpay": 11757.36, "csfloat": 14224.48 }
-        },
-        {
-            "registro": { "registroId": 42, "date": "2025-12-31T21:53:00+01:00" },
-            "values": { "steam": 14893.21, "gamerpay": 11385.36, "csfloat": 13713.46 }
-        },
-        {
-            "registro": { "registroId": 43, "date": "2026-01-09T10:39:00+01:00" },
-            "values": { "steam": 13926.0, "gamerpay": 10791.45, "csfloat": 12899.08 }
-        },
-        {
-            "registro": { "registroId": 44, "date": "2026-01-10T17:17:00+01:00" },
-            "values": { "steam": 13676.7, "gamerpay": 10479.07, "csfloat": 12279.67 }
-        },
-        {
-            "registro": { "registroId": 45, "date": "2026-01-16T13:42:00+01:00" },
-            "values": { "steam": 13295.23, "gamerpay": 10200.06, "csfloat": 12541.64 }
-        },
-        {
-            "registro": { "registroId": 46, "date": "2026-03-02T14:15:00+01:00" },
-            "values": { "steam": 9694.16, "gamerpay": 7542.48, "csfloat": 8928.6 }
-        },
-        {
-            "registro": { "registroId": 47, "date": "2026-03-27T09:18:00+01:00" },
-            "values": { "steam": 10990.17, "gamerpay": 8541.34, "csfloat": 10361.67 }
-        },
-        {
-            "registro": { "registroId": 48, "date": "2026-04-07T10:22:00+02:00" },
-            "values": { "steam": 11754.66, "gamerpay": 9229.17, "csfloat": 10932.38 }
-        },
-        {
-            "registro": { "registroId": 49, "date": "2026-04-27T13:47:00+02:00" },
-            "values": { "steam": 12812.83, "gamerpay": 9799.96, "csfloat": 11849.03 }
-        },
-        {
-            "registro": { "registroId": 50, "date": "2026-04-29T12:05:00+02:00" },
-            "values": { "steam": 12862.84, "gamerpay": 9791.73, "csfloat": 11896.06 }
-        },
-        {
-            "registro": { "registroId": 51, "date": "2026-05-02T14:12:00+02:00" },
-            "values": { "steam": 13314.04, "gamerpay": 10247.75, "csfloat": 12295.13 }
-        },
-        {
-            "registro": { "registroId": 52, "date": "2026-05-05T16:18:00+02:00" },
-            "values": { "steam": 13454.14, "gamerpay": 10388.29, "csfloat": 12498.95 }
-        },
-        {
-            "registro": { "registroId": 53, "date": "2026-05-15T15:00:00+02:00" },
-            "values": { "steam": 13907.47, "gamerpay": 10732.88, "csfloat": 12934.43 }
-        },
-        {
-            "registro": { "registroId": 54, "date": "2026-05-16T11:00:00+02:00" },
-            "values": { "steam": 13371.62, "gamerpay": null, "csfloat": 12534.28 }
-        },
-        {
-            "registro": { "registroId": 55, "date": "2026-05-17T19:19:00+02:00" },
-            "values": { "steam": 13525.29, "gamerpay": null, "csfloat": 12481.65 }
-        },
-        {
-            "registro": { "registroId": 56, "date": "2026-05-29T16:33:00+02:00" },
-            "values": { "steam": 14436.02, "gamerpay": null, "csfloat": 13242.15 }
-        },
-        {
-            "registro": { "registroId": 57, "date": "2026-06-14T15:19:00+02:00" },
-            "values": { "steam": 15502.58, "gamerpay": null, "csfloat": 14430.39 }
-        },
-        {
-            "registro": { "registroId": 58, "date": "2026-06-29T15:58:00+02:00" },
-            "values": { "steam": 16015.71, "gamerpay": null, "csfloat": 14763.6 }
-        },
-        {
-            "registro": { "registroId": 59, "date": "2026-07-09T09:54:00+02:00" },
-            "values": { "steam": 16884.5, "gamerpay": null, "csfloat": 15645.51 }
-        },
-        {
-            "registro": { "registroId": 60, "date": "2026-07-12T10:38:00+02:00" },
-            "values": { "steam": 16893.56, "gamerpay": null, "csfloat": 15636.04 }
-        },
-        {
-            "registro": { "registroId": 61, "date": "2026-08-03T13:53:00+02:00" },
-            "values": { "steam": 18132.73, "gamerpay": null, "csfloat": 16597.8 }
-        },
-        {
-            "registro": { "registroId": 62, "date": "2026-09-16T13:52:00+02:00" },
-            "values": { "steam": 20508.76, "gamerpay": null, "csfloat": 19143.52 }
-        },
-        {
-            "registro": { "registroId": 63, "date": "2026-09-23T20:06:00+02:00" },
-            "values": { "steam": 21418.55, "gamerpay": null, "csfloat": 19603.81 }
-        },
-        {
-            "registro": { "registroId": 64, "date": "2026-10-10T20:30:00+02:00" },
-            "values": { "steam": 22243.67, "gamerpay": null, "csfloat": 20367.6 }
-        },
-        {
-            "registro": { "registroId": 65, "date": "2026-10-13T14:28:00+02:00" },
-            "values": { "steam": 21732.31, "gamerpay": null, "csfloat": 20007.84 }
-        },
-        {
-            "registro": { "registroId": 66, "date": "2026-10-20T12:31:00+02:00" },
-            "values": { "steam": 22411.41, "gamerpay": null, "csfloat": 20527.68 }
-        },
-        {
-            "registro": { "registroId": 67, "date": "2026-10-21T09:55:00+02:00" },
-            "values": { "steam": 21753.37, "gamerpay": null, "csfloat": 20176.16 }
-        },
-        {
-            "registro": { "registroId": 68, "date": "2026-10-26T10:16:00+01:00" },
-            "values": { "steam": 22970.09, "gamerpay": null, "csfloat": 21372.75 }
-        },
-        {
-            "registro": { "registroId": 69, "date": "2026-11-02T09:34:00+01:00" },
-            "values": { "steam": 22698.51, "gamerpay": null, "csfloat": 20975.79 }
-        },
-        {
-            "registro": { "registroId": 70, "date": "2026-11-05T15:54:00+01:00" },
-            "values": { "steam": 23208.96, "gamerpay": null, "csfloat": 21544.43 }
-        },
-        {
-            "registro": { "registroId": 71, "date": "2026-11-09T13:45:00+01:00" },
-            "values": { "steam": 23110.18, "gamerpay": null, "csfloat": 21368.26 }
-        },
-        {
-            "registro": { "registroId": 72, "date": "2026-11-15T16:24:00+01:00" },
-            "values": { "steam": 23470.92, "gamerpay": null, "csfloat": 21598.29 }
-        },
-        {
-            "registro": { "registroId": 73, "date": "2026-11-18T19:00:00+01:00" },
-            "values": { "steam": 23554.79, "gamerpay": null, "csfloat": 21794.48 }
-        },
-        {
-            "registro": { "registroId": 74, "date": "2026-11-23T18:00:00+01:00" },
-            "values": { "steam": 23620.05, "gamerpay": null, "csfloat": 21932.06 }
-        },
-        {
-            "registro": { "registroId": 75, "date": "2026-11-28T12:00:00+01:00" },
-            "values": { "steam": 23331.47, "gamerpay": null, "csfloat": 21506.79 }
-        },
-        {
-            "registro": { "registroId": 76, "date": "2026-11-29T12:00:00+01:00" },
-            "values": { "steam": 23351.22, "gamerpay": null, "csfloat": 21288.12 }
-        },
-        {
-            "registro": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
-            "values": { "steam": 23324.79, "gamerpay": null, "csfloat": 21560.68 }
-        },
-        {
-            "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
-            "values": { "steam": 23089.53, "gamerpay": null, "csfloat": 20559.82 }
+            "registro": {
+                "registroId": 1,
+                "date": "2025-01-10T11:00:00+01:00"
+            },
+            "values": {
+                "steam": 13901.85,
+                "csfloat": 12912.86,
+                "buff": 13584.18
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 2,
+                "date": "2025-01-10T19:30:00+01:00"
+            },
+            "values": {
+                "steam": 13686.6,
+                "csfloat": 12721.72,
+                "buff": 13205.17
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 3,
+                "date": "2025-01-11T10:00:00+01:00"
+            },
+            "values": {
+                "steam": 14219.77,
+                "csfloat": 13104.42,
+                "buff": 13825.16
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 4,
+                "date": "2025-02-08T08:28:00+01:00"
+            },
+            "values": {
+                "steam": 14432.65,
+                "csfloat": 13135.66,
+                "buff": 13674.43
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 5,
+                "date": "2025-02-15T15:02:00+01:00"
+            },
+            "values": {
+                "steam": 14411.83,
+                "csfloat": 13370.62,
+                "buff": 14145.96
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 6,
+                "date": "2025-02-19T11:07:00+01:00"
+            },
+            "values": {
+                "steam": 14469.32,
+                "csfloat": 13585.56,
+                "buff": 14183.1
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 7,
+                "date": "2025-03-31T11:46:00+02:00"
+            },
+            "values": {
+                "steam": 15916.47,
+                "csfloat": 14765.44,
+                "buff": 15666
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 8,
+                "date": "2025-04-23T15:13:00+02:00"
+            },
+            "values": {
+                "steam": 15955.23,
+                "csfloat": 14820.01,
+                "buff": 15516.32
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 9,
+                "date": "2025-05-04T13:16:00+02:00"
+            },
+            "values": {
+                "steam": 15831.22,
+                "csfloat": 14605.75,
+                "buff": 15540.48
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 10,
+                "date": "2025-05-11T19:44:00+02:00"
+            },
+            "values": {
+                "steam": 16436.79,
+                "csfloat": 15200.87,
+                "buff": 15960.82
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 11,
+                "date": "2025-05-23T11:27:00+02:00"
+            },
+            "values": {
+                "steam": 17191.14,
+                "csfloat": 15933.94,
+                "buff": null
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 12,
+                "date": "2025-06-01T10:15:00+02:00"
+            },
+            "values": {
+                "steam": 16814.41,
+                "csfloat": 15403.68,
+                "buff": null
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 13,
+                "date": "2025-06-11T13:34:00+02:00"
+            },
+            "values": {
+                "steam": 16790.09,
+                "csfloat": 15523.19,
+                "buff": null
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 14,
+                "date": "2025-06-16T11:57:00+02:00"
+            },
+            "values": {
+                "steam": 16782.79,
+                "csfloat": 15505.03,
+                "buff": 16373.52
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 15,
+                "date": "2025-06-23T21:42:00+02:00"
+            },
+            "values": {
+                "steam": 17729.79,
+                "csfloat": 16351,
+                "buff": 17037.52
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 16,
+                "date": "2025-07-06T12:06:00+02:00"
+            },
+            "values": {
+                "steam": 17499.82,
+                "csfloat": 16106.1,
+                "buff": 17056.08
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 17,
+                "date": "2025-07-08T13:06:00+02:00"
+            },
+            "values": {
+                "steam": 17552.99,
+                "csfloat": 16172.27,
+                "buff": 16900.05
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 18,
+                "date": "2025-07-15T15:36:00+02:00"
+            },
+            "values": {
+                "steam": 18186.16,
+                "csfloat": 16993.43,
+                "buff": 18046.87
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 19,
+                "date": "2025-07-22T16:51:00+02:00"
+            },
+            "values": {
+                "steam": 17615.55,
+                "csfloat": 16148.36,
+                "buff": 16923.69
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 20,
+                "date": "2025-07-31T18:37:00+02:00"
+            },
+            "values": {
+                "steam": 17880.96,
+                "csfloat": 17018.99,
+                "buff": 18125.5
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 21,
+                "date": "2025-08-01T16:36:00+02:00"
+            },
+            "values": {
+                "steam": 18068.36,
+                "csfloat": 16898.55,
+                "buff": 17760.1
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 22,
+                "date": "2025-08-08T20:02:00+02:00"
+            },
+            "values": {
+                "steam": 18410.19,
+                "csfloat": 16932.66,
+                "buff": 17559.45
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 23,
+                "date": "2025-08-11T08:42:00+02:00"
+            },
+            "values": {
+                "steam": 18305.59,
+                "csfloat": 17034.78,
+                "buff": 17954.83
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 24,
+                "date": "2025-08-14T11:49:00+02:00"
+            },
+            "values": {
+                "steam": 18450.49,
+                "csfloat": 14485.22,
+                "buff": 17824.79
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 25,
+                "date": "2025-08-16T11:23:00+02:00"
+            },
+            "values": {
+                "steam": 18416.08,
+                "csfloat": 16904,
+                "buff": 17867.65
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 26,
+                "date": "2025-08-18T16:28:00+02:00"
+            },
+            "values": {
+                "steam": 18722.1,
+                "csfloat": 17366.55,
+                "buff": 18113.61
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 27,
+                "date": "2025-08-29T11:16:00+02:00"
+            },
+            "values": {
+                "steam": 18675.98,
+                "csfloat": 17117.57,
+                "buff": 18144.59
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 28,
+                "date": "2025-08-31T21:38:00+02:00"
+            },
+            "values": {
+                "steam": 19035.98,
+                "csfloat": 17643.52,
+                "buff": 18455.03
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 29,
+                "date": "2025-09-16T21:50:00+02:00"
+            },
+            "values": {
+                "steam": 19660.18,
+                "csfloat": 17821.3,
+                "buff": 18943.76
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 30,
+                "date": "2025-10-02T14:06:00+02:00"
+            },
+            "values": {
+                "steam": 19894.7,
+                "csfloat": 18020.95,
+                "buff": 18903.92
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 31,
+                "date": "2025-10-06T15:15:00+02:00"
+            },
+            "values": {
+                "steam": 19827.45,
+                "csfloat": 18418.15,
+                "buff": 19062.74
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 32,
+                "date": "2025-10-09T13:24:00+02:00"
+            },
+            "values": {
+                "steam": 19890.95,
+                "csfloat": 18174.67,
+                "buff": 19119.72
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 33,
+                "date": "2025-10-10T09:28:00+02:00"
+            },
+            "values": {
+                "steam": 20247.78,
+                "csfloat": 19002.53,
+                "buff": 19724.59
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 34,
+                "date": "2025-10-26T13:45:00+01:00"
+            },
+            "values": {
+                "steam": 20478.66,
+                "csfloat": 18705.88,
+                "buff": 19734.69
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 35,
+                "date": "2025-10-29T17:31:00+01:00"
+            },
+            "values": {
+                "steam": 20320.49,
+                "csfloat": 18848.23,
+                "buff": 19620.77
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 36,
+                "date": "2025-11-12T20:44:00+01:00"
+            },
+            "values": {
+                "steam": 19325.61,
+                "csfloat": 18183.71,
+                "buff": 19238.43
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 37,
+                "date": "2025-11-16T12:01:00+01:00"
+            },
+            "values": {
+                "steam": 19458.83,
+                "csfloat": 17991.74,
+                "buff": 18783.28
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 38,
+                "date": "2025-12-01T08:52:00+01:00"
+            },
+            "values": {
+                "steam": 17635.91,
+                "csfloat": 16196.64,
+                "buff": 17184.59
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 39,
+                "date": "2025-12-21T19:04:00+01:00"
+            },
+            "values": {
+                "steam": 15885.34,
+                "csfloat": 14701.24,
+                "buff": 15392.18
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 40,
+                "date": "2025-12-23T14:43:00+01:00"
+            },
+            "values": {
+                "steam": 15118.61,
+                "csfloat": 13870.57,
+                "buff": 14758.37
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 41,
+                "date": "2025-12-29T16:59:00+01:00"
+            },
+            "values": {
+                "steam": 14959.46,
+                "csfloat": 14003.17,
+                "buff": 14703.57
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 42,
+                "date": "2025-12-31T21:53:00+01:00"
+            },
+            "values": {
+                "steam": 14627.5,
+                "csfloat": 13489.45,
+                "buff": 13975.03
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 43,
+                "date": "2026-01-09T10:39:00+01:00"
+            },
+            "values": {
+                "steam": 13663.83,
+                "csfloat": 12663.67,
+                "buff": 13334.83
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 44,
+                "date": "2026-01-10T17:17:00+01:00"
+            },
+            "values": {
+                "steam": 13425.54,
+                "csfloat": 12146.56,
+                "buff": 12735.42
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 45,
+                "date": "2026-01-16T13:42:00+01:00"
+            },
+            "values": {
+                "steam": 13063.69,
+                "csfloat": 12337.04,
+                "buff": 13028.05
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 46,
+                "date": "2026-03-02T14:15:00+01:00"
+            },
+            "values": {
+                "steam": 9520.7,
+                "csfloat": 8774.22,
+                "buff": 9142.57
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 47,
+                "date": "2026-03-27T09:18:00+01:00"
+            },
+            "values": {
+                "steam": 10775.64,
+                "csfloat": 10178.04,
+                "buff": 10778.47
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 48,
+                "date": "2026-04-07T10:22:00+02:00"
+            },
+            "values": {
+                "steam": 11754.66,
+                "csfloat": 10932.38,
+                "buff": 11424.17
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 49,
+                "date": "2026-04-27T13:47:00+02:00"
+            },
+            "values": {
+                "steam": 12812.83,
+                "csfloat": 11849.03,
+                "buff": 12583.38
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 50,
+                "date": "2026-04-29T12:05:00+02:00"
+            },
+            "values": {
+                "steam": 12862.84,
+                "csfloat": 11896.06,
+                "buff": 12467.18
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 51,
+                "date": "2026-05-02T14:12:00+02:00"
+            },
+            "values": {
+                "steam": 13314.04,
+                "csfloat": 12295.13,
+                "buff": 13094.38
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 52,
+                "date": "2026-05-05T16:18:00+02:00"
+            },
+            "values": {
+                "steam": 13454.14,
+                "csfloat": 12498.95,
+                "buff": 13136.55
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 53,
+                "date": "2026-05-15T15:00:00+02:00"
+            },
+            "values": {
+                "steam": 13907.47,
+                "csfloat": 12934.43,
+                "buff": 13413.19
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 54,
+                "date": "2026-05-16T11:00:00+02:00"
+            },
+            "values": {
+                "steam": 13371.62,
+                "csfloat": 12534.28,
+                "buff": null
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 55,
+                "date": "2026-05-17T19:19:00+02:00"
+            },
+            "values": {
+                "steam": 13525.29,
+                "csfloat": 12481.65,
+                "buff": 12980.83
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 56,
+                "date": "2026-05-29T16:33:00+02:00"
+            },
+            "values": {
+                "steam": 14436.02,
+                "csfloat": 13242.15,
+                "buff": 13996.89
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 57,
+                "date": "2026-06-14T15:19:00+02:00"
+            },
+            "values": {
+                "steam": 15502.58,
+                "csfloat": 14430.39,
+                "buff": 15050.78
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 58,
+                "date": "2026-06-29T15:58:00+02:00"
+            },
+            "values": {
+                "steam": 16015.71,
+                "csfloat": 14763.6,
+                "buff": 15649.2
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 59,
+                "date": "2026-07-09T09:54:00+02:00"
+            },
+            "values": {
+                "steam": 16884.5,
+                "csfloat": 15645.51,
+                "buff": 16365.2
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 60,
+                "date": "2026-07-12T10:38:00+02:00"
+            },
+            "values": {
+                "steam": 16793.17,
+                "csfloat": 15550.41,
+                "buff": 16530.08
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 61,
+                "date": "2026-08-03T13:53:00+02:00"
+            },
+            "values": {
+                "steam": 18024.68,
+                "csfloat": 16504.59,
+                "buff": 17313.06
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 62,
+                "date": "2026-09-16T13:52:00+02:00"
+            },
+            "values": {
+                "steam": 20383.71,
+                "csfloat": 19036.77,
+                "buff": 19702.85
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 63,
+                "date": "2026-09-23T20:06:00+02:00"
+            },
+            "values": {
+                "steam": 21292.43,
+                "csfloat": 19494.23,
+                "buff": 20507.89
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 64,
+                "date": "2026-10-10T20:30:00+02:00"
+            },
+            "values": {
+                "steam": 22108.89,
+                "csfloat": 20250.22,
+                "buff": 21019.69
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 65,
+                "date": "2026-10-13T14:28:00+02:00"
+            },
+            "values": {
+                "steam": 21599.36,
+                "csfloat": 19892.27,
+                "buff": 20986.36
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 66,
+                "date": "2026-10-20T12:31:00+02:00"
+            },
+            "values": {
+                "steam": 22276.7,
+                "csfloat": 20411.9,
+                "buff": 21248.9
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 67,
+                "date": "2026-10-21T09:55:00+02:00"
+            },
+            "values": {
+                "steam": 21619.77,
+                "csfloat": 20059.35,
+                "buff": 21222.88
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 68,
+                "date": "2026-10-26T10:16:00+01:00"
+            },
+            "values": {
+                "steam": 22834.22,
+                "csfloat": 21252.85,
+                "buff": 22188.25
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 69,
+                "date": "2026-11-02T09:34:00+01:00"
+            },
+            "values": {
+                "steam": 22563.29,
+                "csfloat": 20857.27,
+                "buff": 22129.62
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 70,
+                "date": "2026-11-05T15:54:00+01:00"
+            },
+            "values": {
+                "steam": 23067.68,
+                "csfloat": 21420.58,
+                "buff": 22427.22
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 71,
+                "date": "2026-11-09T13:45:00+01:00"
+            },
+            "values": {
+                "steam": 22970.06,
+                "csfloat": 21249.12,
+                "buff": 22609.31
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 72,
+                "date": "2026-11-15T16:24:00+01:00"
+            },
+            "values": {
+                "steam": 23190.16,
+                "csfloat": 21355.37,
+                "buff": 22423.01
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 73,
+                "date": "2026-11-18T19:00:00+01:00"
+            },
+            "values": {
+                "steam": 23256.25,
+                "csfloat": 21536.06,
+                "buff": 22311.52
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 74,
+                "date": "2026-11-23T18:00:00+01:00"
+            },
+            "values": {
+                "steam": 23326.19,
+                "csfloat": 21680.44,
+                "buff": 22829.57
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 75,
+                "date": "2026-11-28T12:00:00+01:00"
+            },
+            "values": {
+                "steam": 23045.25,
+                "csfloat": 21258.87,
+                "buff": 22087.83
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 76,
+                "date": "2026-11-29T12:00:00+01:00"
+            },
+            "values": {
+                "steam": 23063.16,
+                "csfloat": 21040.98,
+                "buff": 22219.26
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 77,
+                "date": "2026-11-30T09:00:00+01:00"
+            },
+            "values": {
+                "steam": 23041.49,
+                "csfloat": 21316.02,
+                "buff": 22211.56
+            },
+            "invested": 12043.61
+        },
+        {
+            "registro": {
+                "registroId": 78,
+                "date": "2026-11-30T20:45:00+01:00"
+            },
+            "values": {
+                "steam": 23089.53,
+                "csfloat": 20559.82,
+                "buff": 21765.13
+            },
+            "invested": 12048.71
         }
     ],
-    "isApproximation": true,
-    "investedLine": 12076.43
+    "investedLine": 12048.71,
+    "isApproximation": true
 }

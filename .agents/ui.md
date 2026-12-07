@@ -25,28 +25,28 @@ Component classes (`.eyebrow`, `.neu-*`, `.page-container`, `.layout-grid`, `.da
 
 ## Design tokens (`src/styles/global.css`)
 
-Color, type and radius tokens are defined once in `@theme`; shadow recipes, spacing and motion timings live in `:root`. Never hardcode hex values in components or pages. See [ADR 0014](decisions/0014-dark-neumorphic-surface.md) for contrast and CVD validation.
+Color, type and radius tokens are defined once in `@theme`; shadow recipes, spacing and motion timings live in `:root`. Never hardcode hex values in components or pages. See [ADR 0014](decisions/0014-dark-neumorphic-surface.md) and [ADR 0015](decisions/0015-buff-market-and-colors.md) for contrast, CVD and market color validation.
 
-| Token                     | Value                     | Usage                                                                   |
-| ------------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| `--color-paper`           | `#1C1C1C`                 | The single material: page, cards, controls, dialogs                     |
-| `--color-surface`         | `#252525`                 | Non-text fills only: empty heatmap cells and bar tracks                 |
-| `--color-rule`            | `#333333`                 | Chart gridlines                                                         |
-| `--color-rule-strong`     | `#E0E0E0`                 | Link underline decoration                                               |
-| `--color-edge`            | `rgb(224 224 224 / 0.12)` | `1px` field outline; all raised controls under `prefers-contrast: more` |
-| `--color-ink`             | `#E0E0E0`                 | Primary text, headings and single data series                           |
-| `--color-ink-soft`        | `#DDDDDD`                 | Table cells and secondary numeric values                                |
-| `--color-muted`           | `#9A9A9A`                 | Metadata, eyebrow labels, table headers, null placeholders              |
-| `--color-accent`          | `#B8D600`                 | Active state, primary action label, focus outline                       |
-| `--color-on-accent`       | `#111111`                 | Text on an accent fill (skip link)                                      |
-| `--color-danger`          | `#FF6B6B`                 | Error text, destructive action label, invalid field outline             |
-| `--color-positive`        | `#81C784`                 | Positive deltas (always paired with `+` and upward arrow)               |
-| `--color-negative`        | `#FF6B6B`                 | Negative deltas (always paired with `−` and downward arrow)             |
-| `--color-market-steam`    | `#36B368`                 | Steam data series and swatch                                            |
-| `--color-market-gamerpay` | `#019EFF`                 | GamerPay data series and swatch                                         |
-| `--color-market-csfloat`  | `#DCDCDC`                 | CSFloat data series and swatch                                          |
-| `--color-invested`        | `#9A9A9A`                 | Invested baseline series (always dashed + `≈`)                          |
-| `--color-series-neutral`  | `#9A9A9A`                 | Neutral/residual chart marks                                            |
+| Token                    | Value                     | Usage                                                                                       |
+| ------------------------ | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `--color-paper`          | `#1C1C1C`                 | The single material: page, cards, controls, dialogs                                         |
+| `--color-surface`        | `#252525`                 | Non-text fills only: empty heatmap cells and bar tracks                                     |
+| `--color-rule`           | `#333333`                 | Chart gridlines                                                                             |
+| `--color-rule-strong`    | `#E0E0E0`                 | Link underline decoration                                                                   |
+| `--color-edge`           | `rgb(224 224 224 / 0.12)` | `1px` field outline; all raised controls under `prefers-contrast: more`                     |
+| `--color-ink`            | `#E0E0E0`                 | Primary text, headings and single data series                                               |
+| `--color-ink-soft`       | `#DDDDDD`                 | Table cells and secondary numeric values                                                    |
+| `--color-muted`          | `#9A9A9A`                 | Metadata, eyebrow labels, table headers, null placeholders                                  |
+| `--color-accent`         | `#B8D600`                 | Active state, primary action label, focus outline                                           |
+| `--color-on-accent`      | `#111111`                 | Text on an accent fill (skip link)                                                          |
+| `--color-danger`         | `#FF6B6B`                 | Error text, destructive action label, invalid field outline                                 |
+| `--color-positive`       | `#81C784`                 | Positive deltas (always paired with `+` and upward arrow)                                   |
+| `--color-negative`       | `#FF6B6B`                 | Negative deltas (always paired with `−` and downward arrow)                                 |
+| `--color-market-steam`   | `#36B368`                 | Steam data series and swatch                                                                |
+| `--color-market-csfloat` | `#DCDCDC`                 | CSFloat data series and swatch                                                              |
+| `--color-market-buff`    | `#9B7BF0`                 | Buff data series and swatch                                                                 |
+| `--color-invested`       | `#9A9A9A`                 | Invested series (always dashed; stepped per registro on summary, with `≈` when approximate) |
+| `--color-series-neutral` | `#9A9A9A`                 | Neutral/residual chart marks                                                                |
 
 | Shadow / radius                    | Value                                      | Usage                                                      |
 | ---------------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
@@ -105,7 +105,7 @@ All primitives work both in unhydrated Astro SSR and inside hydrated React islan
 | `Value`            | Formats numeric/date values via `src/lib/format.ts`; renders `"—"` with accessible `nullReason` on nullish inputs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `Delta`            | Signed change (`+`/`−`), directional arrow SVG, sr-only direction label and semantic color.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `ApproxIndicator`  | Visible `"≈"` mark (`<abbr>`) with accessible explanation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `MarketLabel`      | Market round swatch + name; GamerPay displays `"histórico · cerrado en mayo de 2026"` by default.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `MarketLabel`      | Market round swatch + name (`Steam`, `CSFloat`, `Buff`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `FilterBar`        | Configurable market/range/period bar; renders accessible `<a>` links in a raised track with the current one inset via `buildHref` in SSR, or interactive `SegmentedControl` with `onChange` in islands.                                                                                                                                                                                                                                                                                                                                                                                           |
 
 Shared CSS helpers cover the remaining cases: `.neu-note` (inset callout with a leading dot; `.neu-note-accent` and `.neu-note-danger` tint the dot) and `.neu-press` on links and pagination, where `aria-current` draws the pressed state and `aria-disabled="true"` the flat one.

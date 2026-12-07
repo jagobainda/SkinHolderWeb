@@ -33,9 +33,9 @@ describe("SSR chart rendering", () => {
                         ],
                     },
                     {
-                        id: "gamerpay",
-                        label: "GamerPay",
-                        colorToken: CHART_TOKENS.gamerpay,
+                        id: "buff",
+                        label: "Buff",
+                        colorToken: CHART_TOKENS.buff,
                         points: [
                             { x: "2026-01-10T10:00:00+01:00", y: 10700 },
                             { x: "2026-02-10T10:00:00+01:00", y: 11200 },
@@ -60,7 +60,63 @@ describe("SSR chart rendering", () => {
         expect(html).toContain("≈");
         expect(html).toContain("Aproximación");
         expect(html).toContain("var(--color-market-steam)");
+        expect(html).toContain("var(--color-market-buff)");
         expect(html).toContain("var(--color-invested)");
+    });
+
+    it("renders a stepped dashed invested series with a null gap and optional approximation mark", () => {
+        const makeHtml = (isApproximation: boolean) =>
+            renderToString(
+                createElement(LineChart, {
+                    title: "Evolución con invertido escalonado",
+                    series: [
+                        {
+                            id: "steam",
+                            label: "Steam",
+                            colorToken: CHART_TOKENS.steam,
+                            points: [
+                                { x: "2026-01-10T10:00:00+01:00", key: "1", y: 13000 },
+                                { x: "2026-02-10T10:00:00+01:00", key: "2", y: 14200 },
+                                { x: "2026-03-10T10:00:00+01:00", key: "3", y: 15100 },
+                                { x: "2026-04-10T10:00:00+02:00", key: "4", y: 15800 },
+                            ],
+                        },
+                        {
+                            id: "invested",
+                            label: "Invertido",
+                            colorToken: CHART_TOKENS.invested,
+                            dashed: true,
+                            curve: "stepAfter",
+                            isApproximation,
+                            points: [
+                                { x: "2026-01-10T10:00:00+01:00", key: "1", y: 11000 },
+                                { x: "2026-02-10T10:00:00+01:00", key: "2", y: 11500 },
+                                { x: "2026-03-10T10:00:00+01:00", key: "3", y: null },
+                                { x: "2026-04-10T10:00:00+02:00", key: "4", y: 12000 },
+                            ],
+                        },
+                    ],
+                }),
+            );
+
+        const approxHtml = makeHtml(true);
+        assertAccessibleSvg(approxHtml, "Evolución con invertido escalonado");
+        expect(approxHtml).toContain('stroke-dasharray="6 4"');
+        expect(approxHtml).toContain("var(--color-invested)");
+        const dashedPathMatch = approxHtml.match(/<path d="([^"]+)"[^>]*stroke="var\(--color-invested\)"/);
+        expect(dashedPathMatch).not.toBeNull();
+        expect(dashedPathMatch![1]).toMatch(/^M[^,]+,([^L]+)L([^,]+),\1L\2,/);
+        expect(approxHtml).toContain('fill="var(--color-invested)"');
+        expect(approxHtml).toContain("11000,00 €");
+        expect(approxHtml).toContain("11500,00 €");
+        expect(approxHtml).toContain("12000,00 €");
+        expect(approxHtml).toContain(">—<");
+        expect(approxHtml).toContain("≈");
+
+        const exactHtml = makeHtml(false);
+        assertAccessibleSvg(exactHtml, "Evolución con invertido escalonado");
+        expect(exactHtml).toContain('stroke-dasharray="6 4"');
+        expect(exactHtml).not.toContain("≈");
     });
 
     it("renders a fitted LineChart without inline styles", () => {

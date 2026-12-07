@@ -32,10 +32,6 @@ export interface AttributionStatusCounts {
     disappeared: number;
 }
 
-export function getTotalNullReason(market: Market): string {
-    return market === "gamerpay" ? copy.registros.nullReasons.gamerpayClosed : copy.registros.nullReasons.missingTotal;
-}
-
 export function computePagination(page: number, pageSize: number, totalCount: number): PaginationSummary {
     const safePage = Math.max(1, Math.floor(page));
     const safePageSize = Math.max(1, Math.floor(pageSize));
@@ -134,7 +130,7 @@ export function buildAttributionWaterfallSteps(
             label: contributor.name,
             value: contributor.value,
             kind: "delta",
-            isApproximation: true,
+            isApproximation: attribution.isApproximation,
         });
     }
 
@@ -144,7 +140,7 @@ export function buildAttributionWaterfallSteps(
             label: copy.registros.detail.waterfallOther(restContributors.length),
             value: restSum,
             kind: "delta",
-            isApproximation: true,
+            isApproximation: attribution.isApproximation,
         });
     }
 
@@ -154,7 +150,7 @@ export function buildAttributionWaterfallSteps(
             label: copy.registros.detail.waterfallResidual,
             value: marketAttr.residual,
             kind: "residual",
-            isApproximation: true,
+            isApproximation: attribution.isApproximation,
         });
     }
 

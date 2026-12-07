@@ -28,9 +28,8 @@ const common = {
     markets: {
         all: "Todos",
         steam: "Steam",
-        gamerpay: "GamerPay",
         csfloat: "CSFloat",
-        gamerpayHistorical: "histórico · cerrado en mayo de 2026",
+        buff: "Buff",
     },
     filters: {
         label: "Filtros",
@@ -61,10 +60,6 @@ const common = {
         noRangeTitle: "No hay registros en este rango",
         noRangeDescription: "Ningún registro cae dentro del rango seleccionado. Amplía el rango para ver datos.",
         resetRange: "Ver todo el histórico",
-    },
-    nullReasons: {
-        missingPrice: "Sin precio en este registro",
-        gamerpayClosed: "Sin precio: GamerPay es un mercado histórico, cerrado en mayo de 2026",
     },
     notFound: {
         code: "404",
@@ -252,11 +247,11 @@ const summary = {
         drawdownLabel: "Drawdown actual",
     },
     series: {
-        investedLineLabel: "Invertido actual",
+        investedLineLabel: "Invertido",
     },
     miniChart: {
         title: "Tendencia en el rango",
-        description: "Totales guardados por mercado frente al coste invertido actual.",
+        description: "Totales guardados por mercado frente al coste invertido en cada registro.",
         emptyMessage: "No hay suficientes registros valorados en este rango para trazar la tendencia.",
         yAxisLabel: "Valor (€)",
     },
@@ -268,7 +263,6 @@ const summary = {
     },
     nullReasons: {
         noRegistros: "Sin registros en el rango",
-        gamerpayClosed: "GamerPay cerró en mayo de 2026; sin precio en el último registro",
         missingPrice: "Precio o total ausente en el último registro",
         zeroBase: "Porcentaje no calculable porque el valor base es cero",
         noDrawdown: "Sin drawdown disponible por falta de valoración actual",
@@ -322,8 +316,7 @@ const items = {
     nullReasons: {
         noRegistro: "No hay registro disponible en el rango seleccionado",
         noPriceInLastRegistro: "Sin precio en el último registro del rango",
-        gamerpayClosed: "Mercado cerrado en mayo de 2026: sin comisión ni equilibrio disponibles",
-        gamerpayNoPrice: "GamerPay cerró en mayo de 2026: sin precio en este registro",
+        noPurchaseCost: "Sin precio medio de compra registrado",
         zeroBase: "Porcentaje no calculable porque el coste base es cero",
         noBaseline: "Sin registro base en el rango para esta comparación",
         missingPriceInComparison: "Falta el precio en el registro actual o en el registro base",
@@ -335,7 +328,7 @@ const items = {
     detail: {
         sectionPosition: "Posición y extremos por mercado",
         sectionPriceChart: "Evolución del precio unitario",
-        sectionValueChart: "Evolución del valor estimado",
+        sectionValueChart: "Evolución del valor",
         sectionHistoryTable: "Histórico completo de observaciones",
         kpiQuantity: "Cantidad actual",
         kpiAveragePurchasePrice: "Coste medio",
@@ -345,35 +338,33 @@ const items = {
         priceChartTitle: "Precio unitario por mercado",
         priceChartDescription:
             "Precios unitarios observados en cada registro. Los huecos indican registros sin precio en ese mercado.",
-        valueChartTitle: "Valor estimado de la posición",
-        valueChartDescription:
-            "Aproximación: precio unitario de cada registro multiplicado por la cantidad actual en cartera.",
+        valueChartTitle: "Valor de la posición",
+        valueChartDescription: "El valor de cada observación usa el precio unitario y la cantidad de ese registro.",
         averageCostRef: "Coste medio",
         investedRef: "Invertido actual",
         breakEvenRef: "Equilibrio",
         maxAnnotation: "Máx.",
         minAnnotation: "Mín.",
-        marketSummaryCaption: "Resumen por mercado: último precio, valor estimado, máximo, mínimo y equilibrio",
+        marketSummaryCaption: "Resumen por mercado: último precio, último valor, máximo, mínimo y equilibrio",
         colMarket: "Mercado",
         colLastPrice: "Último precio",
-        colLastValue: "Último valor observado ≈",
+        colLastValue: "Último valor observado",
         colMaxPrice: "Máximo en rango",
         colMinPrice: "Mínimo en rango",
         colBreakEven: "Equilibrio ≈",
-        historyTableCaption: "Histórico completo de precios y valores estimados del item por registro",
+        historyTableCaption: "Histórico completo de precios y valores del item por registro",
         showAllHistory: (total: string) => `Mostrar todos (${total})`,
         showFewerHistory: (shown: number) => `Mostrar solo ${shown}`,
         colRegistro: "Registro",
         colUnitPrice: (marketName: string) => `${marketName} precio`,
-        colEstimatedValue: (marketName: string) => `${marketName} valor ≈`,
+        colValue: (marketName: string) => `${marketName} valor`,
         emptyHistoryTitle: "Sin observaciones en el rango",
         emptyHistoryDescription:
             "No existen precios registrados para este item dentro del rango de fechas seleccionado.",
         emptyNoPortfolioHistory:
             "Este item está en tu cartera pero todavía no tiene observaciones guardadas. Crea un registro desde SkinHolder Desktop o la app Android.",
-        soldValueNote: "Al ser la cantidad actual 0, el valor estimado en las observaciones con precio es 0,00 €.",
         priceAxisLabel: "Precio (€)",
-        valueAxisLabel: "Valor estimado (€)",
+        valueAxisLabel: "Valor (€)",
     },
 } as const;
 
@@ -414,8 +405,6 @@ const movers = {
         fallers: "No hay bajadas en este periodo.",
     },
     emptyChart: "No hay movimientos con precio en ambos registros para este mercado.",
-    gamerpayEmpty:
-        "GamerPay es un mercado histórico, cerrado en mayo de 2026: no tiene precios en ambos registros del periodo.",
     zeroBase: "Precio base cero",
 } as const;
 
@@ -424,8 +413,7 @@ const composition = {
     errorTitle: "No se ha podido cargar la composición",
     empty: common.empty,
     detailMarketLabel: "Mercado en detalle",
-    approxReason:
-        "Valor por item = precio del último registro del rango × cantidad actual. Pesos, concentración y grupos usan esa valoración.",
+    approxReason: "Los valores por item usan el precio y la cantidad del último registro del rango.",
     concentration: {
         number: "01",
         title: "Concentración",
@@ -553,7 +541,6 @@ const registros = {
     emptyPageDescription: "El número de página solicitado supera el total disponible para los filtros actuales.",
     nullReasons: {
         missingTotal: "Sin total guardado para este mercado en el registro",
-        gamerpayClosed: "GamerPay cerró en mayo de 2026: sin total en este registro",
         noPreviousRegistro: "Es el primer registro: no hay registro anterior",
         missingComparisonTotal: "Falta el total en este registro o en el anterior",
         zeroBase: "Porcentaje no calculable porque la base es cero",
@@ -567,33 +554,30 @@ const registros = {
         compareLimitHint: (total: number) => `Se muestran los 100 registros más recientes de un total de ${total}.`,
         comparedAgainst: "Comparado frente a",
         approxAttributionExplanation:
-            "Aproximación: la contribución por item se estima como Δprecio × cantidad actual. El residuo recoge cambios de cantidad y cobertura incompleta.",
-        approxItemsExplanation:
-            "Aproximación: el valor estimado por item se calcula multiplicando el precio guardado en este registro por tu cantidad actual en cartera.",
+            "La contribución por item compara los valores de ambos registros. El residuo recoge la parte del cambio sin contribuciones comparables.",
+        approxItemsExplanation: "El valor por item se calcula con el precio y la cantidad guardados en este registro.",
         firstRegistroTitle: "Sin registro anterior",
         firstRegistroDescription: "Es el primer registro: no hay con qué comparar.",
         noComparableTotals: "No hay totales comparables en este mercado para construir la atribución.",
-        gamerpayNoComparableTotals: "GamerPay cerró en mayo de 2026 y no dispone de totales en esta comparación.",
         metricTotalChange: "Cambio real total",
-        metricEstimatedContributions: "Contribuciones estimadas",
+        metricContributions: "Contribuciones calculadas",
         metricResidual: "Residuo",
         waterfallTitle: (marketName: string) => `Puente de atribución — ${marketName}`,
-        waterfallDescription:
-            "Descomposición aproximada del cambio entre el registro base y este registro, con el residuo explícito.",
+        waterfallDescription: "Cambio entre ambos registros, desglosado por item y con el residuo por separado.",
         waterfallStart: (id: number) => `Base #${id}`,
         waterfallEnd: (id: number) => `Reg. #${id}`,
         waterfallOther: (count: number) => `Otros (${count})`,
         waterfallResidual: "Residuo",
         waterfallAxisLabel: "Valor (€)",
         attributionTableTitle: "Contribuciones por item",
-        attributionTableCaption: "Contribución estimada y cuota sobre el cambio total por item y mercado",
-        itemsTableCaption: "Desglose de precios unitarios y valores estimados por item en este registro",
+        attributionTableCaption: "Contribución y cuota sobre el cambio total por item y mercado",
+        itemsTableCaption: "Desglose de precios unitarios y valores por item en este registro",
         colItem: "Item",
         colStatus: "Estado",
-        colQuantity: "Cant. actual",
-        colContribution: (marketName: string) => `${marketName} contrib. ≈`,
+        colQuantity: "Cantidad registrada",
+        colContribution: (marketName: string) => `${marketName} contrib.`,
         colPrice: (marketName: string) => `${marketName} precio`,
-        colValue: (marketName: string) => `${marketName} valor ≈`,
+        colValue: (marketName: string) => `${marketName} valor`,
         statusLabels: {
             new: "Nuevo",
             retained: "Mantenido",

@@ -7,8 +7,20 @@ import { collectPageErrors, waitForHydration } from "./support/pages.ts";
 test.use({ storageState: storageStatePath("web-demo") });
 
 const comparisons = [
-    { registroId: 78, previousId: 77, chosenId: 70, markets: ["steam", "csfloat"] },
-    { registroId: 40, previousId: 39, chosenId: 12, markets: ["steam", "gamerpay", "csfloat"] },
+    {
+        registroId: 78,
+        previousId: 77,
+        chosenId: 70,
+        markets: ["steam", "csfloat", "buff"],
+        missingMarkets: [],
+    },
+    {
+        registroId: 40,
+        previousId: 39,
+        chosenId: 12,
+        markets: ["steam", "csfloat"],
+        missingMarkets: ["buff"],
+    },
 ] as const;
 
 for (const comparison of comparisons) {
@@ -45,10 +57,22 @@ for (const comparison of comparisons) {
         await expect(select).toHaveValue(String(comparison.chosenId));
         expect(attribution.baseline?.registroId).toBe(comparison.chosenId);
         await expect(page.getByText("Comparado frente a:")).toContainText(`#${comparison.chosenId} ·`);
+        const totalChanges = page
+            .locator("main dl > div")
+            .filter({ has: page.getByText("Cambio real total", { exact: true }) })
+            .locator("dd");
         for (const market of comparison.markets) {
             expect(attribution.markets[market]?.totalChange?.absolute).toBeCloseTo(expectedChange(market), 2);
             await expect(
-                page.locator("main dl").getByText(formatSignedMoney(expectedChange(market)), { exact: true }),
+                totalChanges.getByText(formatSignedMoney(expectedChange(market)), { exact: true }),
+            ).toBeVisible();
+        }
+        for (const market of comparison.missingMarkets) {
+            expect(attribution.markets[market]?.totalChange).toBeNull();
+            await expect(
+                page
+                    .getByRole("paragraph")
+                    .filter({ hasText: "No hay totales comparables en este mercado para construir la atribución." }),
             ).toBeVisible();
         }
 

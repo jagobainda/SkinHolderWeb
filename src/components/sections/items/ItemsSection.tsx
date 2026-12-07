@@ -72,21 +72,15 @@ function syncClientParams(next: { q: string; sort: ItemsSortKey; dir: SortDirect
     window.history.replaceState(window.history.state, "", url);
 }
 
-function getPriceNullReason(market: Market, hasRegistro: boolean): string {
+function getPriceNullReason(hasRegistro: boolean): string {
     if (!hasRegistro) return copy.items.nullReasons.noRegistro;
-    if (market === "gamerpay") return copy.items.nullReasons.gamerpayNoPrice;
     return copy.items.nullReasons.noPriceInLastRegistro;
 }
 
-function getChangeNullReason(
-    market: Market,
-    hasRegistro: boolean,
-    hasBaseline: boolean,
-    hasCurrentPrice: boolean,
-): string {
+function getChangeNullReason(hasRegistro: boolean, hasBaseline: boolean, hasCurrentPrice: boolean): string {
     if (!hasRegistro) return copy.items.nullReasons.noRegistro;
     if (!hasBaseline) return copy.items.nullReasons.noBaseline;
-    if (!hasCurrentPrice) return getPriceNullReason(market, hasRegistro);
+    if (!hasCurrentPrice) return getPriceNullReason(hasRegistro);
     return copy.items.nullReasons.missingPriceInComparison;
 }
 
@@ -189,7 +183,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                     <Value
                         value={null}
                         format="points"
-                        nullReason={getChangeNullReason(activeTableMarket, hasRegistro, hasBaseline, hasCurrentPrice)}
+                        nullReason={getChangeNullReason(hasRegistro, hasBaseline, hasCurrentPrice)}
                     />
                 );
             }
@@ -235,7 +229,12 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 sortable: true,
                 sortValue: row => getHoldingSortValue(row, activeTableMarket, "averagePurchasePrice"),
                 render: row => (
-                    <Value value={row.averagePurchasePrice} format="money" className="text-[13px] whitespace-nowrap" />
+                    <Value
+                        value={row.averagePurchasePrice}
+                        format="money"
+                        nullReason={copy.items.nullReasons.noPurchaseCost}
+                        className="text-[13px] whitespace-nowrap"
+                    />
                 ),
             },
             {
@@ -244,7 +243,14 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 numeric: true,
                 sortable: true,
                 sortValue: row => getHoldingSortValue(row, activeTableMarket, "invested"),
-                render: row => <Value value={row.invested} format="money" className="text-[13px] whitespace-nowrap" />,
+                render: row => (
+                    <Value
+                        value={row.invested}
+                        format="money"
+                        nullReason={copy.items.nullReasons.noPurchaseCost}
+                        className="text-[13px] whitespace-nowrap"
+                    />
+                ),
             },
             {
                 key: "price",
@@ -256,7 +262,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                     <Value
                         value={row.markets[activeTableMarket]?.price ?? null}
                         format="money"
-                        nullReason={getPriceNullReason(activeTableMarket, hasRegistro)}
+                        nullReason={getPriceNullReason(hasRegistro)}
                         className="text-[13px] whitespace-nowrap"
                     />
                 ),
@@ -271,7 +277,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                     <Value
                         value={row.markets[activeTableMarket]?.value ?? null}
                         format="money"
-                        nullReason={getPriceNullReason(activeTableMarket, hasRegistro)}
+                        nullReason={getPriceNullReason(hasRegistro)}
                         className="text-[13px] whitespace-nowrap"
                     />
                 ),
@@ -283,13 +289,19 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 sortable: true,
                 sortValue: row => getHoldingSortValue(row, activeTableMarket, "profitLoss"),
                 render: row => {
-                    const profitLoss = row.markets[activeTableMarket]?.profitLoss ?? null;
+                    const marketData = row.markets[activeTableMarket];
+                    const profitLoss = marketData?.profitLoss ?? null;
                     if (!profitLoss) {
+                        const hasCurrentPrice = marketData?.price !== null && marketData?.price !== undefined;
                         return (
                             <Value
                                 value={null}
                                 format="money"
-                                nullReason={getPriceNullReason(activeTableMarket, hasRegistro)}
+                                nullReason={
+                                    hasRegistro && hasCurrentPrice && row.averagePurchasePrice === null
+                                        ? copy.items.nullReasons.noPurchaseCost
+                                        : getPriceNullReason(hasRegistro)
+                                }
                                 className="text-[13px] whitespace-nowrap"
                             />
                         );

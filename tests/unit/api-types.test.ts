@@ -5,6 +5,7 @@ import type {
     CompositionDto,
     EvolutionDto,
     EvolutionPointDto,
+    HoldingDto,
     ItemHistoryDto,
     ItemMarketDto,
     ItemsDto,
@@ -50,6 +51,7 @@ it("matches public DTO property names to recorded API responses", () => {
     expectTypeOf<keyof EvolutionPointDto>().toEqualTypeOf<keyof (typeof evolution.points)[number]>();
     expectTypeOf<keyof ItemsDto["baselines"]>().toEqualTypeOf<keyof typeof items.baselines>();
     expectTypeOf<keyof ItemsDto["holdings"]>().toEqualTypeOf<keyof typeof items.holdings>();
+    expectTypeOf<keyof HoldingDto>().toEqualTypeOf<keyof (typeof items.holdings.items)[number]>();
     expectTypeOf<keyof ItemMarketDto>().toEqualTypeOf<keyof RecordedItemMarket>();
     expectTypeOf<keyof ItemMarketDto["changes"]>().toEqualTypeOf<keyof RecordedItemMarket["changes"]>();
     expectTypeOf<keyof MarketMoversDto>().toEqualTypeOf<keyof typeof movers.markets.steam>();
@@ -64,8 +66,28 @@ it("matches public DTO property names to recorded API responses", () => {
 
 it("preserves observed nulls independently of absent market keys", () => {
     expect(empty.lastRegistro).toBeNull();
+    expect(empty.invested).toBeNull();
     expect(empty.changes).toEqual({ "7d": null, "30d": null, "1y": null });
-    expect(summary.markets.gamerpay.value).toBeNull();
-    expect(summary.changes["7d"].markets.gamerpay).toBeNull();
-    expect(items.holdings.items[0].markets.gamerpay.breakEven).toBeNull();
+    expect(Object.keys(summary.markets)).toEqual(["steam", "csfloat", "buff"]);
+    expect(Object.keys(empty.markets)).toEqual(["steam", "csfloat", "buff"]);
+    expect(items.holdings.items.find(item => item.itemId === 6)?.markets.buff.price).toBeNull();
+    expect(items.holdings.items.find(item => item.itemId === 23)?.markets.buff.price).toBeNull();
+    expect(items.holdings.items.find(item => item.itemId === 30)?.averagePurchasePrice).toBeNull();
+    expect(items.holdings.items.find(item => item.itemId === 30)?.invested).toBeNull();
+    expect(items.holdings.items.find(item => item.itemId === 30)?.markets.buff.breakEven).toBeNull();
+    expect(evolution.points.find(point => point.registro.registroId === 12)?.values.buff).toBeNull();
+    expect(evolution.points[0]?.invested).toBe(12043.61);
+    expect(evolution.points[evolution.points.length - 1]?.invested).toBe(12048.71);
+    expect(registros.items.find(item => item.registro.registroId === 54)?.totals.buff).toBeNull();
+});
+
+it("keeps the v2 approximation flags on the recorded API responses", () => {
+    expect(history.isApproximation).toBe(false);
+    expect(composition.isApproximation).toBe(false);
+    expect(detail.isApproximation).toBe(false);
+    expect(attribution.isApproximation).toBe(false);
+    expect(evolution.isApproximation).toBe(true);
+    expect(items.isApproximation).toBe(true);
+    expect(summary.profitLossIsApproximation).toBe(true);
+    expect(empty.profitLossIsApproximation).toBe(true);
 });

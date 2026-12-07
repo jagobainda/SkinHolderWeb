@@ -28,10 +28,14 @@ a shared or production database. Paths below assume the sibling `SkinHolderAPI` 
 1. Start a dedicated MySQL 8.0 server bound to `127.0.0.1` on a free port such as `3317`, with its own
    data directory initialized by `mysqld --initialize-insecure`.
 2. Load `../SkinHolderAPI/SkinHolderAPI/Utils/create_db_mysql.sql` as root. It drops and recreates
-   `SkinHolderDB` and `SkinHolderLog` and already includes migrations `001_auth.sql` and
-   `002_stats_indexes.sql`.
-3. Load `tests/e2e/fixtures/seed.sql`. It creates `web-demo` with 78 registros, `web-empty` with
-   none, and `web-pass` and `web-delete` for the account mutations.
+   `SkinHolderDB` (v2 schema: `items(itemid, markethashname)`, `useritems` with `cantidad > 0` and
+   nullable `preciomediocompra`, `registros` with nullable `totalsteam`/`totalcsfloat`/`totalbuff`,
+   and `itemprecio` linked by `itemid` with snapshot quantity, cost and nullable market prices) and
+   `SkinHolderLog` (without `SkinHolderLog.users`), including auth and stats indexes.
+3. Load `tests/e2e/fixtures/seed.sql`. It seeds `SkinHolderDB` only: `web-demo` with 28 holdings
+   (including one without `preciomediocompra`) and 78 registros across `steam`, `csfloat` and `buff`
+   (with `NULL` prices/totals for absences, including Buff gaps for non-comparable attribution
+   checks), `web-empty` with none, and `web-pass` and `web-delete` for the account mutations.
 4. Create a local database user for the API with `SELECT, INSERT, UPDATE, DELETE` on `SkinHolderDB`
    and `SELECT, INSERT, UPDATE, DELETE, EXECUTE` on `SkinHolderLog`.
 5. Start the API from its project directory with environment variables instead of user secrets:

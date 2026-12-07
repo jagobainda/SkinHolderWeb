@@ -3,7 +3,6 @@ import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type {
     AttributionDto,
     AttributionItemDto,
-    Market,
     MarketFilter,
     RegistroDetailDto,
     RegistroStatsItemDto,
@@ -33,12 +32,7 @@ import {
     type FilterValues,
     type SelectOption,
 } from "../../ui/index.ts";
-import {
-    buildAttributionWaterfallSteps,
-    getTotalNullReason,
-    rankItemsByLargestValue,
-    summarizeAttributionStatuses,
-} from "./mappers.ts";
+import { buildAttributionWaterfallSteps, rankItemsByLargestValue, summarizeAttributionStatuses } from "./mappers.ts";
 
 export interface RegistroDetailSectionProps {
     initialDetail: RegistroDetailDto;
@@ -89,12 +83,6 @@ function syncDetailUrl(market: MarketFilter, compareTo?: number) {
         url.searchParams.delete("compareTo");
     }
     window.history.replaceState(window.history.state, "", url);
-}
-
-function getItemPriceNullReason(market: Market): string {
-    return market === "gamerpay"
-        ? copy.items.nullReasons.gamerpayNoPrice
-        : copy.items.nullReasons.noPriceInLastRegistro;
 }
 
 export function RegistroDetailSection({
@@ -270,11 +258,7 @@ export function RegistroDetailSection({
                             <Value
                                 value={null}
                                 format="signedMoney"
-                                nullReason={
-                                    m === "gamerpay"
-                                        ? copy.registros.detail.gamerpayNoComparableTotals
-                                        : copy.registros.detail.nullContribution
-                                }
+                                nullReason={copy.registros.detail.nullContribution}
                             />
                         );
                     }
@@ -337,7 +321,7 @@ export function RegistroDetailSection({
                     <Value
                         value={row.markets[m]?.price ?? null}
                         format="money"
-                        nullReason={getItemPriceNullReason(m)}
+                        nullReason={copy.items.nullReasons.noPriceInLastRegistro}
                     />
                 ),
             });
@@ -351,7 +335,7 @@ export function RegistroDetailSection({
                     <Value
                         value={row.markets[m]?.value ?? null}
                         format="money"
-                        nullReason={getItemPriceNullReason(m)}
+                        nullReason={copy.items.nullReasons.noPriceInLastRegistro}
                     />
                 ),
             });
@@ -425,7 +409,7 @@ export function RegistroDetailSection({
                                             <Value
                                                 value={detail.totals[m] ?? null}
                                                 format="money"
-                                                nullReason={getTotalNullReason(m)}
+                                                nullReason={copy.registros.nullReasons.missingTotal}
                                             />
                                         }
                                         delta={
@@ -551,10 +535,7 @@ export function RegistroDetailSection({
                             {visibleMarkets.map(m => {
                                 const marketAttr = attribution.markets[m];
                                 const steps = buildAttributionWaterfallSteps(detail, attribution, m);
-                                const missingMessage =
-                                    m === "gamerpay"
-                                        ? copy.registros.detail.gamerpayNoComparableTotals
-                                        : copy.registros.detail.noComparableTotals;
+                                const missingMessage = copy.registros.detail.noComparableTotals;
 
                                 return (
                                     <div key={m} className="pt-5">
@@ -591,28 +572,23 @@ export function RegistroDetailSection({
                                                     </div>
                                                     <div>
                                                         <dt className="eyebrow">
-                                                            {copy.registros.detail.metricEstimatedContributions}{" "}
-                                                            <ApproxIndicator
-                                                                reason={
-                                                                    copy.registros.detail.approxAttributionExplanation
-                                                                }
-                                                            />
+                                                            {copy.registros.detail.metricContributions}
                                                         </dt>
                                                         <dd className="m-0 mt-0.5">
                                                             <Value
-                                                                value={marketAttr.estimatedContributions}
+                                                                value={
+                                                                    marketAttr.totalChange === null
+                                                                        ? null
+                                                                        : marketAttr.estimatedContributions
+                                                                }
                                                                 format="signedMoney"
+                                                                nullReason={missingMessage}
                                                             />
                                                         </dd>
                                                     </div>
                                                     <div>
                                                         <dt className="eyebrow">
-                                                            {copy.registros.detail.metricResidual}{" "}
-                                                            <ApproxIndicator
-                                                                reason={
-                                                                    copy.registros.detail.approxAttributionExplanation
-                                                                }
-                                                            />
+                                                            {copy.registros.detail.metricResidual}
                                                         </dt>
                                                         <dd className="m-0 mt-0.5">
                                                             <Value

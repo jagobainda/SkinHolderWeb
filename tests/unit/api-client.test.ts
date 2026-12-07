@@ -208,6 +208,7 @@ describe("resource challenge", () => {
 
         const calls = fetch.mock.calls.map(upstreamCall);
         expect(calls.map(call => call.url.pathname)).toEqual([resourcePath, refreshPath, resourcePath]);
+        expect(fetch.mock.calls.map(([, init]) => init?.redirect)).toEqual(["error", "error", "error"]);
         expect(calls[0].headers.get("Authorization")).toBe("Bearer " + first.accessToken);
         expect(calls[1].headers.get("Authorization")).toBeNull();
         expect(calls[1].body).toEqual({ refreshToken: first.refreshToken });

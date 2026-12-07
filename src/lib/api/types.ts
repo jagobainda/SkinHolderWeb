@@ -1,4 +1,4 @@
-export type Market = "steam" | "gamerpay" | "csfloat";
+export type Market = "steam" | "csfloat" | "buff";
 export type MarketFilter = Market | "all";
 export type MarketMap<T> = Partial<Record<Market, T>>;
 export type ClientType = "web" | "desktop" | "android";
@@ -36,7 +36,7 @@ export type PortfolioMarketDto = {
 };
 export type SummaryPeriod = "7d" | "30d" | "1y";
 export type StatsSummaryDto = {
-    invested: number;
+    invested: number | null;
     profitLossIsApproximation: boolean;
     distinctItems: number;
     units: number;
@@ -50,10 +50,11 @@ export type StatsSummaryDto = {
 export type EvolutionPointDto = {
     registro: RegistroPointDto;
     values: MarketMap<number | null>;
+    invested: number | null;
 };
 export type EvolutionDto = {
     points: EvolutionPointDto[];
-    investedLine: number;
+    investedLine: number | null;
     isApproximation: boolean;
 };
 
@@ -109,8 +110,8 @@ export type HoldingDto = {
     itemId: number;
     name: string;
     quantity: number;
-    averagePurchasePrice: number;
-    invested: number;
+    averagePurchasePrice: number | null;
+    invested: number | null;
     markets: MarketMap<ItemMarketDto>;
 };
 export type ItemsDto = {

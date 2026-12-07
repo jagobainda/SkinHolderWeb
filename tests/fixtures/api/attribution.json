@@ -1,6 +1,9 @@
 {
-    "baseline": { "registroId": 77, "date": "2026-11-30T09:00:00+01:00" },
-    "isApproximation": true,
+    "baseline": {
+        "registroId": 77,
+        "date": "2026-11-30T09:00:00+01:00"
+    },
+    "isApproximation": false,
     "items": [
         {
             "itemId": 1,
@@ -8,9 +11,18 @@
             "quantity": 8,
             "status": "retained",
             "markets": {
-                "steam": { "value": 22.72, "sharePercent": -9.65740032304684179205984868 },
-                "gamerpay": null,
-                "csfloat": { "value": 15.04, "sharePercent": -1.50270767140259376935835182 }
+                "steam": {
+                    "value": 22.72,
+                    "sharePercent": 47.29392173189009
+                },
+                "csfloat": {
+                    "value": 15.04,
+                    "sharePercent": -1.9888918275588467
+                },
+                "buff": {
+                    "value": 21.44,
+                    "sharePercent": -4.802544631857178
+                }
             }
         },
         {
@@ -19,9 +31,18 @@
             "quantity": 15,
             "status": "retained",
             "markets": {
-                "steam": { "value": -65.25, "sharePercent": 27.73527161438408569242540168 },
-                "gamerpay": null,
-                "csfloat": { "value": -236.7, "sharePercent": 23.64966129128949103770757149 }
+                "steam": {
+                    "value": -65.25,
+                    "sharePercent": -135.82431307243962
+                },
+                "csfloat": {
+                    "value": -236.7,
+                    "sharePercent": 31.30124305739222
+                },
+                "buff": {
+                    "value": -196.95,
+                    "sharePercent": 44.116658826691754
+                }
             }
         },
         {
@@ -30,9 +51,18 @@
             "quantity": 2,
             "status": "retained",
             "markets": {
-                "steam": { "value": -2.48, "sharePercent": 1.05415285216356371673892714 },
-                "gamerpay": null,
-                "csfloat": { "value": 6.44, "sharePercent": -0.64344663589313190656035809 }
+                "steam": {
+                    "value": -2.48,
+                    "sharePercent": -5.162364696086595
+                },
+                "csfloat": {
+                    "value": 6.44,
+                    "sharePercent": -0.8516265538217404
+                },
+                "buff": {
+                    "value": 13.14,
+                    "sharePercent": -2.94335058127814
+                }
             }
         },
         {
@@ -42,8 +72,14 @@
             "status": "retained",
             "markets": {
                 "steam": null,
-                "gamerpay": null,
-                "csfloat": { "value": 5.85, "sharePercent": -0.58449733229422696481026317 }
+                "csfloat": {
+                    "value": 5.85,
+                    "sharePercent": -0.7736048664374503
+                },
+                "buff": {
+                    "value": 7.92,
+                    "sharePercent": -1.7740743229621665
+                }
             }
         },
         {
@@ -52,9 +88,18 @@
             "quantity": 4,
             "status": "retained",
             "markets": {
-                "steam": { "value": -64.8, "sharePercent": 27.54399387911247130833970926 },
-                "gamerpay": null,
-                "csfloat": { "value": -177.52, "sharePercent": 17.73674639809763603301161002 }
+                "steam": {
+                    "value": -64.8,
+                    "sharePercent": -134.88759367194007
+                },
+                "csfloat": {
+                    "value": -177.52,
+                    "sharePercent": 23.475271092303622
+                },
+                "buff": {
+                    "value": -126.92,
+                    "sharePercent": 28.429989024035123
+                }
             }
         },
         {
@@ -63,9 +108,12 @@
             "quantity": 3,
             "status": "retained",
             "markets": {
-                "steam": { "value": 11.55, "sharePercent": -4.90946187197143585819943892 },
-                "gamerpay": null,
-                "csfloat": null
+                "steam": {
+                    "value": 11.55,
+                    "sharePercent": 24.042464612822652
+                },
+                "csfloat": null,
+                "buff": null
             }
         },
         {
@@ -74,9 +122,18 @@
             "quantity": 10,
             "status": "retained",
             "markets": {
-                "steam": { "value": -1.3, "sharePercent": 0.55258012411799710958088923 },
-                "gamerpay": null,
-                "csfloat": { "value": -0.1, "sharePercent": 0.00999140738964490538137202 }
+                "steam": {
+                    "value": -1.3,
+                    "sharePercent": -2.7060782681099087
+                },
+                "csfloat": {
+                    "value": -0.1,
+                    "sharePercent": 0.013224014810896587
+                },
+                "buff": {
+                    "value": 1.4,
+                    "sharePercent": -0.3135989964832112
+                }
             }
         },
         {
@@ -85,9 +142,18 @@
             "quantity": 17,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.85, "sharePercent": -0.3613023888463827254951968 },
-                "gamerpay": null,
-                "csfloat": { "value": -2.21, "sharePercent": 0.22081010331115240892832164 }
+                "steam": {
+                    "value": 0.85,
+                    "sharePercent": 1.7693588676103247
+                },
+                "csfloat": {
+                    "value": -2.21,
+                    "sharePercent": 0.2922507273208146
+                },
+                "buff": {
+                    "value": 0,
+                    "sharePercent": 0
+                }
             }
         },
         {
@@ -96,9 +162,18 @@
             "quantity": 4,
             "status": "retained",
             "markets": {
-                "steam": { "value": 6.8, "sharePercent": -2.89041911077106180396157443 },
-                "gamerpay": null,
-                "csfloat": { "value": 10.64, "sharePercent": -1.06308574625821793257798293 }
+                "steam": {
+                    "value": 6.8,
+                    "sharePercent": 14.154870940882597
+                },
+                "csfloat": {
+                    "value": 10.64,
+                    "sharePercent": -1.407035175879397
+                },
+                "buff": {
+                    "value": 14.64,
+                    "sharePercent": -3.279349506081581
+                }
             }
         },
         {
@@ -107,9 +182,18 @@
             "quantity": 11,
             "status": "retained",
             "markets": {
-                "steam": { "value": -17.82, "sharePercent": 7.57459831675592960979342005 },
-                "gamerpay": null,
-                "csfloat": { "value": -0.99, "sharePercent": 0.098914933157484563275583 }
+                "steam": {
+                    "value": -17.82,
+                    "sharePercent": -37.09408825978351
+                },
+                "csfloat": {
+                    "value": -0.99,
+                    "sharePercent": 0.1309177466278762
+                },
+                "buff": {
+                    "value": 2.97,
+                    "sharePercent": -0.6652778711108125
+                }
             }
         },
         {
@@ -118,9 +202,18 @@
             "quantity": 18,
             "status": "retained",
             "markets": {
-                "steam": { "value": -6.84, "sharePercent": 2.90742157612853863810252487 },
-                "gamerpay": null,
-                "csfloat": { "value": -8.1, "sharePercent": 0.80930399856123733589113363 }
+                "steam": {
+                    "value": -6.84,
+                    "sharePercent": -14.238134887593674
+                },
+                "csfloat": {
+                    "value": -8.1,
+                    "sharePercent": 1.0711451996826236
+                },
+                "buff": {
+                    "value": -6.12,
+                    "sharePercent": 1.3708756131980377
+                }
             }
         },
         {
@@ -129,9 +222,18 @@
             "quantity": 5,
             "status": "retained",
             "markets": {
-                "steam": { "value": -1.3, "sharePercent": 0.55258012411799710958088923 },
-                "gamerpay": null,
-                "csfloat": { "value": -1.25, "sharePercent": 0.12489259237056131726715025 }
+                "steam": {
+                    "value": -1.3,
+                    "sharePercent": -2.7060782681099087
+                },
+                "csfloat": {
+                    "value": -1.25,
+                    "sharePercent": 0.16530018513620734
+                },
+                "buff": {
+                    "value": -0.65,
+                    "sharePercent": 0.14559953408149093
+                }
             }
         },
         {
@@ -140,9 +242,18 @@
             "quantity": 12,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.84, "sharePercent": -0.35705177250701351695995919 },
-                "gamerpay": null,
-                "csfloat": { "value": -2.4, "sharePercent": 0.23979377735147772915292848 }
+                "steam": {
+                    "value": 0.84,
+                    "sharePercent": 1.7485428809325563
+                },
+                "csfloat": {
+                    "value": -2.4,
+                    "sharePercent": 0.3173763554615181
+                },
+                "buff": {
+                    "value": -1.32,
+                    "sharePercent": 0.29567905382702775
+                }
             }
         },
         {
@@ -151,9 +262,18 @@
             "quantity": 3,
             "status": "retained",
             "markets": {
-                "steam": { "value": 355.2, "sharePercent": -150.98189237439428717163988778 },
-                "gamerpay": null,
-                "csfloat": { "value": 200.67, "sharePercent": -20.04975720880043162879923266 }
+                "steam": {
+                    "value": 355.2,
+                    "sharePercent": 739.3838467943381
+                },
+                "csfloat": {
+                    "value": 200.67,
+                    "sharePercent": -26.53663052102618
+                },
+                "buff": {
+                    "value": 317.19,
+                    "sharePercent": -71.05033263893556
+                }
             }
         },
         {
@@ -162,9 +282,18 @@
             "quantity": 2,
             "status": "retained",
             "markets": {
-                "steam": { "value": -61.74, "sharePercent": 26.24330527926549349655700077 },
-                "gamerpay": null,
-                "csfloat": { "value": -129.02, "sharePercent": 12.89091381411985692304618028 }
+                "steam": {
+                    "value": -61.74,
+                    "sharePercent": -128.5179017485429
+                },
+                "csfloat": {
+                    "value": -129.02,
+                    "sharePercent": 17.061623909018778
+                },
+                "buff": {
+                    "value": -112.72,
+                    "sharePercent": 25.24919920256255
+                }
             }
         },
         {
@@ -173,9 +302,18 @@
             "quantity": 1,
             "status": "retained",
             "markets": {
-                "steam": { "value": -55.35, "sharePercent": 23.52716143840856924254016832 },
-                "gamerpay": null,
-                "csfloat": { "value": -74.97, "sharePercent": 7.49055812001678556441460344 }
+                "steam": {
+                    "value": -55.35,
+                    "sharePercent": -115.21648626144881
+                },
+                "csfloat": {
+                    "value": -74.97,
+                    "sharePercent": 9.914043903729171
+                },
+                "buff": {
+                    "value": -61.49,
+                    "sharePercent": 13.773715924109043
+                }
             }
         },
         {
@@ -184,9 +322,18 @@
             "quantity": 4,
             "status": "retained",
             "markets": {
-                "steam": { "value": -57.2, "sharePercent": 24.31352546119187282155912607 },
-                "gamerpay": null,
-                "csfloat": { "value": -20.36, "sharePercent": 2.03425054453170273564734328 }
+                "steam": {
+                    "value": -57.2,
+                    "sharePercent": -119.06744379683599
+                },
+                "csfloat": {
+                    "value": -20.36,
+                    "sharePercent": 2.692409415498545
+                },
+                "buff": {
+                    "value": -6.12,
+                    "sharePercent": 1.3708756131980377
+                }
             }
         },
         {
@@ -195,9 +342,18 @@
             "quantity": 3,
             "status": "retained",
             "markets": {
-                "steam": { "value": 83.58, "sharePercent": -35.52665136444784493751593981 },
-                "gamerpay": null,
-                "csfloat": { "value": 37.86, "sharePercent": -3.7827468377195611773874468 }
+                "steam": {
+                    "value": 83.58,
+                    "sharePercent": 173.98001665278935
+                },
+                "csfloat": {
+                    "value": 37.86,
+                    "sharePercent": -5.006612007405447
+                },
+                "buff": {
+                    "value": 76.47,
+                    "sharePercent": -17.129225186479403
+                }
             }
         },
         {
@@ -206,9 +362,18 @@
             "quantity": 20,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.0, "sharePercent": 0 },
-                "gamerpay": null,
-                "csfloat": { "value": -0.2, "sharePercent": 0.01998281477928981076274404 }
+                "steam": {
+                    "value": 0,
+                    "sharePercent": 0
+                },
+                "csfloat": {
+                    "value": -0.2,
+                    "sharePercent": 0.026448029621793174
+                },
+                "buff": {
+                    "value": 0,
+                    "sharePercent": 0
+                }
             }
         },
         {
@@ -217,9 +382,18 @@
             "quantity": 1,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.01, "sharePercent": -0.00425061633936920853523761 },
-                "gamerpay": null,
-                "csfloat": { "value": 0.0, "sharePercent": 0 }
+                "steam": {
+                    "value": 0.01,
+                    "sharePercent": 0.020815986677768527
+                },
+                "csfloat": {
+                    "value": 0,
+                    "sharePercent": 0
+                },
+                "buff": {
+                    "value": 0.01,
+                    "sharePercent": -0.0022399928320229376
+                }
             }
         },
         {
@@ -228,9 +402,18 @@
             "quantity": 8,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.0, "sharePercent": 0 },
-                "gamerpay": null,
-                "csfloat": { "value": -6.88, "sharePercent": 0.68740882840756949023839498 }
+                "steam": {
+                    "value": 0,
+                    "sharePercent": 0
+                },
+                "csfloat": {
+                    "value": -6.88,
+                    "sharePercent": 0.9098122189896852
+                },
+                "buff": {
+                    "value": -4.24,
+                    "sharePercent": 0.9497569607777254
+                }
             }
         },
         {
@@ -239,9 +422,18 @@
             "quantity": 15,
             "status": "retained",
             "markets": {
-                "steam": { "value": 15.3, "sharePercent": -6.50344299923488905891354246 },
-                "gamerpay": null,
-                "csfloat": { "value": 9.6, "sharePercent": -0.95917510940591091661171393 }
+                "steam": {
+                    "value": 15.3,
+                    "sharePercent": 31.848459616985846
+                },
+                "csfloat": {
+                    "value": 9.6,
+                    "sharePercent": -1.2695054218460724
+                },
+                "buff": {
+                    "value": 15.3,
+                    "sharePercent": -3.427189032995095
+                }
             }
         },
         {
@@ -250,9 +442,15 @@
             "quantity": 2,
             "status": "retained",
             "markets": {
-                "steam": { "value": -0.2, "sharePercent": 0.08501232678738417070475219 },
-                "gamerpay": null,
-                "csfloat": { "value": -0.06, "sharePercent": 0.00599484443378694322882321 }
+                "steam": {
+                    "value": -0.2,
+                    "sharePercent": -0.4163197335553706
+                },
+                "csfloat": {
+                    "value": -0.06,
+                    "sharePercent": 0.007934408886537953
+                },
+                "buff": null
             }
         },
         {
@@ -261,9 +459,18 @@
             "quantity": 9,
             "status": "retained",
             "markets": {
-                "steam": { "value": 0.0, "sharePercent": 0 },
-                "gamerpay": null,
-                "csfloat": { "value": 0.0, "sharePercent": 0 }
+                "steam": {
+                    "value": 0,
+                    "sharePercent": 0
+                },
+                "csfloat": {
+                    "value": 0,
+                    "sharePercent": 0
+                },
+                "buff": {
+                    "value": 0,
+                    "sharePercent": 0
+                }
             }
         },
         {
@@ -272,9 +479,18 @@
             "quantity": 16,
             "status": "retained",
             "markets": {
-                "steam": { "value": 5.12, "sharePercent": -2.17631556575703477004165604 },
-                "gamerpay": null,
-                "csfloat": { "value": 1.92, "sharePercent": -0.19183502188118218332234279 }
+                "steam": {
+                    "value": 5.12,
+                    "sharePercent": 10.657785179017486
+                },
+                "csfloat": {
+                    "value": 1.92,
+                    "sharePercent": -0.2539010843692145
+                },
+                "buff": {
+                    "value": 3.52,
+                    "sharePercent": -0.788477476872074
+                }
             }
         },
         {
@@ -283,24 +499,41 @@
             "quantity": 3,
             "status": "retained",
             "markets": {
-                "steam": { "value": -1.77, "sharePercent": 0.75235909206834991073705687 },
-                "gamerpay": null,
-                "csfloat": { "value": -0.45, "sharePercent": 0.04496133325340207421617409 }
+                "steam": {
+                    "value": -1.77,
+                    "sharePercent": -3.6844296419650293
+                },
+                "csfloat": {
+                    "value": -0.45,
+                    "sharePercent": 0.059508066649034644
+                },
+                "buff": {
+                    "value": 1.17,
+                    "sharePercent": -0.2620791613466837
+                }
             }
         },
         {
             "itemId": 27,
             "name": "Charm | Lil' Whiskers",
-            "quantity": 0,
+            "quantity": 5,
             "status": "disappeared",
-            "markets": { "steam": null, "gamerpay": null, "csfloat": null }
+            "markets": {
+                "steam": null,
+                "csfloat": null,
+                "buff": null
+            }
         },
         {
             "itemId": 28,
             "name": "Paris 2023 Mirage Souvenir Package",
             "quantity": 17,
             "status": "new",
-            "markets": { "steam": null, "gamerpay": null, "csfloat": null }
+            "markets": {
+                "steam": null,
+                "csfloat": null,
+                "buff": null
+            }
         },
         {
             "itemId": 30,
@@ -308,23 +541,45 @@
             "quantity": 11,
             "status": "retained",
             "markets": {
-                "steam": { "value": 3.52, "sharePercent": -1.49621695145796140440363853 },
-                "gamerpay": null,
-                "csfloat": { "value": 2.53, "sharePercent": -0.25278260695801610614871211 }
+                "steam": {
+                    "value": 3.52,
+                    "sharePercent": 7.327227310574521
+                },
+                "csfloat": {
+                    "value": 2.53,
+                    "sharePercent": -0.3345675747156836
+                },
+                "buff": {
+                    "value": 3.41,
+                    "sharePercent": -0.7638375557198217
+                }
             }
         }
     ],
     "markets": {
         "steam": {
-            "totalChange": { "absolute": -235.26, "percent": -1.0086264442252213203205688 },
+            "totalChange": {
+                "absolute": 48.04,
+                "percent": 0.20849346114335485
+            },
             "estimatedContributions": 169.44,
-            "residual": -404.7
+            "residual": -121.4
         },
-        "gamerpay": { "totalChange": null, "estimatedContributions": 0, "residual": null },
         "csfloat": {
-            "totalChange": { "absolute": -1000.86, "percent": -4.64206138210854203114187493 },
+            "totalChange": {
+                "absolute": -756.2,
+                "percent": -3.547566571996086
+            },
             "estimatedContributions": -370.66,
-            "residual": -630.2
+            "residual": -385.54
+        },
+        "buff": {
+            "totalChange": {
+                "absolute": -446.43,
+                "percent": -2.0098993497079896
+            },
+            "estimatedContributions": -37.95,
+            "residual": -408.48
         }
     }
 }

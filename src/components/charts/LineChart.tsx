@@ -1,6 +1,6 @@
 import { bisector } from "d3-array";
 import { scaleLinear, scaleTime } from "d3-scale";
-import { area as d3Area, line as d3Line } from "d3-shape";
+import { area as d3Area, curveLinear, curveStepAfter, line as d3Line } from "d3-shape";
 import { useCallback, useEffect, useId, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { copy } from "../../lib/copy";
 import { HorizontalGrid, XAxisBottom, YAxisLeft } from "./Axes";
@@ -33,6 +33,7 @@ interface NormalizedSeries {
     dashed: boolean;
     dotted: boolean;
     area: boolean;
+    curve: "linear" | "stepAfter";
     isApproximation: boolean;
     note?: string;
     points: NormalizedPoint[];
@@ -120,6 +121,7 @@ export function LineChart({
                 dashed: Boolean(s.dashed),
                 dotted: Boolean(s.dotted),
                 area: Boolean(s.area),
+                curve: s.curve ?? "linear",
                 isApproximation: Boolean(s.isApproximation),
                 note: s.note,
                 points: s.points
@@ -212,7 +214,7 @@ export function LineChart({
     const maxSlotXNum = xSlots.length > 0 ? xSlots[xSlots.length - 1].xNum : null;
 
     const endCandidates = useMemo(() => {
-        if (visibleSeries.length === 0 || visibleSeries.length > 3 || maxSlotXNum === null) {
+        if (visibleSeries.length === 0 || visibleSeries.length > 4 || maxSlotXNum === null) {
             return [];
         }
         const candidates: { id: string; colorToken: string; yValue: number; yPx: number; label: string }[] = [];
@@ -302,6 +304,9 @@ export function LineChart({
             .y1(p => previewYScale(p.y as number));
 
         return visibleSeries.map(s => {
+            const curve = s.curve === "stepAfter" ? curveStepAfter : curveLinear;
+            lineGen.curve(curve);
+            areaGen.curve(curve);
             const isolatedPoints: { x: number; y: number }[] = [];
             for (let i = 0; i < s.points.length; i++) {
                 const curr = s.points[i];
