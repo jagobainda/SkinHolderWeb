@@ -76,6 +76,7 @@ export interface LineSeries {
     dashed?: boolean;
     dotted?: boolean;
     area?: boolean;
+    curve?: "linear" | "stepAfter";
     isApproximation?: boolean;
     note?: string;
 }

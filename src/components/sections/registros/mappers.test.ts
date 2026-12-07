@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { AttributionDto, RegistroDetailDto, RegistrosPageDto } from "../../../lib/api/types.ts";
 import { computeWaterfallBars } from "../../charts/math.ts";
+import { RegistroDetailSection } from "./RegistroDetailSection.tsx";
 import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
@@ -67,13 +70,13 @@ describe("registros mappers", () => {
         expect(options.map(option => option.value)).toEqual([String(second.registro.registroId)]);
     });
 
-    it("builds exact waterfall bridge steps including explicit residual for Steam and CSFloat", () => {
+    it("builds exact waterfall bridge steps including explicit residual for Steam, CSFloat and Buff", () => {
         const steamSteps = buildAttributionWaterfallSteps(registroDetailFixture, attributionFixture, "steam");
         expect(steamSteps.length).toBeGreaterThanOrEqual(4);
         expect(steamSteps[0].kind).toBe("start");
-        expect(steamSteps[0].value).toBeCloseTo(23324.79, 2);
+        expect(steamSteps[0].value).toBeCloseTo(23041.49, 2);
         expect(steamSteps[steamSteps.length - 2].kind).toBe("residual");
-        expect(steamSteps[steamSteps.length - 2].value).toBe(-404.7);
+        expect(steamSteps[steamSteps.length - 2].value).toBe(-121.4);
         expect(steamSteps[steamSteps.length - 1].kind).toBe("total");
         expect(steamSteps[steamSteps.length - 1].value).toBe(23089.53);
 
@@ -89,8 +92,21 @@ describe("registros mappers", () => {
             2,
         );
 
-        const gamerpaySteps = buildAttributionWaterfallSteps(registroDetailFixture, attributionFixture, "gamerpay");
-        expect(gamerpaySteps).toEqual([]);
+        const buffSteps = buildAttributionWaterfallSteps(registroDetailFixture, attributionFixture, "buff");
+        const buffLayout = computeWaterfallBars(buffSteps);
+        expect(buffLayout.bars[buffLayout.bars.length - 2].to).toBeCloseTo(
+            buffLayout.bars[buffLayout.bars.length - 1].to,
+            2,
+        );
+
+        const missingBuffAttribution: AttributionDto = {
+            ...attributionFixture,
+            markets: {
+                ...attributionFixture.markets,
+                buff: { totalChange: null, estimatedContributions: 0, residual: null },
+            },
+        };
+        expect(buildAttributionWaterfallSteps(registroDetailFixture, missingBuffAttribution, "buff")).toEqual([]);
     });
 
     it("returns empty waterfall steps when baseline is null", () => {
@@ -104,6 +120,47 @@ describe("registros mappers", () => {
         };
         expect(buildAttributionWaterfallSteps(registroDetailFixture, firstRegistroAttribution, "steam")).toEqual([]);
     });
+
+    it("renders exact snapshot attribution and recorded quantities during SSR", () => {
+        const html = renderToString(
+            createElement(RegistroDetailSection, {
+                initialDetail: registroDetailFixture,
+                initialAttribution: attributionFixture,
+                compareOptions: [],
+                compareCandidatesTotal: 0,
+                initialMarket: "steam",
+            }),
+        );
+
+        expect(html).toContain("Contribuciones por item");
+        expect(html).not.toContain("≈");
+        expect(html).not.toContain("Cant. actual");
+    });
+
+    it.each([
+        { totalChange: null, expected: 'aria-hidden="true">—</span>' },
+        { totalChange: { absolute: 0, percent: 0 }, expected: ">0,00 €</span>" },
+    ])(
+        "renders zero contributions according to whether the market has comparable totals ($totalChange)",
+        ({ totalChange, expected }) => {
+            const html = renderToString(
+                createElement(RegistroDetailSection, {
+                    initialDetail: registroDetailFixture,
+                    initialAttribution: {
+                        ...attributionFixture,
+                        items: [],
+                        markets: { buff: { totalChange, estimatedContributions: 0, residual: null } },
+                    },
+                    compareOptions: [],
+                    compareCandidatesTotal: 0,
+                    initialMarket: "buff",
+                }),
+            );
+
+            const contributions = html.match(/<dt\b[^>]*>Contribuciones calculadas<\/dt><dd\b[^>]*>(.*?)<\/dd>/s)?.[1];
+            expect(contributions).toContain(expected);
+        },
+    );
 
     it("summarizes attribution item statuses from real fixture", () => {
         const counts = summarizeAttributionStatuses(attributionFixture.items);

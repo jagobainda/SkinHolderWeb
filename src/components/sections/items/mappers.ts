@@ -9,7 +9,7 @@ import type {
 } from "../../../lib/api/types.ts";
 import { copy } from "../../../lib/copy.ts";
 import { formatMoney } from "../../../lib/format.ts";
-import { MARKET_CHART_TOKEN } from "../../../lib/markets.ts";
+import { MARKET_CHART_TOKEN, MARKET_ORDER } from "../../../lib/markets.ts";
 import { CHART_TOKENS, type LineSeries, type PointAnnotation, type ReferenceLine } from "../../charts/types.ts";
 
 export const ITEMS_PAGE_SIZE = 8;
@@ -43,8 +43,8 @@ export interface HoldingsSummaryTotals {
 
 export interface ItemHoldingContext {
     itemId: number;
-    averagePurchasePrice: number;
-    invested: number;
+    averagePurchasePrice: number | null;
+    invested: number | null;
     breakEven: MarketMap<number | null>;
 }
 
@@ -68,7 +68,7 @@ function isItemsSortKey(value: string | null): value is ItemsSortKey {
 }
 
 function isMarket(value: string | null): value is Market {
-    return value === "steam" || value === "gamerpay" || value === "csfloat";
+    return value !== null && (MARKET_ORDER as readonly string[]).includes(value);
 }
 
 export function parseItemsTableParams(params: URLSearchParams, marketFilter: MarketFilter): ItemsTableUrlState {
@@ -149,7 +149,7 @@ export function summarizeHoldingsTotals(holdings: readonly HoldingDto[]): Holdin
     let totalInvested = 0;
     for (const item of holdings) {
         totalUnits += item.quantity;
-        totalInvested += item.invested;
+        if (item.invested !== null) totalInvested += item.invested;
     }
     return {
         totalUnits,
@@ -166,8 +166,8 @@ export function extractItemHoldingContext(itemsDto: ItemsDto, itemId: number): I
         invested: match.invested,
         breakEven: {
             steam: match.markets.steam?.breakEven ?? null,
-            gamerpay: match.markets.gamerpay?.breakEven ?? null,
             csfloat: match.markets.csfloat?.breakEven ?? null,
+            buff: match.markets.buff?.breakEven ?? null,
         },
     };
 }
@@ -200,7 +200,7 @@ export function computeHistoryMarketStats(
             }
         }
 
-        const breakEven = market === "gamerpay" ? null : (holdingContext?.breakEven[market] ?? null);
+        const breakEven = holdingContext?.breakEven[market] ?? null;
 
         return {
             market,
@@ -221,7 +221,6 @@ export function buildItemPriceSeries(
         id: market,
         label: copy.common.markets[market],
         colorToken: MARKET_CHART_TOKEN[market],
-        note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
         points: history.map(snapshot => ({
             x: snapshot.registro.date,
             key: String(snapshot.registro.registroId),
@@ -233,13 +232,13 @@ export function buildItemPriceSeries(
 export function buildItemValueSeries(
     history: readonly ItemSnapshotDto[],
     visibleMarkets: readonly Market[],
+    isApproximation: boolean,
 ): LineSeries[] {
     return visibleMarkets.map(market => ({
         id: `${market}-value`,
         label: copy.common.markets[market],
         colorToken: MARKET_CHART_TOKEN[market],
-        isApproximation: true,
-        note: market === "gamerpay" ? copy.common.markets.gamerpayHistorical : undefined,
+        isApproximation,
         points: history.map(snapshot => ({
             x: snapshot.registro.date,
             key: String(snapshot.registro.registroId),
@@ -253,16 +252,17 @@ export function buildItemPriceReferenceLines(
     marketFilter: MarketFilter,
 ): ReferenceLine[] {
     if (!holdingContext) return [];
-    const lines: ReferenceLine[] = [
-        {
+    const lines: ReferenceLine[] = [];
+    if (holdingContext.averagePurchasePrice !== null) {
+        lines.push({
             id: "average-purchase-price",
             value: holdingContext.averagePurchasePrice,
             label: copy.items.detail.averageCostRef,
             colorToken: CHART_TOKENS.invested,
             dashed: true,
-        },
-    ];
-    if (marketFilter !== "all" && marketFilter !== "gamerpay") {
+        });
+    }
+    if (marketFilter !== "all") {
         const breakEven = holdingContext.breakEven[marketFilter];
         if (typeof breakEven === "number") {
             lines.push({
@@ -278,7 +278,7 @@ export function buildItemPriceReferenceLines(
 }
 
 export function buildItemValueReferenceLines(holdingContext: ItemHoldingContext | null): ReferenceLine[] {
-    if (!holdingContext) return [];
+    if (!holdingContext || holdingContext.invested === null) return [];
     return [
         {
             id: "invested",

@@ -1,8 +1,9 @@
+import type { MarketFilter } from "../../lib/api/types.ts";
 import { copy } from "../../lib/copy.ts";
 import { SegmentedControl } from "./SegmentedControl.tsx";
 import type { SegmentedOption } from "./SegmentedControl.tsx";
 
-export type FilterMarket = "all" | "steam" | "gamerpay" | "csfloat";
+export type FilterMarket = MarketFilter;
 export type FilterRange = "30d" | "90d" | "1y" | "ytd" | "all";
 export type FilterPeriod = "1d" | "7d" | "30d" | "90d" | "1y";
 
@@ -25,8 +26,8 @@ export interface FilterBarProps {
 const MARKET_OPTIONS: readonly SegmentedOption<FilterMarket>[] = [
     { value: "all", label: copy.common.markets.all },
     { value: "steam", label: copy.common.markets.steam },
-    { value: "gamerpay", label: copy.common.markets.gamerpay },
     { value: "csfloat", label: copy.common.markets.csfloat },
+    { value: "buff", label: copy.common.markets.buff },
 ];
 
 const RANGE_OPTIONS: readonly SegmentedOption<FilterRange>[] = [

@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { ItemHistoryDto, ItemsDto } from "../../../lib/api/types.ts";
+import { ItemDetailSection } from "./ItemDetailSection.tsx";
+import { ItemsSection } from "./ItemsSection.tsx";
 import {
     buildItemPriceAnnotations,
     buildItemPriceReferenceLines,
@@ -29,8 +33,8 @@ const itemHistoryFixture = JSON.parse(
 
 describe("items mappers", () => {
     it("resolves the table market from the filter", () => {
-        expect(resolveTableMarket("all", "gamerpay")).toBe("gamerpay");
-        expect(resolveTableMarket("steam", "gamerpay")).toBe("steam");
+        expect(resolveTableMarket("all", "buff")).toBe("buff");
+        expect(resolveTableMarket("steam", "buff")).toBe("steam");
     });
 
     it("parses query string state for search, sort, direction and tableMarket", () => {
@@ -38,13 +42,16 @@ describe("items mappers", () => {
         expect(defaults).toEqual({ q: "", sort: "value", dir: "desc", tableMarket: "steam" });
 
         const custom = parseItemsTableParams(
-            new URLSearchParams("q=%20Redline%20&sort=profitLoss&dir=asc&tableMarket=csfloat"),
+            new URLSearchParams("q=%20Redline%20&sort=profitLoss&dir=asc&tableMarket=buff"),
             "all",
         );
-        expect(custom).toEqual({ q: "Redline", sort: "profitLoss", dir: "asc", tableMarket: "csfloat" });
+        expect(custom).toEqual({ q: "Redline", sort: "profitLoss", dir: "asc", tableMarket: "buff" });
 
-        const fallbackInvalid = parseItemsTableParams(new URLSearchParams("sort=unknown&dir=sideways"), "gamerpay");
-        expect(fallbackInvalid).toEqual({ q: "", sort: "value", dir: "desc", tableMarket: "gamerpay" });
+        const invalidTableMarket = parseItemsTableParams(new URLSearchParams("tableMarket=unknown"), "all");
+        expect(invalidTableMarket.tableMarket).toBe("steam");
+
+        const fallbackInvalid = parseItemsTableParams(new URLSearchParams("sort=unknown&dir=sideways"), "buff");
+        expect(fallbackInvalid).toEqual({ q: "", sort: "value", dir: "desc", tableMarket: "buff" });
     });
 
     it("filters holdings by item name case-insensitively", () => {
@@ -66,14 +73,20 @@ describe("items mappers", () => {
         expect(getHoldingSortValue(redline, "steam", "profitLoss")).toBe(189.04);
         expect(getHoldingSortValue(redline, "steam", "change7d")).toBeCloseTo(-5.254, 3);
         expect(getHoldingSortValue(redline, "steam", "change30d")).toBeCloseTo(-2.41, 2);
+        expect(getHoldingSortValue(redline, "buff", "price")).toBe(44.85);
 
-        expect(getHoldingSortValue(redline, "gamerpay", "price")).toBeNull();
+        const missingBuff = itemsFixture.holdings.items.find(item => item.itemId === 23)!;
+        expect(getHoldingSortValue(missingBuff, "buff", "price")).toBeNull();
+
+        const noCost = itemsFixture.holdings.items.find(item => item.itemId === 30)!;
+        expect(getHoldingSortValue(noCost, "buff", "averagePurchasePrice")).toBeNull();
+        expect(getHoldingSortValue(noCost, "buff", "invested")).toBeNull();
     });
 
-    it("summarizes the quantity and cost of the current holdings", () => {
+    it("summarizes the quantity and cost of the current holdings ignoring null invested", () => {
         const totals = summarizeHoldingsTotals(itemsFixture.holdings.items);
         expect(totals.totalUnits).toBe(233);
-        expect(totals.totalInvested).toBeCloseTo(12076.43, 2);
+        expect(totals.totalInvested).toBeCloseTo(12048.71, 2);
     });
 
     it("sorts the full inventory in both directions with missing prices last", () => {
@@ -96,11 +109,11 @@ describe("items mappers", () => {
         expect(context?.averagePurchasePrice).toBe(27.4);
         expect(context?.invested).toBe(219.2);
         expect(context?.breakEven.steam).toBe(31.51);
-        expect(context?.breakEven.gamerpay).toBeNull();
+        expect(context?.breakEven.buff).toBeCloseTo(28.1026, 4);
 
-        const stats = computeHistoryMarketStats(itemHistoryFixture.history, ["steam", "gamerpay", "csfloat"], context);
+        const stats = computeHistoryMarketStats(itemHistoryFixture.history, ["steam", "csfloat", "buff"], context);
         const steamStats = stats.find(entry => entry.market === "steam");
-        const gamerpayStats = stats.find(entry => entry.market === "gamerpay");
+        const buffStats = stats.find(entry => entry.market === "buff");
 
         expect(steamStats?.lastPrice?.value).toBe(51.03);
         expect(steamStats?.maximumPrice?.value).toBe(55.12);
@@ -109,24 +122,36 @@ describe("items mappers", () => {
         expect(steamStats?.minimumPrice?.registro.registroId).toBe(46);
         expect(steamStats?.breakEven).toBe(31.51);
 
-        expect(gamerpayStats?.lastPrice?.registro.registroId).toBe(53);
-        expect(gamerpayStats?.breakEven).toBeNull();
+        expect(buffStats?.lastPrice?.registro.registroId).toBe(78);
+        expect(buffStats?.lastPrice?.value).toBe(44.85);
+        expect(buffStats?.breakEven).toBeCloseTo(28.1026, 4);
 
-        const priceSeries = buildItemPriceSeries(itemHistoryFixture.history, ["steam", "gamerpay", "csfloat"]);
+        const priceSeries = buildItemPriceSeries(itemHistoryFixture.history, ["steam", "csfloat", "buff"]);
         expect(priceSeries).toHaveLength(3);
         const steamReg20 = priceSeries[0].points.find(pt => pt.x === "2025-07-31T18:37:00+02:00");
         expect(steamReg20?.y).toBeNull();
-        const gamerpayLast = priceSeries[1].points[priceSeries[1].points.length - 1];
-        expect(gamerpayLast.y).toBeNull();
+        const buffReg12 = priceSeries[2].points.find(pt => pt.key === "12");
+        expect(buffReg12?.y).toBeNull();
+        expect(priceSeries[2].note).toBeUndefined();
 
-        const valueSeries = buildItemValueSeries(itemHistoryFixture.history, ["steam"]);
-        expect(valueSeries[0].isApproximation).toBe(true);
+        const valueSeries = buildItemValueSeries(
+            itemHistoryFixture.history,
+            ["steam"],
+            itemHistoryFixture.isApproximation,
+        );
+        expect(valueSeries[0].isApproximation).toBe(false);
         expect(valueSeries[0].points[0].y).toBe(254.48);
 
         expect(buildItemPriceReferenceLines(context, "all")).toHaveLength(1);
         expect(buildItemPriceReferenceLines(context, "steam")).toHaveLength(2);
-        expect(buildItemPriceReferenceLines(context, "gamerpay")).toHaveLength(1);
+        expect(buildItemPriceReferenceLines(context, "buff")).toHaveLength(2);
         expect(buildItemValueReferenceLines(context)).toHaveLength(1);
+
+        const noCostContext = extractItemHoldingContext(itemsFixture, 30);
+        expect(noCostContext?.averagePurchasePrice).toBeNull();
+        expect(noCostContext?.invested).toBeNull();
+        expect(buildItemPriceReferenceLines(noCostContext, "buff")).toEqual([]);
+        expect(buildItemValueReferenceLines(noCostContext)).toEqual([]);
 
         expect(buildItemPriceAnnotations(stats, "all")).toHaveLength(0);
         expect(buildItemPriceAnnotations(stats, "steam")).toHaveLength(2);
@@ -134,6 +159,68 @@ describe("items mappers", () => {
         const descending = sortHistoryDescending(itemHistoryFixture.history);
         expect(descending[0].registro.registroId).toBe(78);
         expect(descending[descending.length - 1].registro.registroId).toBe(1);
+    });
+
+    it("renders null market prices and null cost as em-dash rather than zero in table cells", () => {
+        const missingBuffHolding = itemsFixture.holdings.items.find(item => item.itemId === 23)!;
+        const noCostHolding = itemsFixture.holdings.items.find(item => item.itemId === 30)!;
+        const subset: ItemsDto = {
+            ...itemsFixture,
+            holdings: {
+                page: 1,
+                pageSize: 8,
+                totalCount: 2,
+                items: [missingBuffHolding, noCostHolding],
+            },
+        };
+        const html = renderToString(
+            createElement(ItemsSection, {
+                initialData: subset,
+                initialMarket: "buff",
+                initialRange: "all",
+                initialTableState: { q: "", sort: "name", dir: "asc", tableMarket: "buff" },
+            }),
+        );
+
+        expect(html).toContain("—");
+        expect(html).toContain("Sin precio en el último registro del rango");
+        expect(html).toContain("Sin precio medio de compra registrado");
+        expect(html).not.toContain("0,00 €");
+    });
+
+    it("escapes item names in table text and title attributes during SSR", () => {
+        const item = { ...itemsFixture.holdings.items[0], name: `<b>"Redline"</b>` };
+        const html = renderToString(
+            createElement(ItemsSection, {
+                initialData: { ...itemsFixture, holdings: { page: 1, pageSize: 1, totalCount: 1, items: [item] } },
+                initialMarket: "buff",
+                initialRange: "all",
+                initialTableState: { q: "", sort: "name", dir: "asc", tableMarket: "buff" },
+            }),
+        );
+
+        const escapedName = "&lt;b&gt;&quot;Redline&quot;&lt;/b&gt;";
+        expect(html).toContain(`title="${escapedName}"`);
+        expect(html).toContain(`>${escapedName}</span>`);
+        expect(html).not.toContain(item.name);
+    });
+
+    it("renders historical values without approximation markers for a removed holding", () => {
+        const html = renderToString(
+            createElement(ItemDetailSection, {
+                initialData: { ...itemHistoryFixture, quantity: 0 },
+                holdingContext: null,
+                holdingUnavailable: false,
+                initialMarket: "steam",
+                initialRange: "all",
+            }),
+        );
+
+        expect(html).toContain("408,24 €");
+        expect(html).not.toContain("Steam valor ≈");
+        expect(html).not.toContain("Último valor observado ≈");
+        expect(html).not.toContain("Valor aproximado");
+        expect(html).not.toContain("el valor estimado en las observaciones con precio es 0,00 €");
     });
 
     it("preserves first observation on max and min ties", () => {

@@ -23,8 +23,8 @@
     --color-negative: #ff6b6b;
 
     --color-market-steam: #36b368;
-    --color-market-gamerpay: #019eff;
     --color-market-csfloat: #dcdcdc;
+    --color-market-buff: #9b7bf0;
     --color-invested: #9a9a9a;
     --color-series-neutral: #9a9a9a;
 
@@ -350,12 +350,12 @@
         background-color: var(--color-market-steam);
     }
 
-    .swatch-gamerpay {
-        background-color: var(--color-market-gamerpay);
-    }
-
     .swatch-csfloat {
         background-color: var(--color-market-csfloat);
+    }
+
+    .swatch-buff {
+        background-color: var(--color-market-buff);
     }
 
     .data-table {

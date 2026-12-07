@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. The neumorphic surface built on this palette is described in [0014](0014-dark-neumorphic-surface.md).
+Accepted for the base dark palette and semantic tokens. Market set and market colors superseded by [0015](0015-buff-market-and-colors.md). The neumorphic surface built on this palette is described in [0014](0014-dark-neumorphic-surface.md).
 
 ## Context
 

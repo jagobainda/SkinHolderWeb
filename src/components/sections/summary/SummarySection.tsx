@@ -134,7 +134,7 @@ export function SummarySection({
             ? "error"
             : evolutionState.status === "loading" && !evolutionState.data
               ? "loading"
-              : lineSeries.some(s => s.points.some(p => p.y !== null))
+              : lineSeries.some(s => s.id !== "invested" && s.points.some(p => p.y !== null))
                 ? "ready"
                 : "empty";
 
@@ -201,8 +201,14 @@ export function SummarySection({
                             <div className="grid gap-4 md:grid-cols-3">
                                 <Kpi
                                     label={text.hero.investedLabel}
-                                    value={<Value value={summary.invested} format="money" />}
-                                    approx
+                                    value={
+                                        <Value
+                                            value={summary.invested}
+                                            format="money"
+                                            nullReason={copy.items.nullReasons.noPurchaseCost}
+                                        />
+                                    }
+                                    approx={summary.invested !== null}
                                     approxReason={text.hero.investedApproxReason}
                                 />
                                 <Kpi
@@ -232,7 +238,7 @@ export function SummarySection({
                                                     : text.hero.bestMarketPrefix}
                                             </span>
                                             {hero.bestMarkets.map(market => (
-                                                <MarketLabel key={market} market={market} showHistoricalNote={false} />
+                                                <MarketLabel key={market} market={market} />
                                             ))}
                                         </span>
                                     ) : (
@@ -245,8 +251,14 @@ export function SummarySection({
                                 <div className="grid gap-4 md:grid-cols-3 xl:w-1/3 xl:shrink-0 xl:grid-cols-1 xl:content-start">
                                     <Kpi
                                         label={text.hero.investedLabel}
-                                        value={<Value value={summary.invested} format="money" />}
-                                        approx
+                                        value={
+                                            <Value
+                                                value={summary.invested}
+                                                format="money"
+                                                nullReason={copy.items.nullReasons.noPurchaseCost}
+                                            />
+                                        }
+                                        approx={summary.invested !== null}
                                         approxReason={text.hero.investedApproxReason}
                                     />
                                     <Kpi

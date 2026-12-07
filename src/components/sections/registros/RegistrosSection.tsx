@@ -1,6 +1,6 @@
 import { useMemo, type MouseEvent } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
-import type { Market, MarketFilter, RegistroStatsDto, RegistrosPageDto } from "../../../lib/api/types.ts";
+import type { MarketFilter, RegistroStatsDto, RegistrosPageDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
@@ -21,7 +21,7 @@ import {
     type FilterValues,
 } from "../../ui/index.ts";
 import { getVisibleMarkets } from "../../../lib/markets.ts";
-import { computePagination, getTotalNullReason, REGISTROS_PAGE_SIZE } from "./mappers.ts";
+import { computePagination, REGISTROS_PAGE_SIZE } from "./mappers.ts";
 
 export interface RegistrosSectionProps {
     initialData: RegistrosPageDto;
@@ -40,9 +40,8 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
     return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 }
 
-function getChangeNullReason(market: Market, hasPrevious: boolean): string {
+function getChangeNullReason(hasPrevious: boolean): string {
     if (!hasPrevious) return copy.registros.nullReasons.noPreviousRegistro;
-    if (market === "gamerpay") return copy.registros.nullReasons.gamerpayClosed;
     return copy.registros.nullReasons.missingComparisonTotal;
 }
 
@@ -123,7 +122,11 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                 header: copy.registros.colTotal(marketName),
                 numeric: true,
                 render: row => (
-                    <Value value={row.totals[market] ?? null} format="money" nullReason={getTotalNullReason(market)} />
+                    <Value
+                        value={row.totals[market] ?? null}
+                        format="money"
+                        nullReason={copy.registros.nullReasons.missingTotal}
+                    />
                 ),
             });
             cols.push({
@@ -137,7 +140,7 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                             <Value
                                 value={null}
                                 format="points"
-                                nullReason={getChangeNullReason(market, row.previous !== null)}
+                                nullReason={getChangeNullReason(row.previous !== null)}
                             />
                         );
                     }

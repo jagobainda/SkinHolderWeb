@@ -98,11 +98,11 @@ function MoverTable({ movers, direction }: { movers: readonly MoverDto[]; direct
     );
 }
 
-function MoverRanking({ dto, market }: { dto: MarketMoversDto; market: Market }) {
+function MoverRanking({ dto }: { dto: MarketMoversDto }) {
     const bars = useMemo(() => buildMoverBars(dto), [dto]);
 
     if (!hasMovers(dto)) {
-        return <EmptyState description={market === "gamerpay" ? text.gamerpayEmpty : text.emptyChart} />;
+        return <EmptyState description={text.emptyChart} />;
     }
 
     return (
@@ -218,7 +218,7 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
                             description={text.reference.noBaselineDescription}
                         />
                     ) : (
-                        detailMarket && detail && <MoverRanking dto={detail} market={detailMarket} />
+                        detail && <MoverRanking dto={detail} />
                     )}
                 </section>
             )}

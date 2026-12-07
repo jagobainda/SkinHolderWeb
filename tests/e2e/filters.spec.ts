@@ -31,6 +31,15 @@ test("keeps market and range in a shareable URL", async ({ page }) => {
     await choose(page, "/api/stats/summary", "Rango", "90 días");
     expect(searchParams(page)).toEqual({ market: "steam", range: "90d" });
 
+    await choose(page, "/api/stats/summary", "Mercado", "Buff");
+    expect(searchParams(page)).toEqual({ market: "buff", range: "90d" });
+    await page.reload();
+    await waitForHydration(page);
+    await expect(option(page, "Mercado", "Buff")).toBeChecked();
+
+    await choose(page, "/api/stats/summary", "Mercado", "Steam");
+    expect(searchParams(page)).toEqual({ market: "steam", range: "90d" });
+
     const shared = page.url();
     await page.reload();
     await waitForHydration(page);

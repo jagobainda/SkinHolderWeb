@@ -14,8 +14,12 @@ Astro keeps the API credentials in its server-side session and makes the upstrea
 
 The contract lives in the SkinHolderAPI repository (sibling repo): its
 `docs/auth.md` (section "Web BFF (Astro 7)" and the HTTP reference) and
-`docs/stats.md` (the `/stats` endpoints). Read them before touching auth or
-API calls; they win over this summary.
+`docs/stats.md` (the `/stats` endpoints). Under contract v2, the active markets
+are `steam`, `csfloat` and `buff` (plus `all` in filters) and absent monetary
+amounts—including optional holding `averagePurchasePrice`, `HoldingDto.invested`,
+`breakEven`, `StatsSummaryDto.invested`, `EvolutionDto.investedLine` and
+per-registro `EvolutionPointDto.invested`—arrive as `null` rather than `0`.
+Read those docs before touching auth or API calls; they win over this summary.
 
 ## Routes
 
@@ -84,5 +88,6 @@ CSP. Only `/login` and `/cuenta` add the Turnstile origins, through `allowTurnst
 - Logout is a POST to Astro, which calls the API logout with the full refresh
   token and destroys the session.
 - Read only the signed-in user's own data from `/stats/*`. Limit other API calls
-  to the login, session and account operations described above. Adding features
-  requires an explicit request.
+  to the login, session and account operations described above; full-catalog
+  browsing, holding mutations and registro creation belong to Desktop and
+  Android. Adding features requires an explicit request.

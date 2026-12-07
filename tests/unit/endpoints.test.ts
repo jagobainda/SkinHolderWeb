@@ -61,7 +61,7 @@ const statsCases: StatsCase[] = [
         params: { itemId: "8" },
         invalidParams: { itemId: "2147483648" },
     },
-    { handler: movers, path: "movers", allowed: "market=gamerpay&period=90d&limit=3", invalid: "period=ytd" },
+    { handler: movers, path: "movers", allowed: "market=buff&period=90d&limit=3", invalid: "period=ytd" },
     { handler: composition, path: "composition", allowed: "market=all", invalid: "market=steam&market=all" },
     { handler: activity, path: "activity", allowed: "from=2023-02-25&to=2025-03-01", invalid: "from=1899-12-31" },
     { handler: registros, path: "registros", allowed: "market=steam&page=9&pageSize=80", invalid: "pageSize=101" },
@@ -148,6 +148,29 @@ describe("statistics endpoints", () => {
         expect((await summary(ctx)).status).toBe(400);
         expect(fetch).not.toHaveBeenCalled();
     });
+
+    it("forwards market=buff once in an upstream GET without a body", async () => {
+        const fetch = simulateFetch().mockResolvedValueOnce(Response.json({}));
+        const accepted = makeContext("/api/stats/summary?market=buff", { auth: tokens() });
+        expect((await summary(accepted.ctx)).status).toBe(200);
+        expect(fetch).toHaveBeenCalledOnce();
+        const request = new Request(...fetch.mock.calls[0]);
+        expect(request.method).toBe("GET");
+        expect(request.body).toBeNull();
+        expect([...new URL(request.url).searchParams]).toEqual([["market", "buff"]]);
+    });
+
+    it.each(["market=unknown", "market=buff%26from%3D2026-01-01", "market=buff&market=steam"])(
+        "rejects %s without calling the upstream API",
+        async query => {
+            const fetch = simulateFetch();
+            const { ctx } = makeContext(`/api/stats/summary?${query}`, { auth: tokens() });
+            const response = await summary(ctx);
+            expect(response.status).toBe(400);
+            expect(await response.json()).toMatchObject({ code: "validation_failed" });
+            expect(fetch).not.toHaveBeenCalled();
+        },
+    );
 
     it("leaves omitted date parameters out of the upstream query", async () => {
         const { ctx } = makeContext("/api/stats/summary?market=all", { auth: tokens() });

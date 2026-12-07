@@ -59,3 +59,4 @@ GitHub Actions CI support them.
 | Why the session directory is resolved at runtime and the cookie is host-only | [0012-session-storage-and-cookie.md](.agents/decisions/0012-session-storage-and-cookie.md)         |
 | Why the content security policy allows Turnstile only on login and account   | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |
 | Why the neumorphic surface keeps the dark palette and uses Manrope           | [0014-dark-neumorphic-surface.md](.agents/decisions/0014-dark-neumorphic-surface.md)               |
+| Why markets are Steam, CSFloat and Buff and why Buff uses #9B7BF0            | [0015-buff-market-and-colors.md](.agents/decisions/0015-buff-market-and-colors.md)                 |

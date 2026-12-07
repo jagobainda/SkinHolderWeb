@@ -1,16 +1,32 @@
 {
-    "registro": { "registroId": 78, "date": "2026-11-30T20:45:00+01:00" },
-    "totals": { "steam": 23089.53, "gamerpay": null, "csfloat": 20559.82 },
-    "isApproximation": true,
+    "registro": {
+        "registroId": 78,
+        "date": "2026-11-30T20:45:00+01:00"
+    },
+    "totals": {
+        "steam": 23089.53,
+        "csfloat": 20559.82,
+        "buff": 21765.13
+    },
+    "isApproximation": false,
     "items": [
         {
             "itemId": 1,
             "name": "AK-47 | Redline (Field-Tested)",
             "quantity": 8,
             "markets": {
-                "steam": { "price": 51.03, "value": 408.24 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 42.35, "value": 338.8 }
+                "steam": {
+                    "price": 51.03,
+                    "value": 408.24
+                },
+                "csfloat": {
+                    "price": 42.35,
+                    "value": 338.8
+                },
+                "buff": {
+                    "price": 44.85,
+                    "value": 358.8
+                }
             }
         },
         {
@@ -18,9 +34,18 @@
             "name": "StatTrak™ AK-47 | Neon Rider (Minimal Wear)",
             "quantity": 15,
             "markets": {
-                "steam": { "price": 240.7, "value": 3610.5 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 194.96, "value": 2924.4 }
+                "steam": {
+                    "price": 240.7,
+                    "value": 3610.5
+                },
+                "csfloat": {
+                    "price": 194.96,
+                    "value": 2924.4
+                },
+                "buff": {
+                    "price": 206.46,
+                    "value": 3096.9
+                }
             }
         },
         {
@@ -28,9 +53,18 @@
             "name": "AWP | Asiimov (Well-Worn)",
             "quantity": 2,
             "markets": {
-                "steam": { "price": 214.52, "value": 429.04 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 188.77, "value": 377.54 }
+                "steam": {
+                    "price": 214.52,
+                    "value": 429.04
+                },
+                "csfloat": {
+                    "price": 188.77,
+                    "value": 377.54
+                },
+                "buff": {
+                    "price": 199.91,
+                    "value": 399.82
+                }
             }
         },
         {
@@ -38,9 +72,18 @@
             "name": "Souvenir AWP | Acheron (Battle-Scarred)",
             "quantity": 9,
             "markets": {
-                "steam": { "price": null, "value": null },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 11.85, "value": 106.65 }
+                "steam": {
+                    "price": null,
+                    "value": null
+                },
+                "csfloat": {
+                    "price": 11.85,
+                    "value": 106.65
+                },
+                "buff": {
+                    "price": 12.55,
+                    "value": 112.95
+                }
             }
         },
         {
@@ -48,9 +91,18 @@
             "name": "M4A1-S | Printstream (Factory New)",
             "quantity": 4,
             "markets": {
-                "steam": { "price": 1004.4, "value": 4017.6 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 853.74, "value": 3414.96 }
+                "steam": {
+                    "price": 1004.4,
+                    "value": 4017.6
+                },
+                "csfloat": {
+                    "price": 853.74,
+                    "value": 3414.96
+                },
+                "buff": {
+                    "price": 904.11,
+                    "value": 3616.44
+                }
             }
         },
         {
@@ -58,9 +110,18 @@
             "name": "M4A4 | The Emperor (Minimal Wear)",
             "quantity": 3,
             "markets": {
-                "steam": { "price": 152.46, "value": 457.38 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": null, "value": null }
+                "steam": {
+                    "price": 152.46,
+                    "value": 457.38
+                },
+                "csfloat": {
+                    "price": null,
+                    "value": null
+                },
+                "buff": {
+                    "price": null,
+                    "value": null
+                }
             }
         },
         {
@@ -68,9 +129,18 @@
             "name": "USP-S | Cortex (Field-Tested)",
             "quantity": 10,
             "markets": {
-                "steam": { "price": 9.81, "value": 98.1 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 8.63, "value": 86.3 }
+                "steam": {
+                    "price": 9.81,
+                    "value": 98.1
+                },
+                "csfloat": {
+                    "price": 8.63,
+                    "value": 86.3
+                },
+                "buff": {
+                    "price": 9.14,
+                    "value": 91.4
+                }
             }
         },
         {
@@ -78,9 +148,18 @@
             "name": "Glock-18 | Bullet Queen (Battle-Scarred)",
             "quantity": 17,
             "markets": {
-                "steam": { "price": 8.85, "value": 150.45 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 7.96, "value": 135.32 }
+                "steam": {
+                    "price": 8.85,
+                    "value": 150.45
+                },
+                "csfloat": {
+                    "price": 7.96,
+                    "value": 135.32
+                },
+                "buff": {
+                    "price": 8.43,
+                    "value": 143.31
+                }
             }
         },
         {
@@ -88,9 +167,18 @@
             "name": "Desert Eagle | Printstream (Well-Worn)",
             "quantity": 4,
             "markets": {
-                "steam": { "price": 58.14, "value": 232.56 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 52.32, "value": 209.28 }
+                "steam": {
+                    "price": 58.14,
+                    "value": 232.56
+                },
+                "csfloat": {
+                    "price": 52.32,
+                    "value": 209.28
+                },
+                "buff": {
+                    "price": 55.41,
+                    "value": 221.64
+                }
             }
         },
         {
@@ -98,9 +186,18 @@
             "name": "P250 | See Ya Later (Factory New)",
             "quantity": 11,
             "markets": {
-                "steam": { "price": 22.54, "value": 247.94 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 21.41, "value": 235.51 }
+                "steam": {
+                    "price": 22.54,
+                    "value": 247.94
+                },
+                "csfloat": {
+                    "price": 21.41,
+                    "value": 235.51
+                },
+                "buff": {
+                    "price": 22.67,
+                    "value": 249.37
+                }
             }
         },
         {
@@ -108,9 +205,18 @@
             "name": "MP9 | Starlight Protector (Minimal Wear)",
             "quantity": 18,
             "markets": {
-                "steam": { "price": 8.35, "value": 150.3 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 7.84, "value": 141.12 }
+                "steam": {
+                    "price": 8.35,
+                    "value": 150.3
+                },
+                "csfloat": {
+                    "price": 7.84,
+                    "value": 141.12
+                },
+                "buff": {
+                    "price": 8.3,
+                    "value": 149.4
+                }
             }
         },
         {
@@ -118,9 +224,18 @@
             "name": "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
             "quantity": 5,
             "markets": {
-                "steam": { "price": 8.27, "value": 41.35 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 8.02, "value": 40.1 }
+                "steam": {
+                    "price": 8.27,
+                    "value": 41.35
+                },
+                "csfloat": {
+                    "price": 8.02,
+                    "value": 40.1
+                },
+                "buff": {
+                    "price": 8.49,
+                    "value": 42.45
+                }
             }
         },
         {
@@ -128,9 +243,18 @@
             "name": "Five-SeveN | Angry Mob (Well-Worn)",
             "quantity": 12,
             "markets": {
-                "steam": { "price": 6.53, "value": 78.36 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 6.13, "value": 73.56 }
+                "steam": {
+                    "price": 6.53,
+                    "value": 78.36
+                },
+                "csfloat": {
+                    "price": 6.13,
+                    "value": 73.56
+                },
+                "buff": {
+                    "price": 6.49,
+                    "value": 77.88
+                }
             }
         },
         {
@@ -138,9 +262,18 @@
             "name": "★ Karambit | Doppler (Factory New)",
             "quantity": 3,
             "markets": {
-                "steam": { "price": 2279.2, "value": 6837.6 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 2119.65, "value": 6358.95 }
+                "steam": {
+                    "price": 2279.2,
+                    "value": 6837.6
+                },
+                "csfloat": {
+                    "price": 2119.65,
+                    "value": 6358.95
+                },
+                "buff": {
+                    "price": 2244.71,
+                    "value": 6734.13
+                }
             }
         },
         {
@@ -148,9 +281,18 @@
             "name": "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
             "quantity": 2,
             "markets": {
-                "steam": { "price": 679.14, "value": 1358.28 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 638.39, "value": 1276.78 }
+                "steam": {
+                    "price": 679.14,
+                    "value": 1358.28
+                },
+                "csfloat": {
+                    "price": 638.39,
+                    "value": 1276.78
+                },
+                "buff": {
+                    "price": 676.06,
+                    "value": 1352.12
+                }
             }
         },
         {
@@ -158,9 +300,18 @@
             "name": "★ Sport Gloves | Vice (Battle-Scarred)",
             "quantity": 1,
             "markets": {
-                "steam": { "price": 1008.6, "value": 1008.6 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 978.34, "value": 978.34 }
+                "steam": {
+                    "price": 1008.6,
+                    "value": 1008.6
+                },
+                "csfloat": {
+                    "price": 978.34,
+                    "value": 978.34
+                },
+                "buff": {
+                    "price": 1036.06,
+                    "value": 1036.06
+                }
             }
         },
         {
@@ -168,9 +319,18 @@
             "name": "★ Hand Wraps | Duct Tape (Minimal Wear)",
             "quantity": 4,
             "markets": {
-                "steam": { "price": 219.7, "value": 878.8 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 221.89, "value": 887.56 }
+                "steam": {
+                    "price": 219.7,
+                    "value": 878.8
+                },
+                "csfloat": {
+                    "price": 221.89,
+                    "value": 887.56
+                },
+                "buff": {
+                    "price": 234.98,
+                    "value": 939.92
+                }
             }
         },
         {
@@ -178,9 +338,18 @@
             "name": "Sticker | Crown (Foil)",
             "quantity": 3,
             "markets": {
-                "steam": { "price": 748.24, "value": 2244.72 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 725.79, "value": 2177.37 }
+                "steam": {
+                    "price": 748.24,
+                    "value": 2244.72
+                },
+                "csfloat": {
+                    "price": 725.79,
+                    "value": 2177.37
+                },
+                "buff": {
+                    "price": 768.61,
+                    "value": 2305.83
+                }
             }
         },
         {
@@ -188,9 +357,18 @@
             "name": "Revolution Case",
             "quantity": 20,
             "markets": {
-                "steam": { "price": 0.85, "value": 17.0 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 0.84, "value": 16.8 }
+                "steam": {
+                    "price": 0.85,
+                    "value": 17
+                },
+                "csfloat": {
+                    "price": 0.84,
+                    "value": 16.8
+                },
+                "buff": {
+                    "price": 0.89,
+                    "value": 17.8
+                }
             }
         },
         {
@@ -198,9 +376,18 @@
             "name": "Paris 2023 Legends Sticker Capsule",
             "quantity": 1,
             "markets": {
-                "steam": { "price": 0.72, "value": 0.72 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 0.74, "value": 0.74 }
+                "steam": {
+                    "price": 0.72,
+                    "value": 0.72
+                },
+                "csfloat": {
+                    "price": 0.74,
+                    "value": 0.74
+                },
+                "buff": {
+                    "price": 0.78,
+                    "value": 0.78
+                }
             }
         },
         {
@@ -208,9 +395,18 @@
             "name": "Katowice 2019 Returning Challengers (Holo/Foil)",
             "quantity": 8,
             "markets": {
-                "steam": { "price": 21.6, "value": 172.8 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 21.6, "value": 172.8 }
+                "steam": {
+                    "price": 21.6,
+                    "value": 172.8
+                },
+                "csfloat": {
+                    "price": 21.6,
+                    "value": 172.8
+                },
+                "buff": {
+                    "price": 22.87,
+                    "value": 182.96
+                }
             }
         },
         {
@@ -218,9 +414,18 @@
             "name": "Lt. Commander Ricksaw | NSWC SEAL",
             "quantity": 15,
             "markets": {
-                "steam": { "price": 20.86, "value": 312.9 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 21.27, "value": 319.05 }
+                "steam": {
+                    "price": 20.86,
+                    "value": 312.9
+                },
+                "csfloat": {
+                    "price": 21.27,
+                    "value": 319.05
+                },
+                "buff": {
+                    "price": 22.52,
+                    "value": 337.8
+                }
             }
         },
         {
@@ -228,9 +433,18 @@
             "name": "Patch | Metal Master Guardian",
             "quantity": 2,
             "markets": {
-                "steam": { "price": 4.29, "value": 8.58 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 3.56, "value": 7.12 }
+                "steam": {
+                    "price": 4.29,
+                    "value": 8.58
+                },
+                "csfloat": {
+                    "price": 3.56,
+                    "value": 7.12
+                },
+                "buff": {
+                    "price": null,
+                    "value": null
+                }
             }
         },
         {
@@ -238,9 +452,18 @@
             "name": "Sealed Graffiti | Tilt (Blood Red)",
             "quantity": 9,
             "markets": {
-                "steam": { "price": 0.15, "value": 1.35 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 0.12, "value": 1.08 }
+                "steam": {
+                    "price": 0.15,
+                    "value": 1.35
+                },
+                "csfloat": {
+                    "price": 0.12,
+                    "value": 1.08
+                },
+                "buff": {
+                    "price": 0.13,
+                    "value": 1.17
+                }
             }
         },
         {
@@ -248,9 +471,18 @@
             "name": "Music Kit | Various Artists, Hotline Miami",
             "quantity": 16,
             "markets": {
-                "steam": { "price": 7.36, "value": 117.76 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 5.96, "value": 95.36 }
+                "steam": {
+                    "price": 7.36,
+                    "value": 117.76
+                },
+                "csfloat": {
+                    "price": 5.96,
+                    "value": 95.36
+                },
+                "buff": {
+                    "price": 6.31,
+                    "value": 100.96
+                }
             }
         },
         {
@@ -258,9 +490,18 @@
             "name": "Operation Broken Fang Case Key",
             "quantity": 3,
             "markets": {
-                "steam": { "price": 36.43, "value": 109.29 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 32.05, "value": 96.15 }
+                "steam": {
+                    "price": 36.43,
+                    "value": 109.29
+                },
+                "csfloat": {
+                    "price": 32.05,
+                    "value": 96.15
+                },
+                "buff": {
+                    "price": 33.94,
+                    "value": 101.82
+                }
             }
         },
         {
@@ -268,9 +509,18 @@
             "name": "Paris 2023 Mirage Souvenir Package",
             "quantity": 17,
             "markets": {
-                "steam": { "price": 2.6, "value": 44.2 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 2.34, "value": 39.78 }
+                "steam": {
+                    "price": 2.6,
+                    "value": 44.2
+                },
+                "csfloat": {
+                    "price": 2.34,
+                    "value": 39.78
+                },
+                "buff": {
+                    "price": 2.48,
+                    "value": 42.16
+                }
             }
         },
         {
@@ -278,9 +528,18 @@
             "name": "Charm | Hot Hands",
             "quantity": 11,
             "markets": {
-                "steam": { "price": 5.01, "value": 55.11 },
-                "gamerpay": { "price": null, "value": null },
-                "csfloat": { "price": 4.4, "value": 48.4 }
+                "steam": {
+                    "price": 5.01,
+                    "value": 55.11
+                },
+                "csfloat": {
+                    "price": 4.4,
+                    "value": 48.4
+                },
+                "buff": {
+                    "price": 4.66,
+                    "value": 51.26
+                }
             }
         }
     ]
