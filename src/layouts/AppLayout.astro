@@ -11,9 +11,10 @@ interface Props {
     username?: string;
     detail?: string;
     fit?: boolean;
+    fullWidth?: boolean;
 }
 
-const { title, description, activeHref, username, detail, fit = false } = Astro.props;
+const { title, description, activeHref, username, detail, fit = false, fullWidth = false } = Astro.props;
 
 function isNavActive(href: string, current: string): boolean {
     if (href === "/") return current === "/";
@@ -30,7 +31,7 @@ const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
     </a>
 
     <header>
-        <div class="page-container flex items-center justify-between gap-2.5 py-2">
+        <div class:list={["page-container flex items-center justify-between gap-2.5 py-2", fullWidth && "max-w-none"]}>
             {section ? (
                 <Breadcrumb number={section.number} label={section.label} href={section.href} detail={detail} inNav />
             ) : (
@@ -174,7 +175,11 @@ const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
         </div>
     </dialog>
 
-    <main id="main" tabindex="-1" class:list={["page-container py-6", fit ? "flex min-h-0 flex-1 flex-col" : "flex-1"]}>
+    <main
+        id="main"
+        tabindex="-1"
+        class:list={["page-container py-6", fit ? "flex min-h-0 flex-1 flex-col" : "flex-1", fullWidth && "max-w-none"]}
+    >
         <slot />
     </main>
 </BaseLayout>

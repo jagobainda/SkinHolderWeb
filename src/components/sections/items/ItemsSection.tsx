@@ -206,9 +206,9 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                     <a
                         href={`/items/${row.itemId}`}
                         title={row.name}
-                        className="inline-flex min-h-11 max-w-52 min-w-0 items-center text-[13px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-offset-[-2px] xl:max-w-60"
+                        className="inline-flex min-h-11 max-w-full min-w-0 items-center text-[13px] font-semibold text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-offset-[-2px]"
                     >
-                        <span className="truncate">{row.name}</span>
+                        <span className="xl:truncate">{row.name}</span>
                     </a>
                 ),
             },
@@ -448,7 +448,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                     </div>
                                 )}
 
-                                <div className="md:hidden">
+                                <div className="xl:hidden">
                                     <Select
                                         label={copy.items.sortFieldLabel}
                                         options={holdingsColumns.map(({ key, header }) => ({
@@ -465,7 +465,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                 <Button
                                     variant="secondary"
                                     size="sm"
-                                    className="md:hidden"
+                                    className="xl:hidden"
                                     onClick={() => handleSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")}
                                     aria-label={`${copy.items.sortDirectionLabel}: ${
                                         sortDir === "asc" ? copy.items.sortAsc : copy.items.sortDesc
@@ -489,7 +489,8 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             sortKey={sortKey}
                             sortDirection={sortDir}
                             onSortChange={(nextKey, nextDir) => handleSortChange(nextKey as ItemsSortKey, nextDir)}
-                            className="md:[&_td]:py-0 [&_th]:whitespace-nowrap"
+                            stackedBreakpoint="xl"
+                            className="xl:[&_td]:py-0 xl:[&_td:first-child]:w-[30%] xl:[&_td:first-child]:max-w-0 [&_th]:whitespace-nowrap max-xl:[&_thead]:invisible"
                             emptyState={
                                 <EmptyState
                                     title={copy.items.emptySearchTitle}

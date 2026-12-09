@@ -209,6 +209,48 @@ test.describe("at 1440 px", () => {
     });
 });
 
+test.describe("items width", () => {
+    test.use({ storageState: storageStatePath("web-demo") });
+
+    for (const [width, height] of [
+        [768, 1024],
+        [1024, 768],
+        [1280, 800],
+        [1920, 1080],
+    ] as const) {
+        test.describe(`at ${width} px`, () => {
+            test.use({ viewport: { width, height } });
+
+            test("fills the page margins with the header aligned and without horizontal scroll", async ({ page }) => {
+                await page.goto("/items");
+                await waitForHydration(page);
+                await expectNoHorizontalScroll(page);
+
+                const edges = await page.evaluate(() => {
+                    const card = document.querySelector("main section.neu-card")!.getBoundingClientRect();
+                    const header = document.querySelector("header .page-container")!;
+                    const headerBox = header.getBoundingClientRect();
+                    const headerStyle = getComputedStyle(header);
+                    const table = document.querySelector("main table")!.parentElement!;
+                    return {
+                        left: card.left,
+                        right: document.documentElement.clientWidth - card.right,
+                        headerLeft: headerBox.left + parseFloat(headerStyle.paddingLeft) - card.left,
+                        headerRight: headerBox.right - parseFloat(headerStyle.paddingRight) - card.right,
+                        tableOverflow: table.scrollWidth - table.clientWidth,
+                    };
+                });
+                const pageMargin = Math.min(88, Math.max(16, width * 0.04));
+                expect(Math.abs(edges.left - pageMargin)).toBeLessThanOrEqual(1);
+                expect(Math.abs(edges.right - pageMargin)).toBeLessThanOrEqual(1);
+                expect(Math.abs(edges.headerLeft)).toBeLessThanOrEqual(1);
+                expect(Math.abs(edges.headerRight)).toBeLessThanOrEqual(1);
+                expect(edges.tableOverflow).toBeLessThanOrEqual(0);
+            });
+        });
+    }
+});
+
 test.describe("at 390 px", () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
