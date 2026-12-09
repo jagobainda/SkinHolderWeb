@@ -90,10 +90,20 @@ export function parseItemsTableParams(params: URLSearchParams, marketFilter: Mar
     };
 }
 
+const COMBINING_MARKS = /\p{M}/gu;
+const NON_ALPHANUMERIC = /[^\p{L}\p{N}]+/gu;
+
+function foldSearchText(value: string): string {
+    return value.normalize("NFKD").replace(COMBINING_MARKS, "").toLowerCase();
+}
+
 export function filterHoldingsByQuery(holdings: readonly HoldingDto[], query: string): HoldingDto[] {
-    const normalized = query.trim().toLocaleLowerCase("es");
-    if (!normalized) return [...holdings];
-    return holdings.filter(item => item.name.toLocaleLowerCase("es").includes(normalized));
+    const terms = [...new Set(foldSearchText(query).split(NON_ALPHANUMERIC))].filter(Boolean);
+    if (terms.length === 0) return [...holdings];
+    return holdings.filter(item => {
+        const name = foldSearchText(item.name).replace(NON_ALPHANUMERIC, "");
+        return terms.every(term => name.includes(term));
+    });
 }
 
 export function getHoldingSortValue(
