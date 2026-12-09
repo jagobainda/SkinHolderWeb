@@ -26,12 +26,18 @@ export interface DataTableProps<T> {
     sortDirection?: SortDirection;
     onSortChange?: (sortKey: string, sortDirection: SortDirection) => void;
     stackedMobile?: boolean;
+    stackedBreakpoint?: "md" | "xl";
     maxRows?: number;
     emptyState?: ReactNode;
     className?: string;
 }
 
 export type SortDirection = "asc" | "desc";
+
+const STACKED_LAYOUT = {
+    md: { table: "data-table max-md:data-table-stacked", scroll: "md:-mx-4 md:overflow-x-auto md:px-4" },
+    xl: { table: "data-table max-xl:data-table-stacked", scroll: "xl:-mx-4 xl:overflow-x-auto xl:px-4" },
+} as const;
 
 function compareValues(
     a: string | number | null | undefined,
@@ -65,6 +71,7 @@ export function DataTable<T>({
     sortDirection: controlledSortDirection,
     onSortChange,
     stackedMobile = true,
+    stackedBreakpoint = "md",
     maxRows,
     emptyState,
     className = "",
@@ -93,8 +100,8 @@ export function DataTable<T>({
         return <>{emptyState}</>;
     }
 
-    const tableClass = stackedMobile ? "data-table data-table-stacked" : "data-table";
-    const scrollClass = stackedMobile ? "md:-mx-4 md:overflow-x-auto md:px-4" : "-mx-4 overflow-x-auto px-4";
+    const tableClass = stackedMobile ? STACKED_LAYOUT[stackedBreakpoint].table : "data-table";
+    const scrollClass = stackedMobile ? STACKED_LAYOUT[stackedBreakpoint].scroll : "-mx-4 overflow-x-auto px-4";
 
     return (
         <div className={`${scrollClass} ${className}`.trim()}>
@@ -162,7 +169,7 @@ export function DataTable<T>({
                             {columns.map(column => {
                                 const isRight = column.align === "right" || column.numeric;
                                 const cellClass = [
-                                    isRight ? "md:text-right" : "md:text-left",
+                                    isRight ? "text-right" : "",
                                     column.numeric ? "tnum" : "",
                                     column.emphasis
                                         ? "text-[18px] font-semibold tracking-[-0.03em] text-ink"

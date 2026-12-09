@@ -18,7 +18,7 @@ interface Props {
 const { title, description, username, initialData, initialMarket, initialRange, initialTableState } = Astro.props;
 ---
 
-<AppLayout title={title} description={description} activeHref="/items" username={username} fit>
+<AppLayout title={title} description={description} activeHref="/items" username={username} fit fullWidth>
     <ItemsSection
         client:load
         initialData={initialData}

@@ -60,3 +60,4 @@ GitHub Actions CI support them.
 | Why the content security policy allows Turnstile only on login and account   | [0013-csp.md](.agents/decisions/0013-csp.md)                                                       |
 | Why the neumorphic surface keeps the dark palette and uses Manrope           | [0014-dark-neumorphic-surface.md](.agents/decisions/0014-dark-neumorphic-surface.md)               |
 | Why markets are Steam, CSFloat and Buff and why Buff uses #9B7BF0            | [0015-buff-market-and-colors.md](.agents/decisions/0015-buff-market-and-colors.md)                 |
+| Why Items spans the full page width and stacks its table below xl            | [0016-full-width-items-table.md](.agents/decisions/0016-full-width-items-table.md)                 |

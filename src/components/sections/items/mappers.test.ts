@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { ItemHistoryDto, ItemsDto } from "../../../lib/api/types.ts";
 import { ItemDetailSection } from "./ItemDetailSection.tsx";
 import { ItemsSection } from "./ItemsSection.tsx";
@@ -60,6 +60,90 @@ describe("items mappers", () => {
         expect(filterHoldingsByQuery(itemsFixture.holdings.items, "   ")).toHaveLength(
             itemsFixture.holdings.items.length,
         );
+    });
+
+    it.each([
+        ["skeleton tiger factory", "★ Skeleton Knife | Tiger Tooth (Factory New)", true],
+        ["Tiger skeleton", "★ Skeleton Knife | Tiger Tooth (Factory New)", true],
+        ["sketon tiger", "★ Skeleton Knife | Tiger Tooth (Factory New)", false],
+        ["stattrak ak redline", "StatTrak™ AK-47 | Redline (Field-Tested)", true],
+        ["", "★ Skeleton Knife | Tiger Tooth (Factory New)", true],
+        ["   ", "StatTrak™ AK-47 | Redline (Field-Tested)", true],
+        ["★ | ( ) - .", "AWP | Asiimov (Well-Worn)", true],
+        ["ak47", "AK-47 | Redline (Field-Tested)", true],
+        ["ak-47", "AK-47 | Redline (Field-Tested)", true],
+        ["m4a1s", "M4A1-S | Hyper Beast (Minimal Wear)", true],
+        ["m4a1 s hyper", "M4A1-S | Hyper Beast (Minimal Wear)", true],
+        ["ÉLITE", "Elite Build", true],
+        ["elite", "ÉLITE Build", true],
+        ["ﬁre ① ＡＫ", "Fire Serpent 1 AK", true],
+        ["ak\u0000redline\t\n\u0007", "AK-47 | Redline (Field-Tested)", true],
+        ["\u0000\u001b\u007f", "AWP | Asiimov (Well-Worn)", true],
+        ["ak\uD800redline", "AK-47 | Redline (Field-Tested)", true],
+        ["𠀀", "𠀀 Sticker", true],
+        ["𠀀", "AK-47 | Redline (Field-Tested)", false],
+        ["الله", "ﷺ Charm", true],
+        ["ﷺ", "Charm | صلى الله عليه وسلم", true],
+        ["ﷺ", "AK-47 | Redline (Field-Tested)", false],
+        ["redline ak asiimov", "AK-47 | Redline (Field-Tested)", false],
+        ["neon rider", "AK-47 | Redline (Field-Tested)", false],
+    ])("matches %j against %j: %s", (query, name, expected) => {
+        const holding = { ...itemsFixture.holdings.items[0], name };
+        expect(filterHoldingsByQuery([holding], query)).toEqual(expected ? [holding] : []);
+    });
+
+    it("keeps the list order when filtering by several words", () => {
+        const filtered = filterHoldingsByQuery(itemsFixture.holdings.items, "stattrak ak");
+        expect(filtered.map(item => item.name)).toEqual([
+            "StatTrak™ AK-47 | Neon Rider (Minimal Wear)",
+            "StatTrak™ MAC-10 | Disco Tech (Field-Tested)",
+            "★ StatTrak™ Bayonet | Damascus Steel (Field-Tested)",
+        ]);
+        expect(filterHoldingsByQuery(itemsFixture.holdings.items, "factory").map(item => item.itemId)).toEqual(
+            itemsFixture.holdings.items.filter(item => item.name.includes("Factory")).map(item => item.itemId),
+        );
+    });
+
+    it("deduplicates repeated query words so hostile queries stay bounded", () => {
+        const holdings = itemsFixture.holdings.items;
+        const includes = vi.spyOn(String.prototype, "includes");
+        const filtered = filterHoldingsByQuery(holdings, "redline ".repeat(5000));
+        const calls = includes.mock.calls.length;
+        includes.mockRestore();
+
+        expect(filtered.map(item => item.itemId)).toEqual([1]);
+        expect(calls).toBeLessThanOrEqual(holdings.length);
+    });
+
+    it("stops at the first missing word of a query with thousands of distinct words", () => {
+        const holdings = itemsFixture.holdings.items;
+        const query = Array.from({ length: 5000 }, (_, index) => `x${index}q`).join(" ");
+        const includes = vi.spyOn(String.prototype, "includes");
+        const filtered = filterHoldingsByQuery(holdings, query);
+        const calls = includes.mock.calls.length;
+        includes.mockRestore();
+
+        expect(filtered).toEqual([]);
+        expect(calls).toBe(holdings.length);
+    });
+
+    it("matches words inside a very long item name", () => {
+        const holding = {
+            ...itemsFixture.holdings.items[0],
+            name: `AK-47 | Redline ${"a".repeat(100_000)} (Field-Tested)`,
+        };
+        expect(filterHoldingsByQuery([holding], "redline ak47 tested")).toEqual([holding]);
+        expect(filterHoldingsByQuery([holding], "redline asiimov")).toEqual([]);
+    });
+
+    it("never builds a regular expression from the query", () => {
+        const regExp = vi.spyOn(globalThis, "RegExp");
+        const filtered = filterHoldingsByQuery(itemsFixture.holdings.items, "(.*)[ redline \\");
+        const constructed = regExp.mock.calls.length;
+        regExp.mockRestore();
+
+        expect(filtered.map(item => item.itemId)).toEqual([1]);
+        expect(constructed).toBe(0);
     });
 
     it("extracts sort values across all holding and market fields including nulls", () => {
