@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { storageStatePath, waitForTurnstileToken } from "./support/auth.ts";
 import { offlineBaseURL } from "./support/servers.ts";
-import { dataPages, sections, viewports, waitForHydration } from "./support/pages.ts";
+import { dataPages, sections, showLastItemsPage, viewports, waitForHydration } from "./support/pages.ts";
 
 async function expectNoViolations(page: Page) {
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -65,6 +65,13 @@ for (const viewport of viewports) {
                     await expectNoViolations(page);
                 });
             }
+
+            test("last page of items", async ({ page }) => {
+                await page.goto("/items");
+                await waitForHydration(page);
+                await showLastItemsPage(page);
+                await expectNoViolations(page);
+            });
 
             if (viewport.width < 1280) {
                 test("navigation menu open", async ({ page }) => {

@@ -105,7 +105,8 @@
         touch-action: manipulation;
     }
 
-    button:disabled {
+    button:disabled,
+    button[aria-disabled="true"] {
         cursor: not-allowed;
     }
 

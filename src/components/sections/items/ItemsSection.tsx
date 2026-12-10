@@ -546,16 +546,23 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                         <Button
                                             variant="secondary"
                                             size="sm"
-                                            disabled={!hydrated || !pagination.hasPrevious}
-                                            onClick={() => setFirstIndex((pagination.page - 2) * rowsPerPage)}
+                                            disabled={!hydrated}
+                                            aria-disabled={!pagination.hasPrevious}
+                                            onClick={() =>
+                                                pagination.hasPrevious &&
+                                                setFirstIndex((pagination.page - 2) * rowsPerPage)
+                                            }
                                         >
                                             {copy.registros.previousPage}
                                         </Button>
                                         <Button
                                             variant="secondary"
                                             size="sm"
-                                            disabled={!hydrated || !pagination.hasNext}
-                                            onClick={() => setFirstIndex(pagination.page * rowsPerPage)}
+                                            disabled={!hydrated}
+                                            aria-disabled={!pagination.hasNext}
+                                            onClick={() =>
+                                                pagination.hasNext && setFirstIndex(pagination.page * rowsPerPage)
+                                            }
                                         >
                                             {copy.registros.nextPage}
                                         </Button>

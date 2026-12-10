@@ -128,6 +128,28 @@ test.describe("with data", () => {
             await expectCardAtBottom(page);
         });
 
+        test("keeps the keyboard focus on the pagination buttons at both ends", async ({ page }) => {
+            await openItems(page);
+            await expectFullOfRows(page);
+
+            for (const name of ["Siguiente", "Anterior"]) {
+                const button = pagination(page).getByRole("button", { name });
+                await button.focus();
+                while (await button.isEnabled()) await page.keyboard.press("Enter");
+                await expect(button).toBeFocused();
+                await expect(button).toHaveAttribute("aria-disabled", "true");
+
+                const anchor = await firstItem(page);
+                await page.keyboard.press("Enter");
+                await page.keyboard.press("Space");
+                await button.click({ force: true });
+                await expect(button).toBeFocused();
+                expect(await firstItem(page)).toBe(anchor);
+            }
+
+            await expect(pagination(page)).toContainText("Página 1");
+        });
+
         test("returns to the first page after sorting, searching or filtering", async ({ page }) => {
             await openItems(page);
             const next = pagination(page).getByRole("button", { name: "Siguiente" });
