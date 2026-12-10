@@ -265,23 +265,16 @@ export function ItemDetailSection({
                 buildHref={hydrated ? undefined : patch => buildPageHref(`/items/${initialData.itemId}`, query, patch)}
             />
 
-            {error && (
-                <ErrorState
-                    title={copy.common.errorDefaultTitle}
-                    description={error.message}
-                    onRetry={retry}
-                    className="mb-8"
-                />
-            )}
+            {error && <ErrorState title={copy.common.errorDefaultTitle} description={error.message} onRetry={retry} />}
 
             {!error && (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={
+                    className={`flex flex-col gap-section ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
-                    }
+                    }`.trim()}
                 >
                     {status === "loading" && (
                         <p role="status" className="sr-only">
@@ -289,7 +282,7 @@ export function ItemDetailSection({
                         </p>
                     )}
 
-                    <section className="neu-card mb-10">
+                    <section className="neu-card">
                         <SectionHeader
                             number="01"
                             title={copy.items.detail.sectionPosition}
@@ -300,7 +293,7 @@ export function ItemDetailSection({
                             }
                         />
 
-                        <div className="layout-grid mb-6 gap-y-5">
+                        <div className="layout-grid mb-6 gap-tile">
                             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
                                 <Kpi
                                     label={copy.items.detail.kpiQuantity}
@@ -367,7 +360,7 @@ export function ItemDetailSection({
                         />
                     ) : (
                         <>
-                            <section className="neu-card mb-10">
+                            <section className="neu-card">
                                 <SectionHeader number="02" title={copy.items.detail.sectionPriceChart} />
                                 <LineChart
                                     title={copy.items.detail.priceChartTitle}
@@ -383,7 +376,7 @@ export function ItemDetailSection({
                                 />
                             </section>
 
-                            <section className="neu-card mb-10">
+                            <section className="neu-card">
                                 <SectionHeader number="03" title={copy.items.detail.sectionValueChart} />
                                 <LineChart
                                     title={copy.items.detail.valueChartTitle}

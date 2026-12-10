@@ -38,6 +38,10 @@
     --radius-row: 1.5rem;
     --radius-control: 1.25rem;
     --radius-chip: 0.75rem;
+
+    --spacing-page: 2rem;
+    --spacing-section: 2.5rem;
+    --spacing-tile: 1.25rem;
 }
 
 :root {
@@ -101,7 +105,8 @@
         touch-action: manipulation;
     }
 
-    button:disabled {
+    button:disabled,
+    button[aria-disabled="true"] {
         cursor: not-allowed;
     }
 
@@ -189,10 +194,6 @@
         border-radius: var(--radius-card);
         box-shadow: var(--neu-raised);
         padding: var(--card-padding);
-    }
-
-    .neu-card-stack > * + * {
-        margin-top: clamp(2rem, 4vw, 2.75rem);
     }
 
     .neu-note {

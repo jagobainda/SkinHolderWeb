@@ -229,7 +229,7 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
 
             {data && detailMarket && detail && concentration && (
                 <div
-                    className={`space-y-10 transition-opacity lg:space-y-12 ${loading ? "opacity-60" : "opacity-100"}`}
+                    className={`flex flex-col gap-section transition-opacity ${loading ? "opacity-60" : "opacity-100"}`}
                 >
                     {registro && (
                         <section className="neu-card" aria-label={text.concentration.title}>
@@ -251,8 +251,8 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                                     onChange={setPreferredMarket}
                                 />
                             </div>
-                            <div className="layout-grid gap-y-6">
-                                <div className="col-span-12 lg:col-span-6">
+                            <div className="layout-grid gap-tile">
+                                <div className="col-span-12 lg:col-span-7">
                                     <MarketLabel market={detailMarket} />
                                     <Kpi
                                         size="hero"
@@ -268,14 +268,14 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                                         approx={approx && concentration.hhi !== null}
                                         approxReason={text.approxReason}
                                     />
-                                    <p className="mt-0 mb-2 text-[18px] leading-snug font-medium text-ink">
+                                    <p className="mt-4 mb-2 text-[18px] leading-snug font-medium text-ink">
                                         {sentence ?? text.concentration.noValuedHoldings}
                                     </p>
                                     <p className="m-0 max-w-prose text-[13px] leading-relaxed text-muted">
                                         {text.concentration.hhiExplanation}
                                     </p>
                                 </div>
-                                <div className="col-span-12 grid gap-0 lg:col-span-5 lg:col-start-8">
+                                <div className="col-span-12 grid content-start gap-tile lg:col-span-5">
                                     {(["top1", "top5", "top10"] as const).map(key => (
                                         <Kpi
                                             key={key}
@@ -331,24 +331,25 @@ export function CompositionSection({ initialComposition, initialQuery, initialEr
                         </section>
                     )}
 
-                    <div>
+                    <div className="flex flex-col gap-page">
                         <SegmentedControl
                             label={text.groups.metricLabel}
                             options={METRIC_OPTIONS}
                             value={metric}
                             onChange={setMetric}
                         />
+                        <div className="flex flex-col gap-section">
+                            {GROUP_DIMENSIONS.map(dimension => (
+                                <GroupDistribution
+                                    key={dimension}
+                                    dimension={dimension}
+                                    market={detailMarket}
+                                    groups={detail.groups[dimension]}
+                                    metric={metric}
+                                />
+                            ))}
+                        </div>
                     </div>
-
-                    {GROUP_DIMENSIONS.map(dimension => (
-                        <GroupDistribution
-                            key={dimension}
-                            dimension={dimension}
-                            market={detailMarket}
-                            groups={detail.groups[dimension]}
-                            metric={metric}
-                        />
-                    ))}
                 </div>
             )}
         </div>

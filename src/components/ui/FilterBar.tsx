@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { MarketFilter } from "../../lib/api/types.ts";
 import { copy } from "../../lib/copy.ts";
 import { SegmentedControl } from "./SegmentedControl.tsx";
@@ -20,7 +21,7 @@ export interface FilterBarProps {
     showPeriod?: boolean;
     onChange?: (patch: Partial<FilterValues>) => void;
     buildHref?: (patch: Partial<FilterValues>) => string;
-    className?: string;
+    children?: ReactNode;
 }
 
 const MARKET_OPTIONS: readonly SegmentedOption<FilterMarket>[] = [
@@ -88,7 +89,7 @@ export function FilterBar({
     showPeriod = false,
     onChange,
     buildHref,
-    className = "",
+    children,
 }: FilterBarProps) {
     const market = values.market ?? "all";
     const range = values.range ?? "all";
@@ -96,10 +97,7 @@ export function FilterBar({
     const useLinks = !onChange && Boolean(buildHref);
 
     return (
-        <section
-            aria-label={copy.common.filters.label}
-            className={`mb-10 flex flex-wrap items-end gap-x-8 gap-y-5 ${className}`.trim()}
-        >
+        <section aria-label={copy.common.filters.label} className="mb-page flex flex-wrap items-end gap-x-8 gap-y-5">
             {showMarket &&
                 (useLinks && buildHref ? (
                     <StaticFilterGroup
@@ -150,6 +148,8 @@ export function FilterBar({
                         onChange={next => onChange?.({ period: next })}
                     />
                 ))}
+
+            {children}
         </section>
     );
 }

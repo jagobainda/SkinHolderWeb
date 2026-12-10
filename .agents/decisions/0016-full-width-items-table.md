@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted.
+Accepted. [0017](0017-items-rows-by-height.md) sets how many rows the table shows from `xl`.
 
 ## Context
 

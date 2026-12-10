@@ -142,9 +142,8 @@ export function SummarySection({
     const text = copy.summary;
 
     return (
-        <div className="flex min-w-0 flex-col xl:min-h-0 xl:flex-1">
+        <div className="flex min-w-0 flex-col xl:flex-1">
             <FilterBar
-                className="mb-4! shrink-0"
                 values={query}
                 showMarket
                 showRange
@@ -162,7 +161,7 @@ export function SummarySection({
 
             {summary && hero && (
                 <section
-                    className={`neu-card flex min-w-0 flex-col gap-5 transition-opacity xl:min-h-0 xl:flex-1 ${isLoading ? "opacity-60" : "opacity-100"}`}
+                    className={`neu-card flex min-w-0 flex-col gap-tile py-4 transition-opacity xl:flex-1 ${isLoading ? "opacity-60" : "opacity-100"}`}
                     aria-label={text.sectionValuation.title}
                 >
                     <SectionHeader
@@ -198,7 +197,7 @@ export function SummarySection({
                                     ) : undefined
                                 }
                             />
-                            <div className="grid gap-4 md:grid-cols-3">
+                            <div className="grid gap-tile md:grid-cols-3">
                                 <Kpi
                                     label={text.hero.investedLabel}
                                     value={
@@ -247,8 +246,8 @@ export function SummarySection({
                                 }
                             />
 
-                            <div className="flex min-w-0 flex-col gap-5 xl:min-h-0 xl:flex-1 xl:flex-row">
-                                <div className="grid gap-4 md:grid-cols-3 xl:w-1/3 xl:shrink-0 xl:grid-cols-1 xl:content-start">
+                            <div className="flex min-w-0 flex-col gap-tile xl:flex-1 xl:flex-row">
+                                <div className="grid gap-tile md:grid-cols-3 xl:w-1/3 xl:shrink-0 xl:grid-cols-1 xl:content-start">
                                     <Kpi
                                         label={text.hero.investedLabel}
                                         value={

@@ -61,3 +61,5 @@ GitHub Actions CI support them.
 | Why the neumorphic surface keeps the dark palette and uses Manrope           | [0014-dark-neumorphic-surface.md](.agents/decisions/0014-dark-neumorphic-surface.md)               |
 | Why markets are Steam, CSFloat and Buff and why Buff uses #9B7BF0            | [0015-buff-market-and-colors.md](.agents/decisions/0015-buff-market-and-colors.md)                 |
 | Why Items spans the full page width and stacks its table below xl            | [0016-full-width-items-table.md](.agents/decisions/0016-full-width-items-table.md)                 |
+| Why Items shows as many rows as fit the window from xl                       | [0017-items-rows-by-height.md](.agents/decisions/0017-items-rows-by-height.md)                     |
+| Why npm overrides the version of css-what                                    | [0018-css-what-override.md](.agents/decisions/0018-css-what-override.md)                           |

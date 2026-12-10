@@ -145,7 +145,7 @@ export function ActivitySection({ initialActivity, initialQuery, initialError = 
 
             {activity && (
                 <div
-                    className={`space-y-10 transition-opacity lg:space-y-12 ${isLoading ? "opacity-60" : "opacity-100"}`}
+                    className={`flex flex-col gap-section transition-opacity ${isLoading ? "opacity-60" : "opacity-100"}`}
                 >
                     <RegistrosBlocks
                         activity={activity}
@@ -258,14 +258,14 @@ function RegistrosBlocks({
         <>
             <section className="neu-card">
                 <SectionHeader number="01" title={text.summary.title} />
-                <div className="layout-grid gap-y-5">
+                <div className="layout-grid gap-tile">
                     <Kpi
                         className="col-span-12 lg:col-span-4"
                         size="hero"
                         label={text.summary.registros}
                         value={formatInteger(summary.registroCount)}
                     />
-                    <div className="col-span-12 grid gap-5 sm:grid-cols-2 lg:col-span-8">
+                    <div className="col-span-12 grid gap-tile sm:grid-cols-2 lg:col-span-8">
                         <Kpi label={text.summary.activeDays} value={formatInteger(summary.activeDays)} />
                         <Kpi label={text.summary.activeMonths} value={formatInteger(summary.activeMonths)} />
                         <Kpi
