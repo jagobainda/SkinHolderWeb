@@ -369,14 +369,14 @@ export function RegistroDetailSection({
                     title={copy.common.errorDefaultTitle}
                     description={detailError}
                     onRetry={() => loadDetail(market)}
-                    className="mb-8"
+                    className="mb-section"
                 />
             )}
 
             {detail && (
                 <section
                     aria-busy={detailStatus === "loading" ? "true" : undefined}
-                    className={`neu-card mb-10 ${
+                    className={`neu-card mb-section ${
                         detailStatus === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
@@ -392,7 +392,7 @@ export function RegistroDetailSection({
                         }
                     />
 
-                    <div className="layout-grid gap-y-5">
+                    <div className="layout-grid gap-tile">
                         {visibleMarkets.map(m => {
                             const marketChange = attribution.baseline
                                 ? (attribution.markets[m]?.totalChange ?? null)
@@ -435,7 +435,7 @@ export function RegistroDetailSection({
 
             <section
                 aria-busy={attributionStatus === "loading" ? "true" : undefined}
-                className={`neu-card mb-10 ${
+                className={`neu-card mb-section ${
                     attributionStatus === "loading"
                         ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                         : ""

@@ -147,17 +147,15 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
     const { registro, baseline } = data;
 
     return (
-        <div className="flex min-w-0 flex-col xl:min-h-0 xl:flex-1">
-            <div className="mb-4 flex shrink-0 flex-wrap items-end gap-x-6 gap-y-4">
-                <FilterBar
-                    className="mb-0!"
-                    values={query}
-                    showMarket
-                    showRange={false}
-                    showPeriod
-                    onChange={hydrated ? handleFilterChange : undefined}
-                    buildHref={patch => buildPageHref("/movimientos", query, patch)}
-                />
+        <div className="flex min-w-0 flex-col xl:flex-1">
+            <FilterBar
+                values={query}
+                showMarket
+                showRange={false}
+                showPeriod
+                onChange={hydrated ? handleFilterChange : undefined}
+                buildHref={patch => buildPageHref("/movimientos", query, patch)}
+            >
                 <form method="get" action="/movimientos" className="flex items-end gap-3">
                     <input type="hidden" name="market" value={query.market} />
                     <input type="hidden" name="period" value={query.period} />
@@ -177,7 +175,7 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
                         </Button>
                     )}
                 </form>
-            </div>
+            </FilterBar>
 
             <RequestState
                 loading={loading}
@@ -190,7 +188,7 @@ export function MoversSection({ initialMovers, initialQuery }: MoversSectionProp
 
             {!error && registro && (
                 <section
-                    className={`neu-card min-w-0 transition-opacity xl:min-h-0 xl:flex-1 ${loading ? "opacity-60" : "opacity-100"}`}
+                    className={`neu-card min-w-0 py-4 transition-opacity xl:flex-1 ${loading ? "opacity-60" : "opacity-100"}`}
                     aria-label={text.percent.title}
                 >
                     <SectionHeader

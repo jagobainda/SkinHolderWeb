@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { HoldingDto, ItemChangePeriod, ItemsDto, Market, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
@@ -27,8 +27,10 @@ import {
 import { computePagination } from "../registros/mappers.ts";
 import {
     ITEMS_PAGE_SIZE,
+    computeRowsPerPage,
     filterHoldingsByQuery,
     getHoldingSortValue,
+    pageContaining,
     resolveTableMarket,
     sortHoldings,
     summarizeHoldingsTotals,
@@ -103,7 +105,9 @@ function buildStaticHref(
 
 export function ItemsSection({ initialData, initialMarket, initialRange, initialTableState }: ItemsSectionProps) {
     const hydrated = useHydrated();
-    const [page, setPage] = useState(1);
+    const [firstIndex, setFirstIndex] = useState(0);
+    const [rowsPerPage, setRowsPerPage] = useState(ITEMS_PAGE_SIZE);
+    const [rowsArea, setRowsArea] = useState<HTMLDivElement | null>(null);
     const [searchQuery, setSearchQuery] = useState(initialTableState.q);
     const [sortKey, setSortKey] = useState<ItemsSortKey>(initialTableState.sort);
     const [sortDir, setSortDir] = useState<SortDirection>(initialTableState.dir);
@@ -127,12 +131,39 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         () => sortHoldings(filteredHoldings, activeTableMarket, sortKey, sortDir),
         [filteredHoldings, activeTableMarket, sortKey, sortDir],
     );
-    const pagination = computePagination(page, ITEMS_PAGE_SIZE, sortedHoldings.length);
+    const totalCount = sortedHoldings.length;
+    const pagination = computePagination(pageContaining(firstIndex, rowsPerPage, totalCount), rowsPerPage, totalCount);
+    const isPaginated = pagination.totalPages > 1;
     const pageRows =
         pagination.startIndex > 0 ? sortedHoldings.slice(pagination.startIndex - 1, pagination.endIndex) : [];
 
+    useLayoutEffect(() => {
+        if (!rowsArea) return;
+        const heightOf = (selector: string) => rowsArea.querySelector(selector)?.getBoundingClientRect().height ?? 0;
+        const measure = () => {
+            if (!window.matchMedia("(min-width: 80rem)").matches) {
+                setRowsPerPage(ITEMS_PAGE_SIZE);
+                return;
+            }
+            if (totalCount === 0) return;
+            setRowsPerPage(
+                computeRowsPerPage({
+                    availableHeight: rowsArea.getBoundingClientRect().height,
+                    headerHeight: heightOf("thead"),
+                    rowHeight: heightOf("tbody tr"),
+                    paginationHeight: heightOf("nav"),
+                    totalCount,
+                }),
+            );
+        };
+        const observer = new ResizeObserver(measure);
+        measure();
+        observer.observe(rowsArea);
+        return () => observer.disconnect();
+    }, [rowsArea, totalCount, isPaginated]);
+
     const handleFilterChange = (patch: Partial<FilterValues>) => {
-        setPage(1);
+        setFirstIndex(0);
         const nextMarket = (patch.market ?? query.market) as MarketFilter;
         const nextRange = (patch.range ?? query.range) as Range;
         setQuery({ market: nextMarket, range: nextRange });
@@ -143,13 +174,13 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
     };
 
     const handleTableMarketChange = (market: Market) => {
-        setPage(1);
+        setFirstIndex(0);
         setSelectedTableMarket(market);
         syncClientParams({ q: searchQuery, sort: sortKey, dir: sortDir, tableMarket: market });
     };
 
     const handleSearchChange = (value: string) => {
-        setPage(1);
+        setFirstIndex(0);
         setSearchQuery(value);
         syncClientParams({
             q: value,
@@ -160,7 +191,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
     };
 
     const handleSortChange = (nextKey: ItemsSortKey, nextDir: SortDirection) => {
-        setPage(1);
+        setFirstIndex(0);
         setSortKey(nextKey);
         setSortDir(nextDir);
         syncClientParams({
@@ -341,12 +372,11 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
     const isTotallyEmpty = data.holdings.totalCount === 0 && data.registro === null;
 
     return (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
             <FilterBar
                 values={{ market: query.market, range: query.range }}
                 showMarket
                 showRange
-                className="mb-4!"
                 onChange={hydrated ? handleFilterChange : undefined}
                 buildHref={
                     hydrated
@@ -360,21 +390,16 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                 }
             />
 
-            {error && (
-                <ErrorState
-                    title={copy.common.errorDefaultTitle}
-                    description={error.message}
-                    onRetry={retry}
-                    className="mb-8"
-                />
-            )}
+            {error && <ErrorState title={copy.common.errorDefaultTitle} description={error.message} onRetry={retry} />}
 
             {error ? null : isTotallyEmpty ? (
-                <EmptyState title={copy.items.emptyTitle} description={copy.items.emptyDescription} />
+                <section className="neu-card xl:flex-1" aria-label={copy.items.sectionTable}>
+                    <EmptyState title={copy.items.emptyTitle} description={copy.items.emptyDescription} />
+                </section>
             ) : (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={`flex min-h-0 flex-1 flex-col gap-4 ${
+                    className={`flex flex-1 flex-col gap-section ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
@@ -386,7 +411,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         </p>
                     )}
 
-                    <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="grid gap-tile sm:grid-cols-3">
                         <Kpi
                             label={copy.items.kpiInvested}
                             value={formatMoney(holdingsTotals.totalInvested)}
@@ -404,7 +429,7 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                         />
                     </div>
 
-                    <section className="neu-card min-w-0 py-4">
+                    <section className="neu-card flex min-w-0 flex-col py-4 xl:flex-1">
                         <div className="mb-2 flex flex-wrap items-end gap-x-8 gap-y-3">
                             <SectionHeader
                                 number="01"
@@ -481,57 +506,63 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                             </div>
                         </div>
 
-                        <DataTable
-                            columns={holdingsColumns}
-                            rows={pageRows}
-                            rowKey={row => String(row.itemId)}
-                            caption={copy.items.tableCaption(copy.common.markets[activeTableMarket])}
-                            sortKey={sortKey}
-                            sortDirection={sortDir}
-                            onSortChange={(nextKey, nextDir) => handleSortChange(nextKey as ItemsSortKey, nextDir)}
-                            stackedBreakpoint="xl"
-                            className="xl:[&_td]:py-0 xl:[&_td:first-child]:w-[30%] xl:[&_td:first-child]:max-w-0 [&_th]:whitespace-nowrap max-xl:[&_thead]:invisible"
-                            emptyState={
-                                <EmptyState
-                                    title={copy.items.emptySearchTitle}
-                                    description={copy.items.emptySearchDescription(searchQuery.trim())}
-                                    action={
-                                        <Button variant="secondary" size="sm" onClick={() => handleSearchChange("")}>
-                                            {copy.items.clearSearch}
-                                        </Button>
-                                    }
-                                />
-                            }
-                        />
+                        <div ref={setRowsArea} className="flex flex-col xl:min-h-60 xl:flex-1 xl:basis-0">
+                            <DataTable
+                                columns={holdingsColumns}
+                                rows={pageRows}
+                                rowKey={row => String(row.itemId)}
+                                caption={copy.items.tableCaption(copy.common.markets[activeTableMarket])}
+                                sortKey={sortKey}
+                                sortDirection={sortDir}
+                                onSortChange={(nextKey, nextDir) => handleSortChange(nextKey as ItemsSortKey, nextDir)}
+                                stackedBreakpoint="xl"
+                                className="xl:relative xl:min-h-0 xl:overflow-y-hidden xl:[&_td]:py-0 xl:[&_td:first-child]:w-[30%] xl:[&_td:first-child]:max-w-0 [&_th]:whitespace-nowrap max-xl:[&_thead]:invisible"
+                                emptyState={
+                                    <EmptyState
+                                        title={copy.items.emptySearchTitle}
+                                        description={copy.items.emptySearchDescription(searchQuery.trim())}
+                                        action={
+                                            <Button
+                                                variant="secondary"
+                                                size="sm"
+                                                onClick={() => handleSearchChange("")}
+                                            >
+                                                {copy.items.clearSearch}
+                                            </Button>
+                                        }
+                                    />
+                                }
+                            />
 
-                        {pagination.totalPages > 1 && (
-                            <nav
-                                aria-label={copy.items.sectionTable}
-                                className="mt-2 flex flex-wrap items-center justify-between gap-2"
-                            >
-                                <span role="status" className="tnum text-[12px] text-muted">
-                                    {copy.registros.pageIndicator(page, pagination.totalPages)}
-                                </span>
-                                <div className="flex gap-2">
-                                    <Button
-                                        variant="secondary"
-                                        size="sm"
-                                        disabled={!hydrated || !pagination.hasPrevious}
-                                        onClick={() => setPage(current => current - 1)}
-                                    >
-                                        {copy.registros.previousPage}
-                                    </Button>
-                                    <Button
-                                        variant="secondary"
-                                        size="sm"
-                                        disabled={!hydrated || !pagination.hasNext}
-                                        onClick={() => setPage(current => current + 1)}
-                                    >
-                                        {copy.registros.nextPage}
-                                    </Button>
-                                </div>
-                            </nav>
-                        )}
+                            {isPaginated && (
+                                <nav
+                                    aria-label={copy.items.sectionTable}
+                                    className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2"
+                                >
+                                    <span role="status" className="tnum text-[12px] text-muted">
+                                        {copy.registros.pageIndicator(pagination.page, pagination.totalPages)}
+                                    </span>
+                                    <div className="flex gap-2">
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            disabled={!hydrated || !pagination.hasPrevious}
+                                            onClick={() => setFirstIndex((pagination.page - 2) * rowsPerPage)}
+                                        >
+                                            {copy.registros.previousPage}
+                                        </Button>
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            disabled={!hydrated || !pagination.hasNext}
+                                            onClick={() => setFirstIndex(pagination.page * rowsPerPage)}
+                                        >
+                                            {copy.registros.nextPage}
+                                        </Button>
+                                    </div>
+                                </nav>
+                            )}
+                        </div>
                     </section>
                 </div>
             )}

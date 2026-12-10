@@ -178,7 +178,7 @@ const section = NAV_ITEMS.find(item => isNavActive(item.href, activeHref));
     <main
         id="main"
         tabindex="-1"
-        class:list={["page-container py-6", fit ? "flex min-h-0 flex-1 flex-col" : "flex-1", fullWidth && "max-w-none"]}
+        class:list={["page-container pt-page pb-6", fit ? "flex flex-1 flex-col" : "flex-1", fullWidth && "max-w-none"]}
     >
         <slot />
     </main>

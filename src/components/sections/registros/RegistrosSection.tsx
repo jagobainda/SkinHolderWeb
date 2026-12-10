@@ -175,29 +175,21 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
     const showOutOfRangePage = data.totalCount > 0 && data.items.length === 0;
 
     return (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="min-w-0">
             <FilterBar
                 values={{ market: query.market, range: query.range }}
                 showMarket
                 showRange
-                className="mb-4!"
                 onChange={hydrated ? handleFilterChange : undefined}
                 buildHref={hydrated ? undefined : patch => buildPageHref("/registros", query, { ...patch, page: 1 })}
             />
 
-            {error && (
-                <ErrorState
-                    title={copy.common.errorDefaultTitle}
-                    description={error.message}
-                    onRetry={retry}
-                    className="mb-4"
-                />
-            )}
+            {error && <ErrorState title={copy.common.errorDefaultTitle} description={error.message} onRetry={retry} />}
 
             {!error && (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={`flex min-h-0 flex-1 flex-col ${
+                    className={`flex flex-col gap-section ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
@@ -233,12 +225,12 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                         />
                     ) : (
                         <>
-                            <section className="neu-card mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
+                            <section className="neu-card flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
                                 <SectionHeader number="01" title={copy.registros.sectionOverview} className="mb-0!" />
                                 <Kpi
                                     label={copy.registros.totalCountLabel}
                                     value={formatInteger(data.totalCount)}
-                                    className="py-3!"
+                                    className="py-2!"
                                 />
                                 <div className="flex flex-wrap items-center gap-4">
                                     {visibleMarkets.map(market => (
@@ -247,11 +239,11 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                 </div>
                             </section>
 
-                            <section className="neu-card min-h-0 py-4">
+                            <section className="neu-card py-4">
                                 <SectionHeader
                                     number="02"
                                     title={copy.registros.sectionTable}
-                                    className="mb-3!"
+                                    className="mb-2!"
                                     meta={
                                         pagination.startIndex > 0
                                             ? copy.registros.pageRangeMeta(

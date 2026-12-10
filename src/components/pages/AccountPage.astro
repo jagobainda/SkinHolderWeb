@@ -26,17 +26,17 @@ const details = [
 ---
 
 <AppLayout title={title} description={description} activeHref="/cuenta" username={settings.username}>
-    <div class="space-y-10 lg:space-y-12">
+    <div class="flex flex-col gap-section">
         <section class="neu-card">
             <SectionHeader number="01" title={text.title} />
-            <div class="layout-grid gap-y-5">
+            <div class="layout-grid gap-tile">
                 <div class="neu-inset-sm rounded-row col-span-12 px-6 py-6 lg:col-span-5">
                     <p class="text-ink m-0 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none font-normal tracking-[-0.035em] break-all">
                         {settings.username}
                     </p>
                     <p class="eyebrow mt-3 mb-0">{text.username}</p>
                 </div>
-                <dl class="col-span-12 m-0 grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                <dl class="col-span-12 m-0 grid gap-tile sm:grid-cols-2 lg:col-span-7">
                     {details.map(detail => (
                         <div class:list={["neu-inset-sm rounded-row px-5 py-4", detail.wide && "sm:col-span-2"]}>
                             <dt class="eyebrow">{detail.label}</dt>

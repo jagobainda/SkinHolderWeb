@@ -14,6 +14,33 @@ import { CHART_TOKENS, type LineSeries, type PointAnnotation, type ReferenceLine
 
 export const ITEMS_PAGE_SIZE = 8;
 
+export interface RowsPerPageInput {
+    availableHeight: number;
+    headerHeight: number;
+    rowHeight: number;
+    paginationHeight: number;
+    totalCount: number;
+}
+
+export function computeRowsPerPage({
+    availableHeight,
+    headerHeight,
+    rowHeight,
+    paginationHeight,
+    totalCount,
+}: RowsPerPageInput): number {
+    if (!(rowHeight > 0)) return ITEMS_PAGE_SIZE;
+    const rowsWithin = (height: number) =>
+        Math.max(1, Math.floor((height - headerHeight) / (Math.floor(rowHeight) + 1)));
+    const rows = rowsWithin(availableHeight);
+    return rows >= totalCount ? rows : rowsWithin(availableHeight - paginationHeight);
+}
+
+export function pageContaining(index: number, rowsPerPage: number, totalCount: number): number {
+    const lastIndex = Math.max(0, totalCount - 1);
+    return Math.floor(Math.min(Math.max(0, index), lastIndex) / rowsPerPage) + 1;
+}
+
 export const ITEMS_SORT_KEYS = [
     "name",
     "quantity",

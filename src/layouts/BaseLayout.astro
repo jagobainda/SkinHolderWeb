@@ -26,7 +26,7 @@ const { title, description, fit = false } = Astro.props;
         <meta name="description" content={description} />
         <slot name="head" />
     </head>
-    <body class:list={["bg-paper text-ink flex flex-col font-sans antialiased", fit ? "h-dvh" : "min-h-dvh"]}>
+    <body class:list={["bg-paper text-ink flex min-h-dvh flex-col font-sans antialiased", fit && "xl:h-dvh"]}>
         <slot />
     </body>
 </html>

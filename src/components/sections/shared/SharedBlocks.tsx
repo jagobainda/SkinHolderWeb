@@ -74,7 +74,7 @@ export function RequestState({
                 </p>
             </div>
             {error && (
-                <div className="mb-8">
+                <div className="mb-section">
                     <ErrorState title={errorTitle} description={error} onRetry={onRetry} />
                 </div>
             )}

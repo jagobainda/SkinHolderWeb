@@ -136,7 +136,7 @@ export function ChartFrame({
                                 : effectiveStatus === "loading"
                                   ? "pointer-events-none relative opacity-50 transition-opacity duration-150 motion-reduce:transition-none"
                                   : "relative"
-                        } ${fit ? "xl:min-h-0 xl:flex-1" : ""}`}
+                        } ${fit ? "xl:min-h-36 xl:flex-1 xl:basis-0" : ""}`}
                     >
                         {children}
                     </div>
@@ -144,7 +144,7 @@ export function ChartFrame({
                         id={tableId}
                         className={
                             showTable
-                                ? `block overflow-x-auto pt-1 ${fit ? "xl:min-h-0 xl:overflow-auto" : ""}`
+                                ? `block overflow-x-auto pt-1 ${fit ? "xl:min-h-36 xl:flex-1 xl:basis-0 xl:overflow-auto" : ""}`
                                 : "sr-only"
                         }
                         tabIndex={showTable ? 0 : undefined}
