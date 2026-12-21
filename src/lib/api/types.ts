@@ -1,7 +1,7 @@
 export type Market = "steam" | "csfloat" | "buff";
 export type MarketFilter = Market | "all";
 export type MarketMap<T> = Partial<Record<Market, T>>;
-export type ClientType = "web" | "desktop" | "android";
+export type ClientType = "web" | "desktop" | "android" | "cli";
 
 export type AuthUserDto = { id: number; username: string };
 export type TokenResponse = {
