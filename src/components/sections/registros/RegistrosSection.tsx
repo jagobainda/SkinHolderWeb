@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useMemo, useRef } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, type MouseEvent } from "react";
+import { isModifiedClick } from "../../../lib/client/click.ts";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import { MAX_PAGE_SIZE } from "../../../lib/api/queries.ts";
 import type { MarketFilter, RegistroStatsDto, RegistrosPageDto } from "../../../lib/api/types.ts";
@@ -102,6 +103,12 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
             { ...query, page: pageContaining(firstIndex.current, query.pageSize, data.totalCount) },
             { market, range, page: staticPage(page) },
         );
+    };
+
+    const handleFirstPageClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        if (!hydrated || isModifiedClick(event)) return;
+        event.preventDefault();
+        handlePageChange(1);
     };
 
     const columns = useMemo<DataTableColumn<RegistroStatsDto>[]>(() => {
@@ -290,21 +297,13 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                         title={copy.registros.emptyPageTitle}
                                         description={copy.registros.emptyPageDescription}
                                         action={
-                                            hydrated ? (
-                                                <Button
-                                                    variant="secondary"
-                                                    size="sm"
-                                                    onClick={() => handlePageChange(1)}
-                                                >
-                                                    {copy.registros.goToFirstPage}
-                                                </Button>
-                                            ) : (
-                                                <ArrowLink
-                                                    href={buildPageHref("/registros", currentFilters, { page: 1 })}
-                                                >
-                                                    {copy.registros.goToFirstPage}
-                                                </ArrowLink>
-                                            )
+                                            <a
+                                                href={buildPageHref("/registros", currentFilters, { page: 1 })}
+                                                onClick={handleFirstPageClick}
+                                                className="neu-press inline-flex min-h-11 items-center rounded-control px-5 text-[13px] font-semibold text-ink no-underline"
+                                            >
+                                                {copy.registros.goToFirstPage}
+                                            </a>
                                         }
                                     />
                                 ) : (

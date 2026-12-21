@@ -83,20 +83,29 @@ test("keeps a numbered page's anchor across resize and only requests changed siz
     const initialSize = await rows(page).count();
     const anchor = (await rows(page).first().getByRole("link", { name: "Ver detalle" }).getAttribute("href"))!;
     const anchorLink = rows(page).locator(`a[href="${anchor}"]`).filter({ hasText: "Ver detalle" });
-    const shareableUrl = page.url();
-    expect(new URL(shareableUrl).searchParams.get("page")).toBe(String(Math.floor(initialSize / 8) + 1));
+    const mappedPageUrl = page.url();
+    expect(new URL(mappedPageUrl).searchParams.get("page")).toBe(String(Math.floor(initialSize / 8) + 1));
 
     const unchangedRequests = requests.length;
     const { free, row } = await measure(page);
-    await page.setViewportSize({ ...viewports[2], height: viewports[2].height + (free + 2 < row ? 1 : -1) });
-    await documentOverflow(page);
+    const nudgedHeight = viewports[2].height + (free + 2 < row ? 1 : -1);
+    await page.setViewportSize({ ...viewports[2], height: nudgedHeight });
+    await expect.poll(() => page.evaluate(() => window.innerHeight)).toBe(nudgedHeight);
+    await expectFittedGrid(page);
+    const lateRequest = await page
+        .waitForRequest(request => new URL(request.url()).pathname === "/api/stats/registros", { timeout: 300 })
+        .then(
+            () => true,
+            () => false,
+        );
+    expect(lateRequest).toBe(false);
     expect(requests).toHaveLength(unchangedRequests);
 
     await page.setViewportSize(viewports[0]);
     await expect(rows(page)).not.toHaveCount(initialSize);
     await expectFittedGrid(page);
     await expect(anchorLink).toBeVisible();
-    expect(page.url()).toBe(shareableUrl);
+    expect(page.url()).toBe(mappedPageUrl);
 
     await page.setViewportSize({ width: 1024, height: 768 });
     await expect(rows(page)).toHaveCount(8);
@@ -109,6 +118,95 @@ test("keeps a numbered page's anchor across resize and only requests changed siz
     await expect(rows(page)).toHaveCount(initialSize);
     await expect(rows(page).first().getByRole("link", { name: "Ver detalle" })).toHaveAttribute("href", anchor);
     await expectFittedGrid(page);
+});
+
+test("cancels an earlier resize request and keeps the latest viewport row count", async ({ page }) => {
+    await page.setViewportSize(viewports[2]);
+    await page.goto("/registros");
+    await waitForHydration(page);
+    await expectFittedGrid(page);
+    const initialSize = await rows(page).count();
+
+    const interceptedSizes: number[] = [];
+    let releaseFirst!: () => void;
+    const firstGate = new Promise<void>(resolve => {
+        releaseFirst = resolve;
+    });
+
+    await page.route("**/api/stats/registros*", async route => {
+        const pageSize = Number(new URL(route.request().url()).searchParams.get("pageSize"));
+        interceptedSizes.push(pageSize);
+
+        if (interceptedSizes.length === 1) {
+            await firstGate;
+            return;
+        }
+
+        await route.continue();
+    });
+
+    try {
+        await page.setViewportSize(viewports[0]);
+        await expect.poll(() => interceptedSizes.length, { message: "expected first resize request" }).toBe(1);
+        const firstSize = interceptedSizes[0];
+        expect(firstSize).not.toBe(initialSize);
+
+        const firstFailed = page.waitForEvent(
+            "requestfailed",
+            request =>
+                new URL(request.url()).pathname === "/api/stats/registros" &&
+                Number(new URL(request.url()).searchParams.get("pageSize")) === firstSize,
+        );
+
+        await page.setViewportSize(viewports[1]);
+        const failedRequest = await firstFailed;
+        expect(failedRequest.failure()?.errorText).toMatch(/abort|cancel/i);
+
+        await expect.poll(() => interceptedSizes.length, { message: "expected second resize request" }).toBe(2);
+        const secondSize = interceptedSizes[1];
+        expect(secondSize).not.toBe(firstSize);
+        expect(secondSize).not.toBe(initialSize);
+
+        await expect(rows(page)).toHaveCount(secondSize);
+        await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
+        await expectFittedGrid(page);
+    } finally {
+        releaseFirst();
+        await page.unrouteAll({ behavior: "ignoreErrors" });
+    }
+});
+
+test("recovers from an out-of-range page with a single client request", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto("/registros?page=999");
+    await waitForHydration(page);
+
+    const firstPageLink = page.getByRole("link", { name: "Ir a la primera página" });
+    await expect(firstPageLink).toHaveAttribute("href", /[?&]page=1(?:&|$)/);
+
+    const requests = registroRequests(page);
+    const documentRequests: string[] = [];
+    let loadCount = 0;
+    page.on("request", request => {
+        if (request.isNavigationRequest()) documentRequests.push(request.url());
+    });
+    page.on("load", () => {
+        loadCount += 1;
+    });
+
+    const response = page.waitForResponse(
+        candidate => new URL(candidate.url()).pathname === "/api/stats/registros" && candidate.status() === 200,
+    );
+    await firstPageLink.click();
+    await response;
+
+    await expect(rows(page)).toHaveCount(8);
+    await expect(rows(page).first().getByRole("link", { name: "Ver detalle" })).toBeVisible();
+    await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.get("page")).toBe("1");
+    expect(documentRequests).toEqual([]);
+    expect(loadCount).toBe(0);
+    expect(requests).toHaveLength(1);
 });
 
 test.describe("with JavaScript disabled", () => {

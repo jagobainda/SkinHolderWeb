@@ -12,9 +12,9 @@ describe("Pagination", () => {
         const pagination = computePagination(1, 8, 78);
         const html = renderToStaticMarkup(createElement(Pagination, { label, pagination, href }));
         expect(html).toContain(`<nav aria-label="${label}"`);
-        expect(html).toMatch(/<span[^>]* aria-disabled="true">Anterior<\/span>/);
+        expect(html).toMatch(/<span class="(?:(?!text-ink)[^"])*" aria-disabled="true">Anterior<\/span>/);
         expect(html).toMatch(/aria-current="page" href="\/registros\?page=1">1<\/a>/);
-        expect(html).toMatch(/href="\/registros\?page=2">Siguiente<\/a>/);
+        expect(html).toMatch(/text-ink[^"]*" href="\/registros\?page=2">Siguiente<\/a>/);
         expect(html).toMatch(/<li aria-hidden="true"><span[^>]*>…<\/span><\/li>/);
     });
 
@@ -22,7 +22,9 @@ describe("Pagination", () => {
         const pagination = computePagination(10, 8, 78);
         const html = renderToStaticMarkup(createElement(Pagination, { label, pagination, onPageChange: vi.fn() }));
         expect(html).toMatch(/<button[^>]* aria-current="page">10<\/button>/);
-        expect(html).toMatch(/<button[^>]* aria-disabled="true">Siguiente<\/button>/);
+        expect(html).toMatch(
+            /<button type="button" class="(?:(?!text-ink)[^"])*" aria-disabled="true">Siguiente<\/button>/,
+        );
         expect(html).not.toContain(' disabled="');
         expect(html).not.toContain("href=");
     });

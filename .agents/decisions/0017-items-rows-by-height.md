@@ -25,9 +25,12 @@ the document scrolled. Registros had the same fixed page size, with a summary ca
   Registros keeps all server-rendered rows available without JavaScript and fits the card after hydration.
   Below `xl` both tables stack and paginate with eight rows.
 - The grids share the pagination component. Items uses buttons. Registros uses links and handles ordinary
-  clicks in the island once hydrated. The public `page` parameter always counts pages of eight rows. Links
-  and client navigation map the target's first row to that eight-row page. Resizing keeps the URL, so a
-  reload starts from the same eight-row range and then fits the server page to the current viewport.
+  clicks in the island once hydrated. The public `page` parameter always counts pages of eight rows and does
+  not expose a public `pageSize`. Links and client navigation map the target's first row to that eight-row
+  page, and resizing keeps the URL. Because the URL always encodes eight-row blocks, when JavaScript runs with
+  a measured row count other than eight it cannot reproduce the exact adapted page: reloading or opening a
+  link in another tab preserves only the first row of the mapped eight-row block (which then adapts to the
+  viewport), and at some viewport heights adjacent controls such as Next can point to the same `?page=N` URL.
 
 ## Consequences
 
