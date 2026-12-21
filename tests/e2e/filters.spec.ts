@@ -69,6 +69,7 @@ test("keeps the movers period across reloads", async ({ page }) => {
 });
 
 test("paginates registros with a fixed page size and a stable URL", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto("/registros?pageSize=50");
     await waitForHydration(page);
     await expect(page.getByLabel("Registros por página")).toHaveCount(0);

@@ -29,5 +29,5 @@ other pages read well inside the capped container.
 
 - `/items` has no horizontal scroll from `390px` and no side bands at `1920px`; between `768px` and
   `1279px` the page scrolls vertically, while `1440×900` still fits without document scroll.
-- Other pages keep the `1520px` container and stacking below `md`; stacked rows on every table are now
-  `20px` apart, as `ui.md` requires.
+- Other pages keep the `1520px` container. Registros stacks below `xl` as described in [0017](0017-items-rows-by-height.md).
+  The remaining tables stack below `md`. Stacked rows on every table are `20px` apart, as `ui.md` requires.

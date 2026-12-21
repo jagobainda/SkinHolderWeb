@@ -1,10 +1,10 @@
 ---
 import { getEntry } from "astro:content";
 import RegistrosPage from "../../components/pages/RegistrosPage.astro";
-import { REGISTROS_PAGE_SIZE } from "../../components/sections/registros/mappers.ts";
 import { loadPageData } from "../../lib/api/page.ts";
 import { getRegistros } from "../../lib/api/server.ts";
 import { parsePageFilters, rangeToDates } from "../../lib/filters.ts";
+import { DEFAULT_GRID_PAGE_SIZE as REGISTROS_PAGE_SIZE } from "../../lib/pagination.ts";
 
 const { market, range, page } = parsePageFilters(Astro.url.searchParams, ["market", "range", "page"]);
 const query = { market, ...rangeToDates(range), page, pageSize: REGISTROS_PAGE_SIZE };
