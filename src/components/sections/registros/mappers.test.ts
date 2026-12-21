@@ -9,7 +9,6 @@ import { RegistroDetailSection } from "./RegistroDetailSection.tsx";
 import {
     buildAttributionWaterfallSteps,
     buildCompareOptions,
-    computePagination,
     rankItemsByLargestValue,
     summarizeAttributionStatuses,
 } from "./mappers.ts";
@@ -27,31 +26,6 @@ const attributionFixture = JSON.parse(
 ) as AttributionDto;
 
 describe("registros mappers", () => {
-    it("computes pagination ranges and ellipsis cleanly", () => {
-        const page1 = computePagination(1, 50, registrosFixture.totalCount);
-        expect(page1.totalPages).toBe(2);
-        expect(page1.startIndex).toBe(1);
-        expect(page1.endIndex).toBe(50);
-        expect(page1.hasPrevious).toBe(false);
-        expect(page1.hasNext).toBe(true);
-        expect(page1.visiblePages).toEqual([1, 2]);
-
-        const page2 = computePagination(2, 50, registrosFixture.totalCount);
-        expect(page2.startIndex).toBe(51);
-        expect(page2.endIndex).toBe(78);
-        expect(page2.hasPrevious).toBe(true);
-        expect(page2.hasNext).toBe(false);
-
-        const middleMany = computePagination(5, 25, 250);
-        expect(middleMany.totalPages).toBe(10);
-        expect(middleMany.visiblePages).toEqual([1, "ellipsis", 4, 5, 6, "ellipsis", 10]);
-
-        const empty = computePagination(1, 50, 0);
-        expect(empty.startIndex).toBe(0);
-        expect(empty.endIndex).toBe(0);
-        expect(empty.totalPages).toBe(1);
-    });
-
     it("builds compareTo options only from earlier registros, newest first, labelled with id and date", () => {
         const current = registrosFixture.items.find(entry => entry.registro.registroId === 77)!.registro;
         const options = buildCompareOptions(registrosFixture.items, current);

@@ -23,7 +23,8 @@ function integerSchema(max: number) {
 }
 
 export const pageSchema = integerSchema(maxInt32);
-const pageSizeSchema = integerSchema(100);
+export const MAX_PAGE_SIZE = 100;
+const pageSizeSchema = integerSchema(MAX_PAGE_SIZE);
 export const limitSchema = integerSchema(100);
 export const itemIdSchema = integerSchema(maxInt32);
 export const registroIdSchema = z.union(

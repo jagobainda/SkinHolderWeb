@@ -194,6 +194,24 @@ test.describe("with data", () => {
             );
             expect(Math.abs(gap - bottomMargin)).toBeLessThanOrEqual(1);
         });
+
+        test("jumps to numbered pages and indicates the current page and ellipsis", async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 600 });
+            await openItems(page);
+            await expectFullOfRows(page);
+            const nav = pagination(page);
+            await expect(nav.getByRole("button", { name: "Anterior" })).toBeDisabled();
+            await expect(nav.getByRole("button", { name: "1", exact: true })).toHaveAttribute("aria-current", "page");
+            await expect(nav.locator('li[aria-hidden="true"]')).toHaveText("…");
+            const last = nav.getByRole("button").nth(-2);
+            const pageNumber = await last.innerText();
+            await last.click();
+            await expect(nav.getByRole("button", { name: pageNumber, exact: true })).toHaveAttribute(
+                "aria-current",
+                "page",
+            );
+            await expect(nav.getByRole("button", { name: "Siguiente" })).toBeDisabled();
+        });
     });
 });
 

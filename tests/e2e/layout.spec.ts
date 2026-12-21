@@ -165,7 +165,8 @@ test.describe("at 1440 px", () => {
             await waitForHydration(page);
             const table = page.locator("main table");
             const links = table.getByRole("link", { name: "Ver detalle" });
-            await expect(links).toHaveCount(8);
+            await expect(links.first()).toBeVisible();
+            await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0);
             const containerOverflow = () =>
                 table.evaluate(async element => {
                     const container = element.parentElement!;

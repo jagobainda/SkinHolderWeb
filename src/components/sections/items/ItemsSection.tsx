@@ -1,11 +1,13 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
 import type { HoldingDto, ItemChangePeriod, ItemsDto, Market, MarketFilter } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
+import { useGridPageSize } from "../../../lib/client/use-grid-page-size.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatInteger, formatMoney } from "../../../lib/format.ts";
 import { MARKET_ORDER } from "../../../lib/markets.ts";
+import { computePagination, pageContaining } from "../../../lib/pagination.ts";
 import {
     Button,
     DataTable,
@@ -15,6 +17,7 @@ import {
     FilterBar,
     Kpi,
     MarketLabel,
+    Pagination,
     SectionHeader,
     SegmentedControl,
     Select,
@@ -24,13 +27,9 @@ import {
     type FilterValues,
     type SegmentedOption,
 } from "../../ui/index.ts";
-import { computePagination } from "../registros/mappers.ts";
 import {
-    ITEMS_PAGE_SIZE,
-    computeRowsPerPage,
     filterHoldingsByQuery,
     getHoldingSortValue,
-    pageContaining,
     resolveTableMarket,
     sortHoldings,
     summarizeHoldingsTotals,
@@ -106,8 +105,6 @@ function buildStaticHref(
 export function ItemsSection({ initialData, initialMarket, initialRange, initialTableState }: ItemsSectionProps) {
     const hydrated = useHydrated();
     const [firstIndex, setFirstIndex] = useState(0);
-    const [rowsPerPage, setRowsPerPage] = useState(ITEMS_PAGE_SIZE);
-    const [rowsArea, setRowsArea] = useState<HTMLDivElement | null>(null);
     const [searchQuery, setSearchQuery] = useState(initialTableState.q);
     const [sortKey, setSortKey] = useState<ItemsSortKey>(initialTableState.sort);
     const [sortDir, setSortDir] = useState<SortDirection>(initialTableState.dir);
@@ -132,35 +129,10 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
         [filteredHoldings, activeTableMarket, sortKey, sortDir],
     );
     const totalCount = sortedHoldings.length;
+    const { rowsPerPage, setRowsArea } = useGridPageSize(totalCount);
     const pagination = computePagination(pageContaining(firstIndex, rowsPerPage, totalCount), rowsPerPage, totalCount);
-    const isPaginated = pagination.totalPages > 1;
     const pageRows =
         pagination.startIndex > 0 ? sortedHoldings.slice(pagination.startIndex - 1, pagination.endIndex) : [];
-
-    useLayoutEffect(() => {
-        if (!rowsArea) return;
-        const heightOf = (selector: string) => rowsArea.querySelector(selector)?.getBoundingClientRect().height ?? 0;
-        const measure = () => {
-            if (!window.matchMedia("(min-width: 80rem)").matches) {
-                setRowsPerPage(ITEMS_PAGE_SIZE);
-                return;
-            }
-            if (totalCount === 0) return;
-            setRowsPerPage(
-                computeRowsPerPage({
-                    availableHeight: rowsArea.getBoundingClientRect().height,
-                    headerHeight: heightOf("thead"),
-                    rowHeight: heightOf("tbody tr"),
-                    paginationHeight: heightOf("nav"),
-                    totalCount,
-                }),
-            );
-        };
-        const observer = new ResizeObserver(measure);
-        measure();
-        observer.observe(rowsArea);
-        return () => observer.disconnect();
-    }, [rowsArea, totalCount, isPaginated]);
 
     const handleFilterChange = (patch: Partial<FilterValues>) => {
         setFirstIndex(0);
@@ -534,41 +506,12 @@ export function ItemsSection({ initialData, initialMarket, initialRange, initial
                                 }
                             />
 
-                            {isPaginated && (
-                                <nav
-                                    aria-label={copy.items.sectionTable}
-                                    className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2"
-                                >
-                                    <span role="status" className="tnum text-[12px] text-muted">
-                                        {copy.registros.pageIndicator(pagination.page, pagination.totalPages)}
-                                    </span>
-                                    <div className="flex gap-2">
-                                        <Button
-                                            variant="secondary"
-                                            size="sm"
-                                            disabled={!hydrated}
-                                            aria-disabled={!pagination.hasPrevious}
-                                            onClick={() =>
-                                                pagination.hasPrevious &&
-                                                setFirstIndex((pagination.page - 2) * rowsPerPage)
-                                            }
-                                        >
-                                            {copy.registros.previousPage}
-                                        </Button>
-                                        <Button
-                                            variant="secondary"
-                                            size="sm"
-                                            disabled={!hydrated}
-                                            aria-disabled={!pagination.hasNext}
-                                            onClick={() =>
-                                                pagination.hasNext && setFirstIndex(pagination.page * rowsPerPage)
-                                            }
-                                        >
-                                            {copy.registros.nextPage}
-                                        </Button>
-                                    </div>
-                                </nav>
-                            )}
+                            <Pagination
+                                label={copy.items.sectionTable}
+                                pagination={pagination}
+                                disabled={!hydrated}
+                                onPageChange={page => setFirstIndex((page - 1) * rowsPerPage)}
+                            />
                         </div>
                     </section>
                 </div>

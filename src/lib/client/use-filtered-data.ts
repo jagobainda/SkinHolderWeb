@@ -41,12 +41,14 @@ export function useFilteredData<T, Q extends Query = Query>(endpoint: string, in
         );
     }
 
-    function setQuery(next: SetStateAction<Q>) {
+    function setQuery(next: SetStateAction<Q>, urlQuery?: Query | false) {
         const nextQuery = typeof next === "function" ? next(currentQuery.current) : next;
-        const url = new URL(window.location.href);
-        for (const key of Object.keys(currentQuery.current)) url.searchParams.delete(key);
-        toSearchParams(nextQuery).forEach((value, key) => url.searchParams.set(key, value));
-        window.history.replaceState(window.history.state, "", url);
+        if (urlQuery !== false) {
+            const url = new URL(window.location.href);
+            for (const key of Object.keys(currentQuery.current)) url.searchParams.delete(key);
+            toSearchParams(urlQuery ?? nextQuery).forEach((value, key) => url.searchParams.set(key, value));
+            window.history.replaceState(window.history.state, "", url);
+        }
 
         currentQuery.current = nextQuery;
         updateQuery(nextQuery);

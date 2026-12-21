@@ -22,6 +22,7 @@ export { Kpi } from "./Kpi.tsx";
 export type { KpiProps } from "./Kpi.tsx";
 export { MarketLabel } from "./MarketLabel.tsx";
 export type { MarketKey, MarketLabelProps } from "./MarketLabel.tsx";
+export { Pagination } from "./Pagination.tsx";
 export { SectionHeader } from "./SectionHeader.tsx";
 export type { SectionHeaderProps } from "./SectionHeader.tsx";
 export { SegmentedControl } from "./SegmentedControl.tsx";

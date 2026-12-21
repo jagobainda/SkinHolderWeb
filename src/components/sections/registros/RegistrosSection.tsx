@@ -1,10 +1,18 @@
-import { useMemo, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, type MouseEvent } from "react";
+import { isModifiedClick } from "../../../lib/client/click.ts";
 import { useHydrated } from "../../../lib/client/use-hydrated.ts";
+import { MAX_PAGE_SIZE } from "../../../lib/api/queries.ts";
 import type { MarketFilter, RegistroStatsDto, RegistrosPageDto } from "../../../lib/api/types.ts";
 import { useFilteredData } from "../../../lib/client/use-filtered-data.ts";
+import { useGridPageSize } from "../../../lib/client/use-grid-page-size.ts";
 import { copy } from "../../../lib/copy.ts";
 import { buildPageHref, type Range } from "../../../lib/filters.ts";
 import { formatDateTime, formatInteger } from "../../../lib/format.ts";
+import {
+    computePagination,
+    DEFAULT_GRID_PAGE_SIZE as REGISTROS_PAGE_SIZE,
+    pageContaining,
+} from "../../../lib/pagination.ts";
 import {
     ArrowLink,
     Button,
@@ -15,13 +23,13 @@ import {
     FilterBar,
     Kpi,
     MarketLabel,
+    Pagination,
     SectionHeader,
     Value,
     type DataTableColumn,
     type FilterValues,
 } from "../../ui/index.ts";
 import { getVisibleMarkets } from "../../../lib/markets.ts";
-import { computePagination, REGISTROS_PAGE_SIZE } from "./mappers.ts";
 
 export interface RegistrosSectionProps {
     initialData: RegistrosPageDto;
@@ -34,11 +42,8 @@ type RegistrosFilterQuery = {
     market: MarketFilter;
     range: Range;
     page: number;
+    pageSize: number;
 };
-
-function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
-    return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
-}
 
 function getChangeNullReason(hasPrevious: boolean): string {
     if (!hasPrevious) return copy.registros.nullReasons.noPreviousRegistro;
@@ -47,16 +52,20 @@ function getChangeNullReason(hasPrevious: boolean): string {
 
 export function RegistrosSection({ initialData, initialMarket, initialRange, initialPage }: RegistrosSectionProps) {
     const hydrated = useHydrated();
+    const firstIndex = useRef((initialPage - 1) * REGISTROS_PAGE_SIZE);
 
     const { data, query, setQuery, status, error, retry } = useFilteredData<RegistrosPageDto, RegistrosFilterQuery>(
-        `/api/stats/registros?pageSize=${REGISTROS_PAGE_SIZE}`,
+        "/api/stats/registros",
         {
             market: initialMarket,
             range: initialRange,
             page: initialPage,
+            pageSize: REGISTROS_PAGE_SIZE,
         },
         initialData,
     );
+    const { rowsPerPage, setRowsArea } = useGridPageSize(data.totalCount, data.pageSize, MAX_PAGE_SIZE);
+    const currentFilters = { market: query.market, range: query.range };
 
     const visibleMarkets = useMemo(() => getVisibleMarkets(query.market), [query.market]);
     const pagination = useMemo(
@@ -64,18 +73,42 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
         [data.page, data.pageSize, data.totalCount],
     );
 
+    const resize = useEffectEvent(() => {
+        const page = pageContaining(firstIndex.current, rowsPerPage, data.totalCount);
+        setQuery({ ...query, page, pageSize: rowsPerPage }, false);
+    });
+
+    const hasRows = data.items.length > 0;
+    useEffect(() => {
+        if (hydrated && hasRows && rowsPerPage !== query.pageSize) resize();
+    }, [hydrated, hasRows, rowsPerPage, query.pageSize]);
+
     const handleFilterChange = (patch: Partial<FilterValues>) => {
-        setQuery({
+        firstIndex.current = 0;
+        const filters = {
             market: (patch.market ?? query.market) as MarketFilter,
             range: (patch.range ?? query.range) as Range,
             page: 1,
-        });
+        };
+        setQuery({ ...filters, pageSize: query.pageSize }, filters);
     };
 
-    const handlePageNavigate = (event: MouseEvent<HTMLAnchorElement>, targetPage: number) => {
+    const staticPage = (page: number) =>
+        pageContaining((page - 1) * data.pageSize, REGISTROS_PAGE_SIZE, data.totalCount);
+
+    const handlePageChange = (page: number) => {
+        firstIndex.current = (page - 1) * data.pageSize;
+        const { market, range } = query;
+        setQuery(
+            { ...query, page: pageContaining(firstIndex.current, query.pageSize, data.totalCount) },
+            { market, range, page: staticPage(page) },
+        );
+    };
+
+    const handleFirstPageClick = (event: MouseEvent<HTMLAnchorElement>) => {
         if (!hydrated || isModifiedClick(event)) return;
         event.preventDefault();
-        setQuery(prev => ({ ...prev, page: targetPage }));
+        handlePageChange(1);
     };
 
     const columns = useMemo<DataTableColumn<RegistroStatsDto>[]>(() => {
@@ -175,13 +208,15 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
     const showOutOfRangePage = data.totalCount > 0 && data.items.length === 0;
 
     return (
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-1 flex-col">
             <FilterBar
                 values={{ market: query.market, range: query.range }}
                 showMarket
                 showRange
                 onChange={hydrated ? handleFilterChange : undefined}
-                buildHref={hydrated ? undefined : patch => buildPageHref("/registros", query, { ...patch, page: 1 })}
+                buildHref={
+                    hydrated ? undefined : patch => buildPageHref("/registros", currentFilters, { ...patch, page: 1 })
+                }
             />
 
             {error && <ErrorState title={copy.common.errorDefaultTitle} description={error.message} onRetry={retry} />}
@@ -189,7 +224,7 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
             {!error && (
                 <div
                     aria-busy={status === "loading" ? "true" : undefined}
-                    className={`flex flex-col gap-section ${
+                    className={`flex flex-1 flex-col gap-section ${
                         status === "loading"
                             ? "opacity-60 transition-opacity duration-150 motion-reduce:transition-none"
                             : ""
@@ -212,12 +247,14 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                     <Button
                                         variant="secondary"
                                         size="sm"
-                                        onClick={() => setQuery({ ...query, range: "all", page: 1 })}
+                                        onClick={() => handleFilterChange({ range: "all" })}
                                     >
                                         {copy.registros.showAllRange}
                                     </Button>
                                 ) : (
-                                    <ArrowLink href={buildPageHref("/registros", query, { range: "all", page: 1 })}>
+                                    <ArrowLink
+                                        href={buildPageHref("/registros", currentFilters, { range: "all", page: 1 })}
+                                    >
                                         {copy.registros.showAllRange}
                                     </ArrowLink>
                                 )
@@ -239,7 +276,7 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                 </div>
                             </section>
 
-                            <section className="neu-card py-4">
+                            <section className="neu-card flex min-w-0 flex-col py-4 xl:flex-1">
                                 <SectionHeader
                                     number="02"
                                     title={copy.registros.sectionTable}
@@ -261,8 +298,8 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                         description={copy.registros.emptyPageDescription}
                                         action={
                                             <a
-                                                href={buildPageHref("/registros", query, { page: 1 })}
-                                                onClick={event => handlePageNavigate(event, 1)}
+                                                href={buildPageHref("/registros", currentFilters, { page: 1 })}
+                                                onClick={handleFirstPageClick}
                                                 className="neu-press inline-flex min-h-11 items-center rounded-control px-5 text-[13px] font-semibold text-ink no-underline"
                                             >
                                                 {copy.registros.goToFirstPage}
@@ -270,107 +307,33 @@ export function RegistrosSection({ initialData, initialMarket, initialRange, ini
                                         }
                                     />
                                 ) : (
-                                    <>
+                                    <div
+                                        ref={hydrated ? setRowsArea : undefined}
+                                        className={
+                                            hydrated ? "flex flex-col xl:min-h-60 xl:flex-1 xl:basis-0" : undefined
+                                        }
+                                    >
                                         <DataTable
-                                            key={query.market}
                                             columns={columns}
                                             rows={data.items}
                                             rowKey={row => String(row.registro.registroId)}
                                             caption={copy.registros.tableCaption}
-                                            className="md:[&_td]:py-0"
+                                            stackedBreakpoint="xl"
+                                            className={
+                                                hydrated
+                                                    ? "xl:relative xl:min-h-0 xl:overflow-y-hidden xl:[&_td]:py-0"
+                                                    : "xl:relative xl:[&_td]:py-0"
+                                            }
                                         />
-
-                                        {pagination.totalPages > 1 && (
-                                            <nav
-                                                aria-label={copy.registros.paginationLabel}
-                                                className="mt-2 flex flex-wrap items-center justify-between gap-4"
-                                            >
-                                                <span className="tnum text-[12px] text-muted">
-                                                    {copy.registros.pageIndicator(
-                                                        pagination.page,
-                                                        pagination.totalPages,
-                                                    )}
-                                                </span>
-
-                                                <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0">
-                                                    <li>
-                                                        {pagination.hasPrevious ? (
-                                                            <a
-                                                                href={buildPageHref("/registros", query, {
-                                                                    page: pagination.page - 1,
-                                                                })}
-                                                                onClick={event =>
-                                                                    handlePageNavigate(event, pagination.page - 1)
-                                                                }
-                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold text-ink no-underline"
-                                                            >
-                                                                {copy.registros.previousPage}
-                                                            </a>
-                                                        ) : (
-                                                            <span
-                                                                aria-disabled="true"
-                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold"
-                                                            >
-                                                                {copy.registros.previousPage}
-                                                            </span>
-                                                        )}
-                                                    </li>
-
-                                                    {pagination.visiblePages.map((entry, idx) =>
-                                                        entry === "ellipsis" ? (
-                                                            <li key={`ellipsis-${idx}`} aria-hidden="true">
-                                                                <span className="inline-flex min-h-11 items-center px-2 text-[13px] text-muted">
-                                                                    …
-                                                                </span>
-                                                            </li>
-                                                        ) : (
-                                                            <li key={entry}>
-                                                                <a
-                                                                    href={buildPageHref("/registros", query, {
-                                                                        page: entry,
-                                                                    })}
-                                                                    aria-current={
-                                                                        entry === pagination.page ? "page" : undefined
-                                                                    }
-                                                                    onClick={event => handlePageNavigate(event, entry)}
-                                                                    className={`tnum neu-press inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[13px] no-underline ${
-                                                                        entry === pagination.page
-                                                                            ? "font-bold"
-                                                                            : "font-semibold text-ink"
-                                                                    }`}
-                                                                >
-                                                                    {entry}
-                                                                </a>
-                                                            </li>
-                                                        ),
-                                                    )}
-
-                                                    <li>
-                                                        {pagination.hasNext ? (
-                                                            <a
-                                                                href={buildPageHref("/registros", query, {
-                                                                    page: pagination.page + 1,
-                                                                })}
-                                                                onClick={event =>
-                                                                    handlePageNavigate(event, pagination.page + 1)
-                                                                }
-                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold text-ink no-underline"
-                                                            >
-                                                                {copy.registros.nextPage}
-                                                            </a>
-                                                        ) : (
-                                                            <span
-                                                                aria-disabled="true"
-                                                                className="neu-press inline-flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold"
-                                                            >
-                                                                {copy.registros.nextPage}
-                                                            </span>
-                                                        )}
-                                                    </li>
-                                                </ul>
-                                            </nav>
-                                        )}
-                                    </>
+                                        <Pagination
+                                            label={copy.registros.paginationLabel}
+                                            pagination={pagination}
+                                            href={page =>
+                                                buildPageHref("/registros", currentFilters, { page: staticPage(page) })
+                                            }
+                                            onPageChange={hydrated ? handlePageChange : undefined}
+                                        />
+                                    </div>
                                 )}
                             </section>
                         </>
