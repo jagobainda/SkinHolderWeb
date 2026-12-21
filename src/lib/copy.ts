@@ -660,6 +660,7 @@ const account = {
         web: "Web",
         desktop: "Escritorio",
         android: "Android",
+        cli: "CLI",
     },
     info: {
         title: "Información de la cuenta",
