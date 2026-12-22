@@ -1,38 +1,44 @@
-# SkinHolderWeb
+<div align="center">
 
-SkinHolderWeb is a private Spanish-language application for viewing the signed-in user's portfolio
-statistics and managing their account. The Astro server acts as a backend for the frontend (BFF)
-and connects to SkinHolderAPI over loopback.
+# SkinHolder Web
 
-It includes the login flow, the statistics and account API endpoints, and the summary, items,
-movers, composition, registros, activity and account pages, built on shared UI and chart
-components.
+**Statistics for your Counter-Strike skins in the browser.**
 
-## Stack
+[![Release](https://img.shields.io/github/v/release/jagobainda/SkinHolderWeb?color=a78bfa)](https://github.com/jagobainda/SkinHolderWeb/releases/latest)
+![Node.js 24+](https://img.shields.io/badge/node.js-24%2B-60a5fa)
+![Astro 7](https://img.shields.io/badge/astro-7-f97316)
 
-Astro 7 SSR with the standalone Node adapter, React 19 islands, TypeScript 6 in strict mode,
-Tailwind CSS 4, React SVG charts powered by D3 and Zod-validated Astro content
-collections. UI motion uses a TypeScript spring. Prettier, Vitest, Playwright with axe, GitHub
-Actions and Dependabot support development.
+<img src="docs/screenshot.png" alt="SkinHolder Web summary with the current portfolio value, profit and the price trend on Steam, CSFloat and Buff" width="900">
 
-## Local development
+</div>
 
-Use Node.js 24 and npm. Run SkinHolderAPI with its development configuration to exercise login
-and authenticated requests. [Example web environment](.env.example)
+## What it does
 
-```bash
+SkinHolder Web turns the price records saved in your SkinHolder account into
+statistics, with prices from Steam, CSFloat and Buff.
+
+- **Portfolio**: current value against what you paid, biggest movers and how
+  the value is spread across your items.
+- **Records**: totals of every record and what changed since the previous one.
+- **Account**: your activity, open sessions, password and account deletion.
+
+The interface is in Spanish. The site is
+[skinholder.jagoba.dev](https://skinholder.jagoba.dev). You need a SkinHolder
+account, and the sign-in page explains how to request one.
+
+## Development
+
+With Node.js 24 and a local SkinHolderAPI for signing in:
+
+```sh
 npm ci
 npm run dev
 ```
 
-The development server starts at [localhost:4321](http://localhost:4321).
+The defaults expect the API at `http://127.0.0.1:5071`; see
+[.env.example](.env.example) to change them.
 
-```bash
-npm run format:check
-npm run typecheck
-npm test
-npm run build
-```
+## Documentation
 
-See the [development guide](.agents/development.md) for all commands and checks, and the
-[testing guide](.agents/testing.md) to run the end-to-end and accessibility suites against a local API.
+- [Development](.agents/development.md): commands, checks and project structure.
+- [Testing](.agents/testing.md): unit and end-to-end tests with demo data.
