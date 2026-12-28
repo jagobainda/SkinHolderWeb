@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use Node.js 24 and npm. Run `npm ci` in the repository root to install from `package-lock.json`.
+Use Node.js 26 and npm. Run `npm ci` in the repository root to install from `package-lock.json`.
 The project uses TypeScript 6. API types are maintained from the upstream C# DTOs.
 [ADR 0006](decisions/0006-api-types.md)
 
@@ -57,6 +57,6 @@ shared strings in the single module `src/lib/copy.ts`. [UI guide](ui.md)
 ## Continuous integration
 
 The [CI workflow](../.github/workflows/ci.yml) runs on pushes and pull requests targeting
-`main`. Each job uses Node.js 24 and `npm ci`. Separate jobs run the build, type check,
+`main`. Each job uses Node.js 26 and `npm ci`. Separate jobs run the build, type check,
 format check, unit tests and npm audit. Run end-to-end tests locally with a real SkinHolderAPI
 instance.

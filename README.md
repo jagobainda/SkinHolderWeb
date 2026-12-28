@@ -5,7 +5,7 @@
 **Statistics for your Counter-Strike skins in the browser.**
 
 [![Release](https://img.shields.io/github/v/release/jagobainda/SkinHolderWeb?color=a78bfa)](https://github.com/jagobainda/SkinHolderWeb/releases/latest)
-![Node.js 24+](https://img.shields.io/badge/node.js-24%2B-60a5fa)
+![Node.js 26+](https://img.shields.io/badge/node.js-26%2B-60a5fa)
 ![Astro 7](https://img.shields.io/badge/astro-7-f97316)
 
 <img src="docs/screenshot.png" alt="SkinHolder Web summary with the current portfolio value, profit and the price trend on Steam, CSFloat and Buff" width="900">
@@ -28,7 +28,7 @@ account, and the sign-in page explains how to request one.
 
 ## Development
 
-With Node.js 24 and a local SkinHolderAPI for signing in:
+With Node.js 26 and a local SkinHolderAPI for signing in:
 
 ```sh
 npm ci
